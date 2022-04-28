@@ -1,0 +1,84 @@
+.signup-success {
+  display: flex;
+  flex-direction: column;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 60px;
+
+  @media (min-width: 600px) {
+    flex-direction: row;
+  }
+
+  @media (min-width: 1024px) {
+    margin: 0 auto;
+    max-width: 1484px;
+    padding-left: 70px;
+    padding-right: 70px;
+    padding-top: 152px;
+  }
+}
+
+.signup-success-left {
+  @media (min-width: 1024px) {
+    width: 50%;
+  }
+}
+
+.signup-success-title {
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 53.76px;
+  letter-spacing: -0.02em;
+  margin-top: 14px;
+
+  @media (min-width: 1024px) {
+    max-width: 450px;
+  }
+}
+
+.signup-success-desc-wrapper {
+  margin-top: 50px;
+
+  @media (min-width: 600px) {
+    margin-top: 95px;
+  }
+}
+
+.signup-success-btn {
+  display: flex;
+  margin-top: 50px;
+
+  @media (min-width: 600px) {
+    margin-top: 97px;
+  }
+}
+
+.signup-success-desc {
+  font-family: 'Inter';
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.check-inbox {
+  color: var(--alore-main-blue);
+}
+
+.signup-success-img {
+  margin-top: 70px;
+  width: 100%;
+
+  @media (min-width: 1024px) {
+    height: 470px;
+    margin-top: 0px;
+    width: 580px;
+  }
+}
+
+.popup_Primary_Large {
+  width: 100%;
+
+  @media (min-width: 600px) {
+    max-width: 365px;
+  }
+}

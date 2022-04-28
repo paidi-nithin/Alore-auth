@@ -1,5 +1,5 @@
-<div class="layout-container">
-    <div class="left-side scroll-vertical">  
+<div class="layout-container" *ngIf="!signupDone">
+    <div class="left-side scroll-vertical">
         <div class="sign-up-container">
             <div class="head">
                 <img src="../../../assets/img/img-alore.svg" alt="">
@@ -15,7 +15,7 @@
                 <form [formGroup]="formControl">
                     <div class="form-field">
                         <label>Email Address</label>
-                        <mat-form-field 
+                        <mat-form-field
                             floatLabel='never'
                             appearance="outline">
                             <input
@@ -27,13 +27,13 @@
                     </div>
                     <div class="form-field">
                         <label>Password</label>
-                        <mat-form-field 
+                        <mat-form-field
                             floatLabel='never'
                             appearance="outline">
-                            <input 
-                                type="password" 
+                            <input
+                                type="password"
                                 formControlName="password"
-                                matInput 
+                                matInput
                                 autocomplete="disabled"
                                 placeholder="Enter your password">
                         </mat-form-field>
@@ -42,7 +42,7 @@
                 <div class="validation">
                     <span *ngFor="let validation of passwordValidator">
                         <mat-icon
-                            *ngIf="validation.status" 
+                            *ngIf="validation.status"
                             inline>
                             done
                         </mat-icon>
@@ -55,17 +55,17 @@
                     Sign in
                 </button>
                 <p>
-                    Already signed up? Sign in 
+                    Already signed up? Sign in
                     <span [routerLink]="['../']">here</span>
                 </p>
                 <p>
-                    By clicking “Sign up” you agree to Alore’s 
-                    <span>Terms</span> 
-                    and Privacy 
+                    By clicking “Sign up” you agree to Alore’s
+                    <span>Terms</span>
+                    and Privacy
                     <span>Policy</span>.
                 </p>
             </div>
-        </div>  
+        </div>
     </div>
     <div class="right-side">
         <div class="dot top">
@@ -77,3 +77,5 @@
         </div>
     </div>
 </div>
+
+<app-sign-up-confirmation *ngIf="signupDone"></app-sign-up-confirmation>

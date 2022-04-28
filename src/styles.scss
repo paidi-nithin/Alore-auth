@@ -1,6 +1,7 @@
 @import "~@angular/material/prebuilt-themes/indigo-pink.css";
 @import "~@angular/material/theming";
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://d218951mdzc51b.cloudfront.net/desiign_css.css");
 
 :root {
     //color palette
@@ -58,7 +59,7 @@ $alore-web-typography: mat-typography-config(
     $button: mat-typography-level(14px, 14px, 500),
     $input: mat-typography-level(16px, 1.25, 400),
   );
-  
+
   $alore-web-primary-palette: (
     50: #e1f6ff,
     100: #b4e7ff,
@@ -86,7 +87,7 @@ $alore-web-typography: mat-typography-config(
       900: $light-primary-text,
     ),
   );
-  
+
   $alore-web-warn-palette: (
     50: #ffeaee,
     100: #ffcbd2,
@@ -111,7 +112,7 @@ $alore-web-typography: mat-typography-config(
       900: $light-primary-text,
     ),
   );
-  
+
   @include mat-core($alore-web-typography);
   $alore-web-primary: mat-palette($alore-web-primary-palette, 900);
   $alore-web-accent: mat-palette($alore-web-primary-palette, A200, A100, A400);
@@ -125,13 +126,14 @@ $alore-web-typography: mat-typography-config(
       ),
     )
   );
-  
+
   @include angular-material-theme($alore-web-theme);
 
 html,
 body {
     height: 100%;
     margin: 0;
+    width: 100%;
 }
 
 figure,
@@ -371,4 +373,8 @@ p {
   &.cdk-overlay-pane {
     max-width: unset !important;
   }
+}
+
+.cursor-pointer {
+  cursor: pointer;
 }
