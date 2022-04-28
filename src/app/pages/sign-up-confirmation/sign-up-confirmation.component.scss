@@ -1,3 +1,4 @@
+.signup-unsuccess,
 .signup-success {
   display: flex;
   flex-direction: column;
@@ -75,10 +76,68 @@
   }
 }
 
+.popup_Secondary_Large,
 .popup_Primary_Large {
   width: 100%;
 
   @media (min-width: 600px) {
     max-width: 365px;
+  }
+}
+
+.alore {
+  color: var(--alore-main-blue);
+}
+
+.signup-unsuccess-desc-wrapper {
+  margin-top: 30px;
+
+  @media (min-width: 600px) {
+    max-width: 365px;
+  }
+}
+
+.signup-unsuccess-desc {
+  font-family: 'Inter';
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.signup-unsuccess-btn-wrapper {
+  margin-top: 35px;
+
+  @media (min-width: 600px) {
+    max-width: 365px;
+  }
+}
+
+.signup-unsuccess-copy {
+  margin-bottom: 15px;
+}
+
+.signup-unsuccess-or {
+  color: rgba(24, 24, 24, 0.5);
+  text-align: center;
+  position: relative;
+  margin: 15px 0;
+
+  &::before,
+  &::after {
+    content: '';
+    background-color: var(--alore-fade-grey);
+    display: block;
+    height: 1px;
+    position: absolute;
+    top: 50%;
+    width: 44%;
+  }
+
+  &::before {
+    left: 0;
+  }
+
+  &::after {
+    right: 0;
   }
 }

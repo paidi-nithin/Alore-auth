@@ -3,13 +3,12 @@ import { Component, OnInit } from '@angular/core';
 @Component({
   selector: 'app-sign-up-confirmation',
   templateUrl: './sign-up-confirmation.component.html',
-  styleUrls: ['./sign-up-confirmation.component.scss']
+  styleUrls: ['./sign-up-confirmation.component.scss'],
 })
 export class SignUpConfirmationComponent implements OnInit {
+  success: boolean = false;
 
-  constructor() { }
+  constructor() {}
 
-  ngOnInit(): void {
-  }
-
+  ngOnInit(): void {}
 }
