@@ -9,6 +9,7 @@ import { EmailVerificationComponent } from './email-verification/email-verificat
 import { TeamInviteComponent } from './team-invite/team-invite.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { SharedModule } from '../shared/shared.module';
+import { SignUpConfirmationComponent } from './sign-up-confirmation/sign-up-confirmation.component';
 
 @NgModule({
   declarations: [
@@ -18,6 +19,7 @@ import { SharedModule } from '../shared/shared.module';
     EmailVerificationComponent,
     TeamInviteComponent,
     DashboardComponent,
+    SignUpConfirmationComponent,
   ],
   imports: [
     CommonModule,
