@@ -1,1 +1,79 @@
-<p>sign-up works!</p>
+<div class="layout-container">
+    <div class="left-side scroll-vertical">  
+        <div class="sign-up-container">
+            <div class="head">
+                <img src="../../../assets/img/img-alore.svg" alt="">
+                <h1>
+                    Create an account
+                    with <span>Alore</span>
+                </h1>
+            </div>
+            <div class="body">
+                <div class="login-with">
+                    <app-sso-section [headerText]="'Sign up'"></app-sso-section>
+                </div>
+                <form [formGroup]="formControl">
+                    <div class="form-field">
+                        <label>Email Address</label>
+                        <mat-form-field 
+                            floatLabel='never'
+                            appearance="outline">
+                            <input
+                                formControlName="email"
+                                matInput
+                                autocomplete="disabled"
+                                placeholder="Enter your business email address">
+                        </mat-form-field>
+                    </div>
+                    <div class="form-field">
+                        <label>Password</label>
+                        <mat-form-field 
+                            floatLabel='never'
+                            appearance="outline">
+                            <input 
+                                type="password" 
+                                formControlName="password"
+                                matInput 
+                                autocomplete="disabled"
+                                placeholder="Enter your password">
+                        </mat-form-field>
+                    </div>
+                </form>
+                <div class="validation">
+                    <span *ngFor="let validation of passwordValidator">
+                        <mat-icon
+                            *ngIf="validation.status" 
+                            inline>
+                            done
+                        </mat-icon>
+                        {{validation.label}}
+                    </span>
+                </div>
+            </div>
+            <div class="footer">
+                <button mat-flat-button>
+                    Sign in
+                </button>
+                <p>
+                    Already signed up? Sign in 
+                    <span [routerLink]="['../']">here</span>
+                </p>
+                <p>
+                    By clicking “Sign up” you agree to Alore’s 
+                    <span>Terms</span> 
+                    and Privacy 
+                    <span>Policy</span>.
+                </p>
+            </div>
+        </div>  
+    </div>
+    <div class="right-side">
+        <div class="dot top">
+            <img src="../../../assets/img/img-dot-top.svg" alt="">
+        </div>
+        <img class="center-img" src="../../../assets/img/img-hinterrhein.svg" alt="">
+        <div class="dot bottom">
+            <img src="../../../assets/img/img-dot-bottom.svg" alt="">
+        </div>
+    </div>
+</div>

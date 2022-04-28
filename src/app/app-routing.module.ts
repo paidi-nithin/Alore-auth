@@ -3,7 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
   {
-    path: '',
+    path: 'app',
     loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule),
     // canActivate: [AuthGuard],
   },

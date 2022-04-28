@@ -1,1 +1,66 @@
-<p>sign-in works!</p>
+<div class="layout-container">
+    <div class="left-side scroll-vertical">    
+        <div class="sign-in-container">
+            <div class="head">
+                <img src="../../../assets/img/img-alore.svg" alt="">
+                <h1>
+                    Welcome back
+                    to <span>Alore</span>
+                </h1>
+            </div>
+            <div class="body">
+                <div class="login-with">
+                    <app-sso-section  [headerText]="'Log in'"></app-sso-section>
+                </div>
+                <form [formGroup]="formControl">
+                    <div class="form-field">
+                        <label>Email Address</label>
+                        <mat-form-field 
+                            floatLabel='never'
+                            appearance="outline">
+                            <input
+                                formControlName="email" 
+                                matInput 
+                                placeholder="Enter your business email address">
+                        </mat-form-field>
+                    </div>
+                    <div class="form-field">
+                        <label>Password</label>
+                        <mat-form-field 
+                            floatLabel='never'
+                            appearance="outline">
+                            <input
+                                type="password"
+                                formControlName="password"  
+                                matInput
+                                placeholder="Enter your password">
+                        </mat-form-field>
+                    </div>
+                </form>
+                <p class="forgot-password">
+                    Forgot Password? <span>Click here</span>
+                </p>
+            </div>
+            <div class="footer">
+                <button
+                    (click)="signIn()"
+                    [disabled]="!formControl.valid" 
+                    mat-flat-button>
+                    Sign in
+                </button>
+                <p class="register">
+                    Havent signed up? Register <span [routerLink]="'sign-up'">here</span>
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="right-side">
+        <div class="dot top">
+            <img src="../../../assets/img/img-dot-top.svg" alt="">
+        </div>
+        <img class="center-img" src="../../../assets/img/img-hinterrhein.svg" alt="">
+        <div class="dot bottom">
+            <img src="../../../assets/img/img-dot-bottom.svg" alt="">
+        </div>
+    </div>
+</div>

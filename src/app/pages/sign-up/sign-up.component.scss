@@ -1,0 +1,120 @@
+.sign-up-container{
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    max-width: 490px;
+    width: 100%;
+
+    .head{
+        margin-bottom: 41px;
+
+        img{
+            width: 60px;
+        }
+
+        h1{
+            font-weight: 700;
+            font-size: 48px;
+            line-height: 53.76px;
+            letter-spacing: -0.02em;
+            max-width: 450px;
+
+            span{
+                color: var(--alore-main-blue);
+            }
+        }
+    }
+
+
+
+    .body{
+        .login-with{
+            margin-bottom: 20px;
+        }
+
+        .form-field{
+            
+            label{
+                color: #181818;
+                font-size: 14px;
+            }
+        }
+
+        .validation{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+
+            span{
+                padding: 4px 5px;
+                border-radius: 5px;
+                font-size: 12px;
+                line-height: 130%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+
+                mat-icon{
+                    color: #24CA49;
+                }
+
+                &:nth-child(1){
+                    color: #FA7F33;
+                    background-color: #fa7f3333;;
+                }
+
+                &:nth-child(2){
+                    color: #fa336fcc;
+                    background-color: #fa336f33;
+                    margin-right: 100px;
+                }
+
+                &:nth-child(3){
+                    color: #7F33FA;
+                    background-color: #7f33fa33;;
+                }
+
+                &:nth-child(4){
+                    color: #000E87;
+                    background-color:  #000e8733;;
+                }
+            }
+        }
+    }
+
+    .footer{
+        margin-top: 33px;
+
+        button{
+            background-color: var(--alore-main-blue);
+            width: 100%;
+            font-size: 14px;
+            line-height: 112%;
+            letter-spacing: 0.02em;
+            border-radius: 5px;
+            color: #ffffff;
+            height: 50px;
+            margin-bottom: 14px;
+            transition: background-color 500ms linear;
+
+            &:disabled{
+                background-color: #334bfa80;
+            }
+        }
+
+        p{
+            font-size: 14px;
+
+            &:nth-child(3){
+                margin-top: 14px;
+            }
+
+            span{
+                cursor: pointer;
+                color: var(--alore-main-blue);
+                font-weight: 700;
+            }
+        }
+    }
+}

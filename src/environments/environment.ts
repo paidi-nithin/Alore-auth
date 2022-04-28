@@ -3,7 +3,8 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  coreBackendUrl:'https://auth.alore.io:8443/auth',
 };
 
 /*
