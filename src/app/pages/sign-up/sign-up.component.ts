@@ -33,7 +33,7 @@ export class SignUpComponent implements OnInit {
       label: '1 number',
     },
   ];
-  signupDone: boolean = true;
+  signupDone: boolean = false;
 
   formControl = this.fb.group({
     email: [null, [Validators.required, Validators.email]],
@@ -61,5 +61,9 @@ export class SignUpComponent implements OnInit {
         }
       });
     });
+  }
+
+  onClick(): void {
+    this.signupDone = true;
   }
 }

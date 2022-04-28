@@ -14,7 +14,7 @@
       </p>
     </div>
     <div class="signup-success-btn">
-      <button class="popup_Primary_Large cursor-pointer">Explore Alore</button>
+      <button class="popup_Primary_Large cursor-pointer" (click)="onExploreClick()">Explore Alore</button>
     </div>
   </div>
   <div class="signup-success-right">
@@ -22,7 +22,7 @@
   </div>
 </section>
 
-<section class="signup-unsuccess">
+<section class="signup-unsuccess" *ngIf="!success">
   <div class="signup-success-left">
     <img class="alore-logo" src="../../../assets/img/img-alore.svg" alt="">
     <h1 class="signup-success-title">

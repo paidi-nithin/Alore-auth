@@ -6,9 +6,13 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./sign-up-confirmation.component.scss'],
 })
 export class SignUpConfirmationComponent implements OnInit {
-  success: boolean = false;
+  success: boolean = true;
 
   constructor() {}
 
   ngOnInit(): void {}
+
+  onExploreClick(): void {
+    this.success = false;
+  }
 }
