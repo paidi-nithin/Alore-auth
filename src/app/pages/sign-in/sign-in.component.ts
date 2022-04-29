@@ -27,8 +27,12 @@ export class SignInComponent implements OnInit {
 
   signIn() {
     this.authService.signIn(this.formControl.value).subscribe((resp) => {
-      alert(resp)
+      alert(JSON.parse(resp))
     })
+  }
+
+  controlStatus(controlName : string) {
+    return this.formControl.controls[controlName].valid
   }
 
 }

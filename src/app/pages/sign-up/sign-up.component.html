@@ -15,28 +15,31 @@
                 <form [formGroup]="formControl">
                     <div class="form-field">
                         <label>Email Address</label>
-                        <mat-form-field 
-                            floatLabel='never'
-                            appearance="outline">
+                        <div 
+                            [ngClass]="{
+                                'success': controlStatus('email'),
+                                'error': !controlStatus('email')
+                            }"
+                            class="text_Input_Extra_Small">
                             <input
-                                formControlName="email"
-                                matInput
-                                autocomplete="disabled"
-                                placeholder="Enter your business email address">
-                        </mat-form-field>
+                                formControlName="email"  
+                                type="text" 
+                                placeholder="Enter your business email address" >
+                        </div>
                     </div>
                     <div class="form-field">
                         <label>Password</label>
-                        <mat-form-field 
-                            floatLabel='never'
-                            appearance="outline">
-                            <input 
+                        <div 
+                            [ngClass]="{
+                                'success': controlStatus('password'),
+                                'error': !controlStatus('password')
+                            }"
+                            class="text_Input_Extra_Small">
+                            <input
+                                formControlName="password"  
                                 type="password" 
-                                formControlName="password"
-                                matInput 
-                                autocomplete="disabled"
                                 placeholder="Enter your password">
-                        </mat-form-field>
+                        </div>
                     </div>
                 </form>
                 <div class="validation">

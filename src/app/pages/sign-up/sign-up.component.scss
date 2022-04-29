@@ -4,6 +4,8 @@
     margin: auto;
     max-width: 490px;
     width: 100%;
+    min-height: 900px;
+    justify-content: center;
 
     .head{
         margin-bottom: 41px;
@@ -33,6 +35,7 @@
         }
 
         .form-field{
+            margin-bottom: 20px;
             
             label{
                 color: #181818;

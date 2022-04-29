@@ -65,4 +65,8 @@ export class SignUpComponent implements OnInit {
     })
   }
 
+
+  controlStatus(controlName : string) {
+    return this.formControl.controls[controlName].valid
+  }
 }
