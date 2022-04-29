@@ -1,3 +1,5 @@
+@use "src/assets/mixins" as *;
+
 .sso-section-container{
     .label{
         color: var(--alore-main-blue);
@@ -8,13 +10,7 @@
     .sso-section{
         margin-top: 23px;
         display: flex;
-        gap: 10px;
-        align-items: flex-end;
-
-        span{
-            color: #18181880;
-            font-size: 12px;
-        }
+        flex-direction: column;
 
         button{
             display: flex;
@@ -30,11 +26,8 @@
             background-color: transparent;
         }
 
-        .google, .microsoft{
-            border-bottom: 1px solid #18181833;
-            padding-bottom: 33px;
-            margin-bottom: 6px;
-            flex: auto;
+        .google + .microsoft {
+          margin-top: 20px;
         }
 
         .google{
@@ -56,4 +49,8 @@
             }
         }
     }
+}
+
+.or {
+  margin-top: 20px;
 }
