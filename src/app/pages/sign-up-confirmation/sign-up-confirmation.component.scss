@@ -1,3 +1,5 @@
+@use "src/assets/mixins" as *;
+
 .signup-unsuccess,
 .signup-success {
   display: flex;
@@ -6,11 +8,11 @@
   padding-right: 16px;
   padding-top: 60px;
 
-  @media (min-width: 600px) {
+  @include bp(m) {
     flex-direction: row;
   }
 
-  @media (min-width: 1024px) {
+  @include bp(l) {
     margin: 0 auto;
     max-width: 1484px;
     padding-left: 70px;
@@ -20,7 +22,7 @@
 }
 
 .signup-success-left {
-  @media (min-width: 1024px) {
+  @include bp(l) {
     width: 50%;
   }
 }
@@ -32,7 +34,7 @@
   letter-spacing: -0.02em;
   margin-top: 14px;
 
-  @media (min-width: 1024px) {
+  @include bp(l) {
     max-width: 450px;
   }
 }
@@ -40,7 +42,7 @@
 .signup-success-desc-wrapper {
   margin-top: 50px;
 
-  @media (min-width: 600px) {
+  @include bp(m) {
     margin-top: 95px;
   }
 }
@@ -49,7 +51,7 @@
   display: flex;
   margin-top: 50px;
 
-  @media (min-width: 600px) {
+  @include bp(m) {
     margin-top: 97px;
   }
 }
@@ -69,7 +71,7 @@
   margin-top: 70px;
   width: 100%;
 
-  @media (min-width: 1024px) {
+  @include bp(l) {
     height: 470px;
     margin-top: 0px;
     width: 580px;
@@ -80,7 +82,7 @@
 .popup_Primary_Large {
   width: 100%;
 
-  @media (min-width: 600px) {
+  @include bp(m) {
     max-width: 365px;
   }
 }
@@ -92,7 +94,7 @@
 .signup-unsuccess-desc-wrapper {
   margin-top: 30px;
 
-  @media (min-width: 600px) {
+  @include bp(m) {
     max-width: 365px;
   }
 }
@@ -107,7 +109,7 @@
 .signup-unsuccess-btn-wrapper {
   margin-top: 35px;
 
-  @media (min-width: 600px) {
+  @include bp(m) {
     max-width: 365px;
   }
 }
@@ -117,27 +119,5 @@
 }
 
 .signup-unsuccess-or {
-  color: rgba(24, 24, 24, 0.5);
-  text-align: center;
-  position: relative;
   margin: 15px 0;
-
-  &::before,
-  &::after {
-    content: '';
-    background-color: var(--alore-fade-grey);
-    display: block;
-    height: 1px;
-    position: absolute;
-    top: 50%;
-    width: 44%;
-  }
-
-  &::before {
-    left: 0;
-  }
-
-  &::after {
-    right: 0;
-  }
 }

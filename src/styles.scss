@@ -380,3 +380,30 @@ p {
 .cursor-pointer {
   cursor: pointer;
 }
+
+.or {
+  color: #18181880;
+  font-size: 12px;
+  position: relative;
+  text-align: center;
+
+  &::before,
+  &::after {
+    background-color: var(--alore-fade-grey);
+    content: '';
+    display: block;
+    height: 1px;
+    position: absolute;
+    top: 50%;
+    width: 44%;
+  }
+
+  &::before {
+    left: 0;
+  }
+
+  &::after {
+    right: 0;
+  }
+}
+

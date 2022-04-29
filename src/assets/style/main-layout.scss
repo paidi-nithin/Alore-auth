@@ -1,19 +1,31 @@
+@use "src/assets/mixins" as *;
+
 .layout-container{
     display: flex;
+    flex-direction: column;
     height: 100%;
-    width: 100%;
+
+    @include bp(m) {
+      flex-direction: row;
+    }
 
     .left-side{
-        flex: 6;
         display: flex;
         align-items: center;
         justify-content: center;
-        min-width: 1000px;
-        overflow: auto;
+        padding: {
+          left: 16px;
+          right: 16px;
+          top: 50px;
+        };
+
+        @include bp(m) {
+          overflow: auto;
+          width: 50%;
+        }
     }
 
     .right-side{
-        flex: 4;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -22,14 +34,20 @@
         background-image: url(../img/img-right-side-bg.svg);
         background-repeat:no-repeat;
         background-size: cover;
+        margin-top: 40px;
+
+        @include bp(m) {
+          margin-top: 0;
+          width: 50%;
+        }
 
         .center-img{
             max-width: 85%;
         }
-        
+
         .dot{
             width: 100%;
-            
+
 
             img{
                 display: block;
