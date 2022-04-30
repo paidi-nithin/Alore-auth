@@ -1,3 +1,5 @@
+@use "src/assets/mixins" as *;
+
 .sso-section-container{
     .label{
         color: var(--alore-main-blue);
@@ -8,19 +10,22 @@
     .sso-section{
         margin-top: 23px;
         display: flex;
-        gap: 10px;
-        align-items: flex-end;
+        flex-direction: column;
 
-        span{
-            color: #18181880;
-            font-size: 12px;
+        @include bp(l) {
+          flex-direction: row;
         }
         
-        .google, .microsoft{
-            border-bottom: 1px solid #18181833;
-            padding-bottom: 33px;
-            margin-bottom: 6px;
-            flex: auto;
+        
+        .google + .microsoft {
+          margin-top: 20px;
+
+          @include bp(l) {
+            margin: {
+              left: 10px;
+              top: 0;
+            };
+          }
         }
 
         .google{
@@ -31,15 +36,28 @@
                 color: #757575;
                 padding: 12px 7px;
             }
+
+            @include bp(l) {
+              width: 50%;
+            }
         }
 
-        .msButton{
+        .microsoft{
             button{
                 border: 1px solid #8C8C8C;
                 color: #5E5E5E;
                 border-radius: 0;
+                margin-left: auto;
                 padding: 12px 7px;
+            }
+
+            @include bp(l) {
+              width: 50%;
             }
         }
     }
+}
+
+.or {
+  margin-top: 20px;
 }

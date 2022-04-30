@@ -54,7 +54,12 @@
                     Sign in
                 </button>
                 <p class="register">
-                    Havent signed up? Register <span [routerLink]="'sign-up'">here</span>
+                    Havent signed up? Register 
+                    <span 
+                        [queryParams]="{returnto: returnUrl}"
+                        [routerLink]="'sign-up'">
+                        here
+                    </span>
                 </p>
             </div>
         </div>

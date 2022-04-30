@@ -2,20 +2,25 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginLayoutComponent } from '../layout/login-layout/login-layout.component';
 import { SignInComponent } from './sign-in/sign-in.component';
+import { SignUpConfirmationComponent } from './sign-up-confirmation/sign-up-confirmation.component';
 import { SignUpComponent } from './sign-up/sign-up.component';
 
 const routes: Routes = [
   {
-    path : '',
+    path: '',
     component: LoginLayoutComponent,
     children: [
       {
-        path : '',
+        path: '',
         component: SignInComponent
       },
       {
-        path : 'sign-up',
+        path: 'sign-up',
         component: SignUpComponent
+      },
+      {
+        path: 'sign-up-confirmation',
+        component: SignUpConfirmationComponent
       }
     ]
   }

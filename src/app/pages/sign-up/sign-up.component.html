@@ -1,5 +1,5 @@
-<div class="layout-container">
-    <div class="left-side scroll-vertical">  
+<div class="layout-container" *ngIf="!signupDone">
+    <div class="left-side scroll-vertical">
         <div class="sign-up-container">
             <div class="head">
                 <img src="../../../assets/img/img-alore.svg" alt="">
@@ -45,7 +45,7 @@
                 <div class="validation">
                     <span *ngFor="let validation of passwordValidator">
                         <mat-icon
-                            *ngIf="validation.status" 
+                            *ngIf="validation.status"
                             inline>
                             done
                         </mat-icon>
@@ -54,21 +54,28 @@
                 </div>
             </div>
             <div class="footer">
-                <button mat-flat-button>
+                <button 
+                    (click)="signUp()"
+                    class="popup_Primary_Extra_Small" 
+                    [disabled]="!formControl.valid">
                     Sign in
                 </button>
                 <p>
-                    Already signed up? Sign in 
-                    <span [routerLink]="['../']">here</span>
+                    Already signed up? Sign in
+                    <span 
+                        [queryParams]="{returnto: returnUrl}"
+                        [routerLink]="['../']">
+                        here
+                    </span>
                 </p>
                 <p>
-                    By clicking “Sign up” you agree to Alore’s 
-                    <span>Terms</span> 
-                    and Privacy 
+                    By clicking “Sign up” you agree to Alore’s
+                    <span>Terms</span>
+                    and Privacy
                     <span>Policy</span>.
                 </p>
             </div>
-        </div>  
+        </div>
     </div>
     <div class="right-side">
         <div class="dot top">
@@ -80,3 +87,5 @@
         </div>
     </div>
 </div>
+
+<!-- <app-sign-up-confirmation *ngIf="signupDone"></app-sign-up-confirmation> -->
