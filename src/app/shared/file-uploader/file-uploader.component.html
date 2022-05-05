@@ -1,0 +1,30 @@
+<section class="dropzone-section">
+  <div class="dropzone"
+      [class.dragover]="dragover"
+      [class.drop]="drop"
+      [class.upload-progress]="uploadProgress"
+      [class.upload-success]="uploadSuccess">
+    <div class="text-wrapper">
+      <div class="centered">
+        <input type="file" name="file" id="file" (change)="fileUploadHandler($event)" multiple>
+        <label for="file" class="label">
+          <img *ngIf="!dragover && !uploadSuccess && !uploadProgress" class="upload-icon" src="../../../assets/icons/icon-upload.svg" alt="">
+          <div >
+            <img [src]="file" alt="" class="image-preview">
+          </div>
+          <span *ngIf="!dragover && !uploadSuccess && !uploadProgress">Drag and Drop your file or Click <span class="text-link cursor-pointer">here</span> to browse</span>
+          <span *ngIf="dragover" class="text-dragover">Drop file to begin uploading</span>
+          <div class="progress-bar-wrapper" *ngIf="uploadProgress">
+            <progress class="progress-bar" max="100" [value]="uploadProgressValue"></progress>
+            <p class="persen">{{uploadProgressValue}}%</p>
+          </div>
+          <p *ngIf="uploadProgress" class="uploading-text">Uploading in progress</p>
+          <div *ngIf="uploadSuccess" class="upload-success-container">
+            <img class="icon-checkmark" src="../../../assets/icons/icon-checkmark.svg" alt="">
+            <p class="upload-success-text">File uploaded successfully</p>
+          </div>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>

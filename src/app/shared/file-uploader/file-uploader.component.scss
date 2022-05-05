@@ -1,0 +1,94 @@
+.dropzone-section {
+  padding: 30px;
+}
+
+.dropzone {
+  align-items: center;
+  border: 2px dashed var(--alore-main-blue);
+  border-radius: 10px;
+  display: flex;
+  height: 200px;
+  justify-content: center;
+  width: 550px;
+
+  &.dragover {
+    background-color: rgba(51, 75, 250, 0.2);
+  }
+
+  &.upload-progress {
+    background: rgba(127, 51, 250, 0.2);
+    border: 2px dashed var(--alore-purple);
+  }
+
+  &.upload-success {
+    background: rgba(27, 210, 164, 0.2);
+    border: 2px dashed #1BD2A4;
+  }
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.text-dragover,
+.text-link {
+  color: var(--alore-main-blue);
+}
+
+.upload-success-container,
+.label {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.upload-icon {
+  margin-bottom: 13px;
+}
+
+.progress-bar-wrapper {
+  align-items: center;
+  display: flex;
+}
+
+.progress-bar {
+  border-radius: 0;
+  height: 4px;
+  width: 300px;
+}
+
+progress[value]::-webkit-progress-bar {
+  background-color: rgba(24, 24, 24, 0.15);
+}
+
+progress[value]::-webkit-progress-value {
+  background-color: var(--alore-purple);
+}
+
+.persen {
+  margin-left: 10px;
+  width: 40px;
+}
+
+.uploading-text {
+  color: var(--alore-purple);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.upload-success-text {
+  color: #1BD2A4;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+
+.icon-checkmark {
+  margin-bottom: 14px;
+}
+
+.image-preview {
+  width: 100px;
+}
