@@ -15,28 +15,31 @@
                 <form [formGroup]="formControl">
                     <div class="form-field">
                         <label>Email Address</label>
-                        <mat-form-field
-                            floatLabel='never'
-                            appearance="outline">
+                        <div 
+                            [ngClass]="{
+                                'success': controlStatus('email'),
+                                'error': !controlStatus('email')
+                            }"
+                            class="text_Input_Extra_Small">
                             <input
-                                formControlName="email"
-                                matInput
-                                autocomplete="disabled"
-                                placeholder="Enter your business email address">
-                        </mat-form-field>
+                                formControlName="email"  
+                                type="text" 
+                                placeholder="Enter your business email address" >
+                        </div>
                     </div>
                     <div class="form-field">
                         <label>Password</label>
-                        <mat-form-field
-                            floatLabel='never'
-                            appearance="outline">
+                        <div 
+                            [ngClass]="{
+                                'success': controlStatus('password'),
+                                'error': !controlStatus('password')
+                            }"
+                            class="text_Input_Extra_Small">
                             <input
-                                type="password"
-                                formControlName="password"
-                                matInput
-                                autocomplete="disabled"
+                                formControlName="password"  
+                                type="password" 
                                 placeholder="Enter your password">
-                        </mat-form-field>
+                        </div>
                     </div>
                 </form>
                 <div class="validation">
@@ -51,12 +54,19 @@
                 </div>
             </div>
             <div class="footer">
-                <button mat-flat-button (click)="onClick()">
+                <button 
+                    (click)="signUp()"
+                    class="popup_Primary_Extra_Small" 
+                    [disabled]="!formControl.valid">
                     Sign in
                 </button>
                 <p>
                     Already signed up? Sign in
-                    <span [routerLink]="['../']">here</span>
+                    <span 
+                        [queryParams]="{returnto: returnUrl}"
+                        [routerLink]="['../']">
+                        here
+                    </span>
                 </p>
                 <p>
                     By clicking “Sign up” you agree to Alore’s
@@ -78,4 +88,4 @@
     </div>
 </div>
 
-<app-sign-up-confirmation *ngIf="signupDone"></app-sign-up-confirmation>
+<!-- <app-sign-up-confirmation *ngIf="signupDone"></app-sign-up-confirmation> -->

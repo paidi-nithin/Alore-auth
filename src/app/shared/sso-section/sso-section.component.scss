@@ -15,21 +15,8 @@
         @include bp(l) {
           flex-direction: row;
         }
-
-        button{
-            display: flex;
-            width: 100%;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            font-size: 15px;
-            font-weight: 600;
-            align-items: center;
-            text-decoration: none;
-            cursor: pointer;
-            background-color: transparent;
-        }
-
+        
+        
         .google + .microsoft {
           margin-top: 20px;
 
@@ -60,6 +47,7 @@
                 border: 1px solid #8C8C8C;
                 color: #5E5E5E;
                 border-radius: 0;
+                margin-left: auto;
                 padding: 12px 7px;
             }
 

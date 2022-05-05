@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { AuthService } from 'src/app/service/auth.service';
 
 @Component({
   selector: 'app-sign-up-confirmation',
@@ -8,11 +9,18 @@ import { Component, OnInit } from '@angular/core';
 export class SignUpConfirmationComponent implements OnInit {
   success: boolean = true;
 
-  constructor() {}
+  constructor(
+    private authService : AuthService
+  ) {}
 
   ngOnInit(): void {}
 
-  onExploreClick(): void {
-    this.success = false;
+  signIn() {
+    this.authService.signIn(this.authService.tempSignUpUser.value).subscribe((resp) => {
+      if (resp?.access_token) {
+        const url = 'https://blaze.alore.io/chk-credentials/1/1/' + resp.access_token
+        document.location.href = url
+      }
+    })
   }
 }

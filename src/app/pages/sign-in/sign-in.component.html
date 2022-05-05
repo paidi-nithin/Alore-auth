@@ -14,27 +14,32 @@
                 </div>
                 <form [formGroup]="formControl">
                     <div class="form-field">
-                        <label>Email Address</label>
-                        <mat-form-field 
-                            floatLabel='never'
-                            appearance="outline">
+                        <label>Email Address</label> 
+                        <div 
+                            [ngClass]="{
+                                'success': controlStatus('email'),
+                                'error': !controlStatus('email')
+                            }"
+                            class="text_Input_Extra_Small">
                             <input
-                                formControlName="email" 
-                                matInput 
-                                placeholder="Enter your business email address">
-                        </mat-form-field>
+                                formControlName="email"  
+                                type="text" 
+                                placeholder="Enter your business email address" >
+                        </div>
                     </div>
                     <div class="form-field">
                         <label>Password</label>
-                        <mat-form-field 
-                            floatLabel='never'
-                            appearance="outline">
+                        <div 
+                            [ngClass]="{
+                                'success': controlStatus('password'),
+                                'error': !controlStatus('password')
+                            }"
+                            class="text_Input_Extra_Small">
                             <input
-                                type="password"
                                 formControlName="password"  
-                                matInput
+                                type="password" 
                                 placeholder="Enter your password">
-                        </mat-form-field>
+                        </div>
                     </div>
                 </form>
                 <p class="forgot-password">
@@ -42,14 +47,19 @@
                 </p>
             </div>
             <div class="footer">
-                <button
+                <button 
                     (click)="signIn()"
-                    [disabled]="!formControl.valid" 
-                    mat-flat-button>
+                    class="popup_Primary_Extra_Small" 
+                    [disabled]="!formControl.valid">
                     Sign in
                 </button>
                 <p class="register">
-                    Havent signed up? Register <span [routerLink]="'sign-up'">here</span>
+                    Havent signed up? Register 
+                    <span 
+                        [queryParams]="{returnto: returnUrl}"
+                        [routerLink]="'sign-up'">
+                        here
+                    </span>
                 </p>
             </div>
         </div>
