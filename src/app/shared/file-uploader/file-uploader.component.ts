@@ -33,12 +33,11 @@ export class FileUploaderComponent implements OnInit {
     this.onFileUpload(files[0]);
   }
 
-  fileUploadHandler(event: any) {
+  fileUploadHandler(event: any): void {
     this.onFileUpload(event.target.files[0]);
   }
 
   async onFileUpload(file: any): Promise<void> {
-    console.log(file);
     this.uploadProgress = true;
     const reader = new FileReader();
     reader.readAsDataURL(file);
@@ -56,13 +55,5 @@ export class FileUploaderComponent implements OnInit {
   timer(ms: number): Promise<unknown> {
     this.uploadProgressValue += 1;
     return new Promise((res) => setTimeout(res, ms));
-  }
-
-  onFileChange(pFileList: any): void {
-    console.log(pFileList);
-    this.files = Object.keys(pFileList).map((key: any) => pFileList[key]);
-    // this._snackBar.open("Successfully upload!", 'Close', {
-    //   duration: 2000,
-    // });
   }
 }
