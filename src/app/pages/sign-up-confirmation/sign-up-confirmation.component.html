@@ -1,4 +1,4 @@
-<section class="signup-success" *ngIf="success">
+<section class="signup-success" *ngIf="!authService.onboardingScreen.value">
   <div class="signup-success-left">
     <img class="alore-logo" src="../../../assets/img/img-alore.svg" alt="">
     <h1 class="signup-success-title">Almost done, one final step</h1>
@@ -14,7 +14,7 @@
       </p>
     </div>
     <div class="signup-success-btn">
-      <button class="popup_Primary_Large cursor-pointer" (click)="signIn()">Explore Alore</button>
+      <button class="popup_Primary_Large_Button cursor-pointer" (click)="signIn()">Explore Alore</button>
     </div>
   </div>
   <div class="signup-success-right">
@@ -22,7 +22,7 @@
   </div>
 </section>
 
-<section class="signup-unsuccess" *ngIf="!success">
+<section class="signup-unsuccess" *ngIf="authService.onboardingScreen.value">
   <div class="signup-success-left">
     <img class="alore-logo" src="../../../assets/img/img-alore.svg" alt="">
     <h1 class="signup-success-title">
@@ -37,10 +37,10 @@
     </div>
     <div class="signup-unsuccess-btn-wrapper">
       <p class="signup-unsuccess-desc signup-unsuccess-copy">Want to join the same team?</p>
-      <button class="popup_Primary_Large cursor-pointer">Join the team</button>
+      <button class="popup_Primary_Large_Button cursor-pointer">Join the team</button>
       <p class="signup-unsuccess-or or">or</p>
       <p class="signup-unsuccess-desc signup-unsuccess-copy">Create a new one?</p>
-      <button class="popup_Secondary_Large cursor-pointer">I'll create a new team</button>
+      <button class="popup_Secondary_Large_Button cursor-pointer">I'll create a new team</button>
     </div>
   </div>
   <div class="signup-success-right">

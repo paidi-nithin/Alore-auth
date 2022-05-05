@@ -30,6 +30,13 @@
 
 
     .body{
+
+        .error-message{
+            color: #e94747;
+            margin: 20px 0 0 0;
+            font-size: 14px;
+        }
+
         .login-with{
             margin-bottom: 20px;
         }
@@ -120,4 +127,9 @@
             }
         }
     }
+}
+
+
+.right-side{
+    justify-content: center!important;
 }

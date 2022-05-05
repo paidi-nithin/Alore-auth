@@ -13,6 +13,7 @@ import { AuthService } from 'src/app/service/auth.service';
 })
 export class SignInComponent implements OnInit {
 
+  errorMessage : string = ''
   formControl = this.fb.group({
     email: ['', Validators.required],
     password: ['', Validators.required]
@@ -22,7 +23,8 @@ export class SignInComponent implements OnInit {
   constructor(
     private authService : AuthService,
     private fb: FormBuilder,
-    private route : ActivatedRoute
+    private route : ActivatedRoute,
+    private router : Router
   ) { }
 
   ngOnInit(): void {
@@ -33,10 +35,70 @@ export class SignInComponent implements OnInit {
   signIn() {
     this.authService.signIn(this.formControl.value).subscribe((resp) => {
       if (resp?.access_token) {
-        const url = 'https://blaze.alore.io/chk-credentials/1/1/' + resp.access_token
-        document.location.href = url
+        this.validateUser(resp.access_token)
       }
     })
+  }
+
+  validateUser(token : string) {
+    this.authService.validateUser(token).subscribe((resp) => {
+      switch (resp.reqid) {
+        case 1:
+          this.checkDomain(token)
+          break;
+        case 2:
+          // "Invitation not accepted" :- ask to accept invite or resend the link.
+          this.triggerFormError('Pease check your inbox & accept email invitation')
+          break;
+        case 3:
+          // "not valid email" :- send link api called.
+          this.authService.tempSignUpUser.next({
+            token : token,
+            ...this.formControl.value
+          })
+          this.router.navigate(['../sign-up-confirmation'])
+          break;
+        case 4:
+          // success
+          // show dashboard (screen not ready yet)
+          break;
+        case 5:
+          // "get approval from admin" :- ask ur admin to accept invite.
+          this.triggerFormError('Please ask your admin to accept invitation')
+          break;
+      
+        default:
+          this.triggerFormError(resp.responseCodeJson.message)
+          break;
+      }
+    })
+  }
+
+  checkDomain(token : string){
+    this.authService.checkDomain(token).subscribe((resp) => {
+      switch (resp.reqid) {
+        case 1:
+          // show invite teammate screen (screen not ready yet)
+          break;
+        case 2:
+          this.authService.onboardingScreen.next(true)
+          this.authService.tempSignUpUser.next({
+            token : token,
+            ...this.formControl.value
+          })
+          this.router.navigate(['../sign-up-confirmation'])
+          break;
+        default:
+          this.triggerFormError(resp.responseCodeJson.message)
+          break;
+      }
+    })
+  }
+
+
+  triggerFormError(message : string) {
+    this.formControl.setErrors({invalid : true})
+    this.errorMessage = message
   }
 
   controlStatus(controlName : string) {

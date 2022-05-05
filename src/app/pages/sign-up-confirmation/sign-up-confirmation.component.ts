@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
 
 @Component({
@@ -10,10 +11,27 @@ export class SignUpConfirmationComponent implements OnInit {
   success: boolean = true;
 
   constructor(
-    private authService : AuthService
+    public authService : AuthService,
+    private router : Router
   ) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    const isOnboard = this.authService.onboardingScreen.value
+    if (!isOnboard) {
+      this.sendEmailVerification()
+    }
+    
+    // if (!this.authService.tempSignUpUser.value?.token) {
+    //   this.router.navigate(['../'])
+    // }
+  }
+  
+  sendEmailVerification() {
+    const token = this.authService.tempSignUpUser.value?.token
+    this.authService.sendEmailVerification(token).subscribe((resp) => {
+      console.log(resp)
+    })
+  }
 
   signIn() {
     this.authService.signIn(this.authService.tempSignUpUser.value).subscribe((resp) => {
