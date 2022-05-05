@@ -32,9 +32,6 @@
         align-items: center;
         max-width: 830px;
         justify-content: space-between;
-        background-image: url(../img/img-right-side-bg.svg);
-        background-repeat:no-repeat;
-        background-size: cover;
         margin-top: 40px;
 
         @include bp(m) {

@@ -17,6 +17,8 @@ interface IPasswordValidator {
   ],
 })
 export class SignUpComponent implements OnInit {
+
+  errorMessage : string = ''
   passwordValidator: IPasswordValidator[] = [
     {
       status: false,
@@ -57,6 +59,10 @@ export class SignUpComponent implements OnInit {
 
     this.validatePassword()
     this.getApplicationToken()
+
+    this.formControl.valueChanges.subscribe((value) => {
+      this.errorMessage = ''
+    })
   }
 
   signUp() {
@@ -73,9 +79,83 @@ export class SignUpComponent implements OnInit {
           }
       ]
     }
-    this.authService.signUp(payload, this.headerToken).subscribe((resp) => {
-      this.authService.tempSignUpUser.next(formValue)
-      this.router.navigate(['../sign-up-confirmation'])
+    this.authService.signUp(payload, this.headerToken).subscribe(
+      (resp) => {
+        this.signIn()
+      },
+      (error) => {
+        this.formControl.controls['email'].setErrors({
+          invalid : true
+        })
+        this.errorMessage = error.error.errorMessage + 'or try to sign in'
+      }
+    )
+  }
+
+  signIn() {
+    const formValue = this.formControl.value
+    this.authService.signIn(formValue).subscribe(
+      (resp) => {
+        if (resp?.access_token) {
+          this.validateUser(resp.access_token)
+        }
+      }
+    )
+  }
+
+  validateUser(token : string) {
+    this.authService.validateUser(token).subscribe((resp) => {
+      switch (resp.reqid) {
+        case 1:
+          this.checkDomain(token)
+          break;
+        case 2:
+          // "Invitation not accepted" :- ask to accept invite or resend the link.
+          this.triggerFormError('Pease check your inbox & accept email invitation')
+
+          break;
+        case 3:
+          // "not valid email" :- send link api called.
+          this.authService.tempSignUpUser.next({
+            token : token,
+            ...this.formControl.value
+          })
+          this.router.navigate(['../sign-up-confirmation'])
+          break;
+        case 4:
+          // success
+          // show dashboard (screen not ready yet)
+          break;
+        case 5:
+          // "get approval from admin" :- ask ur admin to accept invite.
+          this.triggerFormError('Please ask your admin to accept invitation')
+          break;
+      
+        default:
+          this.triggerFormError(resp.responseCodeJson.message)
+          break;
+      }
+    })
+  }
+
+  checkDomain(token : string){
+    this.authService.checkDomain(token).subscribe((resp) => {
+      switch (resp.reqid) {
+        case 1:
+          // show invite teammate screen (screen not ready yet)
+          break;
+        case 2:
+          this.authService.onboardingScreen.next(true)
+          this.authService.tempSignUpUser.next({
+            token : token,
+            ...this.formControl.value
+          })
+          this.router.navigate(['../sign-up-confirmation'])
+          break;
+        default:
+          this.triggerFormError(resp.responseCodeJson.message)
+          break;
+      }
     })
   }
 
@@ -83,6 +163,11 @@ export class SignUpComponent implements OnInit {
     this.authService.getApplicationToken('Blaze-alore').subscribe((resp) => {
       this.headerToken = resp.access_token
     })
+  }
+
+  triggerFormError(message : string) {
+    this.formControl.setErrors({invalid : true})
+    this.errorMessage = message
   }
 
   validatePassword() {

@@ -50,6 +50,12 @@
                 color: var(--alore-main-blue);
             }
         }
+
+        .error-message{
+            color: #e94747;
+            margin: 20px 0;
+            font-size: 14px;
+        }
     }
 
     .footer{
@@ -82,4 +88,10 @@
             }
         }
     }
+}
+
+.right-side{
+    background-image: url(../../../assets/img/img-right-side-bg.svg);
+    background-repeat:no-repeat;
+    background-size: cover;
 }

@@ -52,13 +52,16 @@
                         {{validation.label}}
                     </span>
                 </div>
+                <p class="error-message">
+                    {{errorMessage}}
+                </p>
             </div>
             <div class="footer">
                 <button 
                     (click)="signUp()"
                     class="popup_Primary_Extra_Small" 
                     [disabled]="!formControl.valid">
-                    Sign in
+                    Sign up
                 </button>
                 <p>
                     Already signed up? Sign in
@@ -78,13 +81,7 @@
         </div>
     </div>
     <div class="right-side">
-        <div class="dot top">
-            <img src="../../../assets/img/img-dot-top.svg" alt="">
-        </div>
-        <img class="center-img" src="../../../assets/img/img-hinterrhein.svg" alt="">
-        <div class="dot bottom">
-            <img src="../../../assets/img/img-dot-bottom.svg" alt="">
-        </div>
+        <img src="../../../assets/img/img-waiau.svg" alt="">
     </div>
 </div>
 

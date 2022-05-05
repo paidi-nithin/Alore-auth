@@ -19,6 +19,7 @@ interface ISignUpInterface {
 export class AuthService {
   
   tempSignUpUser = new BehaviorSubject<any>({});
+  onboardingScreen = new BehaviorSubject<boolean>(false);
   signUpConfirmation = new BehaviorSubject<boolean>(false);
 
   options = {
@@ -55,6 +56,29 @@ export class AuthService {
     );
   }
 
+
+  validateUser(tokenHeader : string): Observable<any>{
+    const customHeader = {
+      headers: new HttpHeaders()
+        .set('Authorization', 'Bearer ' + btoa(tokenHeader))
+    };
+
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/user/validateUser', customHeader
+    );
+  }
+
+  checkDomain(tokenHeader : string): Observable<any>{
+    const customHeader = {
+      headers: new HttpHeaders()
+        .set('Authorization', 'Bearer ' + btoa(tokenHeader))
+    };
+
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/domain/checkDomain', customHeader
+    );
+  }
+
   getApplicationToken(clientId : string): Observable<any>{
     const payload = new HttpParams()
       .set('grant_type', 'client_credentials')
@@ -64,6 +88,17 @@ export class AuthService {
       
     return this.httpClient.post(
       'https://auth.alore.io:8443/auth/realms/Master/protocol/openid-connect/token', payload.toString(), this.options
+    );
+  }
+
+  sendEmailVerification(tokenHeader : string): Observable<any>{
+    const customHeader = {
+      headers: new HttpHeaders()
+        .set('Authorization', 'Bearer ' + btoa(tokenHeader))
+    };
+
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/user/emailValidation', customHeader
     );
   }
 }
