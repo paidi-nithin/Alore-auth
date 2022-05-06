@@ -47,7 +47,6 @@
                 border: 1px solid #8C8C8C;
                 color: #5E5E5E;
                 border-radius: 0;
-                margin-left: auto;
                 padding: 12px 7px;
             }
 
@@ -60,4 +59,16 @@
 
 .or {
   margin-top: 20px;
+}
+
+.msButton,
+.googleButton {
+  @include bp(l-only) {
+    justify-content: center;
+    width: 100%;
+
+    img {
+      margin-right: 20px;
+    }
+  }
 }
