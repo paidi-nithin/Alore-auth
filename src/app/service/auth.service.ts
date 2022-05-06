@@ -101,4 +101,10 @@ export class AuthService {
       'https://auth.alore.io:9090/user/emailValidation', customHeader
     );
   }
+
+  verifyEmail(id : any): Observable<any>{
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/user/emailVerify?VerificationId=' + id
+    );
+  }
 }

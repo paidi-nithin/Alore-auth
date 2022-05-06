@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginLayoutComponent } from '../layout/login-layout/login-layout.component';
+import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { SignInComponent } from './sign-in/sign-in.component';
 import { SignUpConfirmationComponent } from './sign-up-confirmation/sign-up-confirmation.component';
 import { SignUpComponent } from './sign-up/sign-up.component';
@@ -17,6 +18,10 @@ const routes: Routes = [
       {
         path: 'sign-up',
         component: SignUpComponent
+      },
+      {
+        path: 'forgot-password',
+        component: ForgotPasswordComponent
       },
       {
         path: 'sign-up-confirmation',

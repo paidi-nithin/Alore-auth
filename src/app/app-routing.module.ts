@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { EmailVerificationComponent } from './pages/email-verification/email-verification.component';
 
 const routes: Routes = [
   {
@@ -7,6 +8,10 @@ const routes: Routes = [
     loadChildren: () => import('./pages/pages.module').then(m => m.PagesModule),
     // canActivate: [AuthGuard],
   },
+  {
+    path: 'emailVerify',
+    component: EmailVerificationComponent
+  }
 ];
 
 @NgModule({

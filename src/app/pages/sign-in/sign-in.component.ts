@@ -13,6 +13,7 @@ import { AuthService } from 'src/app/service/auth.service';
 })
 export class SignInComponent implements OnInit {
 
+  userToken : string = ''
   errorMessage : string = ''
   formControl = this.fb.group({
     email: ['', Validators.required],
@@ -40,6 +41,12 @@ export class SignInComponent implements OnInit {
     })
   }
 
+  forgotPassword(){
+    if(this.controlStatus('email')){
+
+    }
+  }
+
   validateUser(token : string) {
     this.authService.validateUser(token).subscribe((resp) => {
       switch (resp.reqid) {
@@ -48,6 +55,7 @@ export class SignInComponent implements OnInit {
           break;
         case 2:
           // "Invitation not accepted" :- ask to accept invite or resend the link.
+          this.userToken = token
           this.triggerFormError('Pease check your inbox & accept email invitation')
           break;
         case 3:
@@ -95,6 +103,11 @@ export class SignInComponent implements OnInit {
     })
   }
 
+  sendEmailVerification() {
+    this.authService.sendEmailVerification(this.userToken).subscribe((resp) => {
+      this.errorMessage = 'Email verification has been sended, please check your inbox'
+    })
+  }
 
   triggerFormError(message : string) {
     this.formControl.setErrors({invalid : true})
