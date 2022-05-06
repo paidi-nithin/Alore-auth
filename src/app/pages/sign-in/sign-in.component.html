@@ -1,5 +1,5 @@
 <div class="layout-container">
-    <div class="left-side scroll-vertical">    
+    <div class="left-side">
         <div class="sign-in-container">
             <div class="head">
                 <img src="../../../assets/img/img-alore.svg" alt="">
@@ -14,30 +14,30 @@
                 </div>
                 <form [formGroup]="formControl">
                     <div class="form-field">
-                        <label>Email Address</label> 
-                        <div 
+                        <label>Email Address</label>
+                        <div
                             [ngClass]="{
                                 'success': controlStatus('email'),
                                 'error': !controlStatus('email')
                             }"
                             class="text_Input_Extra_Small">
                             <input
-                                formControlName="email"  
-                                type="text" 
+                                formControlName="email"
+                                type="text"
                                 placeholder="Enter your business email address" >
                         </div>
                     </div>
                     <div class="form-field">
                         <label>Password</label>
-                        <div 
+                        <div
                             [ngClass]="{
                                 'success': controlStatus('password'),
                                 'error': !controlStatus('password')
                             }"
                             class="text_Input_Extra_Small">
                             <input
-                                formControlName="password"  
-                                type="password" 
+                                formControlName="password"
+                                type="password"
                                 placeholder="Enter your password">
                         </div>
                     </div>
@@ -50,15 +50,15 @@
                 </p>
             </div>
             <div class="footer">
-                <button 
+                <button
                     (click)="signIn()"
-                    class="popup_Primary_Extra_Small" 
+                    class="popup_Primary_Extra_Small"
                     [disabled]="!formControl.valid">
                     Sign in
                 </button>
                 <p class="register">
-                    Havent signed up? Register 
-                    <span 
+                    Havent signed up? Register
+                    <span
                         [queryParams]="{returnto: returnUrl}"
                         [routerLink]="'sign-up'">
                         here
