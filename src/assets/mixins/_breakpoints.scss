@@ -1,14 +1,26 @@
-$breakpoints: (
+$breakpoints-min-width: (
   'm': 600px,
   'l': 1024px,
   'xl': 1400px
 ) !default;
 
+$breakpoints-max-width: (
+  'sm-only': 599px,
+  'l-only': 1023px,
+  'xl-only': 1499px
+) !default;
+
 @mixin bp($breakpoint) {
   // If the key exists in the map
-  @if map-has-key($breakpoints, $breakpoint) {
+  @if map-has-key($breakpoints-min-width, $breakpoint) {
     // Prints a media query based on the value
-    @media (min-width: map-get($breakpoints, $breakpoint)) {
+    @media (min-width: map-get($breakpoints-min-width, $breakpoint)) {
+      @content;
+    }
+  }
+
+  @else if map-has-key($breakpoints-max-width, $breakpoint) {
+    @media (max-width: map-get($breakpoints-max-width, $breakpoint)) {
       @content;
     }
   }
