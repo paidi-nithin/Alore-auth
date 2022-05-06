@@ -1,33 +1,27 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 
 @Component({
   selector: 'app-file-uploader',
   templateUrl: './file-uploader.component.html',
   styleUrls: ['./file-uploader.component.scss'],
 })
-export class FileUploaderComponent implements OnInit {
+export class FileUploaderComponent {
   files: any[] = [];
   file: any;
   dragover: boolean = false;
-  drop: boolean = false;
   uploadProgress: boolean = false;
   uploadProgressValue: number = 0;
   uploadSuccess: boolean = false;
 
-  constructor() {}
-
-  ngOnInit(): void {}
-
-  @HostListener('dragover', ['$event']) private onDragOver(evt: any) {
+  @HostListener('dragover', ['$event']) private onDragOver(evt: any): void {
     evt.preventDefault();
     evt.stopPropagation();
     this.dragover = true;
   }
 
-  @HostListener('drop', ['$event']) private onDrop(evt: any) {
+  @HostListener('drop', ['$event']) private onDrop(evt: any): void {
     evt.preventDefault();
     evt.stopPropagation();
-    this.drop = true;
     this.dragover = false;
     let files = evt.dataTransfer.files;
     this.onFileUpload(files[0]);
