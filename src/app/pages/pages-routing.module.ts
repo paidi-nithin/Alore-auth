@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { LoginLayoutComponent } from '../layout/login-layout/login-layout.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
+import { FileUploaderComponent } from '../shared/file-uploader/file-uploader.component';
 import { SignInComponent } from './sign-in/sign-in.component';
 import { SignUpConfirmationComponent } from './sign-up-confirmation/sign-up-confirmation.component';
 import { SignUpComponent } from './sign-up/sign-up.component';
@@ -13,26 +14,30 @@ const routes: Routes = [
     children: [
       {
         path: '',
-        component: SignInComponent
+        component: SignInComponent,
       },
       {
         path: 'sign-up',
-        component: SignUpComponent
+        component: SignUpComponent,
       },
       {
-        path: 'forgot-password',
+        path: 'forgetPassword',
         component: ForgotPasswordComponent
       },
       {
         path: 'sign-up-confirmation',
-        component: SignUpConfirmationComponent
-      }
-    ]
-  }
+        component: SignUpConfirmationComponent,
+      },
+      // {
+      //   path: 'uploader',
+      //   component: FileUploaderComponent,
+      // },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class PagesRoutingModule { }
+export class PagesRoutingModule {}

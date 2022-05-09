@@ -1,0 +1,21 @@
+<div
+    [class]="data.color"
+    class="alert-modal-container">
+    <div class="header">
+        <span>{{data.title}}</span>
+        <mat-icon
+            (click)="dialogRef.close('closed')">
+            close
+        </mat-icon>
+    </div>
+    <div class="body">
+        <div class="icon">
+            <mat-icon inline>
+                {{data.icon}}
+            </mat-icon>
+        </div>
+        <p>
+            {{data.message}}
+        </p>
+    </div>
+</div>

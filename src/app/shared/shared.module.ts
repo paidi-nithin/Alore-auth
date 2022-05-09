@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatTreeModule } from '@angular/material/tree';
 import { MatIconModule } from '@angular/material/icon';
@@ -23,6 +22,8 @@ import { MatSliderModule } from '@angular/material/slider';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatNativeDateModule } from '@angular/material/core';
 import { SsoSectionComponent } from './sso-section/sso-section.component';
+import { FileUploaderComponent } from './file-uploader/file-uploader.component';
+import { AlertModalComponent } from './alert-modal/alert-modal.component';
 
 let materialModule = [
   MatSidenavModule,
@@ -44,24 +45,14 @@ let materialModule = [
   MatDatepickerModule,
   MatNativeDateModule,
   MatRadioModule,
-  MatBadgeModule
-]
+  MatBadgeModule,
+];
 
-let component = [
-  SsoSectionComponent
-]
+let component = [SsoSectionComponent, FileUploaderComponent];
 
 @NgModule({
-  declarations: [
-    ...component
-  ],
-  imports: [
-    ...materialModule,
-    CommonModule
-  ],
-  exports: [
-    ...materialModule,
-    ...component
-  ]
+  declarations: [...component, AlertModalComponent],
+  imports: [...materialModule, CommonModule],
+  exports: [...materialModule, ...component],
 })
-export class SharedModule { }
+export class SharedModule {}

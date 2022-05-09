@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
+import { CommonService } from 'src/app/service/common.service';
 
 @Component({
   selector: 'app-sign-in',
@@ -16,7 +17,7 @@ export class SignInComponent implements OnInit {
   userToken : string = ''
   errorMessage : string = ''
   formControl = this.fb.group({
-    email: ['', Validators.required],
+    email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required]
   });
   returnUrl : string = ''
@@ -25,7 +26,8 @@ export class SignInComponent implements OnInit {
     private authService : AuthService,
     private fb: FormBuilder,
     private route : ActivatedRoute,
-    private router : Router
+    private router : Router,
+    private commonService : CommonService
   ) { }
 
   ngOnInit(): void {
@@ -42,8 +44,25 @@ export class SignInComponent implements OnInit {
   }
 
   forgotPassword(){
-    if(this.controlStatus('email')){
-
+    if (this.controlStatus('email')) {
+      const email = this.formControl.controls['email'].value
+      this.authService.forgotPassword(email).subscribe((resp) => {
+        if (resp.responseCodeJson.message === 'no user with that email id found') {
+          this.commonService.openAlert(
+            'Email not found',
+            'No user with that email found',
+            'red',
+            'close'
+          )
+        } else {
+          this.commonService.openAlert(
+            'Success',
+            'Email has been sended to '+email+', please check your inbox',
+            'green',
+            'check_circle'
+          )
+        }
+      })
     }
   }
 

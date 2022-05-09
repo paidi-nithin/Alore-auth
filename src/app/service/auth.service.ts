@@ -107,4 +107,20 @@ export class AuthService {
       'https://auth.alore.io:9090/user/emailVerify?VerificationId=' + id
     );
   }
+
+  forgotPassword(email : any): Observable<any>{
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/user/forgetPassword?email=' + email
+    );
+  }
+
+  submitForgotPassword(id : string, password : string): Observable<any>{
+    const payload = {
+      id: "string",
+      password: "string"
+    }
+    return this.httpClient.post(
+      'https://auth.alore.io:9090/user/forgetPasswordChange', payload
+    );
+  }
 }

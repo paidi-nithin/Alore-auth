@@ -3,6 +3,7 @@ import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IPasswordValidator } from 'src/app/interface/password-validator';
 import { AuthService } from 'src/app/service/auth.service';
+import { CommonService } from 'src/app/service/common.service';
 
 @Component({
   selector: 'app-forgot-password',
@@ -43,7 +44,8 @@ export class ForgotPasswordComponent implements OnInit {
     private authService : AuthService,
     private fb: FormBuilder,
     private route : ActivatedRoute,
-    private router : Router
+    private router : Router,
+    private commonService : CommonService
   ) { }
 
   ngOnInit(): void {
@@ -54,7 +56,27 @@ export class ForgotPasswordComponent implements OnInit {
   }
 
   resetPassword() {
-    
+    const emailId = this.route.snapshot.queryParamMap.get('email')
+    const password = this.formControl.controls['password'].value
+    if (emailId) {
+      this.authService.submitForgotPassword(emailId, password).subscribe((resp) => {
+        this.commonService.openAlert(
+          'Success',
+          'password has been reset',
+          'green',
+          'check_circle'
+        )
+        this.router.navigate(['../'])
+      })
+    } else {
+      this.commonService.openAlert(
+        'Email invalid',
+        'email id invalid',
+        'red',
+        'close'
+      )
+      this.router.navigate(['../'])
+    }
   }
 
   validatePassword() {
