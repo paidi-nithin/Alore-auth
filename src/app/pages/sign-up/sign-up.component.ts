@@ -2,11 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
-
-interface IPasswordValidator {
-  status: boolean;
-  label: string;
-}
+import { IPasswordValidator } from '../../interface/password-validator';
 
 @Component({
   selector: 'app-sign-up',

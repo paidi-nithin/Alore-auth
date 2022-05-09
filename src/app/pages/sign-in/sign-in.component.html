@@ -43,7 +43,13 @@
                     </div>
                 </form>
                 <p class="forgot-password">
-                    Forgot Password? <span>Click here</span>
+                    Forgot Password? 
+                    <span
+                        (click)="forgotPassword()"
+                        matTooltip="Please fill email field before click this button"
+                        [matTooltipDisabled]="controlStatus('email')">
+                        Click here
+                    </span>
                 </p>
                 <p class="error-message">
                     {{errorMessage}}
