@@ -9,81 +9,85 @@ import { CommonService } from 'src/app/service/common.service';
   templateUrl: './sign-in.component.html',
   styleUrls: [
     './sign-in.component.scss',
-    '../../../assets/style/main-layout.scss'
-  ]
+    '../../../assets/style/main-layout.scss',
+  ],
 })
 export class SignInComponent implements OnInit {
-
-  userToken : string = ''
-  errorMessage : string = ''
+  userToken: string = '';
+  errorMessage: string = '';
   formControl = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
-    password: ['', Validators.required]
+    password: ['', Validators.required],
   });
-  returnUrl : string = ''
+  returnUrl: string = '';
 
   constructor(
-    private authService : AuthService,
+    private authService: AuthService,
     private fb: FormBuilder,
-    private route : ActivatedRoute,
-    private router : Router,
-    private commonService : CommonService
-  ) { }
+    private route: ActivatedRoute,
+    private router: Router,
+    private commonService: CommonService
+  ) {}
 
   ngOnInit(): void {
-   const url = this.route.snapshot.queryParamMap.get('returnto')
-   this.returnUrl = url || ''
+    const url = this.route.snapshot.queryParamMap.get('returnto');
+    this.returnUrl = url || '';
   }
 
   signIn() {
     this.authService.signIn(this.formControl.value).subscribe((resp) => {
+      console.log(resp);
       if (resp?.access_token) {
-        this.validateUser(resp.access_token)
+        this.validateUser(resp.access_token);
       }
-    })
+    });
   }
 
-  forgotPassword(){
+  forgotPassword() {
     if (this.controlStatus('email')) {
-      const email = this.formControl.controls['email'].value
+      const email = this.formControl.controls['email'].value;
       this.authService.forgotPassword(email).subscribe((resp) => {
-        if (resp.responseCodeJson.message === 'no user with that email id found') {
+        if (
+          resp.responseCodeJson.message === 'no user with that email id found'
+        ) {
           this.commonService.openAlert(
             'Email not found',
             'No user with that email found',
             'red',
             'close'
-          )
+          );
         } else {
           this.commonService.openAlert(
             'Success',
-            'Email has been sended to '+email+', please check your inbox',
+            'Email has been sended to ' + email + ', please check your inbox',
             'green',
             'check_circle'
-          )
+          );
         }
-      })
+      });
     }
   }
 
-  validateUser(token : string) {
+  validateUser(token: string) {
     this.authService.validateUser(token).subscribe((resp) => {
       switch (resp.reqid) {
         case 1:
-          this.checkDomain(token)
+          this.checkDomain(token);
           break;
         case 2:
           // "Invitation not accepted" :- ask to accept invite or resend the link.
-          this.userToken = token
-          this.triggerFormError('Pease check your inbox & accept email invitation')
+          this.userToken = token;
+          this.triggerFormError(
+            'Pease check your inbox & accept email invitation'
+          );
           break;
         case 3:
           // "not valid email" :- send link api called.
           this.authService.tempSignUpUser.next({
-            token : token,
-            ...this.formControl.value
-          })
-          this.router.navigate(['../sign-up-confirmation'])
+            token: token,
+            ...this.formControl.value,
+          });
+          this.router.navigate(['../sign-up-confirmation']);
           break;
         case 4:
           // success
@@ -91,50 +95,50 @@ export class SignInComponent implements OnInit {
           break;
         case 5:
           // "get approval from admin" :- ask ur admin to accept invite.
-          this.triggerFormError('Please ask your admin to accept invitation')
+          this.triggerFormError('Please ask your admin to accept invitation');
           break;
-      
+
         default:
-          this.triggerFormError(resp.responseCodeJson.message)
+          this.triggerFormError(resp.responseCodeJson.message);
           break;
       }
-    })
+    });
   }
 
-  checkDomain(token : string){
+  checkDomain(token: string) {
     this.authService.checkDomain(token).subscribe((resp) => {
       switch (resp.reqid) {
         case 1:
           // show invite teammate screen (screen not ready yet)
           break;
         case 2:
-          this.authService.onboardingScreen.next(true)
+          this.authService.onboardingScreen.next(true);
           this.authService.tempSignUpUser.next({
-            token : token,
-            ...this.formControl.value
-          })
-          this.router.navigate(['../sign-up-confirmation'])
+            token: token,
+            ...this.formControl.value,
+          });
+          this.router.navigate(['../sign-up-confirmation']);
           break;
         default:
-          this.triggerFormError(resp.responseCodeJson.message)
+          this.triggerFormError(resp.responseCodeJson.message);
           break;
       }
-    })
+    });
   }
 
   sendEmailVerification() {
     this.authService.sendEmailVerification(this.userToken).subscribe((resp) => {
-      this.errorMessage = 'Email verification has been sended, please check your inbox'
-    })
+      this.errorMessage =
+        'Email verification has been sended, please check your inbox';
+    });
   }
 
-  triggerFormError(message : string) {
-    this.formControl.setErrors({invalid : true})
-    this.errorMessage = message
+  triggerFormError(message: string) {
+    this.formControl.setErrors({ invalid: true });
+    this.errorMessage = message;
   }
 
-  controlStatus(controlName : string) {
-    return this.formControl.controls[controlName].valid
+  controlStatus(controlName: string) {
+    return this.formControl.controls[controlName].valid;
   }
-
 }
