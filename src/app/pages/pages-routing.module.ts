@@ -6,6 +6,7 @@ import { FileUploaderComponent } from '../shared/file-uploader/file-uploader.com
 import { SignInComponent } from './sign-in/sign-in.component';
 import { SignUpConfirmationComponent } from './sign-up-confirmation/sign-up-confirmation.component';
 import { SignUpComponent } from './sign-up/sign-up.component';
+import { TeamInviteComponent } from './team-invite/team-invite.component';
 
 const routes: Routes = [
   {
@@ -32,6 +33,10 @@ const routes: Routes = [
       //   path: 'uploader',
       //   component: FileUploaderComponent,
       // },
+      {
+        path: 'team-invite',
+        component: TeamInviteComponent
+      }
     ],
   },
 ];

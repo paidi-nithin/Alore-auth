@@ -10,6 +10,8 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { SharedModule } from '../shared/shared.module';
 import { SignUpConfirmationComponent } from './sign-up-confirmation/sign-up-confirmation.component';
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
+import { InviteUserComponent } from './team-invite/invite-user/invite-user.component';
+import { InviteEmailComponent } from './team-invite/invite-email/invite-email.component';
 
 @NgModule({
   declarations: [
@@ -20,6 +22,8 @@ import { ForgotPasswordComponent } from './forgot-password/forgot-password.compo
     DashboardComponent,
     SignUpConfirmationComponent,
     ForgotPasswordComponent,
+    InviteUserComponent,
+    InviteEmailComponent,
   ],
   imports: [
     CommonModule,

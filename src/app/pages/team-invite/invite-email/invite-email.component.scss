@@ -1,0 +1,26 @@
+.chips-autocomplete{
+    width: 100%;
+
+    ::ng-deep .mat-form-field-outline-start {
+        border-radius: 20px 0 0 20px !important;
+        min-width: 28px !important;
+    }
+
+    ::ng-deep .mat-form-field-outline-end {
+        border-radius: 0 20px 20px 0 !important;
+    }
+
+    .custom-chips{
+        background-color: #334bfa33;
+        color: var(--alore-main-blue);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 130%;
+        letter-spacing: 0.04em;
+
+        button{
+            opacity: 1;
+            color: var(--alore-main-blue);
+        }
+    }
+}
