@@ -1,0 +1,48 @@
+.team-invite-container{
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    max-width: 490px;
+    width: 100%;
+    // min-height: 900px;
+    justify-content: center;
+
+    .head{
+        margin-bottom: 20px;
+
+        img{
+            width: 60px;
+        }
+
+        h1{
+            font-weight: 700;
+            font-size: 48px;
+            line-height: 53.76px;
+            letter-spacing: -0.02em;
+            max-width: 350px;
+        }
+
+        p{
+            font-weight: 500;
+            line-height: 20px;
+            margin-top: 11px;
+        }
+
+        p, h1{
+            span{
+                font-weight: 700;
+                color: var(--alore-main-blue);
+            }
+        }
+    }
+}
+
+.right-side{
+    justify-content: center!important;
+
+    img{
+        margin: auto auto auto 20px;
+        max-width: 676px;
+        width: 100%;
+    }
+}

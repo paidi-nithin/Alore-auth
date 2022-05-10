@@ -1,0 +1,55 @@
+.invite-user-container{
+    border: 1px solid #18181833;
+    padding: 30px 13px 30px 30px;
+    border-radius: 20px;
+    
+    .header{
+        padding: 10px 0;
+        border-bottom: 1px solid #18181833;
+        display: flex;
+        gap: 32px;
+
+        input{
+            flex: auto;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #181818;
+            width: 100%;
+
+            &:focus{
+                outline: none;
+            }
+        }
+    }
+
+    .body{
+        max-height: 328px;
+
+        .user-container{
+            margin: 8px 0;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: center;
+
+            p{
+                flex: auto;
+
+                span{
+                    display: block;
+                    color: #181818;
+                    font-weight: 500;
+                    font-size: 14px;
+                }
+
+                small{
+                    font-size: 12px;
+                    line-height: 130%;
+                    letter-spacing: -0.03em;
+                    color: #18181899;
+                }
+            }
+        }
+    }
+}
