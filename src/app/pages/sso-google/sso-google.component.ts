@@ -26,15 +26,21 @@ export class SsoGoogleComponent implements OnInit {
   verifyCode(code : string) {
     this.authService.gmailVerifyCode(code).subscribe(
       (resp) => {
-        localStorage.setItem('verifyStatus', '1')
+        if(resp?.object?.access_token){
+          this.message = 'login success'
+          localStorage.setItem('ssoStatus', JSON.stringify(resp.object))
+        }
         setTimeout(() => {
           window.opener = self;
           window.close();
-        },3000)
+        }, 3000)
       },
       (error) => {
-        window.opener = self;
-        window.close();
+        this.message = 'error someting wrong, please retry'
+        setTimeout(() => {
+          window.opener = self;
+          window.close();
+        }, 3000)
       }
     )
   }

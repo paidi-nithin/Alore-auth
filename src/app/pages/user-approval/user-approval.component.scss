@@ -98,6 +98,15 @@
     .footer{
         display: flex;
         gap: 11px;
+
+        button{
+            &:nth-child(1){
+                width: 297px;
+            }
+            &:nth-child(2){
+                flex: auto;
+            }
+        }
     }
 }
 

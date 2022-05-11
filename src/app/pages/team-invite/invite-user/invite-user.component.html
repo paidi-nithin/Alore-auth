@@ -1,32 +1,36 @@
 <div class="invite-user-container">
-    <div class="header">
-        <div 
+  <div class="header">
+      <!-- matTooltip="De-select All" -->
+        <div
             matTooltipPosition="above"
-            matTooltip="De-select All"
             matTooltipClass="medium_Primary_Tooltip"
             class="large_CheckBox_Div">
-            <mat-checkbox 
-                class="checkbox_Large_button">
+            <mat-checkbox
+                class="checkbox_Large_button"
+                [checked]="allComplete"
+                (change)="setAll($event.checked)">
             </mat-checkbox>
         </div>
         <input type="text">
     </div>
     <div class="body">
-        <div class="user-container">
+        <div class="user-container" *ngFor="let teammate of teammates">
             <div class="large_CheckBox_Div">
-                <mat-checkbox 
-                    class="checkbox_Large_button">
+                <mat-checkbox
+                    class="checkbox_Large_button"
+                    [(ngModel)]="teammate.included"
+                    (ngModelChange)="updateAllComplete()">
                 </mat-checkbox>
             </div>
             <div
                 class="medium_Avatar_No_Image_Not_Online">
-                <span class="medium_Avatar_No_Image_Not_Online_Initial"> 
-                ab 
+                <span class="medium_Avatar_No_Image_Not_Online_Initial">
+                {{getInitial(teammate.name)}}
                 </span>
             </div>
             <p>
-                <span>Joseph Mourino</span>
-                <small>User since 1hour 23 min</small>
+                <span>{{teammate.name}}</span>
+                <small>{{teammate.time}}</small>
             </p>
         </div>
     </div>

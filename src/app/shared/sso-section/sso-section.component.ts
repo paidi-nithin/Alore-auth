@@ -11,6 +11,7 @@ export class SsoSectionComponent implements OnInit {
   @Input() headerText!: string;
   googleLoader: boolean = false;
   microsoftLoader: boolean = false;
+  userLoginData!: any
 
   constructor(
     private authService : AuthService
@@ -36,15 +37,17 @@ export class SsoSectionComponent implements OnInit {
 
   goToLink(url: string){
     window.addEventListener('storage', () => {
-      const verifyStatus = localStorage.getItem('ssoStatus')
+      const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '{""}')
       setTimeout(() => {
-        if (verifyStatus === '1') {
+        if (verifyStatus?.access_token) {
+          this.userLoginData = verifyStatus
+          console.log(this.userLoginData)
           this.login()
-          console.log('login success')
         } else {
           console.log('login failed')
         }
         localStorage.removeItem('ssoStatus')
+        console.log(this.userLoginData)
         window.removeEventListener('storage', () => {})
       },3000)
     })

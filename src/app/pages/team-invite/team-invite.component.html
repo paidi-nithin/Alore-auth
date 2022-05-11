@@ -1,18 +1,18 @@
 <div class="layout-container">
-    <div class="left-side scroll-vertical">    
+    <div class="left-side scroll-vertical">
         <div class="team-invite-container">
             <div class="head">
                 <img src="../../../assets/img/img-alore.svg" alt="">
                 <h1>
-                    Invite your team to 
-                    <span>Alore</span>, 
+                    Invite your team to
+                    <span>Alore</span>,
                     win
                     <span>$50</span>
                 </h1>
                 <p>
-                    The real power of Alore is in collaboration. For every team-mates who joins Alore, you get 
+                    The real power of Alore is in collaboration. For every team-mates who joins Alore, you get
                     <span>$5</span>
-                    added to your wallet. 
+                    added to your wallet.
                 </p>
             </div>
             <div class="body">
@@ -21,13 +21,14 @@
             </div>
             <div class="footer">
                 <button
-                    class="popup_Primary_Extra_Small_Button">
+                    class="popup_Primary_Medium_Button cursor-pointer" (click)="invite()">
                     Invite
                 </button>
-                <button
-                    class="popup_Secondary_Extra_Small_Button">
+                <a
+                    [href]="queryParams"
+                    class="popup_Secondary_Small_Button">
                     I’ll Skip for now
-                </button>
+                </a>
             </div>
         </div>
     </div>
