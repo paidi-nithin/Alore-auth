@@ -123,4 +123,28 @@ export class AuthService {
       'https://auth.alore.io:9090/user/forgetPasswordChange', payload
     );
   }
+
+  gmailVerifyCode(code : string): Observable<any>{
+    let params = new HttpParams()
+      .set('code', code);
+
+    return this.httpClient.post(
+      environment.coreBackendUrl + '/social/getcode?' + params, {}
+    );
+  }
+
+  outlookVerifyCode(code : string): Observable<any>{
+    let params = new HttpParams()
+      .set('code', code);
+
+    return this.httpClient.post(
+      environment.coreBackendUrl + '/outlook/getToken?' + params, {}
+    );
+  }
+
+  getSignInLink(url: string){
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/' + url
+    );
+  }
 }

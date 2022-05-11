@@ -39,6 +39,10 @@
                 color: #181818;
                 font-size: 14px;
             }
+
+            .text_Input_Extra_Small{
+                margin-top: 0;
+            }
         }
 
         .forgot-password{
@@ -53,8 +57,17 @@
 
         .error-message{
             color: #e94747;
-            margin: 20px 0;
+            margin-top: 20px;
             font-size: 14px;
+        }
+        .resend-verification{
+            margin: 10px 0 20px 0;
+            font-size: 14px;
+
+            span{
+                cursor: pointer;
+                color: var(--alore-main-blue);
+            }
         }
     }
 

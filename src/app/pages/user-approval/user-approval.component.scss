@@ -1,0 +1,112 @@
+.user-approval-container{
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    max-width: 490px;
+    width: 100%;
+    // min-height: 900px;
+    justify-content: center;
+
+    .head{
+        margin-bottom: 20px;
+
+        img{
+            width: 60px;
+        }
+
+        h1{
+            font-weight: 700;
+            font-size: 48px;
+            line-height: 53.76px;
+            letter-spacing: -0.02em;
+        }
+
+        p{
+            font-weight: 500;
+            line-height: 20px;
+            margin-top: 11px;
+        }
+
+        p, h1{
+            span{
+                font-weight: 700;
+                color: var(--alore-main-blue);
+            }
+        }
+    }
+
+    .body{
+        border: 1px solid #18181833;
+        border-radius: 20px;
+        padding: 30px 20px;
+        margin-bottom: 55px;
+
+        .user-container{
+            height: 310px;
+            padding: 0 20px 0 15px;
+            overflow: auto;
+
+            .user-item{
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                margin: 8px 0;
+                justify-content: center;
+    
+                .user-label{
+                    display: flex;
+                    align-items: center;
+                    flex: auto;
+                    gap: 16px;
+    
+                    .medium_Avatar_No_Image_Not_Online{
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+    
+                    p{
+                        flex: auto;
+    
+                        span{
+                            display: block;
+                            color: #181818;
+                            font-weight: 500;
+                            font-size: 14px;
+                        }
+    
+                        small{
+                            font-size: 12px;
+                            line-height: 130%;
+                            letter-spacing: -0.03em;
+                            color: #18181899;
+                        }
+                    }
+                }
+    
+                mat-form-field{
+                    width: 150px;
+    
+                    ::ng-deep .mat-form-field-wrapper {
+                        padding: 0!important;
+                    }
+                }
+            }
+        }
+    }
+
+    .footer{
+        display: flex;
+        gap: 11px;
+    }
+}
+
+.right-side{
+    justify-content: center!important;
+
+    img{
+        margin: auto auto auto 20px;
+        max-width: 676px;
+        width: 100%;
+    }
+}

@@ -32,6 +32,10 @@ export class SignUpComponent implements OnInit {
       status: false,
       label: '1 number',
     },
+    {
+      status: false,
+      label: '8 Length',
+    },
   ];
   signupDone: boolean = false;
   headerToken : string = ''
@@ -176,8 +180,9 @@ export class SignUpComponent implements OnInit {
       // number validation
       this.passwordValidator[3].status = /^(?=.*[0-9]).*$/.test(value);
       // symbol validation
-      this.passwordValidator[2].status =
-        /^(?=.*[~`!@#$%^&*()--+={}\[\]|\\:;"'<>,.?/_₹]).*$/.test(value);
+      this.passwordValidator[2].status = /^(?=.*[~`!@#$%^&*()--+={}\[\]|\\:;"'<>,.?/_₹]).*$/.test(value);
+      // min 8 length validation
+      this.passwordValidator[4].status = value.length >= 8;
 
       this.passwordValidator.forEach((obj: IPasswordValidator) => {
         if (!obj.status) {

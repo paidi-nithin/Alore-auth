@@ -75,7 +75,7 @@ export class SignInComponent implements OnInit {
         case 2:
           // "Invitation not accepted" :- ask to accept invite or resend the link.
           this.userToken = token
-          this.triggerFormError('Pease check your inbox & accept email invitation')
+          this.triggerFormError('Please verify your e-mail id to proceed further')
           break;
         case 3:
           // "not valid email" :- send link api called.
@@ -88,6 +88,7 @@ export class SignInComponent implements OnInit {
         case 4:
           // success
           // show dashboard (screen not ready yet)
+          // redirect to dashboard
           break;
         case 5:
           // "get approval from admin" :- ask ur admin to accept invite.
@@ -101,19 +102,15 @@ export class SignInComponent implements OnInit {
     })
   }
 
-  checkDomain(token : string){
+  checkDomain(token : string) {
     this.authService.checkDomain(token).subscribe((resp) => {
       switch (resp.reqid) {
         case 1:
-          // show invite teammate screen (screen not ready yet)
+          // show invite teammate screen
+          this.router.navigate(['../team-invite'])
           break;
         case 2:
-          this.authService.onboardingScreen.next(true)
-          this.authService.tempSignUpUser.next({
-            token : token,
-            ...this.formControl.value
-          })
-          this.router.navigate(['../sign-up-confirmation'])
+          // send invitation to email and add popup 'email invitation has been sended please accept it'
           break;
         default:
           this.triggerFormError(resp.responseCodeJson.message)

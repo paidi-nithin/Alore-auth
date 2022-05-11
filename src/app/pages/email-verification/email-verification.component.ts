@@ -21,7 +21,7 @@ export class EmailVerificationComponent implements OnInit {
       this.verifyEmail(id)
     } else {
       alert('invalid verifiacation id')
-      this.router.navigate(['../sign-up-confirmation'])
+      this.router.navigate([''])
     }
   }
 

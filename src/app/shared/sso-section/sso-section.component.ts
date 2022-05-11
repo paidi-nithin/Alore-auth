@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { AuthService } from 'src/app/service/auth.service';
 
 @Component({
   selector: 'app-sso-section',
@@ -8,9 +9,50 @@ import { Component, Input, OnInit } from '@angular/core';
 export class SsoSectionComponent implements OnInit {
 
   @Input() headerText!: string;
-  constructor() { }
+  googleLoader: boolean = false;
+  microsoftLoader: boolean = false;
+
+  constructor(
+    private authService : AuthService
+  ) { }
 
   ngOnInit(): void {
+  }
+
+  getLink(url : string){
+    if (url === 'social/googleURL') {
+      this.googleLoader = true
+    } else {
+      this.microsoftLoader = true
+    }
+    this.authService.getSignInLink(url).subscribe((resp : any) => {
+      this.googleLoader = false
+      this.microsoftLoader = false
+      if (resp.responseCodeJson.code === 200) {
+        this.goToLink(resp.object)
+      }
+    })
+  }
+
+  goToLink(url: string){
+    window.addEventListener('storage', () => {
+      const verifyStatus = localStorage.getItem('ssoStatus')
+      setTimeout(() => {
+        if (verifyStatus === '1') {
+          this.login()
+          console.log('login success')
+        } else {
+          console.log('login failed')
+        }
+        localStorage.removeItem('ssoStatus')
+        window.removeEventListener('storage', () => {})
+      },3000)
+    })
+    window.open(url, '_blank', 'location=yes,height=570,width=520,scrollbars=yes,status=yes');
+  }
+
+  login(){
+
   }
 
 }
