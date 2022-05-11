@@ -18,8 +18,8 @@
             <div class="large_CheckBox_Div">
                 <mat-checkbox
                     class="checkbox_Large_button"
-                    [checked]="checkboxComplete"
-                    (change)="setOne()">
+                    [(ngModel)]="teammate.included"
+                    (ngModelChange)="updateAllComplete()">
                 </mat-checkbox>
             </div>
             <div

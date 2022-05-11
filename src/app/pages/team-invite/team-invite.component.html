@@ -21,13 +21,14 @@
             </div>
             <div class="footer">
                 <button
-                    class="popup_Primary_Extra_Small_Button" (click)="invite()">
+                    class="popup_Primary_Medium_Button cursor-pointer" (click)="invite()">
                     Invite
                 </button>
-                <button
-                    class="popup_Secondary_Extra_Small_Button">
+                <a
+                    [href]="queryParams"
+                    class="popup_Secondary_Small_Button">
                     I’ll Skip for now
-                </button>
+                </a>
             </div>
         </div>
     </div>

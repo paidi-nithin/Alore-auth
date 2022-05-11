@@ -42,7 +42,24 @@
 
     img{
         margin: auto auto auto 20px;
-        max-width: 676px;
+        max-width: 580px;
         width: 100%;
     }
+}
+
+.footer {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.popup_Primary_Medium_Button {
+  width: 297px;
+}
+
+.popup_Secondary_Small_Button {
+  display: flex;
+  justify-content: center;
+  padding: 12px 10px;
+  text-decoration: none;
 }
