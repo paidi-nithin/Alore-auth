@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from 'src/app/service/auth.service';
+import { Teammate } from 'src/assets/interfaces';
 
 @Component({
   selector: 'app-invite-user',
@@ -9,13 +10,19 @@ import { AuthService } from 'src/app/service/auth.service';
 export class InviteUserComponent implements OnInit {
   allComplete: boolean = false;
   checkboxComplete: boolean = false;
-  teammates: any[] = [];
+  teammates: Teammate[] = [];
 
   constructor(private authService: AuthService) {}
 
   ngOnInit(): void {
     this.authService.getTeammates().subscribe((res: any) => {
-      this.teammates = res.list;
+      this.teammates = res.list.map((item: Teammate) => {
+        const newObj = {
+          ...item,
+          included: false,
+        };
+        return newObj;
+      });
     });
   }
 
@@ -35,10 +42,11 @@ export class InviteUserComponent implements OnInit {
 
   setAll(completed: boolean): void {
     this.allComplete = completed;
-    this.checkboxComplete = completed;
+    this.teammates.forEach((t) => (t.included = completed));
   }
 
-  setOne(): void {
-    this.allComplete = false;
+  updateAllComplete(): void {
+    this.allComplete =
+      this.teammates !== null && this.teammates.every((t) => t.included);
   }
 }

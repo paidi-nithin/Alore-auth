@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Params } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
+import { DEFAULT_PARAM } from 'src/assets/constants';
 
 @Component({
   selector: 'app-team-invite',
@@ -10,9 +12,21 @@ import { AuthService } from 'src/app/service/auth.service';
   ],
 })
 export class TeamInviteComponent implements OnInit {
-  constructor(private authService: AuthService) {}
+  queryParams: string = '';
 
-  ngOnInit(): void {}
+  constructor(
+    private authService: AuthService,
+    private route: ActivatedRoute
+  ) {}
+
+  ngOnInit(): void {
+    this.route.queryParams.subscribe((params: Params) => {
+      this.queryParams = `https://${params['returnto']}`;
+      if (!params['returnto']) {
+        this.queryParams = DEFAULT_PARAM;
+      }
+    });
+  }
 
   invite(): void {
     this.authService
