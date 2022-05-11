@@ -1,7 +1,7 @@
 <div class="invite-user-container">
   <div class="header">
-      <!-- matTooltip="De-select All" -->
         <div
+            matTooltip="Select All"
             matTooltipPosition="above"
             matTooltipClass="medium_Primary_Tooltip"
             class="large_CheckBox_Div">
@@ -17,6 +17,7 @@
         <div class="user-container" *ngFor="let teammate of teammates">
             <div class="large_CheckBox_Div">
                 <mat-checkbox
+                    [disabled]="teammate.registered"
                     class="checkbox_Large_button"
                     [(ngModel)]="teammate.included"
                     (ngModelChange)="updateAllComplete()">
@@ -25,7 +26,7 @@
             <div
                 class="medium_Avatar_No_Image_Not_Online">
                 <span class="medium_Avatar_No_Image_Not_Online_Initial">
-                {{getInitial(teammate.name)}}
+                  {{getInitial(teammate.name)}}
                 </span>
             </div>
             <p>

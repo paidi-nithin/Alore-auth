@@ -129,8 +129,8 @@ export class AuthService {
 
   submitForgotPassword(id: string, password: string): Observable<any> {
     const payload = {
-      id: 'string',
-      password: 'string',
+      id: id,
+      password: password,
     };
     return this.httpClient.post(
       'https://auth.alore.io:9090/user/forgetPasswordChange',

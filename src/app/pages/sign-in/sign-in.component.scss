@@ -4,7 +4,6 @@
     margin: auto;
     max-width: 490px;
     width: 100%;
-    min-height: 900px;
     justify-content: center;
 
     .head{
@@ -53,7 +52,8 @@
 
         .error-message{
             color: #e94747;
-            margin-top: 20px;
+            margin: 20px;
+            text-align: center;
             font-size: 14px;
         }
         .resend-verification{
@@ -68,8 +68,6 @@
     }
 
     .footer{
-        margin-top: 33px;
-
         button{
             background-color: var(--alore-main-blue);
             width: 100%!important;
@@ -103,4 +101,12 @@
     background-image: url(../../../assets/img/img-right-side-bg.svg);
     background-repeat:no-repeat;
     background-size: cover;
+}
+
+.text_Input_Extra_Small {
+  margin-top: 0;
+}
+
+.popup_Primary_Large_Button {
+  width: 100%;
 }

@@ -37,6 +37,10 @@ export class ForgotPasswordComponent implements OnInit {
       status: false,
       label: '1 number',
     },
+    {
+      status: false,
+      label: 'min 8 chars',
+    },
   ];
   returnUrl : string = ''
 
@@ -56,16 +60,25 @@ export class ForgotPasswordComponent implements OnInit {
   }
 
   resetPassword() {
-    const emailId = this.route.snapshot.queryParamMap.get('email')
+    const emailId = this.route.snapshot.queryParamMap.get('id')
     const password = this.formControl.controls['password'].value
     if (emailId) {
       this.authService.submitForgotPassword(emailId, password).subscribe((resp) => {
-        this.commonService.openAlert(
-          'Success',
-          'password has been reset',
-          'green',
-          'check_circle'
-        )
+        if (resp.responseCodeJson.message === 'link expired') {
+          this.commonService.openAlert(
+            'Alert',
+            'Reset password link expired',
+            'purple',
+            'info'
+          )
+        } else {
+          this.commonService.openAlert(
+            'Success',
+            'Successfully reset your password',
+            'green',
+            'check_circle'
+          )
+        }
         this.router.navigate(['../'])
       })
     } else {
@@ -92,6 +105,8 @@ export class ForgotPasswordComponent implements OnInit {
       // symbol validation
       this.passwordValidator[2].status =
         /^(?=.*[~`!@#$%^&*()--+={}\[\]|\\:;"'<>,.?/_₹]).*$/.test(value);
+      // min 8 length validation
+      this.passwordValidator[4].status = value.length >= 8;
 
       this.passwordValidator.forEach((obj: IPasswordValidator) => {
         if (!obj.status) {

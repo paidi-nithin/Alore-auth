@@ -15,6 +15,8 @@ import { InviteEmailComponent } from './team-invite/invite-email/invite-email.co
 import { SsoGoogleComponent } from './sso-google/sso-google.component';
 import { SsoMicrosoftComponent } from './sso-microsoft/sso-microsoft.component';
 import { UserApprovalComponent } from './user-approval/user-approval.component';
+import { TermsOfServiceComponent } from './terms-of-service/terms-of-service.component';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 
 @NgModule({
   declarations: [
@@ -30,6 +32,8 @@ import { UserApprovalComponent } from './user-approval/user-approval.component';
     SsoGoogleComponent,
     SsoMicrosoftComponent,
     UserApprovalComponent,
+    TermsOfServiceComponent,
+    PrivacyPolicyComponent,
   ],
   imports: [
     CommonModule,

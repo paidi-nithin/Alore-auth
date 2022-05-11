@@ -18,7 +18,7 @@
                         <div
                             [ngClass]="{
                                 'success': controlStatus('email'),
-                                'error': !controlStatus('email')
+                                'error': isEmailInValid
                             }"
                             class="text_Input_Extra_Small">
                             <input
@@ -32,7 +32,7 @@
                         <div
                             [ngClass]="{
                                 'success': controlStatus('password'),
-                                'error': !controlStatus('password')
+                                'error': isPasswordInValid
                             }"
                             class="text_Input_Extra_Small">
                             <input
@@ -43,7 +43,7 @@
                     </div>
                 </form>
                 <p class="forgot-password">
-                    Forgot Password? 
+                    Forgot Password?
                     <span
                         (click)="forgotPassword()"
                         matTooltip="Please fill email field before click this button"
@@ -66,7 +66,7 @@
             <div class="footer">
                 <button
                     (click)="signIn()"
-                    class="popup_Primary_Extra_Small"
+                    class="popup_Primary_Large_Button cursor-pointer"
                     [disabled]="!formControl.valid">
                     Sign in
                 </button>

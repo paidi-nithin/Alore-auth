@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
 
 @Component({
@@ -13,7 +13,7 @@ export class SsoGoogleComponent implements OnInit {
 
   constructor(
     private route : ActivatedRoute,
-    private authService : AuthService
+    private authService : AuthService,
   ) { }
 
   ngOnInit(): void {
@@ -44,5 +44,4 @@ export class SsoGoogleComponent implements OnInit {
       }
     )
   }
-
 }

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, FormControlStatus, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
 import { CommonService } from 'src/app/service/common.service';
@@ -19,6 +19,8 @@ export class SignInComponent implements OnInit {
     email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required],
   });
+  isEmailInValid: boolean = false;
+  isPasswordInValid: boolean = false;
   returnUrl: string = '';
 
   constructor(
@@ -32,15 +34,38 @@ export class SignInComponent implements OnInit {
   ngOnInit(): void {
     const url = this.route.snapshot.queryParamMap.get('returnto');
     this.returnUrl = url || '';
+
+    this.formControl
+      .get('email')
+      ?.statusChanges.subscribe((value: FormControlStatus) => {
+        this.isEmailInValid = value === 'INVALID';
+      });
+
+    this.formControl
+      .get('password')
+      ?.statusChanges.subscribe((value: FormControlStatus) => {
+        this.isPasswordInValid = value === 'INVALID';
+      });
   }
 
   signIn() {
-    this.authService.signIn(this.formControl.value).subscribe((resp) => {
-      console.log(resp);
-      if (resp?.access_token) {
-        this.validateUser(resp.access_token);
+    this.authService.signIn(this.formControl.value).subscribe(
+      (resp) => {
+        if (resp?.access_token) {
+          this.validateUser(resp.access_token);
+        } else {
+          this.triggerFormError(
+            resp?.error_description || ''
+          )
+        }
+      },
+      (error) => {
+        console.log(error)
+        this.triggerFormError(
+          error?.error?.error_description || ''
+        )
       }
-    });
+    );
   }
 
   forgotPassword() {
