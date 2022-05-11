@@ -59,7 +59,7 @@
             <div class="footer">
                 <button
                     (click)="signUp()"
-                    class="popup_Primary_Large_Button"
+                    class="popup_Primary_Large_Button cursor-pointer"
                     [disabled]="!formControl.valid">
                     Sign up
                 </button>
@@ -73,9 +73,9 @@
                 </p>
                 <p>
                     By clicking “Sign up” you agree to Alore’s
-                    <a href=""><span>Terms</span></a>
+                    <a routerLink="/terms-of-service" target="_blank" rel="noopener noreferrer"><span>Terms</span></a>
                     and Privacy
-                    <a href=""><span>Policy</span></a>.
+                    <a routerLink="/privacy-policy" target="_blank" rel="noopener noreferrer"><span>Policy</span></a>.
                 </p>
             </div>
         </div>
