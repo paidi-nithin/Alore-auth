@@ -1,10 +1,8 @@
 .sign-up-container{
     display: flex;
     flex-direction: column;
-    margin: auto;
     max-width: 490px;
     width: 100%;
-    min-height: 900px;
     justify-content: center;
 
     .head{
@@ -43,7 +41,7 @@
 
         .form-field{
             margin-bottom: 20px;
-            
+
             label{
                 color: #181818;
                 font-size: 14px;
@@ -53,7 +51,6 @@
         .validation{
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
 
             span{
                 padding: 4px 5px;
@@ -71,53 +68,46 @@
 
                 &:nth-child(1){
                     color: #FA7F33;
-                    background-color: #fa7f3333;;
+                    background-color: #fa7f3333;
                 }
 
                 &:nth-child(2){
                     color: #fa336fcc;
                     background-color: #fa336f33;
-                    margin-right: 100px;
                 }
 
                 &:nth-child(3){
                     color: #7F33FA;
-                    background-color: #7f33fa33;;
+                    background-color: #7f33fa33;
                 }
 
                 &:nth-child(4){
                     color: #000E87;
-                    background-color:  #000e8733;;
+                    background-color:  #000e8733;
                 }
+
+                &:nth-child(5){
+                  color: #FA7F33;
+                  background-color: #7f33fa33;
+              }
+            }
+
+            span + span {
+              margin-left: 3px;
             }
         }
     }
 
     .footer{
-        margin-top: 33px;
-
-        button{
-            background-color: var(--alore-main-blue);
-            width: 100%;
-            font-size: 14px;
-            line-height: 112%;
-            letter-spacing: 0.02em;
-            border-radius: 5px;
-            color: #ffffff;
-            height: 50px;
-            margin-bottom: 14px;
-            transition: background-color 500ms linear;
-
-            &:disabled{
-                background-color: #334bfa80;
-            }
-        }
-
         p{
             font-size: 14px;
 
             &:nth-child(3){
                 margin-top: 14px;
+            }
+
+            a {
+              text-decoration: none;
             }
 
             span{
@@ -129,7 +119,16 @@
     }
 }
 
+.text_Input_Extra_Small {
+  margin-top: 0px;
+}
 
 .right-side{
-    justify-content: center!important;
+    img {
+      width: 700px;
+    }
+}
+
+.popup_Primary_Large_Button {
+  width: 100%;
 }

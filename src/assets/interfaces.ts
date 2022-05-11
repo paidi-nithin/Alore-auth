@@ -5,4 +5,5 @@ export interface Teammate {
   photo: string;
   time: string;
   included?: boolean;
+  registered: boolean;
 }
