@@ -7,6 +7,7 @@ import { SignInComponent } from './sign-in/sign-in.component';
 import { SignUpConfirmationComponent } from './sign-up-confirmation/sign-up-confirmation.component';
 import { SignUpComponent } from './sign-up/sign-up.component';
 import { TeamInviteComponent } from './team-invite/team-invite.component';
+import { UserApprovalComponent } from './user-approval/user-approval.component';
 
 const routes: Routes = [
   {
@@ -36,9 +37,13 @@ const routes: Routes = [
       {
         path: 'team-invite',
         component: TeamInviteComponent
+      },
+      {
+        path: 'user-approval',
+        component: UserApprovalComponent
       }
     ],
-  },
+  }
 ];
 
 @NgModule({

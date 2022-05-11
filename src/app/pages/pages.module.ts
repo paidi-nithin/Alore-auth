@@ -12,6 +12,9 @@ import { SignUpConfirmationComponent } from './sign-up-confirmation/sign-up-conf
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { InviteUserComponent } from './team-invite/invite-user/invite-user.component';
 import { InviteEmailComponent } from './team-invite/invite-email/invite-email.component';
+import { SsoGoogleComponent } from './sso-google/sso-google.component';
+import { SsoMicrosoftComponent } from './sso-microsoft/sso-microsoft.component';
+import { UserApprovalComponent } from './user-approval/user-approval.component';
 import { TermsOfServiceComponent } from './terms-of-service/terms-of-service.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 
@@ -26,6 +29,9 @@ import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.componen
     ForgotPasswordComponent,
     InviteUserComponent,
     InviteEmailComponent,
+    SsoGoogleComponent,
+    SsoMicrosoftComponent,
+    UserApprovalComponent,
     TermsOfServiceComponent,
     PrivacyPolicyComponent,
   ],

@@ -49,11 +49,23 @@ export class SignInComponent implements OnInit {
   }
 
   signIn() {
-    this.authService.signIn(this.formControl.value).subscribe((resp) => {
-      if (resp?.access_token) {
-        this.validateUser(resp.access_token);
+    this.authService.signIn(this.formControl.value).subscribe(
+      (resp) => {
+        if (resp?.access_token) {
+          this.validateUser(resp.access_token);
+        } else {
+          this.triggerFormError(
+            resp?.error_description || ''
+          )
+        }
+      },
+      (error) => {
+        console.log(error)
+        this.triggerFormError(
+          error?.error?.error_description || ''
+        )
       }
-    });
+    );
   }
 
   forgotPassword() {
@@ -89,10 +101,10 @@ export class SignInComponent implements OnInit {
           break;
         case 2:
           // "Invitation not accepted" :- ask to accept invite or resend the link.
-          this.userToken = token;
+          this.userToken = token
           this.triggerFormError(
-            'Pease check your inbox & accept email invitation'
-          );
+            'Please verify your e-mail id to proceed further'
+          )
           break;
         case 3:
           // "not valid email" :- send link api called.
@@ -105,6 +117,7 @@ export class SignInComponent implements OnInit {
         case 4:
           // success
           // show dashboard (screen not ready yet)
+          // redirect to dashboard
           break;
         case 5:
           // "get approval from admin" :- ask ur admin to accept invite.
@@ -118,19 +131,16 @@ export class SignInComponent implements OnInit {
     });
   }
 
-  checkDomain(token: string) {
+  checkDomain(token : string) {
     this.authService.checkDomain(token).subscribe((resp) => {
       switch (resp.reqid) {
         case 1:
-          // show invite teammate screen (screen not ready yet)
+          // show invite teammate screen
+          this.router.navigate(['../team-invite'])
           break;
         case 2:
-          this.authService.onboardingScreen.next(true);
-          this.authService.tempSignUpUser.next({
-            token: token,
-            ...this.formControl.value,
-          });
-          this.router.navigate(['../sign-up-confirmation']);
+          // send invitation to email
+          this.sendEmailVerification()
           break;
         default:
           this.triggerFormError(resp.responseCodeJson.message);

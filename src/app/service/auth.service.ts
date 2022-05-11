@@ -129,8 +129,8 @@ export class AuthService {
 
   submitForgotPassword(id: string, password: string): Observable<any> {
     const payload = {
-      id: 'string',
-      password: 'string',
+      id: id,
+      password: password,
     };
     return this.httpClient.post(
       'https://auth.alore.io:9090/user/forgetPasswordChange',
@@ -176,6 +176,30 @@ export class AuthService {
     return this.httpClient.get(
       'https://auth.alore.io:9090/user/getTeammates',
       customHeader
+    );
+  }
+
+  gmailVerifyCode(code : string): Observable<any>{
+    let params = new HttpParams()
+      .set('code', code);
+
+    return this.httpClient.post(
+      'https://auth.alore.io:9090/social/getcode?' + params, {}
+    );
+  }
+
+  outlookVerifyCode(code : string): Observable<any>{
+    let params = new HttpParams()
+      .set('code', code);
+
+    return this.httpClient.post(
+      'https://auth.alore.io:9090/outlook/getToken?' + params, {}
+    );
+  }
+
+  getSignInLink(url: string){
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/' + url
     );
   }
 }

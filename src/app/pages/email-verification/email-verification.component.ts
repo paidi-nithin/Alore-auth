@@ -1,6 +1,8 @@
+import { M } from '@angular/cdk/keycodes';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
+import { CommonService } from 'src/app/service/common.service';
 
 @Component({
   selector: 'app-email-verification',
@@ -12,7 +14,8 @@ export class EmailVerificationComponent implements OnInit {
   constructor(
     private authService : AuthService,
     private route : ActivatedRoute,
-    private router : Router
+    private router : Router,
+    private commonService : CommonService
   ) { }
 
   ngOnInit(): void {
@@ -21,15 +24,18 @@ export class EmailVerificationComponent implements OnInit {
       this.verifyEmail(id)
     } else {
       alert('invalid verifiacation id')
-      this.router.navigate(['../sign-up-confirmation'])
+      this.router.navigate([''])
     }
   }
 
   verifyEmail(id : any){
     this.authService.verifyEmail(id).subscribe((resp) => {
-      if (resp.responseCodeJson.code === 400) {
-        alert(resp.responseCodeJson.message)
-      }
+      this.commonService.openAlert(
+        'Info',
+        resp.responseCodeJson.message,
+        'purple',
+        'info'
+      )
       this.router.navigate([''])
     })
   }

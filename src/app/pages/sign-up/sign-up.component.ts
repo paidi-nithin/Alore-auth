@@ -199,9 +199,8 @@ export class SignUpComponent implements OnInit {
       // number validation
       this.passwordValidator[3].status = /^(?=.*[0-9]).*$/.test(value);
       // symbol validation
-      this.passwordValidator[2].status =
-        /^(?=.*[~`!@#$%^&*()--+={}\[\]|\\:;"'<>,.?/_₹]).*$/.test(value);
-
+      this.passwordValidator[2].status = /^(?=.*[~`!@#$%^&*()--+={}\[\]|\\:;"'<>,.?/_₹]).*$/.test(value);
+      // min 8 length validation
       this.passwordValidator[4].status = value.length >= 8;
 
       console.log(value.length, value);

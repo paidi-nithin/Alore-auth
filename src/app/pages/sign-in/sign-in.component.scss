@@ -52,8 +52,18 @@
 
         .error-message{
             color: #e94747;
-            margin: 20px 0;
+            margin: 20px;
+            text-align: center;
             font-size: 14px;
+        }
+        .resend-verification{
+            margin: 10px 0 20px 0;
+            font-size: 14px;
+
+            span{
+                cursor: pointer;
+                color: var(--alore-main-blue);
+            }
         }
     }
 
