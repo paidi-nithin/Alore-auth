@@ -19,7 +19,7 @@ export class InviteUserComponent implements OnInit {
       this.teammates = res.list.map((item: Teammate) => {
         const newObj = {
           ...item,
-          included: false,
+          included: item.registered,
         };
         return newObj;
       });
@@ -42,7 +42,9 @@ export class InviteUserComponent implements OnInit {
 
   setAll(completed: boolean): void {
     this.allComplete = completed;
-    this.teammates.forEach((t) => (t.included = completed));
+    this.teammates.forEach(
+      (t) => (t.included = t.registered ? true : completed)
+    );
   }
 
   updateAllComplete(): void {

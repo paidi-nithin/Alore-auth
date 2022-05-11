@@ -12,6 +12,8 @@ import { SignUpConfirmationComponent } from './sign-up-confirmation/sign-up-conf
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { InviteUserComponent } from './team-invite/invite-user/invite-user.component';
 import { InviteEmailComponent } from './team-invite/invite-email/invite-email.component';
+import { TermsOfServiceComponent } from './terms-of-service/terms-of-service.component';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 
 @NgModule({
   declarations: [
@@ -24,6 +26,8 @@ import { InviteEmailComponent } from './team-invite/invite-email/invite-email.co
     ForgotPasswordComponent,
     InviteUserComponent,
     InviteEmailComponent,
+    TermsOfServiceComponent,
+    PrivacyPolicyComponent,
   ],
   imports: [
     CommonModule,

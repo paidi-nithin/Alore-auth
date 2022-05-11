@@ -1,5 +1,5 @@
 <div class="layout-container" *ngIf="!signupDone">
-    <div class="left-side scroll-vertical">
+    <div class="left-side">
         <div class="sign-up-container">
             <div class="head">
                 <img src="../../../assets/img/img-alore.svg" alt="">
@@ -15,29 +15,29 @@
                 <form [formGroup]="formControl">
                     <div class="form-field">
                         <label>Email Address</label>
-                        <div 
+                        <div
                             [ngClass]="{
                                 'success': controlStatus('email'),
-                                'error': !controlStatus('email')
+                                'error': isEmailInValid
                             }"
                             class="text_Input_Extra_Small">
                             <input
-                                formControlName="email"  
-                                type="text" 
+                                formControlName="email"
+                                type="text"
                                 placeholder="Enter your business email address" >
                         </div>
                     </div>
                     <div class="form-field">
                         <label>Password</label>
-                        <div 
+                        <div
                             [ngClass]="{
                                 'success': controlStatus('password'),
-                                'error': !controlStatus('password')
+                                'error': isPasswordInValid
                             }"
                             class="text_Input_Extra_Small">
                             <input
-                                formControlName="password"  
-                                type="password" 
+                                formControlName="password"
+                                type="password"
                                 placeholder="Enter your password">
                         </div>
                     </div>
@@ -57,15 +57,15 @@
                 </p>
             </div>
             <div class="footer">
-                <button 
+                <button
                     (click)="signUp()"
-                    class="popup_Primary_Extra_Small" 
+                    class="popup_Primary_Large_Button"
                     [disabled]="!formControl.valid">
                     Sign up
                 </button>
                 <p>
                     Already signed up? Sign in
-                    <span 
+                    <span
                         [queryParams]="{returnto: returnUrl}"
                         [routerLink]="['../']">
                         here
@@ -73,9 +73,9 @@
                 </p>
                 <p>
                     By clicking “Sign up” you agree to Alore’s
-                    <span>Terms</span>
+                    <a href=""><span>Terms</span></a>
                     and Privacy
-                    <span>Policy</span>.
+                    <a href=""><span>Policy</span></a>.
                 </p>
             </div>
         </div>
