@@ -34,6 +34,7 @@
         @include bp(m) {
           margin-top: 0;
           width: 50%;
+          overflow: hidden;
         }
 
         .center-img{
