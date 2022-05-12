@@ -17,6 +17,7 @@ import { SsoMicrosoftComponent } from './sso-microsoft/sso-microsoft.component';
 import { UserApprovalComponent } from './user-approval/user-approval.component';
 import { TermsOfServiceComponent } from './terms-of-service/terms-of-service.component';
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { SuccessResetPasswordComponent } from './forgot-password/success-reset-password/success-reset-password.component';
 
 @NgModule({
   declarations: [
@@ -34,6 +35,7 @@ import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.componen
     UserApprovalComponent,
     TermsOfServiceComponent,
     PrivacyPolicyComponent,
+    SuccessResetPasswordComponent,
   ],
   imports: [
     CommonModule,
