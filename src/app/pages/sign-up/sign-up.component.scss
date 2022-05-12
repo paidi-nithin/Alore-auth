@@ -99,6 +99,10 @@
     }
 
     .footer{
+        button{
+            margin-bottom: 20px;
+        }
+
         p{
             font-size: 14px;
 
@@ -122,13 +126,6 @@
 .text_Input_Extra_Small {
   margin-top: 0px;
 }
-
-.right-side{
-    img {
-      width: 700px;
-    }
-}
-
 .popup_Primary_Large_Button {
   width: 100%;
 }

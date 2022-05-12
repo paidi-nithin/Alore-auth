@@ -2,15 +2,35 @@
     <span class="label">{{headerText}} with</span>
     <div class="sso-section">
         <div class="google">
-            <button class="googleButton">
-                <img src="../../../assets/img/img-google.svg" alt="">
-                Sign in with Google
+            <button
+                (click)="getLink('social/googleURL')" 
+                class="googleButton">
+                <mat-spinner
+                    [diameter]="20"
+                    *ngIf="googleLoader">
+                </mat-spinner>
+                <div
+                    *ngIf="!googleLoader" 
+                    style="display: contents;">
+                    <img src="../../../assets/img/img-google.svg" alt="">
+                    Sign in with Google
+                </div>
             </button>
         </div>
         <div class="microsoft">
-            <button class="msButton">
-                <img src="../../../assets/img/img-microsoft.svg" alt="">
-                Sign in with Microsoft
+            <button
+                (click)="getLink('outlook/outlookURL')"  
+                class="msButton">
+                <mat-spinner
+                    [diameter]="20"
+                    *ngIf="microsoftLoader">
+                </mat-spinner>
+                <div
+                    *ngIf="!microsoftLoader" 
+                    style="display: contents;">
+                    <img src="../../../assets/img/img-microsoft.svg" alt="">
+                    Sign in with Microsoft
+                </div>
             </button>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { EmailVerificationComponent } from './pages/email-verification/email-verification.component';
 import { PrivacyPolicyComponent } from './pages/privacy-policy/privacy-policy.component';
+import { SsoGoogleComponent } from './pages/sso-google/sso-google.component';
 import { TermsOfServiceComponent } from './pages/terms-of-service/terms-of-service.component';
 
 const routes: Routes = [
@@ -14,6 +15,10 @@ const routes: Routes = [
   {
     path: 'emailVerify',
     component: EmailVerificationComponent,
+  },
+  {
+    path: 'googleCode',
+    component: SsoGoogleComponent
   },
   {
     path: 'terms-of-service',

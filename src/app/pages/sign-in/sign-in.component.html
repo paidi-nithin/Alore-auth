@@ -54,6 +54,14 @@
                 <p class="error-message">
                     {{errorMessage}}
                 </p>
+                <p 
+                    *ngIf="errorMessage === 'Please verify your e-mail id to proceed further'"
+                    class="resend-verification">
+                    <span (click)="sendEmailVerification()">
+                        Click here
+                    </span> 
+                    to resend verification link
+                </p>
             </div>
             <div class="footer">
                 <button
