@@ -7,7 +7,7 @@ $breakpoints-min-width: (
 $breakpoints-max-width: (
   'sm-only': 599px,
   'l-only': 1023px,
-  'xl-only': 1499px
+  'xl-only': 1399px
 ) !default;
 
 @mixin bp($breakpoint) {
@@ -28,6 +28,7 @@ $breakpoints-max-width: (
   // If the key doesn't exist in the map
   @else {
     @warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. "
-        + "Available breakpoints are: #{map-keys($breakpoints)}.";
+        + "Available breakpoints are: #{map-keys($breakpoints-min-width)}."
+        + "and #{map-keys($breakpoints-max-width)}.";
   }
 }
