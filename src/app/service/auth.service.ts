@@ -18,7 +18,6 @@ interface ISignUpInterface {
 })
 export class AuthService {
   tempSignUpUser = new BehaviorSubject<any>({});
-  onboardingScreen = new BehaviorSubject<boolean>(false);
   signUpConfirmation = new BehaviorSubject<boolean>(false);
 
   options = {
@@ -204,14 +203,12 @@ export class AuthService {
     );
   }
 
-  getApprovalList() {
+  getApprovalList(token : string) {
     const customHeader = {
       headers: new HttpHeaders().set(
         'Authorization',
         'Bearer ' +
-          btoa(
-            this.sampleToken
-          )
+        token
       ),
     };
 
@@ -222,20 +219,52 @@ export class AuthService {
   }
   
 
-  approveUserInvitation(payload : any) {
+  approveUserInvitation(payload : any, token : string) {
     const customHeader = {
       headers: new HttpHeaders().set(
         'Authorization',
         'Bearer ' +
-          btoa(
-            this.sampleToken
-          )
+        token
       ),
     };
 
     return this.httpClient.post(
       'https://auth.alore.io:9090/approval/approveList',
       payload,
+      customHeader
+    );
+  }
+
+  sendApproval(token : string) {
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+          btoa(
+            token
+          )
+      ),
+    };
+
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/approval/sendApproval',
+      customHeader
+    );
+  }
+
+  requestApproval(companyId : string, token : string) {
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+          btoa(
+            token
+          )
+      ),
+    };
+
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/approval/sendApproval?companyId=' + companyId,
       customHeader
     );
   }

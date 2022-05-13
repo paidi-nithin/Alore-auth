@@ -45,6 +45,19 @@
             height: 310px;
             padding: 0 20px 0 15px;
             overflow: auto;
+            
+            .list-loader{
+                margin-top: 50px;
+                margin: auto;
+            }
+
+            .empty-message{
+                text-align: center;
+                margin: auto;
+                margin-top: 20px;
+                color: #4e4e4e;
+                font-weight: 500;
+            }
 
             .user-item{
                 display: flex;

@@ -8,6 +8,8 @@ import {
 import { FormBuilder, FormControlStatus, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
+import { CommonService } from 'src/app/service/common.service';
+import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { IPasswordValidator } from '../../interface/password-validator';
 
 @Component({
@@ -57,7 +59,9 @@ export class SignUpComponent implements OnInit {
     private fb: FormBuilder,
     private authService: AuthService,
     private router: Router,
-    private activateRoute: ActivatedRoute
+    private activateRoute: ActivatedRoute,
+    private commonService : CommonService,
+    private loginWorkflow: LoginWorkflowService
   ) {}
 
   ngOnInit(): void {
@@ -113,69 +117,32 @@ export class SignUpComponent implements OnInit {
 
   signIn() {
     const formValue = this.formControl.value;
-    this.authService.signIn(formValue).subscribe((resp) => {
-      if (resp?.access_token) {
-        this.validateUser(resp.access_token);
-      }
-    });
-  }
-
-  validateUser(token: string) {
-    this.authService.validateUser(token).subscribe((resp) => {
-      switch (resp.reqid) {
-        case 1:
-          this.checkDomain(token);
-          break;
-        case 2:
-          // "Invitation not accepted" :- ask to accept invite or resend the link.
+    this.authService.signIn(formValue).subscribe(
+      (resp) => {
+        if (resp?.access_token) {
+          // if returnto parameter exist it will be redirect back, else normal validation will be executed
+          if (this.returnUrl) {
+            const url = 'https://blaze.alore.io/chk-credentials/1/1/' + resp?.access_token
+            document.location.href = url
+          } else {
+            const usrCompObj = {
+              token : btoa(resp?.access_token)
+            }
+            localStorage.setItem('usrCompObj', JSON.stringify(usrCompObj));
+            this.loginWorkflow.validateUser(resp.access_token, this.formControl.value)
+          }
+        } else {
           this.triggerFormError(
-            'Pease check your inbox & accept email invitation'
-          );
-
-          break;
-        case 3:
-          // "not valid email" :- send link api called.
-          this.authService.tempSignUpUser.next({
-            token: token,
-            ...this.formControl.value,
-          });
-          this.router.navigate(['../sign-up-confirmation']);
-          break;
-        case 4:
-          // success
-          // show dashboard (screen not ready yet)
-          break;
-        case 5:
-          // "get approval from admin" :- ask ur admin to accept invite.
-          this.triggerFormError('Please ask your admin to accept invitation');
-          break;
-
-        default:
-          this.triggerFormError(resp.responseCodeJson.message);
-          break;
+            resp?.error_description || ''
+          )
+        }
+      },
+      (error) => {
+        this.triggerFormError(
+          error?.error?.error_description || ''
+        )
       }
-    });
-  }
-
-  checkDomain(token: string) {
-    this.authService.checkDomain(token).subscribe((resp) => {
-      switch (resp.reqid) {
-        case 1:
-          // show invite teammate screen (screen not ready yet)
-          break;
-        case 2:
-          this.authService.onboardingScreen.next(true);
-          this.authService.tempSignUpUser.next({
-            token: token,
-            ...this.formControl.value,
-          });
-          this.router.navigate(['../sign-up-confirmation']);
-          break;
-        default:
-          this.triggerFormError(resp.responseCodeJson.message);
-          break;
-      }
-    });
+    );
   }
 
   getApplicationToken() {

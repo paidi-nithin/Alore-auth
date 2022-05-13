@@ -73,7 +73,7 @@ export class ForgotPasswordComponent implements OnInit {
           )
           this.router.navigate(['../'])
         } else {
-          this.router.navigate(['success'])
+          this.router.navigateByUrl('forgetPassword/success')
         }
       })
     } else {
