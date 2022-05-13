@@ -34,7 +34,6 @@ export class InviteUserComponent implements OnInit {
 
     let finalInitial = '';
     for (const name of initial) {
-      name[0];
       finalInitial += name[0];
     }
     return finalInitial.slice(0, 2);

@@ -1,9 +1,18 @@
+@use "src/assets/mixins" as *;
+
 .sign-up-container{
-    display: flex;
-    flex-direction: column;
-    max-width: 490px;
     width: 100%;
-    justify-content: center;
+
+    @include bp(m) {
+      display: flex;
+      flex-direction: column;
+      max-width: 490px;
+      justify-content: center;
+    }
+
+    @include bp(sm-only) {
+      margin-top: 30px;
+    }
 
     .head{
         margin-bottom: 41px;
@@ -61,6 +70,7 @@
                 align-items: center;
                 justify-content: center;
                 gap: 5px;
+                margin-bottom: 3px;
 
                 mat-icon{
                     color: #24CA49;
@@ -128,4 +138,16 @@
 }
 .popup_Primary_Large_Button {
   width: 100%;
+}
+
+.right-side {
+  background-image: url('../../../assets/img/img-dots.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 350px;
+
+  @include bp(m) {
+    height: 100%;
+  }
 }
