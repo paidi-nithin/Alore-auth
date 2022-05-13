@@ -102,6 +102,14 @@
         button{
             &:nth-child(1){
                 width: 297px;
+
+                mat-spinner{
+                    margin: auto;
+                }
+
+                ::ng-deep .mat-progress-spinner circle, .mat-spinner circle {
+                    stroke: #e6e6e6;
+                }
             }
             &:nth-child(2){
                 flex: auto;

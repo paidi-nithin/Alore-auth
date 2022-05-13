@@ -9,13 +9,17 @@
                 <p>
                     Dont forget For every team-mates who joins Alore, you get 
                     <span>$5</span>
-                    added to your wallet. 
+                    added to your wallet. {{totalUserSelected}}
                 </p>
             </div>
             <div class="body">
                 <div class="user-container scroll-vertical">
-                    <div class="user-item">
+                    <div
+                        *ngFor="let user of userList" 
+                        class="user-item">
                         <mat-checkbox 
+                            [(ngModel)]="user.selected"
+                            (change)="checked(user)"
                             class="checkbox_Large_button">
                         </mat-checkbox>
     
@@ -23,11 +27,11 @@
                             <div
                                 class="medium_Avatar_No_Image_Not_Online">
                                 <span class="medium_Avatar_No_Image_Not_Online_Initial"> 
-                                ab 
+                                {{getUserAcronym(user.firstName +' '+ user.lastName)}}
                                 </span>
                             </div>
                             <p>
-                                <span>Joseph Mourino</span>
+                                <span>{{user.firstName}} {{user.lastName}}</span>
                                 <small>User since 1hour 23 min</small>
                             </p>
                         </div>
@@ -35,9 +39,13 @@
                         <mat-form-field 
                             floatLabel="never" 
                             appearance="outline">
-                            <mat-select>
-                                <mat-option value="option1">Option 1</mat-option>
-                                <mat-option value="option2">Option 2</mat-option>
+                            <mat-select 
+                                [(ngModel)]="user.role">
+                                <mat-option
+                                    *ngFor="let role of roles" 
+                                    [value]="role.id">
+                                    {{role.label}}
+                                </mat-option>
                             </mat-select>
                         </mat-form-field>
                     </div>
@@ -45,8 +53,16 @@
             </div>
             <div class="footer">
                 <button
+                    [disabled]="!totalUserSelected"
+                    (click)="inviteUser()"
                     class="popup_Primary_Extra_Small_Button">
-                    Invite
+                    <mat-spinner
+                        [diameter]="20"
+                        *ngIf="loader">
+                    </mat-spinner>
+                    <span *ngIf="!loader">
+                        Approve
+                    </span>
                 </button>
                 <button
                     class="popup_Secondary_Extra_Small_Button">

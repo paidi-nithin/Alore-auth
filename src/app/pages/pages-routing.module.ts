@@ -8,6 +8,7 @@ import { SignUpConfirmationComponent } from './sign-up-confirmation/sign-up-conf
 import { SignUpComponent } from './sign-up/sign-up.component';
 import { TeamInviteComponent } from './team-invite/team-invite.component';
 import { UserApprovalComponent } from './user-approval/user-approval.component';
+import { SuccessResetPasswordComponent } from './forgot-password/success-reset-password/success-reset-password.component';
 
 const routes: Routes = [
   {
@@ -27,6 +28,10 @@ const routes: Routes = [
         component: ForgotPasswordComponent
       },
       {
+        path: 'forgetPassword/success',
+        component: SuccessResetPasswordComponent
+      },
+      {
         path: 'sign-up-confirmation',
         component: SignUpConfirmationComponent,
       },
@@ -41,7 +46,7 @@ const routes: Routes = [
       {
         path: 'user-approval',
         component: UserApprovalComponent
-      }
+      },
     ],
   }
 ];

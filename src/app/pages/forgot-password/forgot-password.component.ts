@@ -86,15 +86,10 @@ export class ForgotPasswordComponent implements OnInit {
               'purple',
               'info'
             );
+            this.router.navigate(['../']);
           } else {
-            this.commonService.openAlert(
-              'Success',
-              'Successfully reset your password',
-              'green',
-              'check_circle'
-            );
+            this.router.navigate(['success']);
           }
-          this.router.navigate(['../']);
         });
     } else {
       this.commonService.openAlert(

@@ -29,6 +29,7 @@ export class AuthService {
   };
   url: string =
     'https://auth.alore.io:8443/auth/realms/master/protocol/openid-connect';
+  sampleToken: string = 'eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJJdEVxa1Z0VmpKdjJNeHZwNWloNS1BQ2FvR3luZ3A5SDNsaG9oUWxMaHBjIn0.eyJleHAiOjE2NTI2MDM1MDMsImlhdCI6MTY1MjE3MTUwMywianRpIjoiMTdiZGE1ZWEtN2ZiYS00NDhhLThkYjYtNDgxZWMyNDk2MmZjIiwiaXNzIjoiaHR0cHM6Ly9hdXRoLmFsb3JlLmlvOjg0NDMvYXV0aC9yZWFsbXMvbWFzdGVyIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImYwNDJiYmUxLWM5MmItNDIxYi1hMjhhLWM2ZjViMjg3YmJkYyIsInR5cCI6IkJlYXJlciIsImF6cCI6IkJsYXplLWFsb3JlIiwic2Vzc2lvbl9zdGF0ZSI6IjY4OTk4NDlkLWQ2MDEtNDdjNy1iMTdjLTUxMDAzZjNhZTQxNyIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiIiwiKiJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsiZGVmYXVsdC1yb2xlcy1tYXN0ZXIiLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYWNjb3VudCI6eyJyb2xlcyI6WyJtYW5hZ2UtYWNjb3VudCIsIm1hbmFnZS1hY2NvdW50LWxpbmtzIiwidmlldy1wcm9maWxlIl19fSwic2NvcGUiOiJhZG1pbiBwcm9maWxlIGVtYWlsIiwic2lkIjoiNjg5OTg0OWQtZDYwMS00N2M3LWIxN2MtNTEwMDNmM2FlNDE3IiwiZW1haWxfdmVyaWZpZWQiOnRydWUsInByZWZlcnJlZF91c2VybmFtZSI6ImJhZ3Vza3VybmlhMTAxMEBnbWFpbC5jb20iLCJlbWFpbCI6ImJhZ3Vza3VybmlhMTAxMEBnbWFpbC5jb20ifQ.PCsC7KC0cajM0oJGB1-l8UVJ-rigabkAgdiaW89095Bx9q9dBATeJLFIZX4vTHbXciTWw1Vy_S2Kzaeik5yiuPdbOuQrV2XgxWALa3wfp2k9qg1Hpt3vQhjJdo2lzDH3w9ubf39dV9llMzHwDs-hrOhePIimSrvy9Dpnut67X8T7AMJTpDipSaBCP5Vz2pIFdvcSACv7MUKD_vxWlCSLZRikAqdBaqb21uMsTkCOSMJhwlt0qXnkQjqEjQrlUSS__9ubHqtsnW1i35nMs0_bzGAixDiYDBka6gh92keKDAurd99FMIFhVxONFGls3OtTBoS4uAWwqlDc7Jc5YiqsfA'
 
   constructor(private httpClient: HttpClient) {}
 
@@ -148,7 +149,7 @@ export class AuthService {
         'Authorization',
         'Bearer ' +
           btoa(
-            'eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJJdEVxa1Z0VmpKdjJNeHZwNWloNS1BQ2FvR3luZ3A5SDNsaG9oUWxMaHBjIn0.eyJleHAiOjE2NTI2MDM1MDMsImlhdCI6MTY1MjE3MTUwMywianRpIjoiMTdiZGE1ZWEtN2ZiYS00NDhhLThkYjYtNDgxZWMyNDk2MmZjIiwiaXNzIjoiaHR0cHM6Ly9hdXRoLmFsb3JlLmlvOjg0NDMvYXV0aC9yZWFsbXMvbWFzdGVyIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImYwNDJiYmUxLWM5MmItNDIxYi1hMjhhLWM2ZjViMjg3YmJkYyIsInR5cCI6IkJlYXJlciIsImF6cCI6IkJsYXplLWFsb3JlIiwic2Vzc2lvbl9zdGF0ZSI6IjY4OTk4NDlkLWQ2MDEtNDdjNy1iMTdjLTUxMDAzZjNhZTQxNyIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiIiwiKiJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsiZGVmYXVsdC1yb2xlcy1tYXN0ZXIiLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYWNjb3VudCI6eyJyb2xlcyI6WyJtYW5hZ2UtYWNjb3VudCIsIm1hbmFnZS1hY2NvdW50LWxpbmtzIiwidmlldy1wcm9maWxlIl19fSwic2NvcGUiOiJhZG1pbiBwcm9maWxlIGVtYWlsIiwic2lkIjoiNjg5OTg0OWQtZDYwMS00N2M3LWIxN2MtNTEwMDNmM2FlNDE3IiwiZW1haWxfdmVyaWZpZWQiOnRydWUsInByZWZlcnJlZF91c2VybmFtZSI6ImJhZ3Vza3VybmlhMTAxMEBnbWFpbC5jb20iLCJlbWFpbCI6ImJhZ3Vza3VybmlhMTAxMEBnbWFpbC5jb20ifQ.PCsC7KC0cajM0oJGB1-l8UVJ-rigabkAgdiaW89095Bx9q9dBATeJLFIZX4vTHbXciTWw1Vy_S2Kzaeik5yiuPdbOuQrV2XgxWALa3wfp2k9qg1Hpt3vQhjJdo2lzDH3w9ubf39dV9llMzHwDs-hrOhePIimSrvy9Dpnut67X8T7AMJTpDipSaBCP5Vz2pIFdvcSACv7MUKD_vxWlCSLZRikAqdBaqb21uMsTkCOSMJhwlt0qXnkQjqEjQrlUSS__9ubHqtsnW1i35nMs0_bzGAixDiYDBka6gh92keKDAurd99FMIFhVxONFGls3OtTBoS4uAWwqlDc7Jc5YiqsfA'
+            this.sampleToken
           )
       ),
       params: new HttpParams()
@@ -168,7 +169,7 @@ export class AuthService {
         'Authorization',
         'Bearer ' +
           btoa(
-            'eyJhbGciOiJSUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICJJdEVxa1Z0VmpKdjJNeHZwNWloNS1BQ2FvR3luZ3A5SDNsaG9oUWxMaHBjIn0.eyJleHAiOjE2NTI2MDM1MDMsImlhdCI6MTY1MjE3MTUwMywianRpIjoiMTdiZGE1ZWEtN2ZiYS00NDhhLThkYjYtNDgxZWMyNDk2MmZjIiwiaXNzIjoiaHR0cHM6Ly9hdXRoLmFsb3JlLmlvOjg0NDMvYXV0aC9yZWFsbXMvbWFzdGVyIiwiYXVkIjoiYWNjb3VudCIsInN1YiI6ImYwNDJiYmUxLWM5MmItNDIxYi1hMjhhLWM2ZjViMjg3YmJkYyIsInR5cCI6IkJlYXJlciIsImF6cCI6IkJsYXplLWFsb3JlIiwic2Vzc2lvbl9zdGF0ZSI6IjY4OTk4NDlkLWQ2MDEtNDdjNy1iMTdjLTUxMDAzZjNhZTQxNyIsImFjciI6IjEiLCJhbGxvd2VkLW9yaWdpbnMiOlsiIiwiKiJdLCJyZWFsbV9hY2Nlc3MiOnsicm9sZXMiOlsiZGVmYXVsdC1yb2xlcy1tYXN0ZXIiLCJvZmZsaW5lX2FjY2VzcyIsInVtYV9hdXRob3JpemF0aW9uIl19LCJyZXNvdXJjZV9hY2Nlc3MiOnsiYWNjb3VudCI6eyJyb2xlcyI6WyJtYW5hZ2UtYWNjb3VudCIsIm1hbmFnZS1hY2NvdW50LWxpbmtzIiwidmlldy1wcm9maWxlIl19fSwic2NvcGUiOiJhZG1pbiBwcm9maWxlIGVtYWlsIiwic2lkIjoiNjg5OTg0OWQtZDYwMS00N2M3LWIxN2MtNTEwMDNmM2FlNDE3IiwiZW1haWxfdmVyaWZpZWQiOnRydWUsInByZWZlcnJlZF91c2VybmFtZSI6ImJhZ3Vza3VybmlhMTAxMEBnbWFpbC5jb20iLCJlbWFpbCI6ImJhZ3Vza3VybmlhMTAxMEBnbWFpbC5jb20ifQ.PCsC7KC0cajM0oJGB1-l8UVJ-rigabkAgdiaW89095Bx9q9dBATeJLFIZX4vTHbXciTWw1Vy_S2Kzaeik5yiuPdbOuQrV2XgxWALa3wfp2k9qg1Hpt3vQhjJdo2lzDH3w9ubf39dV9llMzHwDs-hrOhePIimSrvy9Dpnut67X8T7AMJTpDipSaBCP5Vz2pIFdvcSACv7MUKD_vxWlCSLZRikAqdBaqb21uMsTkCOSMJhwlt0qXnkQjqEjQrlUSS__9ubHqtsnW1i35nMs0_bzGAixDiYDBka6gh92keKDAurd99FMIFhVxONFGls3OtTBoS4uAWwqlDc7Jc5YiqsfA'
+            this.sampleToken
           )
       ),
     };
@@ -200,6 +201,42 @@ export class AuthService {
   getSignInLink(url: string){
     return this.httpClient.get(
       'https://auth.alore.io:9090/' + url
+    );
+  }
+
+  getApprovalList() {
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+          btoa(
+            this.sampleToken
+          )
+      ),
+    };
+
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/approval/getApprovalList',
+      customHeader
+    );
+  }
+  
+
+  approveUserInvitation(payload : any) {
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+          btoa(
+            this.sampleToken
+          )
+      ),
+    };
+
+    return this.httpClient.post(
+      'https://auth.alore.io:9090/approval/approveList',
+      payload,
+      customHeader
     );
   }
 }
