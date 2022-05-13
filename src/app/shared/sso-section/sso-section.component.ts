@@ -1,7 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
 import { CommonService } from 'src/app/service/common.service';
+import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 
 @Component({
   selector: 'app-sso-section',
@@ -13,15 +14,20 @@ export class SsoSectionComponent implements OnInit {
   @Input() headerText!: string;
   googleLoader: boolean = false;
   microsoftLoader: boolean = false;
-  userLoginData!: any
+  userLoginData!: any;
+  returnUrl: string = ''
 
   constructor(
     private authService : AuthService,
     private commonService : CommonService,
-    private router : Router
+    private router : Router,
+    private route: ActivatedRoute,
+    private loginWorkflow : LoginWorkflowService
   ) { }
 
   ngOnInit(): void {
+    const url = this.route.snapshot.queryParamMap.get('returnto');
+    this.returnUrl = url || ''
   }
 
   getLink(url : string){
@@ -40,94 +46,29 @@ export class SsoSectionComponent implements OnInit {
   }
 
   goToLink(url: string){
+    // start to watch localstorage changes
     window.addEventListener('storage', () => {
       const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '{""}')
       setTimeout(() => {
+        // if accesstoken exist, login will be verified
         if (verifyStatus?.access_token) {
           this.userLoginData = verifyStatus
-          console.log(this.userLoginData)
-          this.validateUser(verifyStatus?.access_token)
+          // if returnto parameter exist it will be redirect back, else normal validation will be executed
+          if(this.returnUrl){
+            const url = 'https://blaze.alore.io/chk-credentials/1/1/' + verifyStatus?.access_token
+            document.location.href = url
+          } else {
+            this.loginWorkflow.validateUser(verifyStatus?.access_token)
+          }
         } else {
           console.log('login failed')
         }
+        // removing watch in local storage
         localStorage.removeItem('ssoStatus')
-        console.log(this.userLoginData)
         window.removeEventListener('storage', () => {})
       },3000)
     })
     window.open(url, '_blank', 'location=yes,height=570,width=520,scrollbars=yes,status=yes');
   }
-
-  validateUser(token: string) {
-    this.authService.validateUser(token).subscribe((resp) => {
-      switch (resp.reqid) {
-        case 1:
-          this.checkDomain(token);
-          break;
-        case 2:
-          // "Invitation not accepted" :- ask to accept invite or resend the link.
-          this.commonService.openAlert(
-            'Alert',
-            'Please verify your e-mail id to proceed further',
-            'purple',
-            'info'
-          )
-          break;
-        case 3:
-          // "not valid email" :- send link api called.
-          this.authService.tempSignUpUser.next({
-            token: token
-          });
-          this.router.navigate(['../sign-up-confirmation']);
-          break;
-        case 4:
-          // success
-          // show dashboard (screen not ready yet)
-          // redirect to dashboard
-          break;
-        case 5:
-          // "get approval from admin" :- ask ur admin to accept invite.
-          this.commonService.openAlert(
-            'Alert',
-            'Please ask your admin to accept invitation',
-            'purple',
-            'info'
-          )
-          break;
-
-        default:
-          break;
-      }
-    });
-  }
-
-  checkDomain(token : string) {
-    this.authService.checkDomain(token).subscribe((resp) => {
-      switch (resp.reqid) {
-        case 1:
-          // show invite teammate screen
-          this.router.navigate(['../team-invite'])
-          break;
-        case 2:
-          // send invitation to email
-          this.sendEmailVerification(token)
-          break;
-        default:
-          break;
-      }
-    });
-  }
-
-  sendEmailVerification(token : string) {
-    this.authService.sendEmailVerification(token).subscribe((resp) => {
-      this.commonService.openAlert(
-        'Info',
-        'Email verification has been sended, please check your inbox',
-        'green',
-        'info'
-      )
-    });
-  }
-
 
 }

@@ -76,21 +76,19 @@ export class ForgotPasswordComponent implements OnInit {
     const emailId = this.route.snapshot.queryParamMap.get('id');
     const password = this.formControl.controls['password'].value;
     if (emailId) {
-      this.authService
-        .submitForgotPassword(emailId, password)
-        .subscribe((resp) => {
-          if (resp.responseCodeJson.message === 'link expired') {
-            this.commonService.openAlert(
-              'Alert',
-              'Reset password link expired',
-              'purple',
-              'info'
-            );
-            this.router.navigate(['../']);
-          } else {
-            this.router.navigate(['success']);
-          }
-        });
+      this.authService.submitForgotPassword(emailId, password).subscribe((resp) => {
+        if (resp.responseCodeJson.message === 'link expired') {
+          this.commonService.openAlert(
+            'Alert',
+            'Reset password link expired',
+            'purple',
+            'info'
+          )
+          this.router.navigate(['../'])
+        } else {
+          this.router.navigateByUrl('forgetPassword/success')
+        }
+      })
     } else {
       this.commonService.openAlert(
         'Email invalid',

@@ -9,11 +9,13 @@ import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
 import { LoginLayoutComponent } from './layout/login-layout/login-layout.component';
 import { SharedModule } from './shared/shared.module';
+import { DashboardLayoutComponent } from './layout/dashboard-layout/dashboard-layout.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    LoginLayoutComponent
+    LoginLayoutComponent,
+    DashboardLayoutComponent
   ],
   imports: [
     BrowserModule,

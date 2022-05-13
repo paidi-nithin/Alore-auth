@@ -1,4 +1,4 @@
-<section class="signup-success" *ngIf="!authService.onboardingScreen.value">
+<section class="signup-success">
   <div class="signup-success-left">
     <img class="alore-logo" src="../../../assets/img/img-alore.svg" alt="">
     <h1 class="signup-success-title">Almost done, one final step</h1>
@@ -22,28 +22,3 @@
   </div>
 </section>
 
-<section class="signup-unsuccess" *ngIf="authService.onboardingScreen.value">
-  <div class="signup-success-left">
-    <img class="alore-logo" src="../../../assets/img/img-alore.svg" alt="">
-    <h1 class="signup-success-title">
-      Create an account with
-      <span class="alore">Alore</span>
-    </h1>
-    <div class="signup-unsuccess-desc-wrapper">
-      <p class="signup-unsuccess-desc">
-        Someone has already signed up with Active Sales by Alore using the domain
-        <span class="alore">xxxx.xx.</span>
-      </p>
-    </div>
-    <div class="signup-unsuccess-btn-wrapper">
-      <p class="signup-unsuccess-desc signup-unsuccess-copy">Want to join the same team?</p>
-      <button class="popup_Primary_Large_Button cursor-pointer">Join the team</button>
-      <p class="signup-unsuccess-or or">or</p>
-      <p class="signup-unsuccess-desc signup-unsuccess-copy">Create a new one?</p>
-      <button class="popup_Secondary_Large_Button cursor-pointer">I'll create a new team</button>
-    </div>
-  </div>
-  <div class="signup-success-right">
-    <img class="signup-success-img" src="../../../assets/img/img-connection.svg" alt="">
-  </div>
-</section>

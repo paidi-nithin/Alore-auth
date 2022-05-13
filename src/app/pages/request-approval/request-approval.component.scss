@@ -1,0 +1,171 @@
+@use "src/assets/mixins" as *;
+
+.signup-unsuccess,
+.signup-success {
+  display: flex;
+  flex-direction: column;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 60px;
+
+  @include bp(m) {
+    flex-direction: row;
+  }
+
+  @include bp(l) {
+    margin: 0 auto;
+    max-width: 1484px;
+    padding-left: 70px;
+    padding-right: 70px;
+    padding-top: 152px;
+  }
+}
+
+.signup-success-left {
+  @include bp(l) {
+    width: 50%;
+  }
+}
+
+.signup-success-title {
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 53.76px;
+  letter-spacing: -0.02em;
+  margin-top: 14px;
+
+  @include bp(l) {
+    max-width: 450px;
+  }
+}
+
+.signup-success-desc-wrapper {
+  margin-top: 50px;
+
+  @include bp(m) {
+    margin-top: 95px;
+  }
+}
+
+.signup-success-btn {
+  display: flex;
+  margin-top: 50px;
+
+  @include bp(m) {
+    margin-top: 97px;
+  }
+}
+
+.signup-success-desc {
+  font-family: 'Inter';
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.check-inbox {
+  color: var(--alore-main-blue);
+}
+
+.signup-success-img {
+  margin-top: 70px;
+  width: 100%;
+
+  @include bp(l) {
+    height: 470px;
+    margin-top: 0px;
+    width: 580px;
+  }
+}
+
+.popup_Secondary_Large,
+.popup_Primary_Large {
+  width: 100%;
+
+  @include bp(m) {
+    max-width: 365px;
+  }
+}
+
+.alore {
+  color: var(--alore-main-blue);
+}
+
+.signup-unsuccess-desc-wrapper {
+  margin-top: 30px;
+
+  @include bp(m) {
+    max-width: 365px;
+  }
+}
+
+.signup-unsuccess-desc {
+  font-family: 'Inter';
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.signup-unsuccess-btn-wrapper {
+  margin-top: 35px;
+
+  @include bp(m) {
+    max-width: 365px;
+  }
+}
+
+.signup-unsuccess-copy {
+  margin-bottom: 15px;
+
+  .red{
+    color: #f23434;
+  }
+}
+
+.signup-unsuccess-or {
+  margin: 15px 0;
+}
+
+.signup-success-right{
+    flex: auto;
+    display: flex;
+
+    img{
+        margin: auto;
+        display: block;
+    }
+}
+
+.team-list{
+  margin-top: 30px;
+
+  .team-input{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .radio-desc-container{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    .medium_Avatar_No_Image_Not_Online{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    p{
+      font-size: 12px;
+      color: #181818cc;
+      letter-spacing: 0.03em;
+      line-height: 130%;
+
+      span{
+        font-weight: 600;
+        font-size: 15px;
+        display: block;
+      }
+    }
+  } 
+}

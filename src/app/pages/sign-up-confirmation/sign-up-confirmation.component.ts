@@ -16,14 +16,10 @@ export class SignUpConfirmationComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const isOnboard = this.authService.onboardingScreen.value
-    if (!isOnboard) {
+    const tempToken = this.authService.tempSignUpUser.value
+    if (tempToken?.token) {
       this.sendEmailVerification()
     }
-    
-    // if (!this.authService.tempSignUpUser.value?.token) {
-    //   this.router.navigate(['../'])
-    // }
   }
   
   sendEmailVerification() {

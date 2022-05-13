@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
 import { CommonService } from 'src/app/service/common.service';
 
@@ -12,9 +13,11 @@ import { CommonService } from 'src/app/service/common.service';
 })
 export class UserApprovalComponent implements OnInit {
 
+  token: string = ''
   totalUserSelected: number = 0
   userList: any[] = []
   loader: boolean = false;
+  listLoader: boolean = true;
   roles: any[] = [
     {
       label : 'Creator',
@@ -40,15 +43,29 @@ export class UserApprovalComponent implements OnInit {
 
   constructor(
     private authService : AuthService,
-    private commonService : CommonService
+    private commonService : CommonService,
+    private router: Router,
   ) { }
 
   ngOnInit(): void {
-    this.getApprovalList()
+    const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
+    if (usrCompObj?.token) {
+      this.token = usrCompObj?.token
+      this.getApprovalList()
+    } else {
+      this.commonService.openAlert(
+        'info',
+        'Please do login before accepting invitation',
+        'purple',
+        'info'
+      )
+      this.router.navigate(['']);
+    }
   }
 
   getApprovalList() {
-    this.authService.getApprovalList().subscribe((resp : any) => {
+    this.authService.getApprovalList(this.token).subscribe((resp : any) => {
+      this.listLoader = false
       if (resp.responseCodeJson.code === 200) {
         this.userList = resp.list.map((obj : any) => {
           return {
@@ -56,11 +73,21 @@ export class UserApprovalComponent implements OnInit {
             approvalId: obj.approvalId,
             role: 4,
             ...obj.users,
-            firstName: obj.users.firstName || 'dummy',
-            lastName: obj.users.lastName || 'data'
+            userName: obj.users.firstName && obj.users.lastName ?
+              obj.users.firstName+' '+obj.users.lastName :
+              obj.users.emailId
+            
           }
         })
         this.totalUserSelected = this.userList.length
+      } else {
+        this.commonService.openAlert(
+          'info',
+          resp.responseCodeJson.message,
+          'purple',
+          'info'
+        )
+        this.router.navigate(['']);
       }
     })
   }
@@ -76,7 +103,7 @@ export class UserApprovalComponent implements OnInit {
       }
       return obj.selected ? userData : null
     })
-    this.authService.approveUserInvitation(selectedUser).subscribe((resp : any) => {
+    this.authService.approveUserInvitation(selectedUser, this.token).subscribe((resp : any) => {
       this.loader = false
       this.commonService.openAlert(
         resp.responseCodeJson.code === 200 ? 'Success' : 'info',
@@ -102,6 +129,9 @@ export class UserApprovalComponent implements OnInit {
 
   getUserAcronym(userName : string) {
     let splittedName = userName.split(' ')
+    if (splittedName.length <= 1) {
+      splittedName = userName.split('@')
+    }
     const firstName = splittedName[0].toUpperCase()
     const lastName = splittedName[1].toUpperCase()
     if (firstName && lastName) {

@@ -9,11 +9,20 @@
                 <p>
                     Dont forget For every team-mates who joins Alore, you get 
                     <span>$5</span>
-                    added to your wallet. {{totalUserSelected}}
+                    added to your wallet.
                 </p>
             </div>
             <div class="body">
                 <div class="user-container scroll-vertical">
+                    <mat-spinner
+                        class="list-loader"
+                        *ngIf="listLoader">
+                    </mat-spinner>
+                    <p 
+                        class="empty-message"
+                        *ngIf="userList.length <= 0 && !listLoader">
+                        User approval empty
+                    </p>
                     <div
                         *ngFor="let user of userList" 
                         class="user-item">
@@ -27,11 +36,11 @@
                             <div
                                 class="medium_Avatar_No_Image_Not_Online">
                                 <span class="medium_Avatar_No_Image_Not_Online_Initial"> 
-                                {{getUserAcronym(user.firstName +' '+ user.lastName)}}
+                                {{getUserAcronym(user.userName)}}
                                 </span>
                             </div>
                             <p>
-                                <span>{{user.firstName}} {{user.lastName}}</span>
+                                <span>{{user.userName}}</span>
                                 <small>User since 1hour 23 min</small>
                             </p>
                         </div>
