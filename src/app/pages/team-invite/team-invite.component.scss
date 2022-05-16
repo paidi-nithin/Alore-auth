@@ -1,10 +1,17 @@
+@use "src/assets/mixins" as *;
+
+.layout-container {
+  @include bp(sm-only) {
+    margin-top: 33px;
+  }
+}
+
 .team-invite-container{
     display: flex;
     flex-direction: column;
     margin: auto;
     max-width: 490px;
     width: 100%;
-    // min-height: 900px;
     justify-content: center;
 
     .head{
@@ -49,20 +56,46 @@
     justify-content: center!important;
 
     img{
-        margin: auto auto auto 20px;
-        max-width: 580px;
-        width: 100%;
+        padding: 20px;
+        width: 300px;
+
+        @include bp(m) {
+          width: 400px;
+        }
+
+        @include bp(l) {
+          max-width: 600px;
+          width: 100%;
+        }
     }
 }
 
 .footer {
   align-items: center;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+
+  @include bp(m) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.popup_Primary_Medium_Button + .popup_Secondary_Small_Button {
+  margin-top: 15px;
+
+  @include bp(m) {
+    margin-top: 0;
+    margin-left: 10px;
+  }
 }
 
 .popup_Primary_Medium_Button {
   width: 297px;
+
+  @include bp(l-only) {
+    width: 100%;
+  }
 }
 
 .popup_Secondary_Small_Button {
@@ -70,4 +103,8 @@
   justify-content: center;
   padding: 12px 10px;
   text-decoration: none;
+
+  @include bp(l-only) {
+    width: 100%;
+  }
 }
