@@ -12,15 +12,18 @@
 
     .custom-chips{
         background-color: #334bfa33;
+        border-radius: 5px;
         color: var(--alore-main-blue);
         font-size: 12px;
         font-weight: 700;
         line-height: 130%;
         letter-spacing: 0.04em;
+        padding: 4px 5px 4px 12px;
 
         button{
             opacity: 1;
             color: var(--alore-main-blue);
+            margin-left: 10px;
         }
 
         &.invalid{
