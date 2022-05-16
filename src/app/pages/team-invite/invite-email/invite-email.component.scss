@@ -20,10 +20,24 @@
         letter-spacing: 0.04em;
         padding: 4px 5px 4px 12px;
 
+        .spinner{
+            width: 20px;
+            height: 20px;
+        }
+
         button{
             opacity: 1;
             color: var(--alore-main-blue);
             margin-left: 10px;
+        }
+
+        &.exist{
+            background-color: #1818181a;
+            color: #18181866;
+            
+            button{
+                color: #18181866;
+            }
         }
 
         &.invalid{

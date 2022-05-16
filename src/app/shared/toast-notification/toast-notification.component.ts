@@ -7,8 +7,6 @@ import { NotificationService } from 'src/app/service/notification.service';
   styleUrls: ['./toast-notification.component.scss']
 })
 export class ToastNotificationComponent implements OnInit {
-
-  expiredNotification : any[] = []
   
   constructor(
     public notificationService : NotificationService
@@ -18,19 +16,21 @@ export class ToastNotificationComponent implements OnInit {
     this.notificationService.toastNotificationList.subscribe((value) =>{
       setTimeout(() => {
         value.forEach((obj) => {
-          if (this.checkNotificationStatus(obj.id)) {
-            this.expiredNotification.push(obj)
-          }
+          this.removeNotification(obj)
         })
       }, 4000)
     })
   }
 
-  checkNotificationStatus(id : number) {
-    const expiredNotifObj = this.expiredNotification.filter((obj) => {
-      return obj.id === id
-    })
-    return expiredNotifObj?.length >= 1 ? false : true
+  removeNotification(notification : any) {
+    const tempNotification = this.notificationService.
+      toastNotificationList.value.map((obj) => {
+        if (obj.id === notification.id) {
+          obj.expired = true
+        }
+        return obj
+      })
+    this.notificationService.toastNotificationList.next(tempNotification)
   }
 
 }

@@ -13,6 +13,7 @@ export class NotificationService {
   addNotification(message : string, status : string, img : string){
     const currentNotification = this.toastNotificationList.value
     const messageData = {
+      expired : false,
       message : message,
       status : status,
       id : Math.floor((Math.random() * 1000) + 1),
