@@ -53,19 +53,14 @@ const routes: Routes = [
         path: 'request-approval',
         canActivate: [AuthGuard],
         component: RequestApprovalComponent
-      }
-    ],
-  },
-  {
-    path: '',
-    component: DashboardLayoutComponent,
-    canActivate: [AuthGuard],
-    children: [
+      },
+      
       {
         path: 'dashboard',
+        canActivate: [AuthGuard],
         component: DashboardComponent
       }
-    ] 
+    ],
   }
 ];
 
