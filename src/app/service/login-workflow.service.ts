@@ -8,8 +8,7 @@ import { CommonService } from './common.service';
   providedIn: 'root'
 })
 export class LoginWorkflowService {
-
-  tempToken = new BehaviorSubject<string>('');
+  resendEmail = new BehaviorSubject<boolean>(false);
 
   constructor(
     private authService : AuthService,
@@ -18,7 +17,13 @@ export class LoginWorkflowService {
   ) { }
 
   validateUser(token: string, inputValue? : any) {
-    this.tempToken.next(token)
+    // storing user login token
+    const usrCompObj = {
+      token : token
+    }
+    localStorage.setItem('usrCompObj', JSON.stringify(usrCompObj));
+    
+    // validating user login token
     this.authService.validateUser(token).subscribe((resp) => {
       switch (resp.reqid) {
         case 1:
@@ -49,6 +54,7 @@ export class LoginWorkflowService {
           break;
         case 5:
           // "get approval from admin" :- ask ur admin to accept invite.
+          this.resendEmail.next(true)
           this.commonService.openAlert(
             'Info',
             'Please ask your admin to accept invitation',

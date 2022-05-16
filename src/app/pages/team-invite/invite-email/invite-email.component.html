@@ -4,6 +4,10 @@
     floatLabel="never">
     <mat-chip-list #chipList>
       <mat-chip
+        matTooltip="please enter a valid email address"
+        [matTooltipDisabled]="validateEmail(user)"
+        matTooltipPosition="above"
+        [class.invalid]="!validateEmail(user)"
         class="custom-chips"
         *ngFor="let user of users"
         (removed)="remove(user)">
@@ -22,12 +26,4 @@
         [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
         (matChipInputTokenEnd)="add($event)">
     </mat-chip-list>
-    <!-- <mat-autocomplete
-        #auto="matAutocomplete"
-        (optionSelected)="selected($event)">
-        <mat-option
-            *ngFor="let user of filteredUser | async" [value]="user">
-            {{user.label}}
-        </mat-option>
-    </mat-autocomplete> -->
 </mat-form-field>

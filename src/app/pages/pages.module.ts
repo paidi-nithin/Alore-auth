@@ -19,6 +19,7 @@ import { TermsOfServiceComponent } from './terms-of-service/terms-of-service.com
 import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { SuccessResetPasswordComponent } from './forgot-password/success-reset-password/success-reset-password.component';
 import { RequestApprovalComponent } from './request-approval/request-approval.component';
+import { AcceptInvitationComponent } from './accept-invitation/accept-invitation.component';
 
 @NgModule({
   declarations: [
@@ -38,6 +39,7 @@ import { RequestApprovalComponent } from './request-approval/request-approval.co
     PrivacyPolicyComponent,
     SuccessResetPasswordComponent,
     RequestApprovalComponent,
+    AcceptInvitationComponent,
   ],
   imports: [
     CommonModule,

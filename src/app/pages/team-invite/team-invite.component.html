@@ -16,16 +16,27 @@
                 </p>
             </div>
             <div class="body">
-                <!-- <app-invite-email></app-invite-email> -->
-                <app-invite-user></app-invite-user>
+                <mat-spinner
+                    *ngIf="dataLoader"
+                    class="data-loader">
+                </mat-spinner>
+                <app-invite-email 
+                    (updateUserSelection)="inviteButtonValidation($event)"
+                    *ngIf="!isEmailExist && !dataLoader">
+                </app-invite-email>
+                <app-invite-user 
+                    (updateUserSelection)="inviteButtonValidation($event)"
+                    [teammates]="teammateList"
+                    *ngIf="isEmailExist && !dataLoader">
+                </app-invite-user>
             </div>
             <div class="footer">
                 <button
+                    [disabled]="inviteButton"
                     class="popup_Primary_Medium_Button cursor-pointer" (click)="invite()">
                     Invite
                 </button>
                 <a
-                    [href]="queryParams"
                     class="popup_Secondary_Small_Button">
                     I’ll Skip for now
                 </a>

@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit, Output } from '@angular/core';
+import { FormBuilder } from '@angular/forms';
 import { AuthService } from 'src/app/service/auth.service';
-import { Teammate } from 'src/assets/interfaces';
+import { EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-invite-user',
@@ -8,22 +9,33 @@ import { Teammate } from 'src/assets/interfaces';
   styleUrls: ['./invite-user.component.scss'],
 })
 export class InviteUserComponent implements OnInit {
-  allComplete: boolean = false;
-  checkboxComplete: boolean = false;
-  teammates: Teammate[] = [];
+  
+  formControl = this.fb.group({
+    searchFilter: [null],
+    selectAll: [true]
+  });
+  filteredUser: any[] = [];
+  selectedUSer: any[] = []
+  @Input()teammates: any[] = [];
+  @Output() updateUserSelection : EventEmitter<any> = new EventEmitter();
 
-  constructor(private authService: AuthService) {}
+  constructor(
+    private authService: AuthService,
+    private fb: FormBuilder,
+  ) {}
 
   ngOnInit(): void {
-    this.authService.getTeammates().subscribe((res: any) => {
-      this.teammates = res.list.map((item: Teammate) => {
-        const newObj = {
-          ...item,
-          included: item.registered,
-        };
-        return newObj;
-      });
-    });
+    // on search filter changes
+    const searchFilter = this.formControl.controls['searchFilter']
+    searchFilter.valueChanges.subscribe((value) => {
+      this.filteredUser = this.teammates.filter((obj) => {
+        return obj.name.fullName.toLowerCase().includes(
+          value.toLowerCase()
+        )
+      })
+    })
+    this.selectedUSer = this.teammates
+    this.updateUserSelection.emit(this.selectedUSer)
   }
 
   getInitial(name: string): string {
@@ -39,15 +51,32 @@ export class InviteUserComponent implements OnInit {
     return finalInitial.slice(0, 2);
   }
 
-  setAll(completed: boolean): void {
-    this.allComplete = completed;
+  setAll(): void {
+    const selectionControl = this.formControl.controls['selectAll'].value
     this.teammates.forEach(
-      (t) => (t.included = t.registered ? true : completed)
+      (t) => (t.selected = selectionControl)
     );
+    this.selectedUSer = selectionControl ? this.teammates : []
+    this.updateUserSelection.emit(this.selectedUSer)
   }
 
-  updateAllComplete(): void {
-    this.allComplete =
-      this.teammates !== null && this.teammates.every((t) => t.included);
+  onSelectUser(selectedData : any): void {
+    const isDataSelected = this.selectedUSer.filter((obj) => {
+      return obj.id === selectedData.id
+    })
+    if (isDataSelected.length <= 0 && selectedData.selected) {
+      this.selectedUSer.push(selectedData)
+    } else {
+      this.selectedUSer = this.selectedUSer.filter((obj) => {
+        return obj.id !== selectedData.id
+      })
+    }
+    this.updateUserSelection.emit(this.selectedUSer)
+  }
+
+  get getUserList(): any[] {
+    const filterControl = this.formControl.controls['searchFilter'].value
+    return this.filteredUser.length <= 0 && !filterControl ?
+    this.teammates : this.filteredUser
   }
 }

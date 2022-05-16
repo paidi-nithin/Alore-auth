@@ -11,6 +11,8 @@ import { UserApprovalComponent } from './user-approval/user-approval.component';
 import { SuccessResetPasswordComponent } from './forgot-password/success-reset-password/success-reset-password.component';
 import { DashboardLayoutComponent } from '../layout/dashboard-layout/dashboard-layout.component';
 import { RequestApprovalComponent } from './request-approval/request-approval.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { AuthGuard } from '../service/auth-guard.guard';
 
 const routes: Routes = [
   {
@@ -37,27 +39,33 @@ const routes: Routes = [
         path: 'sign-up-confirmation',
         component: SignUpConfirmationComponent,
       },
-      // {
-      //   path: 'uploader',
-      //   component: FileUploaderComponent,
-      // },
       {
         path: 'team-invite',
+        canActivate: [AuthGuard],
         component: TeamInviteComponent
       },
       {
         path: 'user-approval',
+        canActivate: [AuthGuard],
         component: UserApprovalComponent
       },
       {
         path: 'request-approval',
+        canActivate: [AuthGuard],
         component: RequestApprovalComponent
       }
     ],
   },
   {
-    path: 'dashboard',
-    component: DashboardLayoutComponent
+    path: '',
+    component: DashboardLayoutComponent,
+    canActivate: [AuthGuard],
+    children: [
+      {
+        path: 'dashboard',
+        component: DashboardComponent
+      }
+    ] 
   }
 ];
 

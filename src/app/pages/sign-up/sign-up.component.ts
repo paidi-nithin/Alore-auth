@@ -125,11 +125,7 @@ export class SignUpComponent implements OnInit {
             const url = 'https://blaze.alore.io/chk-credentials/1/1/' + resp?.access_token
             document.location.href = url
           } else {
-            const usrCompObj = {
-              token : btoa(resp?.access_token)
-            }
-            localStorage.setItem('usrCompObj', JSON.stringify(usrCompObj));
-            this.loginWorkflow.validateUser(resp.access_token, this.formControl.value)
+            this.loginWorkflow.validateUser(btoa(resp.access_token), this.formControl.value)
           }
         } else {
           this.triggerFormError(

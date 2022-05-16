@@ -1,37 +1,50 @@
 <div class="invite-user-container">
   <div class="header">
+      <form
+        [formGroup]="formControl">
         <div
-            [matTooltip]="allComplete ?  'De-select All' : 'Select All'"
+            [matTooltip]="formControl.controls['selectAll'].value ?  
+                          'De-select All' : 'Select All'"
             matTooltipPosition="above"
             matTooltipClass="medium_Primary_Tooltip"
             class="large_CheckBox_Div">
             <mat-checkbox
+                [disabled]="getUserList.length <= 0"
                 class="checkbox_Large_button"
-                [checked]="allComplete"
-                (change)="setAll($event.checked)">
+                formControlName="selectAll"
+                (change)="setAll()">
             </mat-checkbox>
         </div>
+        <input 
+            formControlName="searchFilter"
+            type="text">
+      </form>
     </div>
-    <div class="body">
-        <div class="user-container" *ngFor="let teammate of teammates">
-            <div class="large_CheckBox_Div">
-                <mat-checkbox
-                    [disabled]="teammate.registered"
-                    class="checkbox_Large_button"
-                    [(ngModel)]="teammate.included"
-                    (ngModelChange)="updateAllComplete()">
-                </mat-checkbox>
-            </div>
-            <div
-                class="medium_Avatar_No_Image_Not_Online">
-                <span class="medium_Avatar_No_Image_Not_Online_Initial">
-                  {{getInitial(teammate.name)}}
-                </span>
-            </div>
-            <p>
-                <span>{{teammate.name}}</span>
-                <small>{{teammate.time}}</small>
-            </p>
+    <div class="body  scroll-vertical">
+        <div 
+            class="user-container"
+            *ngFor="let teammate of getUserList">
+            <mat-checkbox
+                class="custom-checkbox"
+                [disabled]="teammate.registered"
+                [(ngModel)]="teammate.selected"
+                (ngModelChange)="onSelectUser(teammate)">
+                <div
+                    class="medium_Avatar_No_Image_Not_Online">
+                    <span class="medium_Avatar_No_Image_Not_Online_Initial">
+                    {{getInitial(teammate.name.fullName)}}
+                    </span>
+                </div>
+                <p class="user-label">
+                    <span>{{teammate.name.fullName}}</span>
+                    <small>{{teammate.time}}</small>
+                </p>
+        </mat-checkbox>
         </div>
+        <p 
+            *ngIf="getUserList.length <= 0"
+            class="empty-message">
+            User not found
+        </p>
     </div>
 </div>

@@ -38,10 +38,19 @@
             <p class="signup-unsuccess-desc signup-unsuccess-copy">
                 Remember, this decision is <span class="red">irreversible</span>.
             </p>
-            <button class="popup_Primary_Large_Button cursor-pointer">Join the team</button>
+            <button 
+                (click)="submitRequest()"
+                [disabled]="userList.length <= 0 || !selectedTeam"
+                class="popup_Primary_Large_Button cursor-pointer">
+                Join the team
+            </button>
             <p class="signup-unsuccess-or or">or</p>
             <p class="signup-unsuccess-desc signup-unsuccess-copy">Create a new one?</p>
-            <button class="popup_Secondary_Large_Button cursor-pointer">I'll create a new team</button>
+            <button 
+                (click)="addNewTeam()"
+                class="popup_Secondary_Large_Button cursor-pointer">
+                I'll create a new team
+            </button>
         </div>
     </div>
     <div class="signup-success-right">

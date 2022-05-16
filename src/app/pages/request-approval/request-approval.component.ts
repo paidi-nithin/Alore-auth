@@ -26,16 +26,12 @@ export class RequestApprovalComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.tempToken = this.loginWorkflow.tempToken.value
-    if (!this.tempToken) {
-      this.router.navigate([''])
-    } else {
-      this.getGroupList()
-    }
+    this.tempToken = JSON.parse(localStorage.getItem('usrCompObj') || '{}').token
+    this.getGroupList()
   }
 
   getGroupList() {
-    this.authService.getApprovalList(this.tempToken).subscribe(
+    this.authService.getTeamList(this.tempToken).subscribe(
       (resp : any) => {
         this.listLoader = false
         if (resp.responseCodeJson.code === 200) {
@@ -44,10 +40,10 @@ export class RequestApprovalComponent implements OnInit {
               selected: true,
               approvalId: obj.approvalId,
               role: 4,
-              ...obj.users,
-              userName: obj.users.firstName && obj.users.lastName ?
-                obj.users.firstName+' '+obj.users.lastName :
-                obj.users.emailId
+              ...obj,
+              userName: obj.firstName && obj.lastName ?
+                obj.firstName+' '+obj.lastName :
+                obj.emailId
               
             }
           })
@@ -91,7 +87,7 @@ export class RequestApprovalComponent implements OnInit {
     this.authService.requestApproval(this.selectedTeam, this.tempToken)
     .subscribe((resp : any) => {
       if (resp.responseCodeJson.code === 200) {
-        this.router.navigateByUrl('forgetPassword/success')
+        this.router.navigateByUrl('sign-up-confirmation')
       } else {
         this.commonService.openAlert(
           'Info',
@@ -103,4 +99,18 @@ export class RequestApprovalComponent implements OnInit {
     })
   }
 
+  addNewTeam(){
+    this.authService.addNewTeam(this.tempToken).subscribe((resp : any) => {
+      if (resp.responseCodeJson.code === 200) {
+        this.router.navigateByUrl('team-invite')
+      } else {
+        this.commonService.openAlert(
+          'Info',
+          resp.responseCodeJson.message,
+          'purple',
+          'info'
+        );
+      }
+    })
+  }
 }

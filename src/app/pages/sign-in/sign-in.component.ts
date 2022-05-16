@@ -14,7 +14,6 @@ import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
   ],
 })
 export class SignInComponent implements OnInit {
-  userToken: string = '';
   errorMessage: string = '';
   formControl = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -28,9 +27,8 @@ export class SignInComponent implements OnInit {
     private authService: AuthService,
     private fb: FormBuilder,
     private route: ActivatedRoute,
-    private router: Router,
     private commonService: CommonService,
-    private loginWorkflow: LoginWorkflowService
+    public loginWorkflow: LoginWorkflowService
   ) {}
 
   ngOnInit(): void {
@@ -66,11 +64,7 @@ export class SignInComponent implements OnInit {
             const url = 'https://blaze.alore.io/chk-credentials/1/1/' + resp?.access_token
             document.location.href = url
           } else {
-            const usrCompObj = {
-              token : btoa(resp?.access_token)
-            }
-            localStorage.setItem('usrCompObj', JSON.stringify(usrCompObj));
-            this.loginWorkflow.validateUser(resp.access_token, this.formControl.value)
+            this.loginWorkflow.validateUser(btoa(resp.access_token), this.formControl.value)
           }
         } else {
           this.triggerFormError(
@@ -112,7 +106,9 @@ export class SignInComponent implements OnInit {
   }
 
   sendEmailVerification() {
-    this.authService.sendEmailVerification(this.userToken).subscribe((resp) => {
+    const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
+    this.loginWorkflow.resendEmail.next(false)
+    this.authService.sendEmailVerification(usrCompObj.token).subscribe((resp) => {
       this.errorMessage =
         'Email verification has been sended, please check your inbox';
     });
