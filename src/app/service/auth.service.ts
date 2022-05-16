@@ -272,6 +272,22 @@ export class AuthService {
     );
   }
 
+  checkEmailValidity(email : string) {
+    const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      ),
+    };
+
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/user/checkMail?email=' + email,
+      customHeader
+    );
+  }
+
   getUserDetail(token : string) {
     const customHeader = {
       headers: new HttpHeaders().set(

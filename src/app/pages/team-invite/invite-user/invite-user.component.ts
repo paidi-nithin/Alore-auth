@@ -53,11 +53,13 @@ export class InviteUserComponent implements OnInit {
 
   setAll(): void {
     const selectionControl = this.formControl.controls['selectAll'].value
-    this.teammates.forEach(
-      (t) => (t.selected = selectionControl)
-    );
+    this.teammates.forEach((obj : any) => {
+      if (!obj.registered) {
+        obj.selected = selectionControl
+      }
+    });
     this.selectedUSer = selectionControl ? this.teammates : []
-    this.updateUserSelection.emit(this.selectedUSer)
+    this.emitValue()
   }
 
   onSelectUser(selectedData : any): void {
@@ -71,7 +73,16 @@ export class InviteUserComponent implements OnInit {
         return obj.id !== selectedData.id
       })
     }
-    this.updateUserSelection.emit(this.selectedUSer)
+    this.emitValue()
+  }
+
+  emitValue() {
+    const selectedData = this.selectedUSer.filter((obj) => {
+      if (!obj.registered && obj.selected) {
+        return obj
+      }
+    })
+    this.updateUserSelection.emit(selectedData)
   }
 
   get getUserList(): any[] {

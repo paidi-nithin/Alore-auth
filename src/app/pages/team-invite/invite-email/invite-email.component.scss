@@ -18,9 +18,23 @@
         line-height: 130%;
         letter-spacing: 0.04em;
 
+        .spinner{
+            width: 20px;
+            height: 20px;
+        }
+
         button{
             opacity: 1;
             color: var(--alore-main-blue);
+        }
+
+        &.exist{
+            background-color: #1818181a;
+            color: #18181866;
+            
+            button{
+                color: #18181866;
+            }
         }
 
         &.invalid{

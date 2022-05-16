@@ -4,14 +4,21 @@
     floatLabel="never">
     <mat-chip-list #chipList>
       <mat-chip
-        matTooltip="please enter a valid email address"
-        [matTooltipDisabled]="validateEmail(user)"
+        [matTooltip]="user.isExist ? 
+                      'already a user':
+                      'please enter a valid email address'"
+        [matTooltipDisabled]="user.isValid && !user.isExist"
         matTooltipPosition="above"
-        [class.invalid]="!validateEmail(user)"
+        [class.invalid]="!user.isValid"
+        [class.exist]="user.isExist"
         class="custom-chips"
         *ngFor="let user of users"
         (removed)="remove(user)">
-        {{user}}
+        <div 
+            *ngIf="user.isLoading && user.isValid" 
+            class="spinner">
+        </div>
+        {{user.email}}
         <button matChipRemove>
             <mat-icon inline>
               cancel

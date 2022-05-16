@@ -66,6 +66,7 @@ export class TeamInviteComponent implements OnInit {
         this.teammateList = resp?.object?.users?.map((item: any) => {
           const newObj = {
             ...item,
+            registered: item.already,
             selected: true,
           };
           return newObj;
