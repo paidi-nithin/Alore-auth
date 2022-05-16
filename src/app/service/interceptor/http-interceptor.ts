@@ -6,13 +6,14 @@ import {
 import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { CommonService } from '../common.service';
+import { NotificationService } from '../notification.service';
 
 /** Pass untouched request through to the next request handler. */
 @Injectable()
 export class HttpConfigInterceptor implements HttpInterceptor {
 
   constructor(
-    private commonService: CommonService
+    private commonService: CommonService,
   ){}
 
   intercept(req: HttpRequest<any>, next: HttpHandler):

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AlertModalComponent } from '../shared/alert-modal/alert-modal.component';
+import { NotificationService } from './notification.service';
 
 @Injectable({
   providedIn: 'root'
@@ -8,7 +9,8 @@ import { AlertModalComponent } from '../shared/alert-modal/alert-modal.component
 export class CommonService {
 
   constructor(
-    private dialog : MatDialog
+    private dialog : MatDialog,
+    private notificationService : NotificationService
   ) { }
 
 

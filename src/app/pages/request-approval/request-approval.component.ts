@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
-import { CommonService } from 'src/app/service/common.service';
-import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
+import { NotificationService } from 'src/app/service/notification.service';
 
 @Component({
   selector: 'app-request-approval',
@@ -14,20 +13,31 @@ import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 })
 export class RequestApprovalComponent implements OnInit {
 
+  mailName : string = ''
   listLoader: boolean = false
   userList: any[] = []
   selectedTeam: any
   tempToken!: string
   constructor(
     private authService : AuthService,
-    private commonService : CommonService,
     private router: Router,
-    private loginWorkflow: LoginWorkflowService
+    private notificationService : NotificationService
   ) { }
 
   ngOnInit(): void {
     this.tempToken = JSON.parse(localStorage.getItem('usrCompObj') || '{}').token
     this.getGroupList()
+    this.getUserDetail()
+  }
+
+  getUserDetail() {
+    this.authService.getUserDetail(this.tempToken).subscribe((resp : any) => {
+      if (resp?.email) {
+        const email = resp.email.split('@')
+        console.log(email)
+        this.mailName = email[1] || ''
+      }
+    })
   }
 
   getGroupList() {
@@ -41,6 +51,7 @@ export class RequestApprovalComponent implements OnInit {
               approvalId: obj.approvalId,
               role: 4,
               ...obj,
+              filteredEmail : this.addEmailFilter(obj.emailId),
               userName: obj.firstName && obj.lastName ?
                 obj.firstName+' '+obj.lastName :
                 obj.emailId
@@ -48,21 +59,19 @@ export class RequestApprovalComponent implements OnInit {
             }
           })
         } else {
-          this.commonService.openAlert(
-            'info',
+          this.notificationService.addNotification(
             resp.responseCodeJson.message,
-            'purple',
-            'info'
+            'info',
+            'info-rocket'
           )
           this.router.navigate(['']);
         }
       },
       (error) => {
-        this.commonService.openAlert(
-          'info',
+        this.notificationService.addNotification(
           'invalid user token',
-          'purple',
-          'info'
+          'info',
+          'info-rocket'
         )
         this.router.navigate(['']);
       }
@@ -89,14 +98,27 @@ export class RequestApprovalComponent implements OnInit {
       if (resp.responseCodeJson.code === 200) {
         this.router.navigateByUrl('sign-up-confirmation')
       } else {
-        this.commonService.openAlert(
-          'Info',
+        this.notificationService.addNotification(
           resp.responseCodeJson.message,
-          'purple',
-          'info'
-        );
+          'info',
+          'info-rocket'
+        )
       }
     })
+  }
+
+  addEmailFilter(email : string) {
+    const splittedEmail : string[] = email.split('@')
+    const nameArray : string = splittedEmail[0]
+    let filteredName : string = '';
+    for (var i = 0; i < nameArray.length; i++) {
+      if ( i === 0 || i === nameArray.length - 1) {
+        filteredName += nameArray[i]
+      } else {
+        filteredName += '*'
+      }
+    }
+    return filteredName + '@' + splittedEmail[1]
   }
 
   addNewTeam(){
@@ -104,12 +126,11 @@ export class RequestApprovalComponent implements OnInit {
       if (resp.responseCodeJson.code === 200) {
         this.router.navigateByUrl('team-invite')
       } else {
-        this.commonService.openAlert(
-          'Info',
+        this.notificationService.addNotification(
           resp.responseCodeJson.message,
-          'purple',
-          'info'
-        );
+          'info',
+          'info-rocket'
+        )
       }
     })
   }

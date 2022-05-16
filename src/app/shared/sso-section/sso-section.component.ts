@@ -1,7 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
-import { CommonService } from 'src/app/service/common.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 
 @Component({
@@ -19,8 +18,6 @@ export class SsoSectionComponent implements OnInit {
 
   constructor(
     private authService : AuthService,
-    private commonService : CommonService,
-    private router : Router,
     private route: ActivatedRoute,
     private loginWorkflow : LoginWorkflowService
   ) { }

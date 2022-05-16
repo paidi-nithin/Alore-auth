@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { AuthService } from './auth.service';
-import { CommonService } from './common.service';
+import { NotificationService } from './notification.service';
 
 @Injectable({
   providedIn: 'root'
@@ -12,8 +12,8 @@ export class LoginWorkflowService {
 
   constructor(
     private authService : AuthService,
-    private commonService : CommonService,
     private router: Router,
+    private notificationService : NotificationService
   ) { }
 
   validateUser(token: string, inputValue? : any) {
@@ -31,12 +31,11 @@ export class LoginWorkflowService {
           break;
         case 2:
           // "Invitation not accepted" :- ask to accept invite or resend the link.
-          this.commonService.openAlert(
-            'Info',
+          this.notificationService.addNotification(
             'Please verify your e-mail id to proceed further',
-            'purple',
-            'info'
-          );
+            'info',
+            'info-rocket'
+          )
           break;
         case 3:
           // "not valid email" :- send link api called.
@@ -55,12 +54,11 @@ export class LoginWorkflowService {
         case 5:
           // "get approval from admin" :- ask ur admin to accept invite.
           this.resendEmail.next(true)
-          this.commonService.openAlert(
-            'Info',
+          this.notificationService.addNotification(
             'Please ask your admin to accept invitation',
-            'purple',
-            'info'
-          );
+            'info',
+            'info-rocket'
+          )
           break;
 
         default:

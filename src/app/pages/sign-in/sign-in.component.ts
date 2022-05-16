@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControlStatus, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
-import { CommonService } from 'src/app/service/common.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
+import { NotificationService } from 'src/app/service/notification.service';
 
 @Component({
   selector: 'app-sign-in',
@@ -19,16 +19,15 @@ export class SignInComponent implements OnInit {
     email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required],
   });
-  isEmailInValid: boolean = false;
-  isPasswordInValid: boolean = false;
   returnUrl: string = '';
+  isForgetPasswordSubmitted: boolean = false;
 
   constructor(
     private authService: AuthService,
     private fb: FormBuilder,
     private route: ActivatedRoute,
-    private commonService: CommonService,
-    public loginWorkflow: LoginWorkflowService
+    public loginWorkflow: LoginWorkflowService,
+    private notificationService : NotificationService
   ) {}
 
   ngOnInit(): void {
@@ -40,19 +39,6 @@ export class SignInComponent implements OnInit {
     if (usrCompObj.token) {
       this.loginWorkflow.validateUser(usrCompObj.token)
     }
-
-    // form validation
-    this.formControl
-      .get('email')
-      ?.statusChanges.subscribe((value: FormControlStatus) => {
-        this.isEmailInValid = value === 'INVALID';
-      });
-
-    this.formControl
-      .get('password')
-      ?.statusChanges.subscribe((value: FormControlStatus) => {
-        this.isPasswordInValid = value === 'INVALID';
-      });
   }
 
   signIn() {
@@ -81,24 +67,23 @@ export class SignInComponent implements OnInit {
   }
 
   forgotPassword() {
-    if (this.controlStatus('email')) {
+    if (this.controlStatus('email') && !this.isForgetPasswordSubmitted) {
+      this.isForgetPasswordSubmitted = true
       const email = this.formControl.controls['email'].value;
       this.authService.forgotPassword(email).subscribe((resp) => {
         if (
           resp.responseCodeJson.message === 'no user with that email id found'
         ) {
-          this.commonService.openAlert(
-            'Email not found',
-            'No user with that email found',
-            'red',
-            'close'
-          );
+          this.notificationService.addNotification(
+            'email not found',
+            'info',
+            'info-rocket'
+          )
         } else {
-          this.commonService.openAlert(
-            'Success',
+          this.notificationService.addNotification(
             'Email has been sended to ' + email + ', please check your inbox',
-            'green',
-            'check_circle'
+            'info',
+            'info-rocket'
           );
         }
       });
@@ -120,6 +105,6 @@ export class SignInComponent implements OnInit {
   }
 
   controlStatus(controlName: string) {
-    return this.formControl.controls[controlName].valid;
+    return this.formControl.controls[controlName];
   }
 }
