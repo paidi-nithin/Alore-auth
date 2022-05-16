@@ -54,9 +54,17 @@
     justify-content: center!important;
 
     img{
-        margin: auto auto auto 20px;
-        max-width: 580px;
-        width: 100%;
+        padding: 20px;
+        width: 300px;
+
+        @include bp(m) {
+          width: 400px;
+        }
+
+        @include bp(l) {
+          max-width: 600px;
+          width: 100%;
+        }
     }
 }
 
@@ -81,20 +89,20 @@
 }
 
 .popup_Primary_Medium_Button {
+  width: 297px;
+
   @include bp(l-only) {
     width: 100%;
   }
-
-  width: 297px;
 }
 
 .popup_Secondary_Small_Button {
-  @include bp(l-only) {
-    width: 100%;
-  }
-
   display: flex;
   justify-content: center;
   padding: 12px 10px;
   text-decoration: none;
+
+  @include bp(l-only) {
+    width: 100%;
+  }
 }
