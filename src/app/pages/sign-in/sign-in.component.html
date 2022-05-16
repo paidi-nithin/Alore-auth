@@ -51,12 +51,10 @@
                         Click here
                     </span>
                 </p>
-                <p class="error-message">
-                    {{errorMessage}}
-                </p>
-                <p 
-                    *ngIf="errorMessage === 'Please verify your e-mail id to proceed further'"
+                <p
+                    *ngIf="loginWorkflow.resendEmail.value"
                     class="resend-verification">
+                    Please verify your e-mail id to proceed further
                     <span (click)="sendEmailVerification()">
                         Click here
                     </span> 

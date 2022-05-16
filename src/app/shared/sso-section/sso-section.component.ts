@@ -58,7 +58,7 @@ export class SsoSectionComponent implements OnInit {
             const url = 'https://blaze.alore.io/chk-credentials/1/1/' + verifyStatus?.access_token
             document.location.href = url
           } else {
-            this.loginWorkflow.validateUser(verifyStatus?.access_token)
+            this.loginWorkflow.validateUser(btoa(verifyStatus?.access_token))
           }
         } else {
           console.log('login failed')

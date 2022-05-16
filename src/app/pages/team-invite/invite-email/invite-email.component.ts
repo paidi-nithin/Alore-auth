@@ -1,10 +1,11 @@
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, Output, ViewChild } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { MatChipInputEvent } from '@angular/material/chips';
 import { Observable } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
+import { EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-invite-email',
@@ -12,47 +13,26 @@ import { map, startWith } from 'rxjs/operators';
   styleUrls: ['./invite-email.component.scss'],
 })
 export class InviteEmailComponent implements OnInit {
+
   separatorKeysCodes: number[] = [ENTER, COMMA];
   inputControl = new FormControl();
-  // filteredUser: Observable<any[]>;
-  users: any[] = ['Lemon'];
-  // allUsers: any[] = [
-  //   {
-  //     label: 'Apple',
-  //     id: 1,
-  //   },
-  //   {
-  //     label: 'Lemon',
-  //     id: 2,
-  //   },
-  //   {
-  //     label: 'Lime',
-  //     id: 3,
-  //   },
-  //   {
-  //     label: 'Orange',
-  //     id: 4,
-  //   },
-  //   {
-  //     label: 'Strawberry',
-  //     id: 5,
-  //   },
-  // ];
+  users: any[] = [];
+  validEmail: string[] = []
 
   @ViewChild('userInput') userInput!: ElementRef<HTMLInputElement>;
+  @Output() updateUserSelection : EventEmitter<any> = new EventEmitter();
 
   constructor() {
-    // this.filteredUser = this.inputControl.valueChanges.pipe(
-    //   startWith(null),
-    //   map((fruit: string | null) => (fruit ? this._filter(fruit) : this.allUsers.slice())),
-    // );
   }
 
   ngOnInit(): void {}
 
   add(event: MatChipInputEvent): void {
     const value = (event.value || '').trim();
-
+    if (this.validateEmail(value)) {
+      this.validEmail.push(value)
+    }
+    this.updateUserSelection.emit(this.validEmail)
     // Add our fruit
     if (value) {
       this.users.push(value);
@@ -64,24 +44,30 @@ export class InviteEmailComponent implements OnInit {
     this.inputControl.setValue(null);
   }
 
-  remove(fruit: string): void {
-    const index = this.users.indexOf(fruit);
-
+  remove(user: string): void {
+    const index = this.users.indexOf(user);
     if (index >= 0) {
       this.users.splice(index, 1);
     }
+
+    const validEmailIndex = this.validEmail.indexOf(user);
+    if (validEmailIndex >= 0) {
+      this.validEmail.splice(index, 1);
+      this.updateUserSelection.emit(this.validEmail)
+    }
   }
 
-  // selected(event: MatAutocompleteSelectedEvent): void {
-  //   this.users.push(event.option.viewValue);
-  //   this.userInput.nativeElement.value = '';
-  //   this.inputControl.setValue(null);
-  // }
-
-  // private _filter(value: any): any[] {
-  //   console.log(value)
-  //   const filterValue = value?.label?.toLowerCase() || value?.toLowerCase();
-
-  //   return this.allUsers.filter(fruit => fruit.label.toLowerCase().includes(filterValue));
-  // }
+  validateEmail(email : string) {
+    const firstValidation = email.split('@')
+    if (firstValidation.length >= 2) {
+      const secondValidateion = firstValidation[1].split('.')
+      if (secondValidateion.length >= 2) {
+        return true
+      } else {
+         return false
+      }
+    } else {
+      return false
+    }
+  }
 }

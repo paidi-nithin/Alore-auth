@@ -22,5 +22,14 @@
             opacity: 1;
             color: var(--alore-main-blue);
         }
+
+        &.invalid{
+            background-color: #fa336f33;
+            color: #FA336F;
+
+            button{
+                color: #FA336F;
+            }
+        }
     }
 }

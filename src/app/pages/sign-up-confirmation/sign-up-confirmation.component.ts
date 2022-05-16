@@ -23,8 +23,8 @@ export class SignUpConfirmationComponent implements OnInit {
   }
   
   sendEmailVerification() {
-    const token = this.authService.tempSignUpUser.value?.token
-    this.authService.sendEmailVerification(token).subscribe((resp) => {
+    const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
+    this.authService.sendEmailVerification(usrCompObj.token).subscribe((resp) => {
       console.log(resp)
     })
   }

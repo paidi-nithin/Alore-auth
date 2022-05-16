@@ -49,18 +49,8 @@ export class UserApprovalComponent implements OnInit {
 
   ngOnInit(): void {
     const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
-    if (usrCompObj?.token) {
-      this.token = usrCompObj?.token
-      this.getApprovalList()
-    } else {
-      this.commonService.openAlert(
-        'info',
-        'Please do login before accepting invitation',
-        'purple',
-        'info'
-      )
-      this.router.navigate(['']);
-    }
+    this.token = usrCompObj?.token
+    this.getApprovalList()
   }
 
   getApprovalList() {
@@ -105,6 +95,12 @@ export class UserApprovalComponent implements OnInit {
     })
     this.authService.approveUserInvitation(selectedUser, this.token).subscribe((resp : any) => {
       this.loader = false
+      // reloading the user list to avoid user submitting same user in 2 times
+      if (resp.responseCodeJson.code === 200) {
+        this.getApprovalList()
+      }
+
+      // showing notifiaction from response
       this.commonService.openAlert(
         resp.responseCodeJson.code === 200 ? 'Success' : 'info',
         resp.responseCodeJson.message,
