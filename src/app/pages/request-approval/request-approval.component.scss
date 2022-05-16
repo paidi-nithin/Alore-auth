@@ -17,13 +17,16 @@
     max-width: 1484px;
     padding-left: 70px;
     padding-right: 70px;
-    padding-top: 152px;
   }
 }
 
 .signup-success-left {
   @include bp(l) {
     width: 50%;
+  }
+
+  @include bp(sm-only) {
+    margin-bottom: 30px;
   }
 }
 
@@ -78,8 +81,8 @@
   }
 }
 
-.popup_Secondary_Large,
-.popup_Primary_Large {
+.popup_Secondary_Large_Button,
+.popup_Primary_Large_Button {
   width: 100%;
 
   @include bp(m) {
@@ -134,6 +137,10 @@
         margin: auto;
         display: block;
     }
+
+    @include bp(sm-only) {
+      margin-bottom: 30px;
+    }
 }
 
 .team-list{
@@ -167,5 +174,5 @@
         display: block;
       }
     }
-  } 
+  }
 }
