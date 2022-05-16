@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
-import { CommonService } from 'src/app/service/common.service';
+import { NotificationService } from 'src/app/service/notification.service';
 
 @Component({
   selector: 'app-accept-invitation',
@@ -14,17 +14,16 @@ export class AcceptInvitationComponent implements OnInit {
     private authService : AuthService,
     private route : ActivatedRoute,
     private router : Router,
-    private commonService : CommonService
+    private notificationService : NotificationService
   ) { }
 
   ngOnInit(): void {
     const id = this.route.snapshot.queryParamMap.get('invited') || ''
     this.authService.acceptInvitation(id).subscribe((resp : any) => {
-      this.commonService.openAlert(
-        'Info',
+      this.notificationService.addNotification(
         resp.responseCodeJson.message,
-        'purple',
-        'info'
+        'info',
+        'info-rocket'
       )
       this.router.navigateByUrl('sign-up')
     })

@@ -8,7 +8,7 @@
         <div class="signup-unsuccess-desc-wrapper">
             <p class="signup-unsuccess-desc">
                 Someone has already signed up with Active Sales by Alore using the domain
-                <span class="alore">xxxx.xx.</span>
+                <span class="alore">{{mailName}}</span>
                 Choose one of the team below
             </p>
         </div>
@@ -28,7 +28,7 @@
                         </div>
                         <p>
                             <span>{{group.userName}}</span>
-                            {{group.emailId}}
+                            {{group.filteredEmail}}
                         </p>
                     </div>
                 </mat-radio-button>

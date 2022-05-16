@@ -17,8 +17,10 @@
                         <label>Email Address</label>
                         <div
                             [ngClass]="{
-                                'success': controlStatus('email'),
-                                'error': isEmailInValid
+                                'success': controlStatus('email').valid && 
+                                           controlStatus('email').touched,
+                                'error': !controlStatus('email').valid && 
+                                         controlStatus('email').touched
                             }"
                             class="text_Input_Extra_Small">
                             <input
@@ -31,8 +33,10 @@
                         <label>Password</label>
                         <div
                             [ngClass]="{
-                                'success': controlStatus('password'),
-                                'error': isPasswordInValid
+                                'success': controlStatus('password').valid &&
+                                           controlStatus('password').touched,
+                                'error': !controlStatus('password').valid && 
+                                         controlStatus('password').touched
                             }"
                             class="text_Input_Extra_Small">
                             <input

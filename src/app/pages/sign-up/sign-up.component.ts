@@ -8,7 +8,6 @@ import {
 import { FormBuilder, FormControlStatus, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
-import { CommonService } from 'src/app/service/common.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { IPasswordValidator } from '../../interface/password-validator';
 
@@ -22,8 +21,6 @@ import { IPasswordValidator } from '../../interface/password-validator';
 })
 export class SignUpComponent implements OnInit {
   errorMessage: string = '';
-  isEmailInValid: boolean = false;
-  isPasswordInValid: boolean = false;
   passwordValidator: IPasswordValidator[] = [
     {
       status: false,
@@ -60,7 +57,6 @@ export class SignUpComponent implements OnInit {
     private authService: AuthService,
     private router: Router,
     private activateRoute: ActivatedRoute,
-    private commonService : CommonService,
     private loginWorkflow: LoginWorkflowService
   ) {}
 
@@ -74,18 +70,6 @@ export class SignUpComponent implements OnInit {
     this.formControl.valueChanges.subscribe((value) => {
       this.errorMessage = '';
     });
-
-    this.formControl
-      .get('email')
-      ?.statusChanges.subscribe((value: FormControlStatus) => {
-        this.isEmailInValid = value === 'INVALID';
-      });
-
-    this.formControl
-      .get('password')
-      ?.statusChanges.subscribe((value: FormControlStatus) => {
-        this.isPasswordInValid = value === 'INVALID';
-      });
   }
 
   signUp() {
@@ -153,8 +137,11 @@ export class SignUpComponent implements OnInit {
   }
 
   validatePassword(): void {
-    const emailcontrol = this.formControl.controls['password'];
-    emailcontrol.valueChanges.subscribe((value: string) => {
+    const passwordControl = this.formControl.controls['password'];
+    const validatePasswordControl = this.formControl.controls['validatePassword'];
+
+    // validate main password
+    passwordControl.valueChanges.subscribe((value: string) => {
       // uppercase validation
       this.passwordValidator[0].status = /^(?=.*[A-Z]).*$/.test(value);
       // lowercase validation
@@ -167,16 +154,27 @@ export class SignUpComponent implements OnInit {
       // min 8 length validation
       this.passwordValidator[4].status = value.length >= 8;
 
-      console.log(value.length, value);
       this.passwordValidator.forEach((obj: IPasswordValidator) => {
-        if (!obj.status) {
-          emailcontrol.setErrors({ error: true });
+        console.log(obj)
+        if (
+          !obj.status
+        ) {
+          passwordControl.setErrors({ error: true });
         }
       });
     });
+
+    // validate password confirmation
+    validatePasswordControl.valueChanges.subscribe((value) => {
+      console.log(value)
+      console.log(passwordControl.value)
+      if (value != passwordControl.value) {
+        validatePasswordControl.setErrors({ error: true });
+      }
+    })
   }
 
-  controlStatus(controlName: string): boolean {
-    return this.formControl.controls[controlName].valid;
+  controlStatus(controlName: string) {
+    return this.formControl.controls[controlName];
   }
 }

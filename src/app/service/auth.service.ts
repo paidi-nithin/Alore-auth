@@ -272,6 +272,21 @@ export class AuthService {
     );
   }
 
+  getUserDetail(token : string) {
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      ),
+    };
+
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/user/getUserDetail',
+      customHeader
+    );
+  }
+
   acceptInvitation(invitationId : string) {
     return this.httpClient.get(
       'https://auth.alore.io:9090/invite/acceptedInvite?inviteId=' + invitationId,

@@ -1,8 +1,7 @@
-import { M } from '@angular/cdk/keycodes';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
-import { CommonService } from 'src/app/service/common.service';
+import { NotificationService } from 'src/app/service/notification.service';
 
 @Component({
   selector: 'app-email-verification',
@@ -15,7 +14,7 @@ export class EmailVerificationComponent implements OnInit {
     private authService : AuthService,
     private route : ActivatedRoute,
     private router : Router,
-    private commonService : CommonService
+    private notificationService : NotificationService
   ) { }
 
   ngOnInit(): void {
@@ -30,11 +29,10 @@ export class EmailVerificationComponent implements OnInit {
 
   verifyEmail(id : any){
     this.authService.verifyEmail(id).subscribe((resp) => {
-      this.commonService.openAlert(
-        'Info',
+      this.notificationService.addNotification(
         resp.responseCodeJson.message,
-        'purple',
-        'info'
+        'info',
+        'info-rocket'
       )
       this.router.navigate([''])
     })

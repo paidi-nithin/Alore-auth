@@ -24,6 +24,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { SsoSectionComponent } from './sso-section/sso-section.component';
 import { FileUploaderComponent } from './file-uploader/file-uploader.component';
 import { AlertModalComponent } from './alert-modal/alert-modal.component';
+import { ToastNotificationComponent } from './toast-notification/toast-notification.component';
 
 let materialModule = [
   MatSidenavModule,
@@ -48,7 +49,11 @@ let materialModule = [
   MatBadgeModule,
 ];
 
-let component = [SsoSectionComponent, FileUploaderComponent];
+let component = [
+  SsoSectionComponent,
+  FileUploaderComponent,
+  ToastNotificationComponent
+];
 
 @NgModule({
   declarations: [...component, AlertModalComponent],

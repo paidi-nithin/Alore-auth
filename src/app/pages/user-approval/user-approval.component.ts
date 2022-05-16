@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
-import { CommonService } from 'src/app/service/common.service';
+import { NotificationService } from 'src/app/service/notification.service';
 
 @Component({
   selector: 'app-user-approval',
@@ -43,8 +43,8 @@ export class UserApprovalComponent implements OnInit {
 
   constructor(
     private authService : AuthService,
-    private commonService : CommonService,
     private router: Router,
+    private notificationService : NotificationService
   ) { }
 
   ngOnInit(): void {
@@ -71,11 +71,10 @@ export class UserApprovalComponent implements OnInit {
         })
         this.totalUserSelected = this.userList.length
       } else {
-        this.commonService.openAlert(
-          'info',
+        this.notificationService.addNotification(
           resp.responseCodeJson.message,
-          'purple',
-          'info'
+          'info',
+          'info-rocket'
         )
         this.router.navigate(['']);
       }
@@ -101,11 +100,10 @@ export class UserApprovalComponent implements OnInit {
       }
 
       // showing notifiaction from response
-      this.commonService.openAlert(
-        resp.responseCodeJson.code === 200 ? 'Success' : 'info',
+      this.notificationService.addNotification(
         resp.responseCodeJson.message,
-        resp.responseCodeJson.code === 200 ? 'green' : 'purple',
-        'check_circle'
+        'info',
+        'info-rocket'
       )
     })
   }

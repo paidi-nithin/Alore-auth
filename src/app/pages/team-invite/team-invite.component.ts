@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Params, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
-import { CommonService } from 'src/app/service/common.service';
-import { DEFAULT_PARAM } from 'src/assets/constants';
+import { NotificationService } from 'src/app/service/notification.service';
 
 @Component({
   selector: 'app-team-invite',
@@ -23,9 +22,8 @@ export class TeamInviteComponent implements OnInit {
 
   constructor(
     private authService: AuthService,
-    private route: ActivatedRoute,
     private router: Router,
-    private commonService: CommonService
+    private notificationService : NotificationService
   ) {}
 
   ngOnInit(): void {
@@ -43,20 +41,18 @@ export class TeamInviteComponent implements OnInit {
     this.authService.sendInvitaionEmail(payload)
     .subscribe((resp) => {
       if (resp.responseCodeJson.code === 200) {
-        this.commonService.openAlert(
-          'Info',
+        this.notificationService.addNotification(
           'Invitation email has been sended',
-          'purple',
-          'info'
-        );
+          'success',
+          'success-rocket'
+        )
         this.router.navigateByUrl('dashboard')
       } else {
-        this.commonService.openAlert(
-          'Info',
+        this.notificationService.addNotification(
           resp.responseCodeJson.message,
-          'purple',
-          'info'
-        );
+          'info',
+          'info-rocket'
+        )
       }
     });
   }

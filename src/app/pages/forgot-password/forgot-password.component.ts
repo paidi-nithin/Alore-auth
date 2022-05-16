@@ -3,7 +3,7 @@ import { FormBuilder, FormControlStatus, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IPasswordValidator } from 'src/app/interface/password-validator';
 import { AuthService } from 'src/app/service/auth.service';
-import { CommonService } from 'src/app/service/common.service';
+import { NotificationService } from 'src/app/service/notification.service';
 
 @Component({
   selector: 'app-forgot-password',
@@ -49,7 +49,7 @@ export class ForgotPasswordComponent implements OnInit {
     private fb: FormBuilder,
     private route: ActivatedRoute,
     private router: Router,
-    private commonService: CommonService
+    private notificationService: NotificationService
   ) {}
 
   ngOnInit(): void {
@@ -58,18 +58,17 @@ export class ForgotPasswordComponent implements OnInit {
 
     this.validatePassword();
 
-    this.formControl
-      .get('password')
-      ?.statusChanges.subscribe((value: FormControlStatus) => {
-        console.log(value);
-        this.isPasswordInValid = value === 'INVALID';
-      });
+    // this.formControl
+    //   .get('password')
+    //   ?.statusChanges.subscribe((value: FormControlStatus) => {
+    //     this.isPasswordInValid = value === 'INVALID';
+    //   });
 
-    this.formControl
-      .get('validatePassword')
-      ?.statusChanges.subscribe((value: FormControlStatus) => {
-        this.isValidatePasswordInValid = value === 'INVALID';
-      });
+    // this.formControl
+    //   .get('validatePassword')
+    //   ?.statusChanges.subscribe((value: FormControlStatus) => {
+    //     this.isValidatePasswordInValid = value === 'INVALID';
+    //   });
   }
 
   resetPassword() {
@@ -78,11 +77,10 @@ export class ForgotPasswordComponent implements OnInit {
     if (emailId) {
       this.authService.submitForgotPassword(emailId, password).subscribe((resp) => {
         if (resp.responseCodeJson.message === 'link expired') {
-          this.commonService.openAlert(
-            'Alert',
+          this.notificationService.addNotification(
             'Reset password link expired',
-            'purple',
-            'info'
+            'info',
+            'info-rocket'
           )
           this.router.navigate(['../'])
         } else {
@@ -90,21 +88,21 @@ export class ForgotPasswordComponent implements OnInit {
         }
       })
     } else {
-      this.commonService.openAlert(
-        'Email invalid',
+      this.notificationService.addNotification(
         'email id invalid',
-        'red',
-        'close'
-      );
+        'info',
+        'info-rocket'
+      )
       this.router.navigate(['../']);
     }
   }
 
   validatePassword() {
     const passwordControl = this.formControl.controls['password'];
-    const passwordValidationControl =
-      this.formControl.controls['validatePassword'];
-    passwordValidationControl.valueChanges.subscribe((value: string) => {
+    const validatePasswordControl = this.formControl.controls['validatePassword'];
+
+    // validate main password
+    passwordControl.valueChanges.subscribe((value: string) => {
       // uppercase validation
       this.passwordValidator[0].status = /^(?=.*[A-Z]).*$/.test(value);
       // lowercase validation
@@ -118,17 +116,26 @@ export class ForgotPasswordComponent implements OnInit {
       this.passwordValidator[4].status = value.length >= 8;
 
       this.passwordValidator.forEach((obj: IPasswordValidator) => {
+        console.log(obj)
         if (
-          !obj.status ||
-          passwordControl.value === passwordValidationControl.value
+          !obj.status
         ) {
-          passwordValidationControl.setErrors({ error: true });
+          passwordControl.setErrors({ error: true });
         }
       });
     });
+
+    // validate password confirmation
+    validatePasswordControl.valueChanges.subscribe((value) => {
+      console.log(value)
+      console.log(passwordControl.value)
+      if (value != passwordControl.value) {
+        validatePasswordControl.setErrors({ error: true });
+      }
+    })
   }
 
-  controlStatus(controlName: string): boolean {
-    return this.formControl.controls[controlName].valid;
+  controlStatus(controlName: string) {
+    return this.formControl.controls[controlName];
   }
 }

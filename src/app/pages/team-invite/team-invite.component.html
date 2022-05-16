@@ -16,10 +16,10 @@
                 </p>
             </div>
             <div class="body">
-                <mat-spinner
-                    *ngIf="dataLoader"
-                    class="data-loader">
-                </mat-spinner>
+                <div 
+                    *ngIf="dataLoader" 
+                    class="spinner">
+                </div>
                 <app-invite-email 
                     (updateUserSelection)="inviteButtonValidation($event)"
                     *ngIf="!isEmailExist && !dataLoader">
