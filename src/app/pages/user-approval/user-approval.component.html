@@ -1,5 +1,5 @@
 <div class="layout-container">
-    <div class="left-side scroll-vertical">    
+    <div class="left-side scroll-vertical">
         <div class="user-approval-container">
             <div class="head">
                 <img src="../../../assets/img/img-alore.svg" alt="">
@@ -7,7 +7,7 @@
                     <span>Approve</span> request to join <span>Alore</span>
                 </h1>
                 <p>
-                    Dont forget For every team-mates who joins Alore, you get 
+                    Dont forget For every team-mates who joins Alore, you get
                     <span>$5</span>
                     added to your wallet.
                 </p>
@@ -18,24 +18,24 @@
                         class="list-loader"
                         *ngIf="listLoader">
                     </mat-spinner>
-                    <p 
+                    <p
                         class="empty-message"
                         *ngIf="userList.length <= 0 && !listLoader">
                         User approval empty
                     </p>
                     <div
-                        *ngFor="let user of userList" 
+                        *ngFor="let user of userList"
                         class="user-item">
-                        <mat-checkbox 
+                        <mat-checkbox
                             [(ngModel)]="user.selected"
                             (change)="checked(user)"
                             class="checkbox_Large_button">
                         </mat-checkbox>
-    
+
                         <div class="user-label">
                             <div
                                 class="medium_Avatar_No_Image_Not_Online">
-                                <span class="medium_Avatar_No_Image_Not_Online_Initial"> 
+                                <span class="medium_Avatar_No_Image_Not_Online_Initial">
                                 {{getUserAcronym(user.userName)}}
                                 </span>
                             </div>
@@ -44,14 +44,14 @@
                                 <small>User since 1hour 23 min</small>
                             </p>
                         </div>
-                        
-                        <mat-form-field 
-                            floatLabel="never" 
+
+                        <mat-form-field
+                            floatLabel="never"
                             appearance="outline">
-                            <mat-select 
+                            <mat-select
                                 [(ngModel)]="user.role">
                                 <mat-option
-                                    *ngFor="let role of roles" 
+                                    *ngFor="let role of roles"
                                     [value]="role.id">
                                     {{role.label}}
                                 </mat-option>
@@ -64,7 +64,7 @@
                 <button
                     [disabled]="!totalUserSelected"
                     (click)="inviteUser()"
-                    class="popup_Primary_Extra_Small_Button">
+                    class="popup_Primary_Medium_Button">
                     <mat-spinner
                         [diameter]="20"
                         *ngIf="loader">
@@ -74,7 +74,7 @@
                     </span>
                 </button>
                 <button
-                    class="popup_Secondary_Extra_Small_Button">
+                    class="popup_Secondary_Small_Button">
                     I’ll Skip for now
                 </button>
             </div>
