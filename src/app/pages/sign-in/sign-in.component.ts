@@ -34,31 +34,30 @@ export class SignInComponent implements OnInit {
     const url = this.route.snapshot.queryParamMap.get('returnto');
     const usrCompObj =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')
     this.returnUrl = url || '';
-    
-    // if token exist on local storage it will be automaticly validate user
-    if (usrCompObj.token) {
-      this.loginWorkflow.validateUser(usrCompObj.token)
+    if (usrCompObj?.token) {
+      this.loginWorkflow.validateUser(usrCompObj.token, this.returnUrl)
     }
   }
 
   signIn() {
+    this.loginWorkflow.submitButton.next(true)
     this.authService.signIn(this.formControl.value).subscribe(
       (resp) => {
         if (resp?.access_token) {
           // if returnto parameter exist it will be redirect back, else normal validation will be executed
-          if (this.returnUrl) {
-            const url = 'https://blaze.alore.io/chk-credentials/1/1/' + resp?.access_token
-            document.location.href = url
-          } else {
-            this.loginWorkflow.validateUser(btoa(resp.access_token), this.formControl.value)
-          }
+          this.loginWorkflow.validateUser(
+            btoa(resp.access_token),
+            this.returnUrl
+          )
         } else {
+          this.loginWorkflow.submitButton.next(false)
           this.triggerFormError(
             resp?.error_description || ''
           )
         }
       },
       (error) => {
+        this.loginWorkflow.submitButton.next(false)
         this.triggerFormError(
           error?.error?.error_description || ''
         )

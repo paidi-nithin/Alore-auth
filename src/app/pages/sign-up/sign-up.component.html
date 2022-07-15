@@ -1,4 +1,4 @@
-<div class="layout-container" *ngIf="!signupDone">
+<div class="layout-container">
     <div class="left-side">
         <div class="sign-up-container">
             <div class="head">
@@ -64,8 +64,15 @@
                 <button
                     (click)="signUp()"
                     class="popup_Primary_Large_Button cursor-pointer"
-                    [disabled]="!formControl.valid">
-                    Sign up
+                    [disabled]="!formControl.valid || loginWorkflow.submitButton.value">
+                    <div 
+                        *ngIf="loginWorkflow.submitButton.value" 
+                        class="spinner">
+                    </div>
+                    <span 
+                        *ngIf="!loginWorkflow.submitButton.value">
+                        Sign up
+                    </span>
                 </button>
                 <p>
                     Already signed up? Sign in

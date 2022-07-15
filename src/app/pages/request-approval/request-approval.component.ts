@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
+import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { NotificationService } from 'src/app/service/notification.service';
 
 @Component({
@@ -18,13 +19,20 @@ export class RequestApprovalComponent implements OnInit {
   userList: any[] = []
   selectedTeam: any
   tempToken!: string
+  returnUrl: string = ''
+
   constructor(
     private authService : AuthService,
     private router: Router,
-    private notificationService : NotificationService
+    private route: ActivatedRoute,
+    private notificationService : NotificationService,
+    private loginWorkflow: LoginWorkflowService
   ) { }
 
   ngOnInit(): void {
+    const url = this.route.snapshot.queryParamMap.get('returnto');
+    this.returnUrl = url || '';
+
     this.tempToken = JSON.parse(localStorage.getItem('usrCompObj') || '{}').token
     this.getGroupList()
     this.getUserDetail()
@@ -124,7 +132,11 @@ export class RequestApprovalComponent implements OnInit {
   addNewTeam(){
     this.authService.addNewTeam(this.tempToken).subscribe((resp : any) => {
       if (resp.responseCodeJson.code === 200) {
-        this.router.navigateByUrl('team-invite')
+        if (this.returnUrl) {
+          this.router.navigateByUrl('team-invite?returnto=' + this.returnUrl)
+        } else {
+          this.router.navigateByUrl('team-invite')
+        }
       } else {
         this.notificationService.addNotification(
           resp.responseCodeJson.message,
@@ -133,5 +145,14 @@ export class RequestApprovalComponent implements OnInit {
         )
       }
     })
+  }
+
+  skipPage(){
+    const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    if (this.returnUrl) {
+      this.loginWorkflow.gotoUrl(token, this.returnUrl)
+    } else {
+      this.router.navigateByUrl('dashboard')
+    }
   }
 }

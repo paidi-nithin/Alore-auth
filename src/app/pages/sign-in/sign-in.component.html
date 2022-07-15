@@ -69,8 +69,15 @@
                 <button
                     (click)="signIn()"
                     class="popup_Primary_Large_Button cursor-pointer"
-                    [disabled]="!formControl.valid">
-                    Sign in
+                    [disabled]="!formControl.valid || loginWorkflow.submitButton.value">
+                    <div 
+                        *ngIf="loginWorkflow.submitButton.value" 
+                        class="spinner">
+                    </div>
+                    <span 
+                        *ngIf="!loginWorkflow.submitButton.value">
+                        Sign in
+                    </span>
                 </button>
                 <p class="register">
                     Havent signed up? Register

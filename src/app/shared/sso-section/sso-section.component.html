@@ -3,6 +3,7 @@
     <div class="sso-section">
         <div class="google">
             <button
+                [disabled]="isWindowOpened"
                 (click)="getLink('social/googleURL')" 
                 class="googleButton">
                 <mat-spinner
@@ -19,6 +20,7 @@
         </div>
         <div class="microsoft">
             <button
+                [disabled]="isWindowOpened"
                 (click)="getLink('outlook/outlookURL')"  
                 class="msButton">
                 <mat-spinner

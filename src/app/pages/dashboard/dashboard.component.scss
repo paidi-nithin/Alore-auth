@@ -1,8 +1,18 @@
 .dashboard-container{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    
     button{
         background-color: var(--alore-main-blue);
         color: #ffffff;
         display: block;
-        margin: 500px auto;
+
+        &:nth-child(1){
+            margin: 500px auto 10px auto;
+        }
+        &:nth-child(2){
+            margin: 10px auto 500px auto;
+        }
     }
 }

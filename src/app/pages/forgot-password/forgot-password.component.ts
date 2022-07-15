@@ -57,18 +57,6 @@ export class ForgotPasswordComponent implements OnInit {
     this.returnUrl = url || '';
 
     this.validatePassword();
-
-    // this.formControl
-    //   .get('password')
-    //   ?.statusChanges.subscribe((value: FormControlStatus) => {
-    //     this.isPasswordInValid = value === 'INVALID';
-    //   });
-
-    // this.formControl
-    //   .get('validatePassword')
-    //   ?.statusChanges.subscribe((value: FormControlStatus) => {
-    //     this.isValidatePasswordInValid = value === 'INVALID';
-    //   });
   }
 
   resetPassword() {
@@ -116,7 +104,6 @@ export class ForgotPasswordComponent implements OnInit {
       this.passwordValidator[4].status = value.length >= 8;
 
       this.passwordValidator.forEach((obj: IPasswordValidator) => {
-        console.log(obj)
         if (
           !obj.status
         ) {
@@ -131,6 +118,10 @@ export class ForgotPasswordComponent implements OnInit {
       console.log(passwordControl.value)
       if (value != passwordControl.value) {
         validatePasswordControl.setErrors({ error: true });
+        passwordControl.setErrors({ error: true });
+      } else {
+        passwordControl.setErrors({ error: false });
+        passwordControl.updateValueAndValidity()
       }
     })
   }
