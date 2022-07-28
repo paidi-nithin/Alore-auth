@@ -58,14 +58,15 @@ export class SignUpComponent implements OnInit {
     private router: Router,
     private activateRoute: ActivatedRoute,
     private loginWorkflow: LoginWorkflowService
-  ) {}
+  ) {
+    this.getApplicationToken();
+  }
 
   ngOnInit(): void {
     const url = this.activateRoute.snapshot.queryParamMap.get('returnto');
     this.returnUrl = url || '';
-
     this.validatePassword();
-    this.getApplicationToken();
+
 
     this.formControl.valueChanges.subscribe((value) => {
       this.errorMessage = '';
@@ -141,7 +142,7 @@ export class SignUpComponent implements OnInit {
     const validatePasswordControl = this.formControl.controls['validatePassword'];
 
     // validate main password
-    passwordControl.valueChanges.subscribe((value: string) => {
+    passwordControl.valueChanges!.subscribe((value: string) => {
       // uppercase validation
       this.passwordValidator[0].status = /^(?=.*[A-Z]).*$/.test(value);
       // lowercase validation
@@ -163,11 +164,9 @@ export class SignUpComponent implements OnInit {
         }
       });
     });
-
     // validate password confirmation
     validatePasswordControl.valueChanges.subscribe((value) => {
-      console.log(value)
-      console.log(passwordControl.value)
+
       if (value != passwordControl.value) {
         validatePasswordControl.setErrors({ error: true });
       }
