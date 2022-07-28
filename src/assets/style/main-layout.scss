@@ -2,10 +2,12 @@
 
 .layout-container{
   height: 100%;
+  margin-top: 50px;
 
   @include bp(m) {
     display: flex;
     flex-direction: row;
+    margin-top: 50px;
   }
 
     .left-side{

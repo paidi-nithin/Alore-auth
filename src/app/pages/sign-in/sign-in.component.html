@@ -1,89 +1,108 @@
 <div class="layout-container">
-    <div class="left-side">
-        <div class="sign-in-container">
-            <div class="head">
-                <img src="../../../assets/img/img-alore.svg" alt="">
-                <h1>
-                    Welcome back
-                    to <span>Alore</span>
-                </h1>
-            </div>
-            <div class="body">
-                <div class="login-with">
-                    <app-sso-section  [headerText]="'Log in'"></app-sso-section>
-                </div>
-                <form [formGroup]="formControl">
-                    <div class="form-field">
-                        <label>Email Address</label>
-                        <div
-                            [ngClass]="{
-                                'success': controlStatus('email').valid &&
-                                           controlStatus('email').touched,
-                                'error': !controlStatus('email').valid &&
-                                         controlStatus('email').touched
-                            }"
-                            class="text_Input_Extra_Small">
-                            <input
-                                formControlName="email"
-                                type="text"
-                                placeholder="Enter your business email address" >
-                        </div>
-                    </div>
-                    <div class="form-field">
-                        <label>Password</label>
-                        <div
-                            [ngClass]="{
-                                'success': controlStatus('password').valid &&
-                                           controlStatus('password').touched,
-                                'error': !controlStatus('password').valid &&
-                                         controlStatus('password').touched
-                            }"
-                            class="text_Input_Extra_Small">
-                            <input
-                                formControlName="password"
-                                type="password"
-                                placeholder="Enter your password">
-                        </div>
-                    </div>
-                </form>
-                <p class="forgot-password">
-                    Forgot Password?
-                    <span
-                        (click)="forgotPassword()"
-                        matTooltip="Please fill email field before click this button"
-                        [matTooltipDisabled]="controlStatus('email').valid">
-                        Click here
-                    </span>
-                </p>
-                <p
-                    *ngIf="loginWorkflow.resendEmail.value"
-                    class="resend-verification">
-                    Please verify your e-mail id to proceed further
-                    <span (click)="sendEmailVerification()">
-                        Click here
-                    </span> 
-                    to resend verification link
-                </p>
-            </div>
-            <div class="footer">
-                <button
-                    (click)="signIn()"
-                    class="popup_Primary_Large_Button cursor-pointer"
-                    [disabled]="!formControl.valid">
-                    Sign in
-                </button>
-                <p class="register">
-                    Havent signed up? Register
-                    <span
-                        [queryParams]="{returnto: returnUrl}"
-                        [routerLink]="'sign-up'">
-                        here
-                    </span>
-                </p>
-            </div>
+  <div class="left-side">
+    <div class="sign-in-container">
+      <div>
+        <img
+          src="../../../assets/icons/new-layout-Icons/signUp-Top.svg"
+          alt=""
+        />
+      </div>
+
+      <div class="head">
+        <img src="../../../assets/img/img-alore.svg" alt="" />
+        <h1>Welcome back <span class="to"> to </span> <span>Alore</span></h1>
+      </div>
+      <div class="body">
+        <div class="login-with">
+          <app-sso-section [headerText]="'Log in'"></app-sso-section>
         </div>
+        <form [formGroup]="formControl">
+          <div class="form-field">
+            <label>Email Address</label>
+            <div
+              [ngClass]="{
+                success:
+                  controlStatus('email').valid &&
+                  controlStatus('email').touched,
+                error:
+                  !controlStatus('email').valid &&
+                  controlStatus('email').touched
+              }"
+              class="text_Input_Extra_Small"
+            >
+              <input
+                formControlName="email"
+                type="text"
+                placeholder="Enter your business email address"
+              />
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Password</label>
+            <div
+              [ngClass]="{
+                success:
+                  controlStatus('password').valid &&
+                  controlStatus('password').touched,
+                error:
+                  !controlStatus('password').valid &&
+                  controlStatus('password').touched
+              }"
+              class="text_Input_Extra_Small"
+            >
+              <input
+                formControlName="password"
+                type="password"
+                placeholder="Enter your password"
+              />
+            </div>
+          </div>
+        </form>
+        <p class="forgot-password">
+          Forgot Password?
+          <span
+            (click)="forgotPassword()"
+            matTooltip="Please fill email field before click this button"
+            [matTooltipDisabled]="controlStatus('email').valid"
+          >
+            Click here
+          </span>
+        </p>
+        <p *ngIf="loginWorkflow.resendEmail.value" class="resend-verification">
+          Please verify your e-mail id to proceed further
+          <span (click)="sendEmailVerification()"> Click here </span>
+          to resend verification link
+        </p>
+      </div>
+      <div class="footer">
+        <button
+          (click)="signIn()"
+          class="popup_Primary_Large_Button cursor-pointer"
+          [disabled]="!formControl.valid"
+        >
+          Sign in
+        </button>
+        <p class="register">
+          Havent signed up? Register
+          <span
+            [queryParams]="{ returnto: returnUrl }"
+            [routerLink]="'sign-up'"
+          >
+            here
+          </span>
+        </p>
+      </div>
+
+      <div style="margin-bottom: 50px">
+        <img
+          src="../../../assets/icons/new-layout-Icons/signUp-Bottom.svg"
+          alt=""
+        />
+      </div>
     </div>
-    <div class="right-side">
+  </div>
+
+  <!-- <div class="right-side">
         <div class="dot top">
             <img src="../../../assets/img/img-dot-top.svg" alt="">
         </div>
@@ -91,5 +110,5 @@
         <div class="dot bottom">
             <img src="../../../assets/img/img-dot-bottom.svg" alt="">
         </div>
-    </div>
+    </div> -->
 </div>

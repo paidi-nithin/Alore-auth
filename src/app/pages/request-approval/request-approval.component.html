@@ -1,4 +1,5 @@
 <section class="signup-unsuccess">
+
     <div class="signup-success-left">
         <img class="alore-logo" src="../../../assets/img/img-alore.svg" alt="">
         <h1 class="signup-success-title">
@@ -38,7 +39,7 @@
             <p class="signup-unsuccess-desc signup-unsuccess-copy">
                 Remember, this decision is <span class="red">irreversible</span>.
             </p>
-            <button 
+            <button
                 (click)="submitRequest()"
                 [disabled]="userList.length <= 0 || !selectedTeam"
                 class="popup_Primary_Large_Button cursor-pointer">
@@ -46,14 +47,15 @@
             </button>
             <p class="signup-unsuccess-or or">or</p>
             <p class="signup-unsuccess-desc signup-unsuccess-copy">Create a new one?</p>
-            <button 
+            <button
                 (click)="addNewTeam()"
                 class="popup_Secondary_Large_Button cursor-pointer">
                 I'll create a new team
             </button>
         </div>
     </div>
-    <div class="signup-success-right">
+
+    <!-- <div class="signup-success-right">
         <img class="signup-success-img" src="../../../assets/img/img-connection.svg" alt="">
-    </div>
+    </div> -->
 </section>

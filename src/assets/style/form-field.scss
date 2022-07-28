@@ -1,5 +1,5 @@
 .form-field{
-    
+
     .text_Input_Extra_Small{
         width: 100%;
 
@@ -19,24 +19,24 @@
         height: 45px;
         line-height: 30px;
         margin: 10px 0;
-    
+
         &.ng-invalid.ng-touched{
             margin-bottom: 35px;
         }
-    
+
         .mat-select{
             &.capitalize{
                 text-transform: uppercase;
             }
         }
-    
+
         .mat-select-panel{
             border-radius: 10px;
             padding: 28px;
-    
+
             mat-option{
                 font-weight: 500;
-    
+
                 .mat-active{
                     border-radius: 4px;
                     background-color: var(--alore-main-blue);
@@ -44,19 +44,19 @@
                 }
             }
         }
-    
+
         .mat-input-element {
             font-weight: 500;
         }
-    
+
         .mat-select-arrow{
             margin: 15px 4px 0 4px!important;
         }
-        
+
         .mat-select-value-text {
             font-weight: 500;
         }
-    
+
         .mat-form-field-outline-start{
             border-color: 0 !important;
             border-width: 0px !important;
@@ -80,7 +80,7 @@
             top: -1em!important;
             font-weight: 600;
             font-size: 18px;
-    
+
             .mat-form-field-label{
                 color: var(--aclicia-black)!important;
                 margin-top: -0.55em!important;
@@ -89,19 +89,19 @@
         .mat-form-field-subscript-wrapper{
             margin-top: 0;
         }
-    
+
         .mat-form-field-hint-wrapper{
             text-align: right;
             display: block;
-    
+
             span{
                 display: inline;
             }
-    
+
             .hint-error{
                 color: #ff6767;
             }
-            
+
             ::ng-deep .mat-button-wrapper{
                 line-height: 0px;
             }
