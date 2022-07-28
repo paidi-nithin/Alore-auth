@@ -3,8 +3,9 @@
 .sign-in-container{
     display: flex;
     flex-direction: column;
+    align-items: center;
     margin: auto;
-    max-width: 490px;
+    max-width: 550px;
     width: 100%;
     justify-content: center;
 
@@ -13,7 +14,11 @@
     }
 
     .head{
-        margin-bottom: 41px;
+      margin-bottom: 41px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      row-gap: 25px;
 
         img{
             width: 60px;
@@ -26,6 +31,9 @@
             letter-spacing: -0.02em;
             max-width: 350px;
 
+            .to {
+              margin-left: 94px;
+            }
             span{
                 color: var(--alore-main-blue);
             }
@@ -33,6 +41,8 @@
     }
 
     .body{
+      width: inherit;
+
         .login-with{
             margin-bottom: 20px;
         }
@@ -48,7 +58,7 @@
 
         .forgot-password{
             font-size: 14px;
-            margin-bottom: 20px;
+            // margin-bottom: 20px;
 
             span{
                 font-weight: 700;
@@ -75,6 +85,8 @@
     }
 
     .footer{
+      width: inherit;
+
         button{
             background-color: var(--alore-main-blue);
             width: 100%!important;
@@ -84,7 +96,8 @@
             border-radius: 5px;
             color: #ffffff;
             height: 50px;
-            margin-bottom: 14px;
+            margin-bottom: 25px;
+            margin-top: 25px;
             transition: background-color 500ms linear;
 
             &:disabled{

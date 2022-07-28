@@ -16,15 +16,15 @@
                 </p>
             </div>
             <div class="body">
-                <div 
-                    *ngIf="dataLoader" 
+                <div
+                    *ngIf="dataLoader"
                     class="spinner">
                 </div>
-                <app-invite-email 
+                <app-invite-email
                     (updateUserSelection)="inviteButtonValidation($event)"
                     *ngIf="!isEmailExist && !dataLoader">
                 </app-invite-email>
-                <app-invite-user 
+                <app-invite-user
                     (updateUserSelection)="inviteButtonValidation($event)"
                     [teammates]="teammateList"
                     *ngIf="isEmailExist && !dataLoader">
@@ -33,7 +33,7 @@
             <div class="footer">
                 <button
                     [disabled]="inviteButton"
-                    class="popup_Primary_Medium_Button cursor-pointer" 
+                    class="popup_Primary_Medium_Button cursor-pointer"
                     (click)="invite()">
                     Invite
                 </button>
@@ -44,7 +44,7 @@
             </div>
         </div>
     </div>
-    <div class="right-side">
+    <!-- <div class="right-side">
         <img src="../../../assets/img/img-videoconf.svg" alt="">
-    </div>
+    </div> -->
 </div>
