@@ -8,9 +8,11 @@
   padding-left: 16px;
   padding-right: 16px;
   padding-top: 60px;
+  justify-content: center;
+  align-items: center;
 
   @include bp(m) {
-    flex-direction: row;
+    flex-direction: column;
   }
 
   @include bp(l) {
@@ -19,21 +21,30 @@
     padding-left: 70px;
     padding-right: 70px;
     padding-top: 152px;
+    display: flex;
   }
 }
 
 .signup-success-left {
   @include bp(l) {
-    width: 50%;
+    // width: 50%;
+    flex-direction: column;
+    justify-content: center;
+    display: flex;
+    width: 600px;
   }
 }
 
 .signup-success-title {
-  font-weight: 700;
-  font-size: 48px;
-  line-height: 53.76px;
-  letter-spacing: -0.02em;
+
+font-family: 'Inter';
+font-style: normal;
+font-weight: 700;
+font-size: 36px;
+line-height: 112%;
   margin-top: 14px;
+  max-width: 550px !important;
+  text-align: center;
 
   @include bp(l) {
     max-width: 450px;
@@ -44,24 +55,29 @@
   margin-top: 50px;
 
   @include bp(m) {
-    margin-top: 95px;
+    margin-top: 80px;
   }
 }
 
 .signup-success-btn {
   display: flex;
   margin-top: 50px;
+  width: inherit;
 
   @include bp(m) {
-    margin-top: 97px;
+    margin-top: 80px;
+    margin-bottom: 80px;
   }
 }
 
 .signup-success-desc {
   font-family: 'Inter';
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 20px;
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
 }
 
 .check-inbox {
@@ -105,6 +121,7 @@
   font-size: 16px;
   font-weight: 500;
   line-height: 20px;
+
 }
 
 .signup-unsuccess-btn-wrapper {
@@ -121,4 +138,9 @@
 
 .signup-unsuccess-or {
   margin: 15px 0;
+}
+
+.popup_Primary_Large_Button {
+  width: inherit;
+  height: 50px;
 }

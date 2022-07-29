@@ -1,11 +1,15 @@
 <div class="layout-container">
     <div class="left-side">
         <div class="sign-up-container">
+
+          <div>
+            <img src="../../../assets/icons/new-layout-Icons/createAccount-Top.svg" alt="">
+          </div>
             <div class="head">
                 <img src="../../../assets/img/img-alore.svg" alt="">
                 <h1>
                     Create an account
-                    with <span>Alore</span>
+                   <span class="to">with </span> <span>Alore</span>
                 </h1>
             </div>
             <div class="body">
@@ -17,9 +21,9 @@
                         <label>Email Address</label>
                         <div
                             [ngClass]="{
-                                'success': controlStatus('email').valid && 
+                                'success': controlStatus('email').valid &&
                                            controlStatus('email').touched,
-                                'error': !controlStatus('email').valid && 
+                                'error': !controlStatus('email').valid &&
                                          controlStatus('email').touched
                             }"
                             class="text_Input_Extra_Small">
@@ -35,7 +39,7 @@
                             [ngClass]="{
                                 'success': controlStatus('password').valid &&
                                            controlStatus('password').touched,
-                                'error': !controlStatus('password').valid && 
+                                'error': !controlStatus('password').valid &&
                                          controlStatus('password').touched
                             }"
                             class="text_Input_Extra_Small">
@@ -89,7 +93,11 @@
                     <a routerLink="/privacy-policy" target="_blank" rel="noopener noreferrer"><span>Policy</span></a>.
                 </p>
             </div>
+
+            <div style="margin-bottom: 50px">
+              <img src="../../../assets/icons/new-layout-Icons/createAccount-Bottom.svg" alt="">
+            </div>
         </div>
     </div>
-    <div class="right-side"></div>
+    <!-- <div class="right-side"></div> -->
 </div>

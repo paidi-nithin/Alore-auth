@@ -17,11 +17,12 @@ export class SignUpConfirmationComponent implements OnInit {
 
   ngOnInit(): void {
     const tempToken = this.authService.tempSignUpUser.value
+    console.log(tempToken)
     if (tempToken?.token) {
       this.sendEmailVerification()
     }
   }
-  
+
   sendEmailVerification() {
     const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
     this.authService.sendEmailVerification(usrCompObj.token).subscribe((resp) => {

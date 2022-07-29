@@ -7,9 +7,11 @@
   padding-left: 16px;
   padding-right: 16px;
   padding-top: 60px;
+  align-items: center;
+  justify-content: center;
 
   @include bp(m) {
-    flex-direction: row;
+    flex-direction: column;
   }
 
   @include bp(l) {
@@ -17,12 +19,15 @@
     max-width: 1484px;
     padding-left: 70px;
     padding-right: 70px;
+    display: flex;
   }
 }
 
 .signup-success-left {
   @include bp(l) {
-    width: 50%;
+    display: flex;
+    flex-direction: column;
+    width: 600px;
   }
 
   @include bp(sm-only) {
@@ -31,11 +36,14 @@
 }
 
 .signup-success-title {
-  font-weight: 700;
-  font-size: 48px;
-  line-height: 53.76px;
-  letter-spacing: -0.02em;
+  font-family: 'Inter';
+font-style: normal;
+font-weight: 700;
+font-size: 48px;
+line-height: 112%;
   margin-top: 14px;
+  text-align: center;
+  max-width: 600px !important;
 
   @include bp(l) {
     max-width: 450px;
@@ -96,6 +104,7 @@
 
 .signup-unsuccess-desc-wrapper {
   margin-top: 30px;
+  max-width: 600px !important;
 
   @include bp(m) {
     max-width: 365px;
@@ -113,7 +122,7 @@
   margin-top: 35px;
 
   @include bp(m) {
-    max-width: 365px;
+    // max-width: 365px;
   }
 }
 
