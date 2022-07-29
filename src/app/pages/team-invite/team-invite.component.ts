@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
+import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { NotificationService } from 'src/app/service/notification.service';
 
 @Component({
@@ -18,15 +19,21 @@ export class TeamInviteComponent implements OnInit {
   queryParams: string = '';
   teammateList: any[] = []
   inviteButton: boolean = true;
-  userList: any[] = []
+  userList: any[] = [];
+  returnUrl: string = '';
 
   constructor(
     private authService: AuthService,
     private router: Router,
-    private notificationService : NotificationService
+    private notificationService : NotificationService,
+    private route: ActivatedRoute,
+    private loginWorkflow: LoginWorkflowService
   ) {}
 
   ngOnInit(): void {
+    const url = this.route.snapshot.queryParamMap.get('returnto');
+    this.returnUrl = url || '';
+    
     this.getTeammate()
   }
 
@@ -73,6 +80,15 @@ export class TeamInviteComponent implements OnInit {
         });
       } else {}
     });
+  }
+
+  skipPage(){
+    const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    if (this.returnUrl) {
+      this.loginWorkflow.gotoUrl(token, this.returnUrl)
+    } else {
+      this.router.navigateByUrl('dashboard')
+    }
   }
 
   inviteButtonValidation(selectedUser : any[]) {

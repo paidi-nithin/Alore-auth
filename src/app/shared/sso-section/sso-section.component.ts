@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
+import { NotificationService } from 'src/app/service/notification.service';
 
 @Component({
   selector: 'app-sso-section',
@@ -14,12 +15,14 @@ export class SsoSectionComponent implements OnInit {
   googleLoader: boolean = false;
   microsoftLoader: boolean = false;
   userLoginData!: any;
-  returnUrl: string = ''
+  returnUrl: string = '';
+  isWindowOpened: boolean = false;
 
   constructor(
     private authService : AuthService,
     private route: ActivatedRoute,
-    private loginWorkflow : LoginWorkflowService
+    private loginWorkflow : LoginWorkflowService,
+    private notificationService : NotificationService
   ) { }
 
   ngOnInit(): void {
@@ -44,21 +47,28 @@ export class SsoSectionComponent implements OnInit {
 
   goToLink(url: string){
     // start to watch localstorage changes
+    this.isWindowOpened = true
     window.addEventListener('storage', () => {
+      this.isWindowOpened = false
       const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '{""}')
       setTimeout(() => {
         // if accesstoken exist, login will be verified
         if (verifyStatus?.access_token) {
           this.userLoginData = verifyStatus
           // if returnto parameter exist it will be redirect back, else normal validation will be executed
-          if(this.returnUrl){
-            const url = 'https://blaze.alore.io/chk-credentials/1/1/' + verifyStatus?.access_token
-            document.location.href = url
-          } else {
-            this.loginWorkflow.validateUser(btoa(verifyStatus?.access_token))
-          }
+          this.loginWorkflow.validateUser(
+            btoa(verifyStatus?.access_token),
+            this.returnUrl
+          )
         } else {
-          console.log('login failed')
+          const errorMessage : string = verifyStatus?.responseCodeJson?.message ||
+                                        'We are facing issue to load your data, please try again or contact support'
+          this.notificationService.addNotification(
+            errorMessage,
+            'warning',
+            'warning-sad'
+          )
+          console.log('login failed', verifyStatus)
         }
         // removing watch in local storage
         localStorage.removeItem('ssoStatus')

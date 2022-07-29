@@ -9,6 +9,7 @@ import { FormBuilder, FormControlStatus, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
+import { NotificationService } from 'src/app/service/notification.service';
 import { IPasswordValidator } from '../../interface/password-validator';
 
 @Component({
@@ -20,6 +21,7 @@ import { IPasswordValidator } from '../../interface/password-validator';
   ],
 })
 export class SignUpComponent implements OnInit {
+  
   errorMessage: string = '';
   passwordValidator: IPasswordValidator[] = [
     {
@@ -43,7 +45,6 @@ export class SignUpComponent implements OnInit {
       label: 'min 8 chars',
     },
   ];
-  signupDone: boolean = false;
   headerToken: string = '';
   returnUrl: string = '';
 
@@ -57,7 +58,8 @@ export class SignUpComponent implements OnInit {
     private authService: AuthService,
     private router: Router,
     private activateRoute: ActivatedRoute,
-    private loginWorkflow: LoginWorkflowService
+    public loginWorkflow: LoginWorkflowService,
+    private notificationService: NotificationService
   ) {
     this.getApplicationToken();
   }
@@ -74,6 +76,7 @@ export class SignUpComponent implements OnInit {
   }
 
   signUp() {
+    this.loginWorkflow.submitButton.next(true)
     const formValue = this.formControl.value;
     const payload = {
       email: formValue.email,
@@ -92,10 +95,21 @@ export class SignUpComponent implements OnInit {
         this.signIn();
       },
       (error) => {
+        this.loginWorkflow.submitButton.next(false)
         this.formControl.controls['email'].setErrors({
           invalid: true,
         });
-        this.errorMessage = error.error.errorMessage + 'or try to sign in';
+        if (error.error.errorMessage === 'User exists with same username') {
+          // if user already exist it will be redirect to dashbaord
+          this.notificationService.addNotification(
+            error.error.errorMessage + ' or try to sign in',
+            'info',
+            'info-rocket'
+          )
+          this.router.navigateByUrl('')
+        } else {
+          this.errorMessage = error.error.errorMessage
+        }
       }
     );
   }
@@ -105,20 +119,20 @@ export class SignUpComponent implements OnInit {
     this.authService.signIn(formValue).subscribe(
       (resp) => {
         if (resp?.access_token) {
-          // if returnto parameter exist it will be redirect back, else normal validation will be executed
-          if (this.returnUrl) {
-            const url = 'https://blaze.alore.io/chk-credentials/1/1/' + resp?.access_token
-            document.location.href = url
-          } else {
-            this.loginWorkflow.validateUser(btoa(resp.access_token), this.formControl.value)
-          }
+          this.loginWorkflow.validateUser(
+            btoa(resp.access_token), 
+            this.returnUrl,
+            this.formControl.value
+          )
         } else {
+          this.loginWorkflow.submitButton.next(false)
           this.triggerFormError(
             resp?.error_description || ''
           )
         }
       },
       (error) => {
+        this.loginWorkflow.submitButton.next(false)
         this.triggerFormError(
           error?.error?.error_description || ''
         )
@@ -139,7 +153,6 @@ export class SignUpComponent implements OnInit {
 
   validatePassword(): void {
     const passwordControl = this.formControl.controls['password'];
-    const validatePasswordControl = this.formControl.controls['validatePassword'];
 
     // validate main password
     passwordControl.valueChanges!.subscribe((value: string) => {
@@ -156,7 +169,6 @@ export class SignUpComponent implements OnInit {
       this.passwordValidator[4].status = value.length >= 8;
 
       this.passwordValidator.forEach((obj: IPasswordValidator) => {
-        console.log(obj)
         if (
           !obj.status
         ) {
@@ -164,13 +176,6 @@ export class SignUpComponent implements OnInit {
         }
       });
     });
-    // validate password confirmation
-    validatePasswordControl.valueChanges.subscribe((value) => {
-
-      if (value != passwordControl.value) {
-        validatePasswordControl.setErrors({ error: true });
-      }
-    })
   }
 
   controlStatus(controlName: string) {

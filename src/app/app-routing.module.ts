@@ -4,6 +4,7 @@ import { AcceptInvitationComponent } from './pages/accept-invitation/accept-invi
 import { EmailVerificationComponent } from './pages/email-verification/email-verification.component';
 import { PrivacyPolicyComponent } from './pages/privacy-policy/privacy-policy.component';
 import { SsoGoogleComponent } from './pages/sso-google/sso-google.component';
+import { SsoMicrosoftComponent } from './pages/sso-microsoft/sso-microsoft.component';
 import { TermsOfServiceComponent } from './pages/terms-of-service/terms-of-service.component';
 
 const routes: Routes = [
@@ -20,6 +21,10 @@ const routes: Routes = [
   {
     path: 'googleCode',
     component: SsoGoogleComponent
+  },
+  {
+    path: 'outlookCode',
+    component: SsoMicrosoftComponent,
   },
   {
     path: 'invitation',

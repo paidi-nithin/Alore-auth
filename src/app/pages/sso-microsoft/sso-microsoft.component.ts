@@ -29,18 +29,20 @@ export class SsoMicrosoftComponent implements OnInit {
         if(resp?.object?.access_token){
           this.message = 'login success'
           localStorage.setItem('ssoStatus', JSON.stringify(resp.object))
+        } else {
+          localStorage.setItem('ssoStatus', JSON.stringify(resp))
         }
         setTimeout(() => {
           window.opener = self;
           window.close();
-        }, 3000)
+        }, 6000)
       },
       (error) => {
         this.message = 'error someting wrong, please retry'
         setTimeout(() => {
           window.opener = self;
           window.close();
-        }, 3000)
+        }, 6000)
       }
     )
   }

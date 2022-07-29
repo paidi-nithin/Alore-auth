@@ -14,6 +14,7 @@ export class HttpConfigInterceptor implements HttpInterceptor {
 
   constructor(
     private commonService: CommonService,
+    private notificationSerivce: NotificationService
   ){}
 
   intercept(req: HttpRequest<any>, next: HttpHandler):
@@ -30,15 +31,11 @@ export class HttpConfigInterceptor implements HttpInterceptor {
         }),
         catchError((error: HttpErrorResponse) => {
             localStorage.clear()
-            const dialog = this.commonService.openAlert(
-              'Oops',
+            this.notificationSerivce.addNotification(
               'We are facing issue to load your data, please try again or contact support',
-              'purple',
-              'info'
+              'warning',
+              'warning-sad'
             )
-            dialog.afterClosed().subscribe((data) => {
-              window.location.reload();
-            })
             return throwError(error);
         })
     );
