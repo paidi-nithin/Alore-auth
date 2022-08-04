@@ -13,6 +13,7 @@ import { DashboardLayoutComponent } from '../layout/dashboard-layout/dashboard-l
 import { RequestApprovalComponent } from './request-approval/request-approval.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { AuthGuard } from '../service/auth-guard.guard';
+import { SignUpConfirmationEmailComponent } from './sign-up-confirmation-email/sign-up-confirmation-email.component';
 
 const routes: Routes = [
   {
@@ -38,6 +39,10 @@ const routes: Routes = [
       {
         path: 'sign-up-confirmation',
         component: SignUpConfirmationComponent,
+      },
+      {
+        path: 'sign-up-confirmation-email',
+        component: SignUpConfirmationEmailComponent,
       },
       {
         path: 'team-invite',

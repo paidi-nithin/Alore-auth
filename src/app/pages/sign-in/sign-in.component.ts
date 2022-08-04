@@ -21,6 +21,8 @@ export class SignInComponent implements OnInit {
   });
   returnUrl: string = '';
   isForgetPasswordSubmitted: boolean = false;
+  isPersonalEmail: boolean = false;
+  isEmailFormatInvalid: boolean = false;
 
   constructor(
     private authService: AuthService,
@@ -37,6 +39,30 @@ export class SignInComponent implements OnInit {
     if (usrCompObj?.token) {
       this.loginWorkflow.validateUser(usrCompObj.token, this.returnUrl)
     }
+
+    const emailControl = this.formControl.controls['email']
+    emailControl.valueChanges.subscribe((value : string) => {
+      const splittedValue = value.split('.')
+      const splittedValue2 = value.split('@')
+      if (
+        !value.includes('@') ||
+        splittedValue[0]?.length < 1 ||
+        splittedValue[1]?.length < 1 ||
+        splittedValue.length <= 1 ||
+        splittedValue[1].includes(',') ||
+        splittedValue[0].includes(',') || 
+        this.checkPersonalEmail(value)
+      ) {
+        this.isPersonalEmail = this.checkPersonalEmail(value)
+        this.isEmailFormatInvalid = true
+        emailControl.setErrors({
+          invalid : true
+        })
+      } else {
+        this.isEmailFormatInvalid = false
+        this.isPersonalEmail = false
+      }
+    })
   }
 
   signIn() {
@@ -105,5 +131,18 @@ export class SignInComponent implements OnInit {
 
   controlStatus(controlName: string) {
     return this.formControl.controls[controlName];
+  }
+
+  checkPersonalEmail(email : string) : boolean {
+    const invalidEmailList : string[] = ['@gmail'];
+    const emailValidation: number[] = []
+    invalidEmailList.forEach((value : string) => {
+      if(email.includes(value)) {
+        emailValidation.push(1)
+      } else {
+        emailValidation.push(0)
+      }
+    })
+    return emailValidation.includes(1)
   }
 }

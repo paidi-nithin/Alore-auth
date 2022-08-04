@@ -92,10 +92,6 @@ line-height: 112%;
 .popup_Secondary_Large_Button,
 .popup_Primary_Large_Button {
   width: 100%;
-
-  @include bp(m) {
-    max-width: 365px;
-  }
 }
 
 .alore {
@@ -105,10 +101,6 @@ line-height: 112%;
 .signup-unsuccess-desc-wrapper {
   margin-top: 30px;
   max-width: 600px !important;
-
-  @include bp(m) {
-    max-width: 365px;
-  }
 }
 
 .signup-unsuccess-desc {

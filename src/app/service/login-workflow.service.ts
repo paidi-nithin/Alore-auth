@@ -21,64 +21,71 @@ export class LoginWorkflowService {
   validateUser(token: string, returnUrl : string, inputValue? : any,) {
     // storing user login token
     const url = this.activateRoute.snapshot.queryParamMap.get('returnto');
-    if (!url || this.router.url.includes('sign-up')) {
+    const redirect = this.activateRoute.snapshot.queryParamMap.get('redirectTo');
+
+    if (!url || this.router.url.includes('sign-up') || redirect) {
       const usrCompObj = {
         token : token
       }
       localStorage.setItem('usrCompObj', JSON.stringify(usrCompObj));
     }
-    
-    // validating user login token
-    this.authService.validateUser(token).subscribe((resp) => {
-      switch (resp.reqid) {
-        case 1:
-          this.checkDomain(token, returnUrl);
-          break;
-        case 2:
-          // "Invitation not accepted" :- ask to accept invite or resend the link.
-          this.submitButton.next(false)
-          this.notificationService.addNotification(
-            'Please verify your e-mail id to proceed further',
-            'info',
-            'info-rocket'
-          )
-          break;
-        case 3:
-          // "not valid email" :- send link api called.
-          this.submitButton.next(false)
-          this.authService.tempSignUpUser.next({
-            token: token,
-            inputValue
-          });
-          this.router.navigate(['../sign-up-confirmation']);
-          break;
-        case 4:
-          // success
-          // show dashboard (screen not ready yet)
-          // redirect to dashboard
-          //if return url exist it will redirect back
-          this.submitButton.next(false)
-          if (returnUrl) {
-            this.gotoUrl(token, returnUrl);
-          } else {
-            this.router.navigateByUrl('dashboard');
-          }
-          break;
-        case 5:
-          // "get approval from admin" :- ask ur admin to accept invite.
-          this.submitButton.next(false)
-          this.resendEmail.next(true)
-          this.notificationService.addNotification(
-            'Please ask your admin to accept invitation',
-            'info',
-            'info-rocket'
-          )
-          break;
 
-        default:
-          break;
-      }
-    });
+    if (redirect) {
+      return this.router.navigateByUrl('user-approval')
+    } else {
+      // validating user login token
+      return this.authService.validateUser(token).subscribe((resp) => {
+        switch (resp.reqid) {
+          case 1:
+            this.checkDomain(token, returnUrl);
+            break;
+          case 2:
+            // "Invitation not accepted" :- ask to accept invite or resend the link.
+            this.submitButton.next(false)
+            this.notificationService.addNotification(
+              'Please verify your e-mail id to proceed further',
+              'info',
+              'info-rocket'
+            )
+            break;
+          case 3:
+            // "not valid email" :- send link api called.
+            this.submitButton.next(false)
+            this.authService.tempSignUpUser.next({
+              token: token,
+              inputValue
+            });
+            this.router.navigate(['../sign-up-confirmation']);
+            break;
+          case 4:
+            // success
+            // show dashboard (screen not ready yet)
+            // redirect to dashboard
+            //if return url exist it will redirect back
+            this.submitButton.next(false)
+            if (returnUrl) {
+              this.gotoUrl(token, returnUrl);
+            } else {
+              // this.router.navigateByUrl('dashboard');
+              window.location.href = 'https://alore.io'
+            }
+            break;
+          case 5:
+            // "get approval from admin" :- ask ur admin to accept invite.
+            this.submitButton.next(false)
+            this.resendEmail.next(true)
+            this.notificationService.addNotification(
+              'Please ask your admin to accept invitation',
+              'info',
+              'info-rocket'
+            )
+            break;
+  
+          default:
+            break;
+        }
+      });
+    }
   }
 
   checkDomain(token : string, returnUrl : string) {

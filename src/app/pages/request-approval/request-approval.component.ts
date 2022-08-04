@@ -104,7 +104,7 @@ export class RequestApprovalComponent implements OnInit {
     this.authService.requestApproval(this.selectedTeam, this.tempToken)
     .subscribe((resp : any) => {
       if (resp.responseCodeJson.code === 200) {
-        this.router.navigateByUrl('sign-up-confirmation')
+        this.router.navigateByUrl('sign-up-confirmation-email')
       } else {
         this.notificationService.addNotification(
           resp.responseCodeJson.message,
@@ -145,14 +145,5 @@ export class RequestApprovalComponent implements OnInit {
         )
       }
     })
-  }
-
-  skipPage(){
-    const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
-    if (this.returnUrl) {
-      this.loginWorkflow.gotoUrl(token, this.returnUrl)
-    } else {
-      this.router.navigateByUrl('dashboard')
-    }
   }
 }
