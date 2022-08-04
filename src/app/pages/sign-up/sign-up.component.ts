@@ -47,6 +47,8 @@ export class SignUpComponent implements OnInit {
   ];
   headerToken: string = '';
   returnUrl: string = '';
+  isPersonalEmail: boolean = false;
+  isEmailFormatInvalid: boolean = false;
 
   formControl = this.fb.group({
     email: [null, [Validators.required, Validators.email]],
@@ -69,10 +71,34 @@ export class SignUpComponent implements OnInit {
     this.returnUrl = url || '';
     this.validatePassword();
 
-
     this.formControl.valueChanges.subscribe((value) => {
       this.errorMessage = '';
     });
+
+    const emailControl = this.formControl.controls['email']
+    emailControl.valueChanges.subscribe((value : string) => {
+      const splittedValue = value.split('.')
+      const splittedValue2 = value.split('@')
+      if (
+        !value.includes('@') ||
+        splittedValue[0]?.length < 1 ||
+        splittedValue[1]?.length < 1 ||
+        splittedValue.length <= 1 ||
+        splittedValue[1].includes(',') ||
+        splittedValue[0].includes(',') ||
+        this.checkPersonalEmail(value)
+      ) {
+        this.isPersonalEmail = this.checkPersonalEmail(value)
+        this.isEmailFormatInvalid = true
+
+        emailControl.setErrors({
+          invalid : true
+        })
+      } else {
+        this.isEmailFormatInvalid = false
+        this.isPersonalEmail = false
+      }
+    })
   }
 
   signUp() {
@@ -180,5 +206,18 @@ export class SignUpComponent implements OnInit {
 
   controlStatus(controlName: string) {
     return this.formControl.controls[controlName];
+  }
+
+  checkPersonalEmail(email : string) : boolean {
+    const invalidEmailList : string[] = ['@gmail'];
+    const emailValidation: number[] = []
+    invalidEmailList.forEach((value : string) => {
+      if(email.includes(value)) {
+        emailValidation.push(1)
+      } else {
+        emailValidation.push(0)
+      }
+    })
+    return emailValidation.includes(1)
   }
 }

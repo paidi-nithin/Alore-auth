@@ -19,6 +19,8 @@
 
         img{
             width: 60px;
+            margin: 25px auto;
+            display: block;
         }
 
         h1{
@@ -26,6 +28,7 @@
             font-size: 48px;
             line-height: 53.76px;
             letter-spacing: -0.02em;
+            text-align: center;
         }
 
         p{
@@ -104,11 +107,36 @@
                     }
                 }
 
+                mat-checkbox{
+                  ::ng-deep{
+                    .mat-checkbox-frame, .mat-checkbox-background{
+                      width: 32px;
+                      height: 32px;
+                      border-radius: 9px;
+                    }
+                    .mat-checkbox-inner-container {
+                      width: 32px;
+                      height: 32px;
+                    }
+                    .mat-checkbox-ripple{
+                      display: none;
+                    }
+                  }
+                }
+
                 mat-form-field{
                     width: 150px;
 
-                    ::ng-deep .mat-form-field-wrapper {
+                    ::ng-deep {
+                      .mat-form-field-infix{
+                        padding: 10px!important;
+                      }
+                      .mat-form-field-wrapper {
                         padding: 0!important;
+                      }
+                      .mat-select-arrow-wrapper{
+                        margin-top: 10px;
+                      }
                     }
                 }
             }
@@ -134,24 +162,6 @@
             }
         }
     }
-}
-
-.right-side{
-  justify-content: center!important;
-
-  img{
-      padding: 20px;
-      width: 300px;
-
-      @include bp(m) {
-        width: 400px;
-      }
-
-      @include bp(l) {
-        max-width: 600px;
-        width: 100%;
-      }
-  }
 }
 
 .footer {

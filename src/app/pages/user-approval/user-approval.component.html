@@ -31,7 +31,6 @@
                             (change)="checked(user)"
                             class="checkbox_Large_button">
                         </mat-checkbox>
-
                         <div class="user-label">
                             <div
                                 class="medium_Avatar_No_Image_Not_Online">
@@ -41,10 +40,9 @@
                             </div>
                             <p>
                                 <span>{{user.userName}}</span>
-                                <small>User since 1hour 23 min</small>
+                                <small>User since {{getDateDifference(user.createDate)}}</small>
                             </p>
                         </div>
-
                         <mat-form-field
                             floatLabel="never"
                             appearance="outline">
@@ -80,8 +78,5 @@
                 </button>
             </div>
         </div>
-    </div>
-    <div class="right-side">
-        <img src="../../../assets/img/img-videoconf.svg" alt="">
     </div>
 </div>

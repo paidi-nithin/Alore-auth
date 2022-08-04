@@ -32,6 +32,12 @@
                                 type="text"
                                 placeholder="Enter your business email address" >
                         </div>
+                        <span *ngIf="isPersonalEmail">
+                          Please enter your work email
+                        </span>
+                        <span *ngIf="!isPersonalEmail && isEmailFormatInvalid">
+                          Email format invalid
+                        </span>
                     </div>
                     <div class="form-field">
                         <label>Password</label>

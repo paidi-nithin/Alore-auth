@@ -88,6 +88,23 @@ export class UserApprovalComponent implements OnInit {
     })
   }
 
+  getDateDifference(date: string): string {
+    let todayDate = new Date();
+    let sentOnDate = new Date(date);
+    sentOnDate.setDate(sentOnDate.getDate());
+    let differenceInTime = todayDate.getTime() - sentOnDate.getTime();
+    // To calculate the no. of days between two dates
+    let differenceInDays = Math.floor(differenceInTime / (1000 * 3600 * 24));
+    let currentDate = differenceInDays + " days ago"
+
+    if (differenceInDays === 0) {
+      return "Today"
+    } else if (differenceInDays === 1) {
+      return "Yesterday";
+    }
+    return currentDate;
+  }
+
   inviteUser(){
     this.loader = true
     const selectedUser = this.userList.filter((obj) => {
@@ -143,12 +160,13 @@ export class UserApprovalComponent implements OnInit {
   }
 
   skipPage(){
-    const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
-    if (this.returnUrl) {
-      this.loginWorkflow.gotoUrl(token, this.returnUrl)
-    } else {
-      this.router.navigateByUrl('dashboard')
-    }
+    // const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    // if (this.returnUrl) {
+    //   this.loginWorkflow.gotoUrl(token, this.returnUrl)
+    // } else {
+    //   this.router.navigateByUrl('dashboard')
+    // }
+    window.location.href = 'https://alore.io'
   }
 
 }

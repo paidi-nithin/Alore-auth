@@ -12,12 +12,10 @@ export class SignUpConfirmationComponent implements OnInit {
 
   constructor(
     public authService : AuthService,
-    private router : Router
   ) {}
 
   ngOnInit(): void {
     const tempToken = this.authService.tempSignUpUser.value
-    console.log(tempToken)
     if (tempToken?.token) {
       this.sendEmailVerification()
     }

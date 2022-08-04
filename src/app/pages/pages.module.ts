@@ -20,6 +20,7 @@ import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.componen
 import { SuccessResetPasswordComponent } from './forgot-password/success-reset-password/success-reset-password.component';
 import { RequestApprovalComponent } from './request-approval/request-approval.component';
 import { AcceptInvitationComponent } from './accept-invitation/accept-invitation.component';
+import { SignUpConfirmationEmailComponent } from './sign-up-confirmation-email/sign-up-confirmation-email.component';
 
 @NgModule({
   declarations: [
@@ -40,6 +41,7 @@ import { AcceptInvitationComponent } from './accept-invitation/accept-invitation
     SuccessResetPasswordComponent,
     RequestApprovalComponent,
     AcceptInvitationComponent,
+    SignUpConfirmationEmailComponent,
   ],
   imports: [
     CommonModule,

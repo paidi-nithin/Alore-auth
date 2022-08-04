@@ -24,10 +24,8 @@ export class TeamInviteComponent implements OnInit {
 
   constructor(
     private authService: AuthService,
-    private router: Router,
     private notificationService : NotificationService,
     private route: ActivatedRoute,
-    private loginWorkflow: LoginWorkflowService
   ) {}
 
   ngOnInit(): void {
@@ -48,12 +46,14 @@ export class TeamInviteComponent implements OnInit {
     this.authService.sendInvitaionEmail(payload)
     .subscribe((resp) => {
       if (resp.responseCodeJson.code === 200) {
-        this.notificationService.addNotification(
-          'Invitation email has been sended',
-          'success',
-          'success-rocket'
-        )
-        this.router.navigateByUrl('dashboard')
+        // this.notificationService.addNotification(
+        //   'Invitation email has been sended',
+        //   'success',
+        //   'success-rocket'
+        // )
+        alert('Invitation email has been sended')
+        window.location.href = 'https://alore.io'
+        // this.router.navigateByUrl('dashboard')
       } else {
         this.notificationService.addNotification(
           resp.responseCodeJson.message,
@@ -83,12 +83,13 @@ export class TeamInviteComponent implements OnInit {
   }
 
   skipPage(){
-    const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
-    if (this.returnUrl) {
-      this.loginWorkflow.gotoUrl(token, this.returnUrl)
-    } else {
-      this.router.navigateByUrl('dashboard')
-    }
+    // const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    // if (this.returnUrl) {
+    //   this.loginWorkflow.gotoUrl(token, this.returnUrl)
+    // } else {
+    //   this.router.navigateByUrl('dashboard')
+    // }
+    window.location.href = 'https://alore.io'
   }
 
   inviteButtonValidation(selectedUser : any[]) {
