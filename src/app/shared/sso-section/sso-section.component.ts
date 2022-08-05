@@ -47,9 +47,7 @@ export class SsoSectionComponent implements OnInit {
 
   goToLink(url: string){
     // start to watch localstorage changes
-    this.isWindowOpened = true
     window.addEventListener('storage', () => {
-      this.isWindowOpened = false
       const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '{""}')
       setTimeout(() => {
         // if accesstoken exist, login will be verified

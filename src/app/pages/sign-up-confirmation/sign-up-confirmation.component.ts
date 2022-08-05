@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
 
 @Component({
@@ -9,12 +9,17 @@ import { AuthService } from 'src/app/service/auth.service';
 })
 export class SignUpConfirmationComponent implements OnInit {
   success: boolean = true;
+  returnUrl: string = '';
 
   constructor(
     public authService : AuthService,
+    private route: ActivatedRoute,
   ) {}
 
   ngOnInit(): void {
+    const url = this.route.snapshot.queryParamMap.get('returnto');
+    this.returnUrl = url || '';
+
     const tempToken = this.authService.tempSignUpUser.value
     if (tempToken?.token) {
       this.sendEmailVerification()
@@ -29,11 +34,21 @@ export class SignUpConfirmationComponent implements OnInit {
   }
 
   signIn() {
-    this.authService.signIn(this.authService.tempSignUpUser.value).subscribe((resp) => {
-      if (resp?.access_token) {
-        const url = 'https://blaze.alore.io/chk-credentials/1/1/' + resp.access_token
-        document.location.href = url
-      }
-    })
+    // this.authService.signIn(this.authService.tempSignUpUser.value).subscribe((resp) => {
+    //   if (resp?.access_token) {
+    //     if (this.returnUrl) {
+    //       const url = this.returnUrl + '/chk-credentials/1/1/' + resp.access_token
+    //       document.location.href = url
+    //     } else {
+    //       window.location.href = 'https://alore.io'
+    //     }
+    //   }
+    // })
+    if (this.returnUrl) {
+      console.log(this.returnUrl)
+      window.location.href =  'https://'+this.returnUrl
+    } else {
+      window.location.href = 'https://alore.io'
+    }
   }
 }

@@ -209,9 +209,8 @@ export class SignUpComponent implements OnInit {
   }
 
   checkPersonalEmail(email : string) : boolean {
-    const invalidEmailList : string[] = ['@gmail'];
     const emailValidation: number[] = []
-    invalidEmailList.forEach((value : string) => {
+    this.loginWorkflow.invalidMailList.forEach((value : string) => {
       if(email.includes(value)) {
         emailValidation.push(1)
       } else {
