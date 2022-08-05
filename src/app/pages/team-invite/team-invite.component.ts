@@ -52,7 +52,11 @@ export class TeamInviteComponent implements OnInit {
         //   'success-rocket'
         // )
         alert('Invitation email has been sended')
-        window.location.href = 'https://alore.io'
+        if (this.returnUrl) {
+          window.location.href = 'https://'+this.returnUrl
+        } else {
+          window.location.href = 'https://alore.io'
+        }
         // this.router.navigateByUrl('dashboard')
       } else {
         this.notificationService.addNotification(
@@ -89,7 +93,11 @@ export class TeamInviteComponent implements OnInit {
     // } else {
     //   this.router.navigateByUrl('dashboard')
     // }
-    window.location.href = 'https://alore.io'
+    if (this.returnUrl) {
+      window.location.href = 'https://'+this.returnUrl
+    } else {
+      window.location.href = 'https://alore.io'
+    }
   }
 
   inviteButtonValidation(selectedUser : any[]) {

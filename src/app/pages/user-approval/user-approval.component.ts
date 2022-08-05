@@ -166,7 +166,11 @@ export class UserApprovalComponent implements OnInit {
     // } else {
     //   this.router.navigateByUrl('dashboard')
     // }
-    window.location.href = 'https://alore.io'
+    if (this.returnUrl) {
+      window.location.href = 'https://'+this.returnUrl
+    } else {
+      window.location.href = 'https://alore.io'
+    }
   }
 
 }
