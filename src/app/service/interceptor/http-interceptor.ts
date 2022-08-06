@@ -11,6 +11,7 @@ import { NotificationService } from '../notification.service';
 /** Pass untouched request through to the next request handler. */
 @Injectable()
 export class HttpConfigInterceptor implements HttpInterceptor {
+  router: any;
 
   constructor(
     private commonService: CommonService,
@@ -32,10 +33,13 @@ export class HttpConfigInterceptor implements HttpInterceptor {
         catchError((error: HttpErrorResponse) => {
             localStorage.clear()
             this.notificationSerivce.addNotification(
-              'We are facing issue to load your data, please try again or contact support',
+              'Oops! Looks like you need to Sign-Up',
               'warning',
               'warning-sad'
             )
+
+            this.router.naviagte('/sign-up')
+
             return throwError(error);
         })
     );
