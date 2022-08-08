@@ -31,15 +31,14 @@ export class HttpConfigInterceptor implements HttpInterceptor {
             return event;
         }),
         catchError((error: HttpErrorResponse) => {
-            localStorage.clear()
-            this.notificationSerivce.addNotification(
-              'Oops! Looks like you need to Sign-Up',
-              'warning',
-              'warning-sad'
-            )
-
-            this.router.naviagte('/sign-up')
-
+            if (error.error?.error_description !== 'Invalid user credentials') {
+              localStorage.clear()
+              this.notificationSerivce.addNotification(
+                'Oops! We are facing issue to load your data, please try again or contact support',
+                'warning',
+                'warning-sad'
+              )
+            }
             return throwError(error);
         })
     );

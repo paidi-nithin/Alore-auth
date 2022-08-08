@@ -104,7 +104,7 @@ export class RequestApprovalComponent implements OnInit {
     this.authService.requestApproval(this.selectedTeam, this.tempToken)
     .subscribe((resp : any) => {
       if (resp.responseCodeJson.code === 200) {
-        this.router.navigateByUrl('sign-up-confirmation?returnto=' + this.returnUrl)
+        this.router.navigateByUrl('sign-up-confirmation-email?returnto=' + this.returnUrl)
       } else {
         this.notificationService.addNotification(
           resp.responseCodeJson.message,

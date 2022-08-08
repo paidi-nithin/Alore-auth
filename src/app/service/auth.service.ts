@@ -17,6 +17,7 @@ interface ISignUpInterface {
   providedIn: 'root',
 })
 export class AuthService {
+  tempUserMail = new BehaviorSubject<string>('');
   tempSignUpUser = new BehaviorSubject<any>({});
   signUpConfirmation = new BehaviorSubject<boolean>(false);
 
@@ -28,7 +29,7 @@ export class AuthService {
   };
   url: string = 'https://auth.alore.io:8443/auth/realms/master/protocol/openid-connect';
 
-  constructor(private httpClient: HttpClient) {}
+  constructor(private httpClient: HttpClient) { }
 
   signIn(data: ISignInterface): Observable<any> {
     const payload = new HttpParams()
@@ -137,9 +138,9 @@ export class AuthService {
   }
 
   sendInvitaionEmail(
-    payload : any
+    payload: any
   ): Observable<any> {
-    const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
     const customHeader = {
       headers: new HttpHeaders().set(
         'Authorization',
@@ -156,7 +157,7 @@ export class AuthService {
   }
 
   getTeammates(): Observable<any> {
-    const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
     const customHeader = {
       headers: new HttpHeaders().set(
         'Authorization',
@@ -171,7 +172,7 @@ export class AuthService {
     );
   }
 
-  gmailVerifyCode(code : string): Observable<any>{
+  gmailVerifyCode(code: string): Observable<any> {
     let params = new HttpParams()
       .set('code', code);
 
@@ -180,7 +181,7 @@ export class AuthService {
     );
   }
 
-  outlookVerifyCode(code : string): Observable<any>{
+  outlookVerifyCode(code: string): Observable<any> {
     let params = new HttpParams()
       .set('code', code);
 
@@ -189,13 +190,13 @@ export class AuthService {
     );
   }
 
-  getSignInLink(url: string){
+  getSignInLink(url: string) {
     return this.httpClient.get(
       'https://auth.alore.io:9090/' + url
     );
   }
 
-  getApprovalList(token : string) {
+  getApprovalList(token: string) {
     const customHeader = {
       headers: new HttpHeaders().set(
         'Authorization',
@@ -209,9 +210,9 @@ export class AuthService {
       customHeader
     );
   }
-  
 
-  approveUserInvitation(payload : any, token : string) {
+
+  approveUserInvitation(payload: any, token: string) {
     const customHeader = {
       headers: new HttpHeaders().set(
         'Authorization',
@@ -227,7 +228,7 @@ export class AuthService {
     );
   }
 
-  requestApproval(companyId : string, token : string) {
+  requestApproval(companyId: string, token: string) {
     const customHeader = {
       headers: new HttpHeaders().set(
         'Authorization',
@@ -242,7 +243,7 @@ export class AuthService {
     );
   }
 
-  addNewTeam(token : string) {
+  addNewTeam(token: string) {
     const customHeader = {
       headers: new HttpHeaders().set(
         'Authorization',
@@ -257,7 +258,7 @@ export class AuthService {
     );
   }
 
-  getTeamList(token : string) {
+  getTeamList(token: string) {
     const customHeader = {
       headers: new HttpHeaders().set(
         'Authorization',
@@ -272,8 +273,8 @@ export class AuthService {
     );
   }
 
-  checkEmailValidity(email : string) {
-    const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+  checkEmailValidity(email: string) {
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
     const customHeader = {
       headers: new HttpHeaders().set(
         'Authorization',
@@ -288,7 +289,7 @@ export class AuthService {
     );
   }
 
-  getUserDetail(token : string) {
+  getUserDetail(token: string) {
     const customHeader = {
       headers: new HttpHeaders().set(
         'Authorization',
@@ -303,9 +304,24 @@ export class AuthService {
     );
   }
 
-  acceptInvitation(invitationId : string) {
+  acceptInvitation(invitationId: string) {
     return this.httpClient.get(
       'https://auth.alore.io:9090/invite/acceptedInvite?inviteId=' + invitationId,
+    );
+  }
+
+  verifyUserEmail(token: string, email: string) {
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      ),
+    };
+
+    return this.httpClient.get(
+      'https://auth.alore.io:8443/auth/admin/realms/master/users?email=' + email,
+      customHeader
     );
   }
 }

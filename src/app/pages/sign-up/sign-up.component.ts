@@ -76,6 +76,9 @@ export class SignUpComponent implements OnInit {
     });
 
     const emailControl = this.formControl.controls['email']
+    if (this.authService.tempUserMail.value) {  
+      emailControl.setValue(this.authService.tempUserMail.value)
+    }
     emailControl.valueChanges.subscribe((value : string) => {
       const splittedValue = value.split('.')
       const splittedValue2 = value.split('@')
