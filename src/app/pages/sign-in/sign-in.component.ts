@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControlStatus, Validators } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from 'src/app/service/auth.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { NotificationService } from 'src/app/service/notification.service';
@@ -23,14 +23,18 @@ export class SignInComponent implements OnInit {
   isForgetPasswordSubmitted: boolean = false;
   isPersonalEmail: boolean = false;
   isEmailFormatInvalid: boolean = false;
+  headerToken: string = '';
 
   constructor(
     private authService: AuthService,
     private fb: FormBuilder,
     private route: ActivatedRoute,
+    private router: Router,
     public loginWorkflow: LoginWorkflowService,
     private notificationService : NotificationService
-  ) {}
+  ) {
+    this.getApplicationToken()
+  }
 
   ngOnInit(): void {
     const url = this.route.snapshot.queryParamMap.get('returnto');
@@ -62,6 +66,30 @@ export class SignInComponent implements OnInit {
         this.isEmailFormatInvalid = false
         this.isPersonalEmail = false
       }
+    })
+  }
+
+  getApplicationToken() {
+    this.authService.getApplicationToken('Blaze-alore').subscribe((resp) => {
+      this.headerToken = resp.access_token;
+    });
+  }
+
+  checkingEmailExist() {
+    const email = this.formControl.controls['email'].value
+    this.authService.verifyUserEmail(this.headerToken, email).subscribe((resp : any) => {
+      if (resp.length >= 1) {
+        this.signIn()
+      } else {
+        this.notificationService.addNotification(
+          'Oops! Looks like you need to Sign-Up',
+          'warning',
+          'warning-sad'
+        )
+        this.authService.tempUserMail.next(email)
+        this.router.navigateByUrl('sign-up?returnTo='+this.returnUrl)
+      }
+      console.log(resp)
     })
   }
 
