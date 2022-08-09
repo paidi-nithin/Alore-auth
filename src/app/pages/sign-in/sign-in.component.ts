@@ -41,7 +41,7 @@ export class SignInComponent implements OnInit {
     const usrCompObj =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')
     this.returnUrl = url || '';
     if (usrCompObj?.token) {
-      this.loginWorkflow.validateUser(usrCompObj.token, this.returnUrl)
+      // this.loginWorkflow.validateUser(usrCompObj.token, this.returnUrl)
     }
 
     const emailControl = this.formControl.controls['email']
