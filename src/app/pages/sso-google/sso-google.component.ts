@@ -27,7 +27,7 @@ export class SsoGoogleComponent implements OnInit {
     this.authService.gmailVerifyCode(code).subscribe(
       (resp) => {
         if(resp?.object?.access_token){
-          this.message = 'login success'
+          this.message = 'login successfully'
           localStorage.setItem('ssoStatus', JSON.stringify(resp.object))
         } else {
           localStorage.setItem('ssoStatus', JSON.stringify(resp))
