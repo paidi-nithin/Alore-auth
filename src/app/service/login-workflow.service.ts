@@ -168,7 +168,8 @@ export class LoginWorkflowService {
             this.submitButton.next(false)
             if (returnUrl) {
               this.gotoUrl(token, returnUrl);
-            } else {
+            }
+            else {
               // this.router.navigateByUrl('dashboard');
               if (url) {
                 window.location.href = 'https://'+url
@@ -187,7 +188,7 @@ export class LoginWorkflowService {
               'info-rocket'
             )
             break;
-  
+
           default:
             break;
         }
