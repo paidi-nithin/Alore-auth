@@ -11,12 +11,14 @@ import { LoginLayoutComponent } from './layout/login-layout/login-layout.compone
 import { SharedModule } from './shared/shared.module';
 import { DashboardLayoutComponent } from './layout/dashboard-layout/dashboard-layout.component';
 import { HttpConfigInterceptor } from './service/interceptor/http-interceptor';
+import { SideMenuComponent } from './layout/side-menu/side-menu.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     LoginLayoutComponent,
-    DashboardLayoutComponent
+    DashboardLayoutComponent,
+    SideMenuComponent
   ],
   imports: [
     BrowserModule,

@@ -1,1 +1,54 @@
-<router-outlet></router-outlet>
+<div
+    class="main-container"
+    [class.show-nav]="isNavTreeShow">
+
+    <!-- sidebar layout -->
+    <div
+
+        id="side-item"
+        class="side-item">
+        <app-side-menu></app-side-menu>
+        <div
+            *ngIf="!layoutService.getSidebarStatus"
+            style="display: contents;">
+            <!-- <app-sidebar>
+            </app-sidebar> -->
+        </div>
+    </div>
+
+    <!-- main container -->
+    <div class="content-container scroll-vertical">
+        <!-- <app-header></app-header> -->
+        <div class="router-outlet-container">
+            <router-outlet></router-outlet>
+        </div>
+
+    </div>
+
+    <!-- right sidebar layout -->
+    <div class="right_SideBar_Div">
+        <section>
+            <div>
+               <img src="../../../assets/notification_Bell.svg" alt="">
+            </div>
+
+            <div>
+                <img src="../../../assets/right_Side_Guide.svg" alt="">
+            </div>
+        </section>
+        <section>
+            <div>
+                <img src="../../../assets/right_Side_Chat_Box.svg" alt="">
+            </div>
+        </section>
+    </div>
+
+    <!-- custom alert toastr -->
+    <div class="float-notification-container">
+        <div class="flex-container">
+            <app-toast-notification
+                style="display: contents;">
+            </app-toast-notification>
+        </div>
+    </div>
+</div>

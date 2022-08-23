@@ -1,0 +1,100 @@
+.main-menu {
+    border-right: 1px solid var(--alore-light-black);
+    height: 100%;
+    left: 0;
+    display: flex;
+    z-index: 3;
+    background: #ffffff;
+    flex-direction: column;
+    width: 69px;
+    justify-content: center;
+    align-items: center;
+
+    .upper {
+        flex: var(--sidebar-upper);
+
+        .burger_Icon{
+            margin-top: 20px;
+            width: 28px;
+            height: 28px;
+            background-color: #FFF;
+            border: none;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0px;
+
+            &:hover {
+              background: #334BFA33;
+
+              img {
+                filter: invert(23%) sepia(84%) saturate(3646%) hue-rotate(232deg) brightness(97%) contrast(102%);
+              }
+            }
+
+            &:active {
+              background: #334bfa;
+
+              img {
+                filter: invert(100%) sepia(0%) saturate(7500%) hue-rotate(330deg) brightness(105%) contrast(100%);
+              }
+            }
+
+            img {
+              width: 20px;
+              height: 20px;
+            }
+        }
+    }
+
+    .center {
+        flex: var(--sidebar-center);
+
+        .icon {
+            border: 2px solid transparent;
+            width: 35px;
+            height: 35px;
+            margin: 10px 0;
+            padding: 7px;
+
+            img {
+                width: 120%;
+                height: 120%;
+                margin-left: -3px;
+                margin-top: -4px;
+            }
+
+            &:hover {
+                background-color: var(--alore-mid-blue);
+                border-radius: 50%;
+                cursor: pointer;
+            }
+
+            &.active {
+                background-color: var(--alore-mid-blue);
+                border-radius: 50%;
+                border: 2px solid var(--alore-main-blue);
+            }
+        }
+    }
+
+    .footer {
+        display: flex;
+        align-items: flex-end;
+        flex: var(--sidebar-bottom);
+
+        button{
+            border-radius: 50%;
+            margin-bottom: 32px;
+            height: 60px;
+            padding: 11px;
+
+            img{
+              width: 40px;
+              height: 40px;
+
+            }
+        }
+    }
+}

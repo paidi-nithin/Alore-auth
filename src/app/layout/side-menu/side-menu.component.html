@@ -1,0 +1,24 @@
+<div class="main-menu">
+    <div class="upper">
+        <button class="burger_Icon"
+
+            (click)="toggleSidebar()">
+            <img src="../../../assets/left_Drawer_Icon.svg" alt="">
+        </button>
+    </div>
+    <div class="center">
+        <div routerLinkActive="active"
+            [routerLink]="menu.link"
+            class="icon"
+            *ngFor="let menu of menuItem"
+            [class.active]="menu.name === 'campaign' && !getNavStatus">
+            <img [src]="'../../../assets/icons/icon-'+menu.icon+'.svg'" alt="">
+        </div>
+    </div>
+    <div class="footer">
+        <button
+            mat-flat-button>
+            <img src="../../../assets/icons/icon-logout.svg" alt="">
+        </button>
+    </div>
+</div>
