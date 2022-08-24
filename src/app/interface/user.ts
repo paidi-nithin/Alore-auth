@@ -1,0 +1,50 @@
+export interface IUserData {
+    firstName: string;
+    lastName: string;
+    emailId: string;
+    userId: string;
+    companyId: string;
+    profile?: any;
+    blocked: number;
+    verified: number;
+    delete: number;
+    role: number;
+    createdDate: string;
+}
+
+export interface IApprovalData {
+    id: number;
+    userId: string;
+    companyId: string;
+    createDate: Date;
+    updatedDate: Date;
+    isDeleted: number;
+    firstName: string;
+    lastName: string;
+    emailId: string;
+    password?: any;
+    companyName: string;
+    companyDomain: string;
+    addedDate: Date;
+    verifiedDate?: any;
+    isVerified: number;
+    isBlocked: number;
+    sourceUrl: number;
+    signupVia: number;
+    profilePicture?: any;
+    onBoarding: number;
+}
+
+export interface IInvitationData {
+    firstName: string;
+    lastName?: any;
+    emailId: string;
+    userId?: any;
+    companyId?: any;
+    profile?: any;
+    blocked: number;
+    verified: number;
+    delete: number;
+    role: number;
+    createdDate: Date;
+}

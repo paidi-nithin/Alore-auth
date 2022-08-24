@@ -7,31 +7,72 @@ import { environment } from 'src/environments/environment';
 })
 export class UserControllerService {
 
-  Token: any
-
   constructor(
     private httpClient: HttpClient
   ) { }
 
-
-  companyData(Token: string) {
-    // let params = new HttpParams()
-
-    let httpOptions = {
-      headers: new HttpHeaders({
-        'Authorization': this.Token
-      })
-    }
+  getUserData() {
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    const httpOptions = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      ),
+    };
 
     return this.httpClient.get(
       'https://auth.alore.io:9090/user/getAllCompany',
       httpOptions
     );
+  }
 
+  getApprovalList() {
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    const httpOptions = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      ),
+    };
 
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/company/getAllTeam',
+      httpOptions
+    );
+  }
 
-    // return this.httpClient.get(
-    //   `${environment.coreBackendUrl}/user/getAllCompany`
-    // );
+  updateUserRole(payload : any) {
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    const httpOptions = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      ),
+    };
+
+    return this.httpClient.post(
+      'https://auth.alore.io:9090/role/updateRole',
+      payload,
+      httpOptions
+    );
+  }
+
+  getAllInvite() {
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    const httpOptions = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      ),
+    };
+
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/invite/getAllInvitee',
+      httpOptions
+    );
   }
 }
