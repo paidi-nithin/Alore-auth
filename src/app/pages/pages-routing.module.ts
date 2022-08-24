@@ -22,7 +22,7 @@ const routes: Routes = [
     children: [
       {
         path: 'dashboard',
-        canActivate: [AuthGuard],
+        // canActivate: [AuthGuard],
         component: DashboardComponent
       }
     ]

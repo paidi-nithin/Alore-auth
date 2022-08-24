@@ -21,6 +21,12 @@ import { SuccessResetPasswordComponent } from './forgot-password/success-reset-p
 import { RequestApprovalComponent } from './request-approval/request-approval.component';
 import { AcceptInvitationComponent } from './accept-invitation/accept-invitation.component';
 import { SignUpConfirmationEmailComponent } from './sign-up-confirmation-email/sign-up-confirmation-email.component';
+import { BreadcrumbComponent } from './breadcrumb/breadcrumb.component';
+import { UserDashboardDataComponent } from './dashboard/user-dashboard-data/user-dashboard-data.component';
+import { GuestDashboardDataComponent } from './dashboard/guest-dashboard-data/guest-dashboard-data.component';
+import { ApprovalDashboardDataComponent } from './dashboard/approval-dashboard-data/approval-dashboard-data.component';
+import { BillingDashboardDataComponent } from './dashboard/billing-dashboard-data/billing-dashboard-data.component';
+import { InvitesDashboardDataComponent } from './dashboard/invites-dashboard-data/invites-dashboard-data.component';
 
 @NgModule({
   declarations: [
@@ -42,6 +48,12 @@ import { SignUpConfirmationEmailComponent } from './sign-up-confirmation-email/s
     RequestApprovalComponent,
     AcceptInvitationComponent,
     SignUpConfirmationEmailComponent,
+    BreadcrumbComponent,
+    UserDashboardDataComponent,
+    GuestDashboardDataComponent,
+    BillingDashboardDataComponent,
+    ApprovalDashboardDataComponent,
+    InvitesDashboardDataComponent,
   ],
   imports: [
     CommonModule,

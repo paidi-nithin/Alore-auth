@@ -1,18 +1,82 @@
-.dashboard-container{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    
-    button{
-        background-color: var(--alore-main-blue);
-        color: #ffffff;
-        display: block;
+.dashboard-container {
+  font-family: "Inter" !important;
+  padding: 30px;
 
-        &:nth-child(1){
-            margin: 500px auto 10px auto;
+  .main-Container {
+     row-gap: 40px;
+     display: flex;
+     flex-direction: column;
+    .baseHeader {
+      display: flex;
+      justify-content: space-between;
+      height: 70px;
+      .titleContainer {
+        p {
+          font-family: "Inter";
+          font-style: normal;
+          font-weight: 700;
+          font-size: 30px;
+          line-height: 36px;
+          color: #181818;
+          margin-bottom: 12px;
+          overflow: hidden;
+          max-width: 330px;
+          display: -webkit-box;
+          text-overflow: ellipsis;
+          -webkit-line-clamp: 1; /* number of lines to show */
+          line-clamp: 1;
+          -webkit-box-orient: vertical;
         }
-        &:nth-child(2){
-            margin: 10px auto 500px auto;
+      }
+
+      .button-Div {
+        display: flex;
+
+        .alt_Button_Blue_With_Icon_Left {
+          width: 250px;
         }
+
+        .cursor_Pointer {
+          cursor: pointer;
+        }
+      }
     }
+
+    .card-section {
+      display: flex;
+      column-gap: 40px;
+      .card-body {
+        width: 300px;
+        height: 200px;
+        background: #f8f8f8;
+        border-radius: 8px;
+        padding: 24px 16px;
+
+        .title {
+          font-family: "Inter";
+          font-style: normal;
+          font-weight: 400;
+          font-size: 18px;
+          line-height: 24px;
+          color: #334bfa;
+        }
+
+        .value {
+          font-family: "Inter";
+          font-style: normal;
+          font-weight: 700;
+          font-size: 24px;
+          line-height: 32px;
+          color: #181818;
+        }
+      }
+    }
+  }
 }
+
+
+.icons_tabs {
+  width: 14px;
+  height: 18px;
+}
+
