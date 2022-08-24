@@ -12,13 +12,16 @@ import { SharedModule } from './shared/shared.module';
 import { DashboardLayoutComponent } from './layout/dashboard-layout/dashboard-layout.component';
 import { HttpConfigInterceptor } from './service/interceptor/http-interceptor';
 import { SideMenuComponent } from './layout/side-menu/side-menu.component';
+import { SideTreeStructureComponent } from './layout/side-tree-structure/side-tree-structure.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     LoginLayoutComponent,
     DashboardLayoutComponent,
-    SideMenuComponent
+    SideMenuComponent,
+    SideTreeStructureComponent,
+
   ],
   imports: [
     BrowserModule,
@@ -31,7 +34,7 @@ import { SideMenuComponent } from './layout/side-menu/side-menu.component';
     SharedModule
   ],
   providers: [
-    { 
+    {
       provide: HTTP_INTERCEPTORS,
       useClass: HttpConfigInterceptor,
       multi: true

@@ -5,7 +5,8 @@
 export const environment = {
   production: false,
   coreBackendUrl:'https://auth.alore.io:8443/auth',
-  loginKey: 'kEdYkhmwhn6PprwOsxh5ggiYZquoCuai'
+  loginKey: 'kEdYkhmwhn6PprwOsxh5ggiYZquoCuai',
+  
 };
 
 /*

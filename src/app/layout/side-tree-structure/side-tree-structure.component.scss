@@ -1,0 +1,53 @@
+.main-sidebar {
+  border-right: 1px solid rgba(24, 24, 24, 0.1);
+  height: 100%;
+  // padding: 20px 10px 0px 10px;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 25px 21px 10px;
+    height: 90px;
+
+    .text {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 29px;
+      color: #181818;
+    }
+  }
+}
+
+.left-folder-subsection {
+  padding: 0 9px;
+  flex: auto;
+
+  .content {
+    width: 250px;
+    height: 50px;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 0px 10px 0px 10px;
+    gap: 10px;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+      background-color: #334bfa33;
+      color: #334bfa;
+    }
+
+    &:active {
+      background-color: #334bfa;
+      color: #fff;
+    }
+  }
+}
+
+
+.hide {
+  display: none;
+}
