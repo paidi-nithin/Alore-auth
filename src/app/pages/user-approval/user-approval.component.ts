@@ -30,11 +30,11 @@ export class UserApprovalComponent implements OnInit {
       id : 2
     },
     {
-      label : 'Editor',
+      label : 'Manager',
       id : 3
     },
     {
-      label : 'Viewer',
+      label : 'User',
       id : 4
     },
     {
@@ -111,8 +111,8 @@ export class UserApprovalComponent implements OnInit {
       const userData = {
         approvalId: obj.approvalId,
         companyId: obj.companyId,
-        ownerId: "string",
-        userId: "string"
+        roleType: obj.role,
+        userId: obj.userId
       }
       return obj.selected ? userData : null
     })

@@ -1,7 +1,7 @@
 <section class="table-Section">
   <table class="main-table">
     <tbody>
-      <tr>
+      <tr *ngFor="let user of userData">
         <td class="user-Details">
           <section>
             <div class="small_CheckBox_Div">
@@ -22,18 +22,18 @@
 
             <button class="extra_Small_Avatar_No_Image_Not_Online">
               <span class="extra_Small_Avatar_No_Image_Not_Online_Initial">
-                A
+                {{user.firstName[0]}}
               </span>
             </button>
 
-            <span>Beenu Arora</span>
+            <span>{{user.firstName}} {{user.lastName}}</span>
 
             <!-- AVATAR EXTRA SMALL ENDS HERE   -->
           </section>
         </td>
 
-        <td>benu@alore.io</td>
-        <td>1 days ago</td>
+        <td>{{user.emailId}}</td>
+        <td>{{getTime(user.createdDate)}} ago</td>
 
         <td class="drop-Down">
           <button

@@ -1,20 +1,13 @@
 <section class="table-Section">
   <table class="main-table">
     <tbody>
-      <tr>
+      <tr *ngFor="let user of userData">
         <td class="user-Details">
           <section>
             <div class="small_CheckBox_Div">
-              <mat-checkbox
-                class="checkbox_Small_button"
-                [disabled]="disabledButton == true"
-                [(ngModel)]="neutral"
-              >
+              <mat-checkbox class="checkbox_Small_button">
               </mat-checkbox>
-              <div
-                class="small_Label_Div"
-                [ngClass]="{ labelDisable: disabledButton == true }"
-              >
+              <div class="small_Label_Div">
               </div>
             </div>
 
@@ -22,28 +15,29 @@
 
             <button class="extra_Small_Avatar_No_Image_Not_Online">
               <span class="extra_Small_Avatar_No_Image_Not_Online_Initial">
-                A
+                {{user.firstName[0]}}
               </span>
             </button>
 
-            <span>Beenu Arora</span>
+            <span>{{user.firstName}} {{user.lastName}}</span>
 
             <!-- AVATAR EXTRA SMALL ENDS HERE   -->
           </section>
         </td>
 
-        <td>benu@alore.io</td>
-        <td>1 days ago</td>
+        <td>{{user.emailId}}</td>
+        <td>{{getTime(user.createdDate)}} ago</td>
 
         <td class="drop-Down">
-          <button
-          class="dropdown-button"
-          [matMenuTriggerFor]="moreOptionBase">
-          Viewer
-          <img class="dropdown-img" src="../assets/icons/more_Dropdown.svg" alt="" />
-        </button>
+          <button 
+            (click)="selectedData = user"
+            class="dropdown-button"
+            [matMenuTriggerFor]="moreOptionBase">
+            {{getRole(user.role)}}
+            <img class="dropdown-img" src="../assets/icons/more_Dropdown.svg" alt="" />
+          </button>
         </td>
-        <td class="three-Dot" >
+        <td class="three-Dot">
           <section>
             <svg class="icons_tabs">
               <use xlink:href="#three-dots" />
@@ -59,31 +53,37 @@
 
 <svg>
   <symbol id="three-dots">
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M0.342896 1.48569C0.342896 0.728267 0.956906 0.114258 1.71432 0.114258C2.47174 0.114258 3.08575 0.728267 3.08575 1.48569C3.08575 2.24311 2.47174 2.85711 1.71432 2.85711C0.956906 2.85711 0.342896 2.24311 0.342896 1.48569ZM0.342896 8.34283C0.342896 7.58541 0.956905 6.9714 1.71432 6.9714C2.47174 6.9714 3.08575 7.58541 3.08575 8.34283C3.08575 9.10025 2.47174 9.71426 1.71432 9.71426C0.956905 9.71426 0.342896 9.10025 0.342896 8.34283ZM0.342896 15.2C0.342896 14.4426 0.956905 13.8285 1.71432 13.8285C2.47174 13.8285 3.08575 14.4426 3.08575 15.2C3.08575 15.9574 2.47174 16.5714 1.71432 16.5714C0.956905 16.5714 0.342896 15.9574 0.342896 15.2Z" fill="#181818" fill-opacity="0.7"/>
+    <path fill-rule="evenodd" clip-rule="evenodd"
+      d="M0.342896 1.48569C0.342896 0.728267 0.956906 0.114258 1.71432 0.114258C2.47174 0.114258 3.08575 0.728267 3.08575 1.48569C3.08575 2.24311 2.47174 2.85711 1.71432 2.85711C0.956906 2.85711 0.342896 2.24311 0.342896 1.48569ZM0.342896 8.34283C0.342896 7.58541 0.956905 6.9714 1.71432 6.9714C2.47174 6.9714 3.08575 7.58541 3.08575 8.34283C3.08575 9.10025 2.47174 9.71426 1.71432 9.71426C0.956905 9.71426 0.342896 9.10025 0.342896 8.34283ZM0.342896 15.2C0.342896 14.4426 0.956905 13.8285 1.71432 13.8285C2.47174 13.8285 3.08575 14.4426 3.08575 15.2C3.08575 15.9574 2.47174 16.5714 1.71432 16.5714C0.956905 16.5714 0.342896 15.9574 0.342896 15.2Z"
+      fill="#181818" fill-opacity="0.7" />
   </symbol>
 </svg>
 
 
 <mat-menu class="moreOption moreOptionBase" #moreOptionBase="matMenu">
   <button
+    (click)="changeUserRole(1)" 
     class="baseEditButton">
-    <p>Owner</p>
-    <span>
-      Can delete, edit settings
-    </span>
-
+    <p>Creator</p>
   </button>
   <button
+    (click)="changeUserRole(2)" 
     class="baseEditButton">
-    <p>Editor</p>
-    <span>
-      Can edit, pause, & share
-    </span>
+    <p>Owner</p>
   </button>
-  <button class="baseEditButton">
-   <p>Viewer</p>
-   <span>
-    Can read, and comment
-   </span>
+  <button 
+    (click)="changeUserRole(3)"
+    class="baseEditButton">
+    <p>Manager</p>
+  </button>
+  <button
+    (click)="changeUserRole(4)" 
+    class="baseEditButton">
+    <p>User</p>
+  </button>
+  <button
+    (click)="changeUserRole(5)" 
+    class="baseEditButton">
+    <p>Guest</p>
   </button>
 </mat-menu>

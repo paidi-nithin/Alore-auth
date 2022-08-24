@@ -76,7 +76,33 @@
 
 
 .icons_tabs {
-  width: 14px;
+  width: 16px;
   height: 18px;
 }
 
+.tab_Layout_Item{
+  border-radius: 5px 5px 0 0;
+  border-bottom: 1px solid #18181833;
+
+  &::after{
+    display: none;
+  }
+
+  &.active{
+    border-bottom: 2px solid  var(--alore-main-blue);
+    p{
+      color: var(--alore-main-blue);
+    }
+
+    svg{
+      stroke: var(--alore-main-blue);
+      fill: var(--alore-main-blue);
+    }
+  }
+
+  svg{
+    margin-right: 10px;
+    stroke: #181818;
+    fill: #181818;
+  }
+}
