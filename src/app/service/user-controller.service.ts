@@ -38,7 +38,7 @@ export class UserControllerService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/company/getAllTeam',
+      'https://auth.alore.io:9090/approval/getApprovalList',
       httpOptions
     );
   }

@@ -1,23 +1,16 @@
-<div
-    class="main-container"
-    [class.show-nav]="isNavTreeShow">
+<div class="main-container" [class.show-nav]="isNavTreeShow">
 
     <!-- sidebar layout -->
-    <div
-
-        id="side-item"
-        class="side-item">
+    <div id="side-item" class="side-item">
         <app-side-menu></app-side-menu>
-        <div
-            *ngIf="!layoutService.getSidebarStatus"
-            style="display: contents;">
+        <div *ngIf="!layoutService.getSidebarStatus" style="display: contents;">
             <!-- <app-sidebar>
             </app-sidebar> -->
         </div>
     </div>
 
-    <div >
-         <app-side-tree-structure></app-side-tree-structure>
+    <div *ngIf="!layoutService.getSidebarStatus">
+        <app-side-tree-structure></app-side-tree-structure>
     </div>
 
     <!-- main container -->
@@ -33,7 +26,7 @@
     <div class="right_SideBar_Div">
         <section>
             <div>
-               <img src="../../../assets/icons/notification_Bell.svg" alt="">
+                <img src="../../../assets/icons/notification_Bell.svg" alt="">
             </div>
 
             <div>
@@ -50,8 +43,7 @@
     <!-- custom alert toastr -->
     <div class="float-notification-container">
         <div class="flex-container">
-            <app-toast-notification
-                style="display: contents;">
+            <app-toast-notification style="display: contents;">
             </app-toast-notification>
         </div>
     </div>

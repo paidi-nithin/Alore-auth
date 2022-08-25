@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { IHomeSideBar } from 'src/app/dashboard';
+import { LayoutService } from 'src/app/service/layout.service';
 
 @Component({
   selector: 'app-side-tree-structure',
@@ -15,31 +16,45 @@ export class SideTreeStructureComponent implements OnInit {
 
   treeData: IHomeSideBar[] = [
     {
-     name: 'Drip Campaigner'
+     name: 'Drip Campaigner',
+     link: 'http://campaign.alore.io/'
     },
     {
-     name: 'Inbox by Alore'
+     name: 'Inbox by Alore',
+     link: ''
     },
     {
-     name: 'Calendar'
+     name: 'Calendar',
+     link: ''
     },
     {
-     name: 'Blaze by Alore'
+     name: 'Blaze by Alore',
+     link: 'https://blaze.alore.io/'
     },
     {
-     name: 'Docs by Alore'
+     name: 'Docs by Alore',
+     link: 'https://docs.alore.io/'
     },
     {
-     name: 'Tables by Alore'
+     name: 'Tables by Alore',
+     link: 'https://alore.io/'
     },
    ]
 
-  constructor() { }
+  constructor(
+    private layoutService: LayoutService
+  ) { }
 
   ngOnInit(): void {
   }
 
 
-
+  redirectToUrl(url : string) {
+    window.location.href = url
+  }
+  
+  toggleSidebar(){
+    this.layoutService.updateSidebarStatus(true)
+  }
 
 }

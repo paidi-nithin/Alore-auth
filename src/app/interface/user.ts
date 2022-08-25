@@ -12,7 +12,7 @@ export interface IUserData {
     createdDate: string;
 }
 
-export interface IApprovalData {
+export interface Users {
     id: number;
     userId: string;
     companyId: string;
@@ -33,6 +33,12 @@ export interface IApprovalData {
     signupVia: number;
     profilePicture?: any;
     onBoarding: number;
+}
+
+export interface IApprovalData {
+    users: Users;
+    approvalId: string;
+    date: Date;
 }
 
 export interface IInvitationData {
