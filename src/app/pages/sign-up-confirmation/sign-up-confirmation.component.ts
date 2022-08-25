@@ -14,6 +14,7 @@ export class SignUpConfirmationComponent implements OnInit {
   constructor(
     public authService : AuthService,
     private route: ActivatedRoute,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -48,7 +49,7 @@ export class SignUpConfirmationComponent implements OnInit {
       console.log(this.returnUrl)
       window.location.href =  'https://'+this.returnUrl
     } else {
-      window.location.href = 'https://alore.io'
+      this.router.navigateByUrl('dashboard')
     }
   }
 }

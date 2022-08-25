@@ -13,6 +13,7 @@ export class DashboardLayoutComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    localStorage.setItem('sidebar', 'true')
   }
 
   get isNavTreeShow() {
