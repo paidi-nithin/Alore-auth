@@ -17,12 +17,12 @@ import { SignUpConfirmationEmailComponent } from './sign-up-confirmation-email/s
 
 const routes: Routes = [
   {
-    path: '',
+    path: 'dashboard',
     component: DashboardLayoutComponent,
     children: [
       {
-        path: 'dashboard',
-        // canActivate: [AuthGuard],
+        path: '',
+        canActivate: [AuthGuard],
         component: DashboardComponent
       }
     ]
