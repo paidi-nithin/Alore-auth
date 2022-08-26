@@ -22,18 +22,18 @@
 
               <button class="extra_Small_Avatar_No_Image_Not_Online">
                 <span class="extra_Small_Avatar_No_Image_Not_Online_Initial">
-                  {{user.firstName[0]}}
+                  {{user.users.firstName[0]}}
                 </span>
               </button>
 
-              <span>{{user.firstName}} {{user.lastName}}</span>
+              <span>{{user.users.firstName}} {{user.users.lastName}}</span>
 
               <!-- AVATAR EXTRA SMALL ENDS HERE   -->
             </section>
-          </td>
+          </td>s
 
-          <td>{{user.emailId}}</td>
-          <td>{{getTime(user.addedDate)}} ago</td>
+          <td>{{user.users.emailId}}</td>
+          <td>{{getTime(user.users.addedDate)}} ago</td>
 
           <td class="drop-Down">
             <button
@@ -42,7 +42,7 @@
             Viewer
             <img class="dropdown-img" src="../assets/icons/more_Dropdown.svg" alt="" />
           </button>
-          </td>
+          </td> -->
           <td class="three-Dot" >
             <section class="three-Dot" [matMenuTriggerFor]="moreOption">
               <svg class="icons_tabs">

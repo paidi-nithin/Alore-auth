@@ -26,6 +26,7 @@ export class TeamInviteComponent implements OnInit {
     private authService: AuthService,
     private notificationService : NotificationService,
     private route: ActivatedRoute,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -55,7 +56,7 @@ export class TeamInviteComponent implements OnInit {
         if (this.returnUrl) {
           window.location.href = 'https://'+this.returnUrl
         } else {
-          window.location.href = 'https://alore.io'
+          this.router.navigateByUrl('dashboard')
         }
         // this.router.navigateByUrl('dashboard')
       } else {
@@ -96,7 +97,7 @@ export class TeamInviteComponent implements OnInit {
     if (this.returnUrl) {
       window.location.href = 'https://'+this.returnUrl
     } else {
-      window.location.href = 'https://alore.io'
+      this.router.navigateByUrl('dashboard')
     }
   }
 

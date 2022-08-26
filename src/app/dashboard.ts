@@ -5,4 +5,5 @@ export interface ICampaignTabs{
 
 export interface IHomeSideBar{
   name: string;
+  link: string;
 }

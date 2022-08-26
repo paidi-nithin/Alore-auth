@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { LayoutService } from 'src/app/service/layout.service';
 
 @Component({
@@ -11,10 +12,16 @@ export class DashboardLayoutComponent implements OnInit {
   leftSidebar: boolean = false;
 
   constructor(
-    public layoutService: LayoutService
+    public layoutService: LayoutService,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
+    if (localStorage.getItem('usrCompObj')) {
+      localStorage.setItem('sidebar', 'true')
+    } else {
+      this.router.navigateByUrl('')
+    }
   }
 
   get isNavTreeShow() {

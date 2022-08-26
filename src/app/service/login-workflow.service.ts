@@ -174,7 +174,7 @@ export class LoginWorkflowService {
               if (url) {
                 window.location.href = 'https://'+url
               } else {
-                window.location.href = 'https://alore.io'
+                this.router.navigateByUrl('dashboard')
               }
             }
             break;
