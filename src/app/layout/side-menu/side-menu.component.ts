@@ -52,10 +52,11 @@ export class SideMenuComponent implements OnInit {
     let bool: Boolean = this.layoutService.sidebar.value;
     return bool;
   }
-
+  
   toggleSidebar(){
     this.layoutService.updateSidebarStatus(!this.getNavStatus)
   }
+  
   logout() {
     localStorage.clear()
     this.router.navigateByUrl('')
