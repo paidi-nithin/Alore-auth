@@ -43,18 +43,19 @@
                                 <small>User since {{getDateDifference(user.createDate)}}</small>
                             </p>
                         </div>
-                        <mat-form-field
-                            floatLabel="never"
-                            appearance="outline">
-                            <mat-select
-                                [(ngModel)]="user.role">
-                                <mat-option
-                                    *ngFor="let role of roles"
-                                    [value]="role.id">
-                                    {{role.label}}
-                                </mat-option>
-                            </mat-select>
-                        </mat-form-field>
+                        <button class="dropdown-button"
+                        [matMenuTriggerFor]="moreOptionBase">
+                      <div class="button-text" >{{getUserRole(user.role)}} </div>
+                            <img class="dropdown-img" src="../assets/icons/more_Dropdown.svg" alt="" />
+                        </button>
+                        <mat-menu class="moreOption moreOptionBase" #moreOptionBase="matMenu">
+                          <button
+                            (click)="user.role = role.id"
+                            *ngFor="let role of roles"
+                            class="baseEditButton">
+                            <p>{{role.label}}</p>
+                          </button>
+                        </mat-menu>
                     </div>
                 </div>
             </div>
