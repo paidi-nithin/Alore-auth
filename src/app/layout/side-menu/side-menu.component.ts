@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { LayoutService } from 'src/app/service/layout.service';
 
 @Component({
@@ -38,8 +39,10 @@ export class SideMenuComponent implements OnInit {
     },
   ];
 
+
   constructor(
-    private layoutService: LayoutService
+    public layoutService: LayoutService,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
@@ -52,5 +55,9 @@ export class SideMenuComponent implements OnInit {
 
   toggleSidebar(){
     this.layoutService.updateSidebarStatus(!this.getNavStatus)
+  }
+  logout() {
+    localStorage.clear()
+    this.router.navigateByUrl('')
   }
 }
