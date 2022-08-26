@@ -1,9 +1,8 @@
 <div class="main-menu">
     <div class="upper">
         <button class="burger_Icon"
-        
-            (click)="layoutService.sidebar.next(!getNavStatus)"
-        >
+
+            (click)="toggleSidebar()">
             <img src="../../../assets/icons/left_Drawer_Icon.svg" alt="">
         </button>
     </div>
@@ -18,7 +17,6 @@
     </div>
     <div class="footer">
         <button
-            (click)="logout()"
             mat-flat-button>
             <img src="../../../assets/icons/icon-logout.svg" alt="">
         </button>
