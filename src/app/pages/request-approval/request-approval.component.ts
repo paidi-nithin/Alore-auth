@@ -63,7 +63,7 @@ export class RequestApprovalComponent implements OnInit {
               userName: obj.firstName && obj.lastName ?
                 obj.firstName+' '+obj.lastName :
                 obj.emailId
-              
+
             }
           })
         } else {

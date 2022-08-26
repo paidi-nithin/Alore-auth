@@ -9,6 +9,8 @@ import { LayoutService } from 'src/app/service/layout.service';
 })
 export class SideMenuComponent implements OnInit {
 
+
+
   menuItem: any[] = [
     {
       name: 'campaign',
@@ -37,26 +39,25 @@ export class SideMenuComponent implements OnInit {
     },
   ];
 
+
   constructor(
-    private layoutService: LayoutService,
+    public layoutService: LayoutService,
     private router: Router
   ) { }
 
   ngOnInit(): void {
   }
 
-
   get getNavStatus() {
-    let bool: Boolean = this.layoutService.getSidebarStatus;
+    let bool: Boolean = this.layoutService.sidebar.value;
     return bool;
   }
 
+  toggleSidebar(){
+    this.layoutService.updateSidebarStatus(!this.getNavStatus)
+  }
   logout() {
     localStorage.clear()
     this.router.navigateByUrl('')
-  }
-  
-  toggleSidebar(){
-    this.layoutService.updateSidebarStatus(!this.getNavStatus)
   }
 }

@@ -9,6 +9,8 @@ import { LayoutService } from 'src/app/service/layout.service';
 })
 export class DashboardLayoutComponent implements OnInit {
 
+  leftSidebar: boolean = false;
+
   constructor(
     public layoutService: LayoutService,
     private router: Router

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { IHomeSideBar } from 'src/app/dashboard';
 import { LayoutService } from 'src/app/service/layout.service';
 
@@ -9,10 +9,10 @@ import { LayoutService } from 'src/app/service/layout.service';
 })
 export class SideTreeStructureComponent implements OnInit {
 
-  @Input() leftTree: boolean = false;
+
 
   width = 291;
-  leftTreeCollapse: boolean = true;
+  // leftTreeCollapse: boolean = true;
 
   treeData: IHomeSideBar[] = [
     {
@@ -41,20 +41,29 @@ export class SideTreeStructureComponent implements OnInit {
     },
    ]
 
+
+  display: boolean = false;
+
   constructor(
-    private layoutService: LayoutService
-  ) { }
+    public layoutService: LayoutService,
+  ){ }
 
   ngOnInit(): void {
   }
 
+  get getNavStatus() {
+    let bool: Boolean = this.layoutService.sidebar.value;
+    this.display = true;
+    return bool;
+  }
 
   redirectToUrl(url : string) {
     window.location.href = url
   }
-  
+
   toggleSidebar(){
     this.layoutService.updateSidebarStatus(true)
+
   }
 
 }

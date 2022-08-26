@@ -12,6 +12,15 @@ export class UserDashboardDataComponent implements OnInit {
   userData: IUserData[] = [];
   selectedData!: IUserData
 
+  editData = [
+     {
+        title: "Update"
+     },
+     {
+      title: "Delete"
+     }
+  ]
+
   constructor(
     private userService: UserControllerService
   ) { }
@@ -39,7 +48,7 @@ export class UserDashboardDataComponent implements OnInit {
       const minutes = Math.floor(seconds/60);
       const hours = Math.floor(minutes/60);
       const days = Math.floor(hours/24);
-      
+
       if (days >= 1) {
         return `${days.toString()} Days`
       } else if(hours >= 1) {
@@ -69,10 +78,10 @@ export class UserDashboardDataComponent implements OnInit {
   getRole(roleType: number) {
     switch (roleType) {
       case 1:
-        return 'CREATOR'
+        return 'OWNER'
         break;
       case 2:
-        return 'OWNER'
+        return 'ADMIN'
         break;
       case 3:
         return 'MANAGER'
@@ -83,10 +92,11 @@ export class UserDashboardDataComponent implements OnInit {
       case 5:
         return 'GUEST'
         break;
-    
+
       default:
         return ''
         break;
     }
-  } 
+  }
+
 }

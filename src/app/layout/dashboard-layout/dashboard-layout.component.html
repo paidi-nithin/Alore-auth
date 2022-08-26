@@ -1,9 +1,14 @@
 <div class="main-container" [class.show-nav]="isNavTreeShow">
 
     <!-- sidebar layout -->
-    <div id="side-item" class="side-item">
+    <div
+
+        id="side-item"
+        class="side-item">
         <app-side-menu></app-side-menu>
-        <div *ngIf="!layoutService.getSidebarStatus" style="display: contents;">
+        <div
+            *ngIf="!layoutService.getSidebarStatus"
+            style="display: contents;">
             <!-- <app-sidebar>
             </app-sidebar> -->
         </div>

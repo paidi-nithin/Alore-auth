@@ -1,4 +1,4 @@
-<div [style.width.px]='width' class="main-sidebar">
+<div [style.width.px]='width' class="main-sidebar" [ngClass]="{'hide': display == true}" >
   <div class="header">
     <p class="text">Admin Panel</p>
     <button (click)="toggleSidebar()"
@@ -8,7 +8,7 @@
   </div>
   <div class="left-folder-subsection">
     <div
-      (click)="redirectToUrl(item.link)" 
+      (click)="redirectToUrl(item.link)"
       *ngFor="let item of treeData">
       <div class="content">
         {{ item.name }}

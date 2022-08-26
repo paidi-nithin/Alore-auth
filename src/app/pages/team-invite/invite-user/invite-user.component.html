@@ -3,36 +3,36 @@
       <form
         [formGroup]="formControl">
         <div
-            [matTooltip]="formControl.controls['selectAll'].value ?  
+            [matTooltip]="formControl.controls['selectAll'].value ?
                           'De-select All' : 'Select All'"
             matTooltipPosition="above"
             matTooltipClass="medium_Primary_Tooltip"
             class="large_CheckBox_Div">
             <mat-checkbox
                 [disabled]="getUserList.length <= 0"
-                class="checkbox_Large_button"
+                class="checkbox_Small_button"
                 formControlName="selectAll"
                 (change)="setAll()">
             </mat-checkbox>
         </div>
-        <input 
+        <input
             placeholder="search here..."
             formControlName="searchFilter"
             type="text">
       </form>
     </div>
     <div class="body  scroll-vertical">
-        <div 
+        <div
             class="user-container"
             *ngFor="let teammate of getUserList">
             <mat-checkbox
-                class="custom-checkbox"
+            class="checkbox_Small_button"
                 [disabled]="teammate.registered"
                 [(ngModel)]="teammate.selected"
                 (ngModelChange)="onSelectUser(teammate)">
                 <div
-                    class="medium_Avatar_No_Image_Not_Online">
-                    <span class="medium_Avatar_No_Image_Not_Online_Initial">
+                class="extra_Small_Avatar_No_Image_Not_Online">
+                    <span class="extra_Small_Avatar_No_Image_Not_Online_Initial">
                     {{getInitial(teammate.name.fullName)}}
                     </span>
                 </div>
@@ -42,7 +42,7 @@
                 </p>
         </mat-checkbox>
         </div>
-        <p 
+        <p
             *ngIf="getUserList.length <= 0"
             class="empty-message">
             User not found

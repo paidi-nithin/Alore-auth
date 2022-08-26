@@ -155,7 +155,7 @@ line-height: 112%;
 
   .radio-desc-container{
     display: flex;
-    gap: 8px;
+    gap: 13px;
     align-items: center;
 
     .medium_Avatar_No_Image_Not_Online{
@@ -177,3 +177,105 @@ line-height: 112%;
     }
   }
 }
+
+
+//  small radio button starts here
+
+::ng-deep .mat-radio-button.radio_Small_button.mat-radio-checked .mat-radio-outer-circle {
+  border-color: #334bfa;
+  border-width: 6px;
+  /* width: 32px;
+    height: 32px; */
+}
+
+::ng-deep .mat-radio-button.radio_Small_button .mat-radio-label .mat-radio-container .mat-radio-outer-circle {
+  width: 20px;
+  height: 20px;
+
+}
+
+::ng-deep .mat-radio-button.radio_Small_button .mat-radio-container {
+  width: 20px;
+  height: 20px;
+  margin-right: 5px;
+}
+
+//  small radio button ends here
+
+::ng-deep .mat-radio-button.mat-accent.mat-radio-checked.mat-radio-disabled .mat-radio-outer-circle {
+  border-color: rgba(51, 75, 250, 0.5);
+}
+
+::ng-deep.mat-radio-button.mat-accent:not(.mat-radio-checked).mat-radio-disabled .mat-radio-outer-circle {
+  background-color: rgba(24, 24, 24, 0.1);
+}
+
+::ng-deep .mat-radio-ripple .mat-ripple-element {
+  display: none;
+}
+
+::ng-deep .mat-radio-button.mat-accent:not(.mat-radio-disabled):hover .mat-radio-outer-circle {
+  background-color: rgba(51, 75, 250, 0.2);
+  border-color: #334bfa;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-radio-inner-circle {
+  background-color: transparent;
+}
+
+::ng-deep .mat-radio-button.mat-accent .mat-ripple {
+  display: none;
+}
+
+
+ // SMALL RADIO BUTTON STARTS HERE
+
+.small_Radio_Div {
+  display: flex;
+  align-items: center;
+}
+
+.radio_small {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(24, 24, 24, 0.5);
+  box-sizing: border-box;
+  border-radius: 50%;
+  background-color: #fff;
+  position: relative;
+}
+
+.radio_small:hover {
+  border: 2px solid #334bfa;
+  background: #334bfa33;
+}
+
+.radio_small:active {
+  background-color: #334bfa !important;
+}
+
+.radioSmallDiv {
+  border: 2px solid #334bfa !important;
+  background-color: #334bfa !important;
+}
+
+.radioActiveSmall {
+  background-color: #fff;
+  width: 10px;
+  height: 10px;
+  left: 50%;
+  top: 50%;
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.radio_Medium:disabled {
+  background: #1818181a !important;
+  border: 2px solid #18181840 !important;
+}
+
+
+// SMALL RADIO BUTTON ENDS HERE
+
+

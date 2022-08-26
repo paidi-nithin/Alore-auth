@@ -1,7 +1,7 @@
 <section class="table-Section">
   <table class="main-table">
     <tbody>
-      <tr *ngFor="let user of userData">
+      <tr class="particular-row" *ngFor="let user of userData">
         <td class="user-Details">
           <section>
             <div class="small_CheckBox_Div">
@@ -29,16 +29,16 @@
         <td>{{getTime(user.createdDate)}} ago</td>
 
         <td class="drop-Down">
-          <button 
+          <button
             (click)="selectedData = user"
             class="dropdown-button"
             [matMenuTriggerFor]="moreOptionBase">
             {{getRole(user.role)}}
-            <img class="dropdown-img" src="../assets/icons/more_Dropdown.svg" alt="" />
+            <img class="dropdown-img" src="../assets/icon/more_Dropdown.svg" alt="" />
           </button>
         </td>
         <td class="three-Dot">
-          <section>
+          <section class="three-Dot" [matMenuTriggerFor]="moreOption">
             <svg class="icons_tabs">
               <use xlink:href="#three-dots" />
             </svg>
@@ -59,30 +59,42 @@
   </symbol>
 </svg>
 
+<!-- update and delete option mat menu  -->
+
+<mat-menu class="moreOption" #moreOption="matMenu">
+  <button class="baseEditButton">
+    <span>Update</span>
+  </button>
+  <button class="baseEditButton">
+    <span>Delete</span>
+  </button>
+</mat-menu>
+
+<!-- view option mat-menu  -->
 
 <mat-menu class="moreOption moreOptionBase" #moreOptionBase="matMenu">
   <button
-    (click)="changeUserRole(1)" 
+    (click)="changeUserRole(1)"
     class="baseEditButton">
     <p>Creator</p>
   </button>
   <button
-    (click)="changeUserRole(2)" 
+    (click)="changeUserRole(2)"
     class="baseEditButton">
     <p>Owner</p>
   </button>
-  <button 
+  <button
     (click)="changeUserRole(3)"
     class="baseEditButton">
     <p>Manager</p>
   </button>
   <button
-    (click)="changeUserRole(4)" 
+    (click)="changeUserRole(4)"
     class="baseEditButton">
     <p>User</p>
   </button>
   <button
-    (click)="changeUserRole(5)" 
+    (click)="changeUserRole(5)"
     class="baseEditButton">
     <p>Guest</p>
   </button>
