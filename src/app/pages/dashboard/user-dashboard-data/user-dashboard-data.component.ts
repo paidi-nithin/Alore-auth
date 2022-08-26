@@ -78,19 +78,19 @@ export class UserDashboardDataComponent implements OnInit {
   getRole(roleType: number) {
     switch (roleType) {
       case 1:
-        return 'OWNER'
+        return 'Owner'
         break;
       case 2:
-        return 'ADMIN'
+        return 'Admin'
         break;
       case 3:
-        return 'MANAGER'
+        return 'Manager'
         break;
       case 4:
-        return 'USER'
+        return 'User'
         break;
       case 5:
-        return 'GUEST'
+        return 'Guest'
         break;
 
       default:

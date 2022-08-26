@@ -84,7 +84,15 @@
   border-radius: 5px 5px 0 0;
   border-bottom: 2px solid #18181833;
 
-  &::after{
+  &:hover {
+    svg {
+      stroke: #334bfa;
+      fill: #334bfa;
+    }
+
+  }
+
+  &:after{
     display: none;
   }
 
@@ -93,9 +101,6 @@
       stroke: #FFF;
       fill: #FFF;
     }
-  }
-  &:active {
-    
   }
 
   &.active{

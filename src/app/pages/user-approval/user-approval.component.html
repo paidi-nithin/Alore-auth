@@ -29,12 +29,12 @@
                         <mat-checkbox
                             [(ngModel)]="user.selected"
                             (change)="checked(user)"
-                            class="checkbox_Large_button">
+                            class="checkbox_Small_button">
                         </mat-checkbox>
                         <div class="user-label">
                             <div
-                                class="medium_Avatar_No_Image_Not_Online">
-                                <span class="medium_Avatar_No_Image_Not_Online_Initial">
+                                class="small_Avatar_No_Image_Not_Online">
+                                <span class="small_Avatar_No_Image_Not_Online_Initial">
                                 {{getUserAcronym(user.userName)}}
                                 </span>
                             </div>
@@ -43,9 +43,10 @@
                                 <small>User since {{getDateDifference(user.createDate)}}</small>
                             </p>
                         </div>
-                        <button 
+                        <button class="dropdown-button"
                         [matMenuTriggerFor]="moreOptionBase">
-                            {{getUserRole(user.role)}}
+                      <div class="button-text" >{{getUserRole(user.role)}} </div>
+                            <img class="dropdown-img" src="../assets/icons/more_Dropdown.svg" alt="" />
                         </button>
                         <mat-menu class="moreOption moreOptionBase" #moreOptionBase="matMenu">
                           <button
@@ -80,3 +81,5 @@
         </div>
     </div>
 </div>
+
+
