@@ -1,8 +1,9 @@
 <div class="main-menu">
     <div class="upper">
         <button class="burger_Icon"
-
-            (click)="toggleSidebar()">
+        
+            (click)="layoutService.sidebar.next(!getNavStatus)"
+        >
             <img src="../../../assets/icons/left_Drawer_Icon.svg" alt="">
         </button>
     </div>

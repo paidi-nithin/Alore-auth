@@ -46,7 +46,7 @@
       display: flex;
       column-gap: 40px;
       .card-body {
-        width: 300px;
+        width: 330px;
         height: 200px;
         background: #f8f8f8;
         border-radius: 8px;
@@ -82,14 +82,24 @@
 
 .tab_Layout_Item{
   border-radius: 5px 5px 0 0;
-  border-bottom: 1px solid #18181833;
+  border-bottom: 2px solid #18181833;
 
   &::after{
     display: none;
   }
 
+  &:active {
+    svg{
+      stroke: #FFF;
+      fill: #FFF;
+    }
+  }
+  &:active {
+    
+  }
+
   &.active{
-    border-bottom: 2px solid  var(--alore-main-blue);
+    border-bottom: 4px solid  var(--alore-main-blue);
     p{
       color: var(--alore-main-blue);
     }

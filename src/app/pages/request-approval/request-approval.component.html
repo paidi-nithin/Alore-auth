@@ -17,13 +17,14 @@
             <mat-radio-group
                 class="team-input"
                 [(ngModel)]="selectedTeam">
-                <mat-radio-button
+                <mat-radio-button  class="radio_Small_button"
+
                     [value]="group?.companyId"
                     *ngFor="let group of userList">
                     <div class="radio-desc-container">
                         <div
-                            class="medium_Avatar_No_Image_Not_Online">
-                            <span class="medium_Avatar_No_Image_Not_Online_Initial">
+                        class="small_Avatar_No_Image_Not_Online">
+                            <span class="small_Avatar_No_Image_Not_Online_Initial">
                                 {{getUserAcronym(group.userName)}}
                             </span>
                         </div>
@@ -32,7 +33,7 @@
                             {{group.filteredEmail}}
                         </p>
                     </div>
-                </mat-radio-button>
+                  </mat-radio-button>
             </mat-radio-group>
         </div>
         <div class="signup-unsuccess-btn-wrapper">

@@ -1,5 +1,6 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { IHomeSideBar } from 'src/app/dashboard';
+import { LayoutService } from 'src/app/service/layout.service';
 
 @Component({
   selector: 'app-side-tree-structure',
@@ -8,10 +9,10 @@ import { IHomeSideBar } from 'src/app/dashboard';
 })
 export class SideTreeStructureComponent implements OnInit {
 
-  @Input() leftTree: boolean = false;
+
 
   width = 291;
-  leftTreeCollapse: boolean = true;
+  // leftTreeCollapse: boolean = true;
 
   treeData: IHomeSideBar[] = [
     {
@@ -34,12 +35,24 @@ export class SideTreeStructureComponent implements OnInit {
     },
    ]
 
-  constructor() { }
+  display: boolean = false;
+
+  constructor(
+    public layoutService: LayoutService,
+  ) { }
 
   ngOnInit(): void {
   }
 
+  get getNavStatus() {
+    let bool: Boolean = this.layoutService.sidebar.value;
+    this.display = true;
+    return bool;
+  }
 
-
+  onClick() {
+    // this.leftSide = true
+    console.log("side-tree/ triggered")
+  }
 
 }

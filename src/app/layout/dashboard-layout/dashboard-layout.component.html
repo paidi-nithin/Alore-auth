@@ -7,7 +7,7 @@
 
         id="side-item"
         class="side-item">
-        <app-side-menu></app-side-menu>
+        <app-side-menu (leftSide) = "leftSidebar"></app-side-menu>
         <div
             *ngIf="!layoutService.getSidebarStatus"
             style="display: contents;">

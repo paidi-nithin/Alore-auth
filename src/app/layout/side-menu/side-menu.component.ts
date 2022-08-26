@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+
+import { Component, OnInit,  } from '@angular/core';
 import { LayoutService } from 'src/app/service/layout.service';
 
 @Component({
@@ -7,6 +8,8 @@ import { LayoutService } from 'src/app/service/layout.service';
   styleUrls: ['./side-menu.component.scss']
 })
 export class SideMenuComponent implements OnInit {
+
+
 
   menuItem: any[] = [
     {
@@ -37,19 +40,16 @@ export class SideMenuComponent implements OnInit {
   ];
 
   constructor(
-    private layoutService: LayoutService
+    public layoutService: LayoutService
   ) { }
 
   ngOnInit(): void {
   }
 
-
   get getNavStatus() {
-    let bool: Boolean = this.layoutService.getSidebarStatus;
+    let bool: Boolean = this.layoutService.sidebar.value;
     return bool;
+
   }
-  
-  toggleSidebar(){
-    this.layoutService.updateSidebarStatus(!this.getNavStatus)
-  }
+
 }

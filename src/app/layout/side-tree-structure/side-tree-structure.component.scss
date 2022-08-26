@@ -1,7 +1,6 @@
 .main-sidebar {
   border-right: 1px solid rgba(24, 24, 24, 0.1);
   height: 100%;
-  // padding: 20px 10px 0px 10px;
 
   .header {
     display: flex;
@@ -34,6 +33,14 @@
     gap: 10px;
     display: flex;
     align-items: center;
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 19px;
+    cursor: pointer;
+
+
 
     &:hover {
       background-color: #334bfa33;
@@ -46,8 +53,6 @@
     }
   }
 }
-
-
 .hide {
   display: none;
 }
