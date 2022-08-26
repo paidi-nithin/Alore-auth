@@ -173,4 +173,28 @@ export class UserApprovalComponent implements OnInit {
     }
   }
 
+  getUserRole(roleId: number) {
+    switch (roleId) {
+      case 1:
+        return 'Creator'
+        break;
+      case 2:
+        return 'Owner'
+        break;
+      case 3:
+        return 'Manager'
+        break;
+      case 4:
+        return 'User'
+        break;
+      case 5:
+        return 'Guest'
+        break;
+    
+      default:
+        return ''
+        break;
+    }
+  }
+
 }
