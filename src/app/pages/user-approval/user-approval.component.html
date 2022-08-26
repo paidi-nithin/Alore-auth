@@ -29,12 +29,12 @@
                         <mat-checkbox
                             [(ngModel)]="user.selected"
                             (change)="checked(user)"
-                            class="checkbox_Large_button">
+                            class="checkbox_Small_button">
                         </mat-checkbox>
                         <div class="user-label">
                             <div
-                                class="medium_Avatar_No_Image_Not_Online">
-                                <span class="medium_Avatar_No_Image_Not_Online_Initial">
+                                class="small_Avatar_No_Image_Not_Online">
+                                <span class="small_Avatar_No_Image_Not_Online_Initial">
                                 {{getUserAcronym(user.userName)}}
                                 </span>
                             </div>
@@ -80,3 +80,5 @@
         </div>
     </div>
 </div>
+
+
