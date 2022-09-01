@@ -68,6 +68,9 @@ export class SignInComponent implements OnInit {
         this.isPersonalEmail = false
       }
     })
+    this.formControl.valueChanges.subscribe((value : any) => {
+      this.errorMessage = ''
+    })
   }
 
   getApplicationToken() {
@@ -112,6 +115,11 @@ export class SignInComponent implements OnInit {
       },
       (error) => {
         this.loginWorkflow.submitButton.next(false)
+        this.notificationService.addNotification(
+          error?.error?.error_description,
+          'info',
+          NotificationEnum.INFO
+        );
         this.triggerFormError(
           error?.error?.error_description || ''
         )
