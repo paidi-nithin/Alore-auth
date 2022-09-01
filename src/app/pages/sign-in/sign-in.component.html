@@ -74,6 +74,11 @@
             Click here
           </span>
         </p>
+        <p *ngIf="loginWorkflow.resendVerification.value" class="resend-verification">
+          Please ask your admin to accept invitation,
+          <span (click)="resendApproval()"> Click here </span>
+          to resend approval request
+        </p>
         <p *ngIf="loginWorkflow.resendEmail.value" class="resend-verification">
           Please verify your e-mail id to proceed further
           <span (click)="sendEmailVerification()"> Click here </span>

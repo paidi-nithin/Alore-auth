@@ -33,11 +33,6 @@ export class HttpConfigInterceptor implements HttpInterceptor {
         catchError((error: HttpErrorResponse) => {
             if (error.error?.error_description !== 'Invalid user credentials') {
               localStorage.clear()
-              this.notificationSerivce.addNotification(
-                'Oops! We are facing issue to load your data, please try again or contact support',
-                'warning',
-                'warning-sad'
-              )
             }
             return throwError(error);
         })

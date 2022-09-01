@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControlStatus, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 import { IPasswordValidator } from 'src/app/interface/password-validator';
 import { AuthService } from 'src/app/service/auth.service';
 import { NotificationService } from 'src/app/service/notification.service';
@@ -68,8 +69,8 @@ export class ForgotPasswordComponent implements OnInit {
           this.notificationService.addNotification(
             'Reset password link expired',
             'info',
-            'info-rocket'
-          )
+            NotificationEnum.INFO
+          );
           this.router.navigate(['../'])
         } else {
           this.router.navigateByUrl('forgetPassword/success')
@@ -79,8 +80,8 @@ export class ForgotPasswordComponent implements OnInit {
       this.notificationService.addNotification(
         'email id invalid',
         'info',
-        'info-rocket'
-      )
+        NotificationEnum.INFO
+      );
       this.router.navigate(['../']);
     }
   }

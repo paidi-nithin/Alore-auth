@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { IToastNotification } from '../interface/toast-notification';
 
 @Injectable({
   providedIn: 'root'
@@ -10,14 +11,14 @@ export class NotificationService {
   
   constructor() { }
 
-  addNotification(message : string, status : string, img : string){
+  addNotification(message : string,title : string, status : string){
     const currentNotification = this.toastNotificationList.value
-    const messageData = {
+    const messageData:IToastNotification = {
       expired : false,
       message : message,
       status : status,
+      title: title,
       id : Math.floor((Math.random() * 1000) + 1),
-      img : img
     }
     this.toastNotificationList.next([messageData, ...currentNotification])
   }

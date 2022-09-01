@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { FormBuilder, FormControlStatus, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 import { AuthService } from 'src/app/service/auth.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { NotificationService } from 'src/app/service/notification.service';
@@ -133,8 +134,8 @@ export class SignUpComponent implements OnInit {
           this.notificationService.addNotification(
             error.error.errorMessage + ' or try to sign in',
             'info',
-            'info-rocket'
-          )
+            NotificationEnum.INFO
+          );
           this.router.navigateByUrl('')
         } else {
           this.errorMessage = error.error.errorMessage

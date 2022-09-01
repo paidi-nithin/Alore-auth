@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 import { AuthService } from 'src/app/service/auth.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { NotificationService } from 'src/app/service/notification.service';
@@ -64,9 +65,8 @@ export class SsoSectionComponent implements OnInit {
           this.notificationService.addNotification(
             errorMessage,
             'warning',
-            'warning-sad'
-          )
-          console.log('login failed', verifyStatus)
+            NotificationEnum.WARNING
+          );
         }
         // removing watch in local storage
         localStorage.removeItem('ssoStatus')
