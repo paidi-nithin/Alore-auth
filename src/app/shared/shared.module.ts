@@ -26,6 +26,7 @@ import { FileUploaderComponent } from './file-uploader/file-uploader.component';
 import { AlertModalComponent } from './alert-modal/alert-modal.component';
 import { ToastNotificationComponent } from './toast-notification/toast-notification.component';
 import { ToastNotificationItemComponent } from './toast-notification/toast-notification-item/toast-notification-item.component';
+import { AlertComponent } from './alert/alert.component';
 
 let materialModule = [
   MatSidenavModule,
@@ -54,6 +55,7 @@ let component = [
   SsoSectionComponent,
   FileUploaderComponent,
   ToastNotificationComponent,
+  AlertComponent,
   ToastNotificationItemComponent
 ];
 

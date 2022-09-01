@@ -93,6 +93,12 @@
     .footer{
       width: inherit;
 
+        p{
+            text-align: center;
+            margin-top: 20px;
+            color: #e84848;
+        }
+
         button{
             background-color: var(--alore-main-blue);
             width: 100%!important;
