@@ -23,8 +23,8 @@
                     *ngFor="let group of userList">
                     <div class="radio-desc-container">
                         <div
-                        class="small_Avatar_No_Image_Not_Online">
-                            <span class="small_Avatar_No_Image_Not_Online_Initial">
+                        class="small_Avatar_No_Image_Not_Online round_{{ group.userName[0] }} ">
+                            <span class="small_Avatar_No_Image_Not_Online_Initial" >
                                 {{getUserAcronym(group.userName)}}
                             </span>
                         </div>
