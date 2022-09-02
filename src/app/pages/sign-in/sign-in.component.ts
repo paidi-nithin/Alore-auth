@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControlStatus, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 import { AuthService } from 'src/app/service/auth.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { NotificationService } from 'src/app/service/notification.service';
@@ -41,7 +42,7 @@ export class SignInComponent implements OnInit {
     const usrCompObj =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')
     this.returnUrl = url || '';
     if (usrCompObj?.token) {
-      // this.loginWorkflow.validateUser(usrCompObj.token, this.returnUrl)
+      this.loginWorkflow.validateUser(usrCompObj.token, this.returnUrl)
     }
 
     const emailControl = this.formControl.controls['email']
@@ -67,6 +68,9 @@ export class SignInComponent implements OnInit {
         this.isPersonalEmail = false
       }
     })
+    this.formControl.valueChanges.subscribe((value : any) => {
+      this.errorMessage = ''
+    })
   }
 
   getApplicationToken() {
@@ -84,12 +88,11 @@ export class SignInComponent implements OnInit {
         this.notificationService.addNotification(
           'Oops! Looks like you need to Sign-Up',
           'warning',
-          'warning-sad'
-        )
+          NotificationEnum.WARNING
+        );
         this.authService.tempUserMail.next(email)
         this.router.navigateByUrl('sign-up?returnTo='+this.returnUrl)
       }
-      console.log(resp)
     })
   }
 
@@ -112,6 +115,11 @@ export class SignInComponent implements OnInit {
       },
       (error) => {
         this.loginWorkflow.submitButton.next(false)
+        this.notificationService.addNotification(
+          error?.error?.error_description,
+          'info',
+          NotificationEnum.INFO
+        );
         this.triggerFormError(
           error?.error?.error_description || ''
         )
@@ -130,13 +138,13 @@ export class SignInComponent implements OnInit {
           this.notificationService.addNotification(
             'email not found',
             'info',
-            'info-rocket'
-          )
+            NotificationEnum.INFO
+          );
         } else {
           this.notificationService.addNotification(
             'Email has been sended to ' + email + ', please check your inbox',
             'info',
-            'info-rocket'
+            NotificationEnum.INFO
           );
         }
       });
@@ -147,9 +155,19 @@ export class SignInComponent implements OnInit {
     const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
     this.loginWorkflow.resendEmail.next(false)
     this.authService.sendEmailVerification(usrCompObj.token).subscribe((resp) => {
-      this.errorMessage =
-        'Email verification has been sended, please check your inbox';
+      if (resp.responseCodeJson.code === 200) {
+        this.notificationService.addNotification(
+          'email verification has been sended',
+          'info',
+          NotificationEnum.INFO
+        );
+      }
     });
+  }
+
+  resendApproval() {
+    const emailValue = this.formControl.controls['email'].value?.split('@')[1]
+    console.log(emailValue)
   }
 
   triggerFormError(message: string) {

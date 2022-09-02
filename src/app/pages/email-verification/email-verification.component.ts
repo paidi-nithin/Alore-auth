@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 import { AuthService } from 'src/app/service/auth.service';
 import { NotificationService } from 'src/app/service/notification.service';
 
@@ -32,8 +33,8 @@ export class EmailVerificationComponent implements OnInit {
       this.notificationService.addNotification(
         resp.responseCodeJson.message,
         'info',
-        'info-rocket'
-      )
+        NotificationEnum.INFO
+      );
       this.router.navigate([''])
     })
   }

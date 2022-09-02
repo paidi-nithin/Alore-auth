@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { CommonService } from 'src/app/service/common.service';
 import { LayoutService } from 'src/app/service/layout.service';
 
 @Component({
@@ -42,7 +43,8 @@ export class SideMenuComponent implements OnInit {
 
   constructor(
     public layoutService: LayoutService,
-    private router: Router
+    private router: Router,
+    private commonService: CommonService
   ) { }
 
   ngOnInit(): void {
@@ -58,7 +60,18 @@ export class SideMenuComponent implements OnInit {
   }
   
   logout() {
-    localStorage.clear()
-    this.router.navigateByUrl('')
+    const alert = this.commonService.openAlertDialog(
+      'You are attempting to log out of Campaign',
+      'Are you sure want to logout ?',
+      true,
+      '',
+      'Log out'
+    );
+    alert.afterClosed().subscribe((result : boolean) => {
+      if (result) {
+        localStorage.clear()
+        this.router.navigateByUrl('')
+      }
+    })
   }
 }

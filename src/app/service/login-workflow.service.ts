@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
+import { NotificationEnum } from '../interface/enum/notification-enum';
 import { AuthService } from './auth.service';
 import { NotificationService } from './notification.service';
 
@@ -112,6 +113,7 @@ export class LoginWorkflowService {
     'bigpond.net.au',
   ]
   resendEmail = new BehaviorSubject<boolean>(false);
+  resendVerification = new BehaviorSubject<boolean>(false);
   submitButton = new BehaviorSubject<boolean>(false);
 
   constructor(
@@ -148,8 +150,8 @@ export class LoginWorkflowService {
             this.notificationService.addNotification(
               'Please verify your e-mail id to proceed further',
               'info',
-              'info-rocket'
-            )
+              NotificationEnum.INFO
+            );
             break;
           case 3:
             // "not valid email" :- send link api called.
@@ -181,12 +183,21 @@ export class LoginWorkflowService {
           case 5:
             // "get approval from admin" :- ask ur admin to accept invite.
             this.submitButton.next(false)
-            this.resendEmail.next(true)
-            this.notificationService.addNotification(
-              'Please ask your admin to accept invitation',
-              'info',
-              'info-rocket'
-            )
+            if (resp.responseCodeJson.message === 'get approval from admin') {
+              this.notificationService.addNotification(
+                'Please ask your admin to accept invitation',
+                'info',
+                NotificationEnum.INFO
+              );
+              this.router.navigateByUrl('request-approval')
+            } else {
+              this.resendEmail.next(true)
+              this.notificationService.addNotification(
+                'Email not verified yet, please check your inbox',
+                'info',
+                NotificationEnum.INFO
+              );
+            }
             break;
 
           default:
