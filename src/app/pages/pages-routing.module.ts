@@ -67,7 +67,7 @@ const routes: Routes = [
       },
       {
         path: 'request-approval',
-        canActivate: [AuthGuard],
+        // canActivate: [AuthGuard],
         component: RequestApprovalComponent
       },
     ],
