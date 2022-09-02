@@ -46,7 +46,11 @@ export class SideTreeStructureComponent implements OnInit {
 
   constructor(
     public layoutService: LayoutService,
-  ){ }
+  ){
+    if (!localStorage.getItem('activeProduct')) {
+      localStorage.setItem('activeProduct', 'Drip Campaigner')
+    }
+  }
 
   ngOnInit(): void {
   }
@@ -57,13 +61,20 @@ export class SideTreeStructureComponent implements OnInit {
     return bool;
   }
 
-  redirectToUrl(url : string) {
-    window.location.href = url
-  }
-
   toggleSidebar(){
     this.layoutService.updateSidebarStatus(true)
+  }
 
+  changeSidebar(sidebarName : string) {
+    localStorage.setItem('activeProduct', sidebarName)
+  }
+
+  get getLocalActiveProduct() {
+    if (!localStorage.getItem('activeProduct')) {
+      return 'Drip Campaigner'
+    } else {
+      return localStorage.getItem('activeProduct')
+    }
   }
 
 }

@@ -9,17 +9,6 @@ import { ICampaignTabs, IHomeSideBar } from '../../dashboard';
 })
 export class DashboardComponent implements OnInit {
 
-  breadcrumbData = [
-    {
-      name: 'Admin Portal',
-      link: '/dashboard',
-    },
-    {
-      name: 'Drip Campaigner',
-      link: '/dashboard'
-    },
-  ];
-
   payment = [
     {
       title: "Expected Monthly Cost",
@@ -74,6 +63,27 @@ export class DashboardComponent implements OnInit {
   logout() {
     localStorage.clear()
     this.route.navigateByUrl('')
+  }
+
+  get getLocalActiveProduct() {
+    if (!localStorage.getItem('activeProduct')) {
+      return 'Drip Campaigner'
+    } else {
+      return localStorage.getItem('activeProduct')
+    }
+  }
+
+  get breadcrumbData() {
+    return [
+      {
+        name: 'Admin Portal',
+        link: '/dashboard',
+      },
+      {
+        name: this.getLocalActiveProduct,
+        link: '/dashboard'
+      },
+    ];
   }
 
 }

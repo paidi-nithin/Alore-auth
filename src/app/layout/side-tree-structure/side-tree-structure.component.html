@@ -8,9 +8,11 @@
   </div>
   <div class="left-folder-subsection">
     <div
-      (click)="redirectToUrl(item.link)"
+      (click)="changeSidebar(item.name)"
       *ngFor="let item of treeData">
-      <div class="content">
+      <div
+        [class.active]="getLocalActiveProduct === item.name" 
+        class="content">
         {{ item.name }}
       </div>
     </div>

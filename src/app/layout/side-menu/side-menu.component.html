@@ -1,17 +1,16 @@
 <div class="main-menu">
     <div class="upper">
         <button class="burger_Icon"
-             *ngIf="this.getNavStatus"
+             *ngIf="getNavStatus"
             (click)="toggleSidebar()">
             <img src="../../../assets/icons/left_Drawer_Icon.svg" alt="">
         </button>
     </div>
     <div class="center">
         <div routerLinkActive="active"
-            [routerLink]="menu.link"
+            (click)="redirectToUrl(menu.link)"
             class="icon"
-            *ngFor="let menu of menuItem"
-            [class.active]="menu.name === 'campaign' && !getNavStatus">
+            *ngFor="let menu of menuItem">
             <img [src]="'../../../assets/icons/icon-'+menu.icon+'.svg'" alt="">
         </div>
     </div>
