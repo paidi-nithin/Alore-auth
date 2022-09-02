@@ -10,33 +10,31 @@ import { LayoutService } from 'src/app/service/layout.service';
 })
 export class SideMenuComponent implements OnInit {
 
-
-
   menuItem: any[] = [
     {
       name: 'campaign',
       icon: 'send',
-      link: '/inbox',
+      link: 'https://blaze.alore.io/',
     },
     {
       name: 'report',
       icon: 'document',
-      link: '/report',
+      link: 'https://docs.alore.io/',
     },
     {
       name: 'database',
       icon: 'folder',
-      link: '/database',
+      link: 'http://campaign.alore.io/',
     },
     {
       name: 'inbox',
       icon: 'mail',
-      link: '/campaign',
+      link: '',
     },
     {
       name: 'prospector',
       icon: 'search',
-      link: '/prospector',
+      link: 'https://alore.io/',
     },
   ];
 
@@ -57,6 +55,10 @@ export class SideMenuComponent implements OnInit {
   
   toggleSidebar(){
     this.layoutService.updateSidebarStatus(!this.getNavStatus)
+  }
+  
+  redirectToUrl(url : string) {
+    window.location.href = url
   }
   
   logout() {

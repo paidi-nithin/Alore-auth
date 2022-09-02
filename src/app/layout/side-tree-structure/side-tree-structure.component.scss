@@ -51,7 +51,7 @@
       color: #334bfa;
     }
 
-    &:active {
+    &:active, &.active {
       background-color: #334bfa;
       color: #fff;
     }
