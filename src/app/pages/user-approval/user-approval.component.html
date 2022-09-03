@@ -14,10 +14,15 @@
             </div>
             <div class="body">
                 <div class="user-container scroll-vertical">
-                    <mat-spinner
+                    <!-- <mat-spinner
                         class="list-loader"
                         *ngIf="listLoader">
-                    </mat-spinner>
+                    </mat-spinner> -->
+                    <div class="loader triangle" *ngIf="listLoader">
+                      <svg viewBox="0 0 86 80">
+                        <polygon points="43 8 79 72 7 72"></polygon>
+                      </svg>
+                    </div>
                     <p
                         class="empty-message"
                         *ngIf="userList.length <= 0 && !listLoader">
