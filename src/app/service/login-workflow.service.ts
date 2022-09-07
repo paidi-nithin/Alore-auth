@@ -114,6 +114,7 @@ export class LoginWorkflowService {
   ]
   resendEmail = new BehaviorSubject<boolean>(false);
   resendVerification = new BehaviorSubject<boolean>(false);
+  userEmail = new BehaviorSubject<string>('');
   submitButton = new BehaviorSubject<boolean>(false);
 
   constructor(
@@ -176,6 +177,11 @@ export class LoginWorkflowService {
               if (url) {
                 window.location.href = 'https://'+url
               } else {
+                const usrCompObj =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')
+                localStorage.setItem('usrCompObj', JSON.stringify({
+                  ...usrCompObj,
+                  email: this.userEmail.value
+                }));
                 this.router.navigateByUrl('dashboard')
               }
             }
