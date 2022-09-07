@@ -23,16 +23,12 @@ export class UserApprovalComponent implements OnInit {
   returnUrl: string = '';
   roles: any[] = [
     {
-      label : 'Creator',
+      label : 'Super Admin',
       id : 1
     },
     {
-      label : 'Owner',
+      label : 'Admin',
       id : 2
-    },
-    {
-      label : 'Manager',
-      id : 3
     },
     {
       label : 'User',
@@ -174,28 +170,27 @@ export class UserApprovalComponent implements OnInit {
     }
   }
 
-  getUserRole(roleId: number) {
-    switch (roleId) {
+  getUserRole(roleType: number) {
+    switch (roleType) {
       case 1:
-        return 'Creator'
+        return 'Super Admin'
         break;
       case 2:
-        return 'Owner'
+        return 'Admin'
         break;
-      case 3:
-        return 'Manager'
-        break;
+      // case 3:
+      //   return 'Manager'
+      //   break;
       case 4:
         return 'User'
         break;
       case 5:
         return 'Guest'
         break;
-    
+
       default:
         return ''
         break;
     }
   }
-
 }

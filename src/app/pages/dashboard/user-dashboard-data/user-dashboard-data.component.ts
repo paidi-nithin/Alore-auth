@@ -109,4 +109,8 @@ export class UserDashboardDataComponent implements OnInit {
     }
   }
 
+  get getUserEmail() : string {
+    const usrCompObj =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')
+    return usrCompObj?.email?.toLowerCase() || ''
+  }
 }

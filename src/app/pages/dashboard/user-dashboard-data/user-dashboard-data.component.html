@@ -30,6 +30,7 @@
 
         <td class="drop-Down">
           <button
+            [disabled]="user.emailId === getUserEmail"
             (click)="selectedData = user"
             class="dropdown-button"
             [matMenuTriggerFor]="moreOptionBase">
