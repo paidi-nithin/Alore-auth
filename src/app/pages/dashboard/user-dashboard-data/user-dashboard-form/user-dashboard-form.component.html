@@ -1,0 +1,93 @@
+<div
+  class="create-new-campaign-base-container default-modal">
+  <div class="header">
+    <div class="icon_Inside_Header">
+      <img class="header-wallet-icon" src="../../../../../assets/icons/common_css/setting_Icon_Popup_Modal.svg" alt="">
+    </div>
+    <div class="desc">
+      <h3>
+        <span>Update Profile</span>
+      </h3>
+      <p>update your information</p>
+    </div>
+    <div class="close_Button_Div">
+      <button class="alore_blue_Close_Button cursor_Pointer" (click)="dialogRef.close()">
+        <img class="alore_blue_Close_Button_Img" src="../../../../../assets/icons/alore_Blue_Close.svg" alt="" />
+      </button>
+    </div>
+  </div>
+
+  <form [formGroup]="formControl" class="body">
+
+    <section class="input_Main_Div">
+      <p>First Name
+        <span class="info_icon" matTooltipClass="small_Primary_Tooltip" mat-raised-button matTooltipPosition="above"
+          matTooltip="Enter First Name">
+          <img src="../../../../../assets/icons/info_About_Time_Zone.svg" alt="">
+        </span>
+      </p>
+
+      <button class="text_Input_Extra_Small">
+        <input formControlName="campaign_name" input type="text" placeholder="Enter Campaign Name" id="check" />
+      </button>
+
+    </section>
+    <section class="input_Main_Div">
+      <p>Last Name
+
+        <span class="info_icon" matTooltipClass="small_Primary_Tooltip" mat-raised-button matTooltipPosition="above"
+          matTooltip="Enter last name">
+          <img src="../../../../../assets/icons/info_About_Time_Zone.svg" alt="">
+        </span>
+      </p>
+
+      <button class="text_Input_Extra_Small">
+        <input formControlName="campaign_name" input type="text" placeholder="Enter Campaign Name" id="check" />
+      </button>
+
+    </section>
+    <section class="input_Main_Div">
+      <p>Choose Role
+
+        <span class="info_icon" matTooltipClass="small_Primary_Tooltip" mat-raised-button matTooltipPosition="above"
+          matTooltip="Enter campaign Name">
+          <img src="../../../../../assets/icons/info_About_Time_Zone.svg" alt="">
+        </span>
+      </p>
+
+      <button class="text_Input_Extra_Small">
+        <input formControlName="campaign_name" input type="text" placeholder="Enter Campaign Name" id="check" />
+      </button>
+
+    </section>
+  </form>
+
+  <div class="footer">
+    <button [disabled]="!formControl.valid" class="primary_Normal_Button_Blue  cursor_Pointer">
+      
+      <span>Create</span>
+    </button>
+    <button class="secondary_Normal_Button_Blue" (click)="dialogRef.close()">
+      Cancel
+    </button>
+  </div>
+</div>
+
+
+<!-- select base mat menu  -->
+
+<mat-menu class="moreOption moreOptionBase" #moreOptionBase="matMenu">
+  <button
+    (click)="formControl.controls['type'].setValue('Work Campaign Base')"
+    class="baseEditButton">
+    <!-- <img src="../../../assets/add_to_Work_Campaign.svg" alt=""> -->
+    <span>Work Campaign Base</span>
+  </button>
+  <button
+    (click)="formControl.controls['type'].setValue('My Campaign Base')"
+    class="baseEditButton">
+    <!-- <img src="../../../assets/edit.svg" alt=""> -->
+    <span>My Campaign Base</span>
+  </button>
+
+</mat-menu>

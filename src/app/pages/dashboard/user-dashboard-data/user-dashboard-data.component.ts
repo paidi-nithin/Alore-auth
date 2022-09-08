@@ -1,8 +1,12 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 import { IUserData } from 'src/app/interface/user';
+import { CommonService } from 'src/app/service/common.service';
+import { LayoutService } from 'src/app/service/layout.service';
 import { UserControllerService } from 'src/app/service/user-controller.service';
 import { NotificationService } from '../../../service/notification.service';
+import { UserDashboardFormComponent } from './user-dashboard-form/user-dashboard-form.component';
 
 @Component({
   selector: 'app-user-dashboard-data',
@@ -25,7 +29,9 @@ export class UserDashboardDataComponent implements OnInit {
 
   constructor(
     private userService: UserControllerService,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    private commonService: CommonService,
+    private dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
@@ -82,6 +88,28 @@ export class UserDashboardDataComponent implements OnInit {
       }
       this.getData()
     })
+  }
+
+  openProfileForm() {
+    const dialog = this.dialog.open(UserDashboardFormComponent, {
+      
+    })
+  }
+  
+
+  deleteProfile() {
+    const alert = this.commonService.openAlertDialog(
+      'Hold on',
+      'Are you sure want to delete this profile ?',
+      true,
+      'number_Mail_Icon',
+      'Delete Profile'
+    );
+    alert.afterClosed().subscribe((result) => {
+      if (result) {
+        // delete action here
+      }
+    });
   }
 
 
