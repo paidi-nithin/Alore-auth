@@ -39,7 +39,7 @@ export class SignInComponent implements OnInit {
 
   ngOnInit(): void {
     const url = this.route.snapshot.queryParamMap.get('returnto');
-    const usrCompObj =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')
+    const usrCompObj =  JSON.parse(localStorage.getItem('usrCompObj') || '[]  ')
     this.returnUrl = url || '';
     if (usrCompObj?.token) {
       this.loginWorkflow.validateUser(usrCompObj.token, this.returnUrl)

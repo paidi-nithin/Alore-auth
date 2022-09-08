@@ -63,10 +63,14 @@
 <!-- update and delete option mat menu  -->
 
 <mat-menu class="moreOption" #moreOption="matMenu">
-  <button class="baseEditButton">
+  <button
+    (click)="openProfileForm()" 
+    class="baseEditButton">
     <span>Update</span>
   </button>
-  <button class="baseEditButton">
+  <button 
+    (click)="deleteProfile()"
+    class="baseEditButton">
     <span>Delete</span>
   </button>
 </mat-menu>
