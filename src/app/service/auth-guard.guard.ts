@@ -22,7 +22,7 @@ export class AuthGuard implements CanActivate {
     state: RouterStateSnapshot
   ):  boolean {
       const isAuthorized: any = JSON.parse(localStorage.getItem('usrCompObj') || '{}');
-      if(isAuthorized.token) {
+      if(isAuthorized?.token) {
         return true;
       } else {
         localStorage.removeItem('usrCompObj')
