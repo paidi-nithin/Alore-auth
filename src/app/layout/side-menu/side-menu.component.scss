@@ -89,6 +89,7 @@
             margin-bottom: 32px;
             height: 60px;
             padding: 11px;
+            box-shadow: none;
 
             img{
               width: 40px;
@@ -97,4 +98,48 @@
             }
         }
     }
+}
+
+
+.small_Primary_TooltipText {
+  width: 60px;
+}
+
+.small_Primary_TooltipText::before {
+  left: 90%;
+}
+
+
+::ng-deep .small_Primary_Tooltip {
+  width: 117px;
+  min-height: 34px;
+  max-height: auto;
+  border: none;
+  background: #334bfa;
+  border-radius: 14px !important;
+  color: #fff;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: unset !important;
+}
+
+::ng-deep .small_Primary_Tooltip::after {
+  position: absolute;
+  content: "";
+  width: 0.1px;
+  height: 0.1px;
+  border-left: 12px solid #334bfa;
+  border-top: 12px solid #334bfa;
+  transform: rotate(45deg);
+  display: block;
+  margin-top: -15px;
+  z-index: 2;
+  left: 20px;
+  bottom: -6px;
 }

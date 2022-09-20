@@ -10,15 +10,26 @@
         <div routerLinkActive="active"
             (click)="redirectToUrl(menu.link)"
             class="icon"
+            matTooltipClass="small_Primary_Tooltip"
+            mat-raised-button
+           matTooltipPosition="above"
+           matTooltip="{{ menu.name }}"
+
             *ngFor="let menu of menuItem">
             <img [src]="'../../../assets/icons/icon-'+menu.icon+'.svg'" alt="">
         </div>
     </div>
     <div class="footer">
         <button
-            (click)="logout()"
+            
+            matTooltipClass="small_Primary_Tooltip"
+            mat-raised-button
+            matTooltipPosition="above"
+            matTooltip="Logout"  
+            (click)="logout()" 
             mat-flat-button>
             <img src="../../../assets/icons/icon-logout.svg" alt="">
+            
         </button>
     </div>
 </div>
