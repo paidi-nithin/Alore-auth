@@ -28,6 +28,7 @@ import { ApprovalDashboardDataComponent } from './dashboard/approval-dashboard-d
 import { BillingDashboardDataComponent } from './dashboard/billing-dashboard-data/billing-dashboard-data.component';
 import { InvitesDashboardDataComponent } from './dashboard/invites-dashboard-data/invites-dashboard-data.component';
 import { UserDashboardFormComponent } from './dashboard/user-dashboard-data/user-dashboard-form/user-dashboard-form.component';
+import { UpdateProfileComponent } from './update-profile/update-profile.component';
 
 @NgModule({
   declarations: [
@@ -56,6 +57,7 @@ import { UserDashboardFormComponent } from './dashboard/user-dashboard-data/user
     ApprovalDashboardDataComponent,
     InvitesDashboardDataComponent,
     UserDashboardFormComponent,
+    UpdateProfileComponent,
   ],
   imports: [
     CommonModule,
