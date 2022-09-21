@@ -12,29 +12,29 @@ export class SideMenuComponent implements OnInit {
 
   menuItem: any[] = [
     {
-      name: 'campaign',
+      name: 'Blaze',
       icon: 'send',
       link: 'https://blaze.alore.io/',
     },
     {
-      name: 'report',
+      name: 'Campaign',
       icon: 'document',
-      link: 'https://docs.alore.io/',
-    },
-    {
-      name: 'database',
-      icon: 'folder',
       link: 'http://campaign.alore.io/',
     },
     {
-      name: 'inbox',
-      icon: 'mail',
-      link: '',
+      name: 'Table',
+      icon: 'folder',
+      link: 'http://app.alore.io/',
     },
     {
-      name: 'prospector',
+      name: 'Docs',
+      icon: 'mail',
+      link: 'https://docs.alore.io/',
+    },
+    {
+      name: 'Database',
       icon: 'search',
-      link: 'https://alore.io/',
+      link: 'http://database.alore.io/',
     },
   ];
 
