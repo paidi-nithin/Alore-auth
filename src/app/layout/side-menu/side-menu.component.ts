@@ -19,7 +19,7 @@ export class SideMenuComponent implements OnInit {
     {
       name: 'Campaign',
       icon: 'document',
-      link: 'http://campaign.alore.io/',
+      link: 'https://campaign.alore.io/',
     },
     {
       name: 'Table',
