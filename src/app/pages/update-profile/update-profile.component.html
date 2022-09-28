@@ -25,7 +25,7 @@
             </div>
         </div>
         <div>
-            <form class="body">
+            <form [formGroup]="userData" class="body">
                 <section class="input_Main_Div">
 
 
@@ -38,7 +38,7 @@
 
                     <div class="campaign-name-container">
                         <div class="text_Input_Extra_Small">
-                            <input input="" formcontrolname="campaigName" type="text" id="check"
+                            <input input="" formControlName="firstName" type="text" id="check"
                                 placeholder="First Name" class="ng-untouched ng-pristine ng-invalid">
                         </div>
                         <!---->
@@ -54,7 +54,7 @@
 
                     <div class="campaign-name-container">
                         <div class="text_Input_Extra_Small">
-                            <input input="" formcontrolname="campaigName" type="text" id="check"
+                            <input input="" formControlName="lastName" type="text" id="check"
                                 placeholder="Last Name" class="ng-untouched ng-pristine ng-invalid">
                         </div>
                         <!---->
@@ -121,7 +121,7 @@
                         <!---->
                     </div>
                     <div class="next_Button_Div">
-                        <button class="primary_Normal_Button_Blue width_ex_sml">
+                        <button (click)="getUserData()" class="primary_Normal_Button_Blue width_ex_sml">
 
                             <span> Upload</span>
                         </button>
