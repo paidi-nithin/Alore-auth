@@ -82,6 +82,7 @@ export class SignInComponent implements OnInit {
   checkingEmailExist() {
     const email = this.formControl.controls['email'].value
     this.authService.verifyUserEmail(this.headerToken, email).subscribe((resp : any) => {
+      console.log(resp)
       if (resp.length >= 1) {
         this.signIn()
       } else {
@@ -100,6 +101,7 @@ export class SignInComponent implements OnInit {
     this.loginWorkflow.submitButton.next(true)
     this.authService.signIn(this.formControl.value).subscribe(
       (resp) => {
+        console.log(resp)
         if (resp?.access_token) {
           // if returnto parameter exist it will be redirect back, else normal validation will be executed
           this.loginWorkflow.userEmail.next(this.formControl.value.email)
