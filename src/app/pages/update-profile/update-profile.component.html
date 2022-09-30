@@ -62,23 +62,24 @@
 
 
 
-                    <p> Choose Role<span mattooltipclass="small_Primary_Tooltip" mat-raised-button=""
+                    <p>Job Title<span mattooltipclass="small_Primary_Tooltip" mat-raised-button=""
                             mattooltipposition="above" class="mat-tooltip-trigger info_icon">
                             <img src="../../../assets/icons/info_About_Time_Zone.svg" alt=""></span>
                         <!---->
                     </p>
+                    
 
-
-                    <button aria-haspopup="true" type="button" class="mat-menu-trigger text_Input_Extra_Small">
-                        <section class="inside_Button_Div">
-                            <div></div><img src="../../../assets/icons/more_Dropdown.svg" alt="">
-                        </section>
-                    </button>
-
+                    
+                        <div class="text_Input_Extra_Small">
+                            <input input="" type="text" id="check"
+                                formControlName="jobTitle"
+                                placeholder="Last Name" class="ng-untouched ng-pristine ng-invalid">
+                        </div>
+            
 
                     <div class="dismisable_alert">
                         <div class="icon">
-                            <span>A</span>
+                            <img [src]="url" alt="">
 
                         </div>
 
@@ -105,11 +106,12 @@
 
                     
                     <div  class="file-uploader-container">
+
                         <div>
-                            <input type="file" class="file-input">
+                            <input formControlName="file" type="file" class="file-input" (change)="isSelected($event)">
                             <div  class="upload-desc">
 
-                                <img src="../../../assets/icons/upload_file_icon.svg" alt="">
+                                <img [src]="url" alt="">
                                 <p class="text-upload">Drag and Drop your file (only csv,xls files)</p>
                                 <p class="text-upload">or</p>
                                 <p class="text-upload"> Click <span>here</span> to browse

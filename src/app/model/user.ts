@@ -1,4 +1,6 @@
 export interface IuserProfile {
     firstName: string,
-    lastName: string
+    lastName: string,
+    jobTitle: string
 }
+
