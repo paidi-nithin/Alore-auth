@@ -14,6 +14,7 @@ import { HttpConfigInterceptor } from './service/interceptor/http-interceptor';
 import { SideMenuComponent } from './layout/side-menu/side-menu.component';
 import { SideTreeStructureComponent } from './layout/side-tree-structure/side-tree-structure.component';
 
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -21,6 +22,7 @@ import { SideTreeStructureComponent } from './layout/side-tree-structure/side-tr
     DashboardLayoutComponent,
     SideMenuComponent,
     SideTreeStructureComponent,
+  
 
   ],
   imports: [

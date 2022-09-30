@@ -29,6 +29,9 @@ import { BillingDashboardDataComponent } from './dashboard/billing-dashboard-dat
 import { InvitesDashboardDataComponent } from './dashboard/invites-dashboard-data/invites-dashboard-data.component';
 import { UserDashboardFormComponent } from './dashboard/user-dashboard-data/user-dashboard-form/user-dashboard-form.component';
 import { UpdateProfileComponent } from './update-profile/update-profile.component';
+import { FileUploaderComponent } from './file-uploader/file-uploader.component';
+import { ToastNotificationComponent } from './toast-notification/toast-notification.component';
+import { ToastNotificationItemComponent } from './toast-notification/toast-notification-item/toast-notification-item.component';
 
 @NgModule({
   declarations: [
@@ -58,6 +61,9 @@ import { UpdateProfileComponent } from './update-profile/update-profile.componen
     InvitesDashboardDataComponent,
     UserDashboardFormComponent,
     UpdateProfileComponent,
+    FileUploaderComponent,
+    ToastNotificationComponent,
+    ToastNotificationItemComponent,
   ],
   imports: [
     CommonModule,

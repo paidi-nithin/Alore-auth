@@ -23,7 +23,7 @@ const routes: Routes = [
     children: [
       {
         path: '',
-        canActivate: [AuthGuard],
+        // canActivate: [AuthGuard],
         component: DashboardComponent
       }
     ]
@@ -58,17 +58,17 @@ const routes: Routes = [
       },
       {
         path: 'team-invite',
-        canActivate: [AuthGuard],
+        // canActivate: [AuthGuard],
         component: TeamInviteComponent
       },
       {
         path: 'user-approval',
-        canActivate: [AuthGuard],
+        // canActivate: [AuthGuard],
         component: UserApprovalComponent
       },
       {
         path: 'request-approval',
-        canActivate: [AuthGuard],
+        // canActivate: [AuthGuard],
         component: RequestApprovalComponent
       },
       {
