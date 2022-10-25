@@ -1,0 +1,87 @@
+<section class="userInfo">
+
+    <form class="userInfoGroup" [formGroup]="userInfoForm">
+
+        <div class="name-avtar-btn">
+
+            <div class="name_avtar">
+                <div class="name-details">
+                    <p class="userInfoHeading">Full Name</p>
+                    <div class="user-name">
+                        <p class="userTitle">Jas Arora</p>
+                    </div>
+                </div>
+                
+
+                <!-- Upload Profile Image -->
+                <div (click) = "uploadImageDialog()"class="person-image">
+
+                    
+                    <button class="large_circuler_avtar">
+                        <img src={{img}} alt="">
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="edit-button">
+                <button class="primary_Normal_Button_Blue width_ex_sml"  (click)="editPersonalDetailsDialog()"  [disabled]="disabledButton == true">
+                    Edit Details
+                </button>
+            </div>
+
+
+
+
+
+
+
+
+        </div>
+
+        <div class="position">
+            <p class="userInfoHeading">Position</p>
+            <p class="userTitle">Outreach Specialist</p>
+
+        </div>
+
+        <div class="companyName">
+            <p class="userInfoHeading">Company Name</p>
+            <p class="userTitle">Alore Growth OS</p>
+
+        </div>
+
+        <div class="linkedIn">
+            <p class="userInfoHeading">Linkedin URL</p>
+            <p class="userTitle">https://in.linkedin.com/jas_arora_Alore</p>
+
+        </div>
+
+        <div class="twitter">
+            <p class="userInfoHeading">Twitter URL</p>
+            <p class="userTitle">https://in.linkedin.com/jas_arora_Alore</p>
+
+        </div>
+
+        <div class="companyUrl">
+            <p class="userInfoHeading">Company URL</p>
+            <p class="userTitle">https://alore.io</p>
+
+        </div>
+
+        <div class="phone">
+            <p class="userInfoHeading">Phone number</p>
+            <p class="userTitle">+91-919097285</p>
+
+        </div>
+
+        <div class="timeZone">
+            <p class="userInfoHeading">Time Zone</p>
+            <p class="userTitle">GMT + 05 30 (Kolkata, Chennai, Mumbai, Delhi)</p>
+
+        </div>
+
+
+    </form>
+</section>

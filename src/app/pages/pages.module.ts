@@ -34,6 +34,18 @@ import { ToastNotificationComponent } from './toast-notification/toast-notificat
 import { ToastNotificationItemComponent } from './toast-notification/toast-notification-item/toast-notification-item.component';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { HttpConfigInterceptor } from '../service/interceptor/http-interceptor';
+import { UserProfileComponent } from './user-profile/user-profile.component';
+import { UserInfoComponent } from './user-profile/user-info/user-info.component';
+import { EditPersonalDetailsDialogComponent } from './user-profile/user-info/edit-personal-details-dialog/edit-personal-details-dialog.component';
+import { PersonalFieldComponent } from './user-profile/user-info/edit-personal-details-dialog/personal-field/personal-field.component';
+import { CompanyFieldComponent } from './user-profile/user-info/edit-personal-details-dialog/company-field/company-field.component';
+import { SocialFieldComponent } from './user-profile/user-info/edit-personal-details-dialog/social-field/social-field.component';
+import { TimezoneFieldComponent } from './user-profile/user-info/edit-personal-details-dialog/timezone-field/timezone-field.component';
+import { ContactFieldComponent } from './user-profile/user-info/edit-personal-details-dialog/contact-field/contact-field.component';
+import { UserSecurityComponent } from './user-profile/user-security/user-security.component';
+import { UserActivityComponent } from './user-profile/user-activity/user-activity.component';
+import { ChangePasswordDialogComponent } from './user-profile/user-security/change-password-dialog/change-password-dialog.component';
+import { AddProfileImageDialogComponent } from './user-profile/user-info/add-profile-image-dialog/add-profile-image-dialog.component';
 
 @NgModule({
   declarations: [
@@ -66,6 +78,21 @@ import { HttpConfigInterceptor } from '../service/interceptor/http-interceptor';
     FileUploaderComponent,
     ToastNotificationComponent,
     ToastNotificationItemComponent,
+
+   
+    UserProfileComponent,
+    UserInfoComponent,
+    EditPersonalDetailsDialogComponent,
+    PersonalFieldComponent,
+    CompanyFieldComponent,
+    SocialFieldComponent,
+    TimezoneFieldComponent,
+    ContactFieldComponent,
+    UserSecurityComponent,
+    UserActivityComponent,
+    ChangePasswordDialogComponent,
+    AddProfileImageDialogComponent
+
   ],
   imports: [
     CommonModule,

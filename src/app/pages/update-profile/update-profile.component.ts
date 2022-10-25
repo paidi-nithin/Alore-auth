@@ -43,8 +43,6 @@ export class UpdateProfileComponent implements OnInit {
 
   onFileSelected(event: any){
     this.selectedFile = event.target.files[0];
-    console.log(event);
-    console.log(this.selectedFile)
   }
 
   getUserData() {
