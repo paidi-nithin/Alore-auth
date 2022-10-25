@@ -1,0 +1,105 @@
+
+::ng-deep input{
+    margin-top: 10px;
+    border-top-width: 0px  !important;
+    border-right-width: 0px !important;
+    border-left-width: 0px !important;
+    border-bottom-width: 0px !important;
+}
+
+.userInfoHeading {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 22px;
+    color: #181818;
+    align-self: stretch;
+    margin-bottom:8px;
+   
+    
+}
+
+.userInfoGroup {
+    margin: 50px 0 0 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    justify-content: space-between;
+
+
+}
+
+
+.userInfoData {
+    
+    height: 22px ;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 22px;
+    color: rgba(24, 24, 24, 0.8);
+    flex: none;
+    order: 1;
+    align-self: stretch;
+    flex-grow: 0;
+}
+
+
+
+
+::ng-deep .delete_Button {
+    width: 136px !important;
+ 
+}
+
+.userTitle{
+    font-family: 'Inter';
+font-style: normal;
+font-weight: 400;
+font-size: 18px;
+line-height: 22px;
+color: rgba(24, 24, 24, 0.8);
+}
+
+.name-avtar-btn{
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-start;
+}
+
+button.large_circuler_avtar {
+    height: 100px;
+    width: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    padding: 0px;
+    border: 0px;
+}
+
+.name_avtar {
+    display: flex;
+    align-items: center;
+    width: 1046px;
+    justify-content: space-between;
+    max-width: 100%;
+}
+
+
+@media screen and (max-width:1400px) {
+    .name_avtar {
+        width:422px;
+    }
+}
+
+::ng-deep .tab_Layout_Item_Active svg {
+    filter: invert(22%) sepia(60%) saturate(2890%) hue-rotate(220deg) brightness(91%) contrast(84%);
+}
+
+::ng-deep .tab_Layout_Item:active svg {
+    filter: invert(1);
+}
+

@@ -15,6 +15,7 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { AuthGuard } from '../service/auth-guard.guard';
 import { SignUpConfirmationEmailComponent } from './sign-up-confirmation-email/sign-up-confirmation-email.component';
 import { UpdateProfileComponent } from './update-profile/update-profile.component';
+import { UserProfileComponent } from './user-profile/user-profile.component';
 
 const routes: Routes = [
   {
@@ -75,6 +76,10 @@ const routes: Routes = [
         path: 'update',
         canActivate: [AuthGuard],
         component: UpdateProfileComponent
+      },
+      {
+        path:'userProfile',
+        component: UserProfileComponent
       },
     ],
   }
