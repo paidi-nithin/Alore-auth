@@ -32,6 +32,8 @@ import { UpdateProfileComponent } from './update-profile/update-profile.componen
 import { FileUploaderComponent } from './file-uploader/file-uploader.component';
 import { ToastNotificationComponent } from './toast-notification/toast-notification.component';
 import { ToastNotificationItemComponent } from './toast-notification/toast-notification-item/toast-notification-item.component';
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HttpConfigInterceptor } from '../service/interceptor/http-interceptor';
 
 @NgModule({
   declarations: [
@@ -70,7 +72,14 @@ import { ToastNotificationItemComponent } from './toast-notification/toast-notif
     PagesRoutingModule,
     FormsModule,
     ReactiveFormsModule,
-    SharedModule
-  ]
+    SharedModule,
+  ],
+  providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: HttpConfigInterceptor,
+      multi: true
+    }
+  ],
 })
 export class PagesModule { }

@@ -33,11 +33,9 @@ export class UserSettingService {
    payload,
    customHeader
    )
-
   }
 
-  uploadImage(image: any) {
-
+  uploadImage(image: FormData) {
     const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
     const customHeader = {
       headers: new HttpHeaders().set(
@@ -46,12 +44,6 @@ export class UserSettingService {
         token
       )
     };
-
-    return this.httpClient.post('https://auth.alore.io:9090/userSettings/uploadImage',
-   {
-    file: image
-   },
-   customHeader
-   )
+    return this.httpClient.post('https://auth.alore.io:9090/userSettings/uploadImage',image,customHeader)
   }
 }

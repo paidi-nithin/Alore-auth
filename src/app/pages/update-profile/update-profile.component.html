@@ -108,11 +108,11 @@
                     <div  class="file-uploader-container">
 
                         <div>
-                            <input formControlName="file" type="file" class="file-input" (change)="isSelected($event)">
+                            <input type="file" class="file-input" (change)="onFileSelected($event)">
                             <div  class="upload-desc">
 
                                 <img [src]="url" alt="">
-                                <p class="text-upload">Drag and Drop your file (only csv,xls files)</p>
+                                <p class="text-upload">Drag and Drop your file (only .jpg, .png & .jpeg files)</p>
                                 <p class="text-upload">or</p>
                                 <p class="text-upload"> Click <span>here</span> to browse
                                 </p>
