@@ -12,7 +12,7 @@
                 [disabled]="getUserList.length <= 0"
                 class="checkbox_Small_button"
                 formControlName="selectAll"
-                (change)="setAll()">
+                >
             </mat-checkbox>
         </div>
         <input
@@ -31,8 +31,8 @@
                 [(ngModel)]="teammate.selected"
                 (ngModelChange)="onSelectUser(teammate)">
                 <div
-                class="extra_Small_Avatar_No_Image_Not_Online">
-                    <span class="extra_Small_Avatar_No_Image_Not_Online_Initial">
+                class="small_Avatar_No_Image_Not_Online round_{{ teammate.name.fullName.toLowerCase()[0]}}">
+                    <span class="small_Avatar_No_Image_Not_Online_Initial">
                     {{getInitial(teammate.name.fullName)}}
                     </span>
                 </div>
