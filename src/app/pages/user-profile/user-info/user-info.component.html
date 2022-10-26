@@ -1,87 +1,59 @@
-<section class="userInfo">
-
-    <form class="userInfoGroup" [formGroup]="userInfoForm">
-
+<section *ngIf = "isUserInfoDataFetched" class="userInfo">
+    <form class="userInfoGroup">
         <div class="name-avtar-btn">
-
             <div class="name_avtar">
                 <div class="name-details">
                     <p class="userInfoHeading">Full Name</p>
                     <div class="user-name">
-                        <p class="userTitle">Jas Arora</p>
+                        <p class="userTitle">{{userName}}</p>
                     </div>
                 </div>
-                
-
-                <!-- Upload Profile Image -->
-                <div (click) = "uploadImageDialog()"class="person-image">
-
-                    
-                    <button class="large_circuler_avtar">
-                        <img src={{img}} alt="">
-                    </button>
-                </div>
-
-            </div>
-
-
-            <div class="edit-button">
-                <button class="primary_Normal_Button_Blue width_ex_sml"  (click)="editPersonalDetailsDialog()"  [disabled]="disabledButton == true">
-                    Edit Details
-                </button>
-            </div>
-
-
-
-
-
-
-
-
-        </div>
-
         <div class="position">
             <p class="userInfoHeading">Position</p>
-            <p class="userTitle">Outreach Specialist</p>
-
+            <p class="userTitle">{{position}}</p>
         </div>
-
         <div class="companyName">
             <p class="userInfoHeading">Company Name</p>
-            <p class="userTitle">Alore Growth OS</p>
-
+            <p class="userTitle">{{companyName}}</p>
         </div>
-
         <div class="linkedIn">
             <p class="userInfoHeading">Linkedin URL</p>
-            <p class="userTitle">https://in.linkedin.com/jas_arora_Alore</p>
-
+            <p class="userTitle">{{linkedIn}}</p>
         </div>
-
         <div class="twitter">
             <p class="userInfoHeading">Twitter URL</p>
-            <p class="userTitle">https://in.linkedin.com/jas_arora_Alore</p>
-
+            <p class="userTitle">{{twitter}}</p>
         </div>
-
         <div class="companyUrl">
             <p class="userInfoHeading">Company URL</p>
-            <p class="userTitle">https://alore.io</p>
-
+            <p class="userTitle">{{companyUrl}}</p>
         </div>
-
         <div class="phone">
             <p class="userInfoHeading">Phone number</p>
-            <p class="userTitle">+91-919097285</p>
-
+            <p class="userTitle">{{phone}}</p>
         </div>
-
         <div class="timeZone">
             <p class="userInfoHeading">Time Zone</p>
-            <p class="userTitle">GMT + 05 30 (Kolkata, Chennai, Mumbai, Delhi)</p>
-
+            <p class="userTitle">{{timeZone}}</p>
         </div>
-
-
+    </div>
+        <div class="person-image">
+            <div class="large_circuler_avtar">
+                <img *ngIf = "userImageUrl === ''" src="../../../assets/Imagedemo.svg" alt="" />
+                <img *ngIf = "userImageUrl !== ''" [src]=userImageUrl alt="" />
+                
+                 <button class="upload-img" (click) = "uploadImageDialog()">
+                    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M10.467 0.25H10.5H11C11.4142 0.25 11.75 0.585786 11.75 1C11.75 1.41421 11.4142 1.75 11 1.75H10.5C8.85498 1.75 7.66506 1.75055 6.72832 1.82499C5.79997 1.89876 5.18463 2.04157 4.67798 2.29142C3.64146 2.80257 2.80257 3.64146 2.29142 4.67798C2.04157 5.18463 1.89876 5.79997 1.82499 6.72832C1.75055 7.66506 1.75 8.85498 1.75 10.5V11.4C1.75 13.0925 1.75058 14.3168 1.82925 15.2797C1.85156 15.5527 1.87983 15.7993 1.91502 16.0243L5.24011 12.6992L5.26143 12.6779C5.63404 12.3053 5.94526 11.9941 6.22044 11.7602C6.50762 11.5162 6.80365 11.3134 7.15936 11.1961C7.70561 11.0159 8.2946 11.0116 8.84344 11.1836C9.20085 11.2957 9.49984 11.4941 9.7906 11.7338C10.0692 11.9636 10.385 12.2702 10.7631 12.6373L10.7847 12.6583L13.4783 15.2735L14.0189 14.7329L14.0404 14.7114L14.0404 14.7114L14.0405 14.7114C14.4183 14.3335 14.7337 14.0181 15.0124 13.7815C15.303 13.5348 15.6027 13.33 15.9627 13.213C16.515 13.0336 17.11 13.0336 17.6623 13.213C18.0223 13.33 18.3219 13.5347 18.6125 13.7814C18.8911 14.0179 19.2064 14.3332 19.5841 14.7109L19.6056 14.7324L20.1728 15.2996L20.175 15.2717C20.2494 14.3349 20.25 13.145 20.25 11.5V11C20.25 10.5858 20.5858 10.25 21 10.25C21.4142 10.25 21.75 10.5858 21.75 11V11.5V11.5329C21.75 13.1381 21.75 14.3874 21.6703 15.3905C21.5894 16.4088 21.4228 17.2374 21.0539 17.9854C20.3967 19.3181 19.3181 20.3967 17.9854 21.0539C17.2374 21.4228 16.4088 21.5894 15.3905 21.6703C14.3874 21.75 13.1381 21.75 11.5329 21.75H11.5H10.6H10.566H10.566H10.5659C8.91456 21.75 7.6292 21.75 6.59814 21.6658C5.55124 21.5802 4.70065 21.4041 3.93556 21.0143C2.66547 20.3671 1.63285 19.3345 0.985706 18.0644L0.967315 18.028C0.828777 17.8882 0.756485 17.7076 0.75042 17.5251C0.520102 16.9002 0.40022 16.2095 0.334236 15.4019C0.249993 14.3708 0.249996 13.0854 0.25 11.4339V11.4V10.5V10.467C0.249996 8.86193 0.249993 7.61258 0.329702 6.6095C0.410623 5.59116 0.577194 4.76264 0.946109 4.01455C1.60331 2.68188 2.68188 1.60331 4.01455 0.946109C4.76264 0.577194 5.59116 0.410623 6.6095 0.329702C7.61258 0.249993 8.86193 0.249996 10.467 0.25ZM4.61655 19.6778C3.70664 19.2142 2.95344 18.4962 2.4469 17.6138L6.30077 13.7599C6.70022 13.3604 6.96853 13.0929 7.19177 12.9032C7.40824 12.7193 7.53336 12.6522 7.6292 12.6206C7.8775 12.5387 8.14522 12.5367 8.3947 12.6149C8.49099 12.6451 8.61709 12.7104 8.83625 12.8911C9.06227 13.0775 9.33451 13.341 9.73981 13.7345L12.9597 16.8607L16.1652 20.0662C15.9018 20.1127 15.6072 20.1483 15.2717 20.175C14.3349 20.2494 13.145 20.25 11.5 20.25H10.6C8.90747 20.25 7.68317 20.2494 6.72029 20.1707C5.76615 20.0928 5.13493 19.9419 4.61655 19.6778ZM19.7086 17.322C19.2636 18.2244 18.5702 18.9769 17.7143 19.4939L14.5468 16.3264L15.0796 15.7936C15.4845 15.3886 15.7567 15.1172 15.9832 14.925C16.2029 14.7385 16.3296 14.671 16.4262 14.6396C16.6773 14.558 16.9477 14.558 17.1988 14.6396C17.2954 14.671 17.4221 14.7385 17.6417 14.9249C17.8681 15.117 18.1402 15.3883 18.5449 15.7931L19.8207 17.0689C19.786 17.1566 19.7487 17.2407 19.7086 17.322ZM17.5303 1.46967C17.2374 1.17678 16.7626 1.17678 16.4697 1.46967L13.9697 3.96967C13.6768 4.26256 13.6768 4.73744 13.9697 5.03033C14.2626 5.32322 14.7374 5.32322 15.0303 5.03033L16.25 3.81066V8C16.25 8.41421 16.5858 8.75 17 8.75C17.4142 8.75 17.75 8.41421 17.75 8V3.81066L18.9697 5.03033C19.2626 5.32322 19.7374 5.32322 20.0303 5.03033C20.3232 4.73744 20.3232 4.26256 20.0303 3.96967L17.5303 1.46967Z" fill="#334BFA"/>
+                        </svg>
+                 </button>
+            </div>
+        </div>
+        <div class="edit-button">
+            <button class="primary_Normal_Button_Blue width_ex_sml"  (click)="editPersonalDetailsDialog()"  [disabled]="disabledButton == true">
+                Edit Details
+            </button>
+        </div>
+    </div>
     </form>
 </section>

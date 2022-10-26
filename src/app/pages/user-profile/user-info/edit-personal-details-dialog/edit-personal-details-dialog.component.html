@@ -1,4 +1,4 @@
-<section >
+<section *ngIf = "isUserInfoDataFetched" >
     <!-- tags start here  -->
 
     <div class="main_Container_Tag">
@@ -67,22 +67,23 @@
                 <!-- Personal Details tabs end -->
 
                 <app-personal-field 
-                (fName)="firstName"
+                [fName]="firstName"
+                [lName]="lastName"
                 (firstNameChanges) = "firstName=$event"
                 *ngIf = "tabLayoutActive === 0">
                 </app-personal-field>
 
                 <app-company-field 
-                (company) = "companyName" 
+                [company] = "companyName" 
                 (companyNameChanges) = "companyName=$event"
                  *ngIf = "tabLayoutActive === 1">
                 </app-company-field>
 
 
                 <app-social-field 
-                (linkedinUrlValue) = "linkedInUrl"
-                (twitterUrlValue) = "twitterUrl"
-                (companyUrlValue) = "companyUrl"
+                [linkedinUrlValue] = "linkedInUrl"
+                [twitterUrlValue] = "twitterUrl"
+                [companyUrlValue] = "companyUrl"
                 (linkedinUrlValueChanges) = "linkedInUrl=$event"
                 (twitterUrlValueChanges) = "twitterUrl=$event"
                 (companyUrlValueChanges) = "companyUrl=$event"
@@ -90,13 +91,13 @@
                 </app-social-field>
 
                 <app-timezone-field 
-                (timezoneValue) = "timezone"
+                [timezoneValue] = "timezone"
                 (timeZoneChanges)= "timezone=$event"
                 *ngIf = "tabLayoutActive === 3">
                 </app-timezone-field>
 
                 <app-contact-field 
-                (contactNo) = "contactNo"
+                [contactNo] = "contactNo"
                 (contactNumberChanges) = "contactNo=$event"
                 *ngIf = "tabLayoutActive === 4">
                 </app-contact-field>
@@ -105,7 +106,7 @@
             </div>
 
             <div class="button_Div_Tag_Modal">
-                <button class="popup_Primary_Extra_Small_Button width_ex_sm" (click) = "submitUserDetails()" [disabled]="disabledButton == true">
+                <button class="popup_Primary_Extra_Small_Button width_ex_sm" (click)="submitUserDetails(); dialogRef.close()" [disabled]="disabledButton == true">
                     Save
                 </button>
 
