@@ -47,6 +47,8 @@ import { UserActivityComponent } from './user-profile/user-activity/user-activit
 import { ChangePasswordDialogComponent } from './user-profile/user-security/change-password-dialog/change-password-dialog.component';
 import { AddProfileImageDialogComponent } from './user-profile/user-info/add-profile-image-dialog/add-profile-image-dialog.component';
 
+
+
 @NgModule({
   declarations: [
     SignInComponent,
@@ -91,7 +93,8 @@ import { AddProfileImageDialogComponent } from './user-profile/user-info/add-pro
     UserSecurityComponent,
     UserActivityComponent,
     ChangePasswordDialogComponent,
-    AddProfileImageDialogComponent
+    AddProfileImageDialogComponent,
+   
 
   ],
   imports: [
@@ -100,6 +103,8 @@ import { AddProfileImageDialogComponent } from './user-profile/user-info/add-pro
     FormsModule,
     ReactiveFormsModule,
     SharedModule,
+    
+   
   ],
   providers: [
     {
@@ -107,6 +112,6 @@ import { AddProfileImageDialogComponent } from './user-profile/user-info/add-pro
       useClass: HttpConfigInterceptor,
       multi: true
     }
-  ],
+  ]
 })
 export class PagesModule { }
