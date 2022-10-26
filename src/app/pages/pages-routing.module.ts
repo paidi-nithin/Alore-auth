@@ -16,6 +16,7 @@ import { AuthGuard } from '../service/auth-guard.guard';
 import { SignUpConfirmationEmailComponent } from './sign-up-confirmation-email/sign-up-confirmation-email.component';
 import { UpdateProfileComponent } from './update-profile/update-profile.component';
 import { UserProfileComponent } from './user-profile/user-profile.component';
+import { SideMenuComponent } from '../layout/side-menu/side-menu.component';
 
 const routes: Routes = [
   {
@@ -26,7 +27,8 @@ const routes: Routes = [
         path: '',
         canActivate: [AuthGuard],
         component: DashboardComponent
-      }
+      },
+     
     ]
   },
   {
@@ -76,17 +78,26 @@ const routes: Routes = [
         path: 'update',
         canActivate: [AuthGuard],
         component: UpdateProfileComponent
-      },
+      }
+      ]
+  },
+  {
+    path: '',
+    component: DashboardLayoutComponent,
+    children: [
       {
-        path:'userProfile',
-        component: UserProfileComponent
-      },
-    ],
-  }
+        path: 'userProfile',
+        component: UserProfileComponent,
+        pathMatch: 'full' 
+      }
+      
+    ]
+  },
+
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
 })
-export class PagesRoutingModule {}
+export class PagesRoutingModule { }
