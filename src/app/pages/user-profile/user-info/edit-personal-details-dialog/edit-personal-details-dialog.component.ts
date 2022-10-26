@@ -88,6 +88,8 @@ export class EditPersonalDetailsDialogComponent implements OnInit {
           )
         }
 
+        window.location.reload();
+
       })
   }
 
