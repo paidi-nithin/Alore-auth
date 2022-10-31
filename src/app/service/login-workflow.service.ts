@@ -112,6 +112,7 @@ export class LoginWorkflowService {
     'aim.com',
     'bigpond.net.au',
   ]
+  timeout: any = null;
   resendEmail = new BehaviorSubject<boolean>(false);
   resendVerification = new BehaviorSubject<boolean>(false);
   userEmail = new BehaviorSubject<string>('');
@@ -145,15 +146,19 @@ export class LoginWorkflowService {
           case 1:
             this.checkDomain(token, returnUrl);
             break;
+
           case 2:
             // "Invitation not accepted" :- ask to accept invite or resend the link.
             this.submitButton.next(false)
+            localStorage.clear();
             this.notificationService.addNotification(
-              'Please verify your e-mail id to proceed further',
-              'info',
-              NotificationEnum.INFO
+                'Please verify your e-mail id to proceed further',
+                'info',
+                NotificationEnum.WARNING,
             );
+         
             break;
+
           case 3:
             // "not valid email" :- send link api called.
             this.submitButton.next(false)
@@ -161,8 +166,10 @@ export class LoginWorkflowService {
               token: token,
               inputValue
             });
+            localStorage.clear()
             this.router.navigateByUrl('sign-up-confirmation?returnto=' + returnUrl);
             break;
+
           case 4:
             // success
             // show dashboard (screen not ready yet)
@@ -186,23 +193,33 @@ export class LoginWorkflowService {
               }
             }
             break;
+
           case 5:
             // "get approval from admin" :- ask ur admin to accept invite.
-            this.submitButton.next(false)
+            this.submitButton.next(false);
+            localStorage.clear();
             if (resp.responseCodeJson.message === 'get approval from admin') {
-              this.notificationService.addNotification(
-                'Please ask your admin to accept invitation',
-                'info',
-                NotificationEnum.INFO
-              );
-              this.router.navigateByUrl('request-approval')
+           
+                this.notificationService.addNotification(
+                  'You are not signed-up',
+                  'Please sign-up first',
+                  NotificationEnum.WARNING,
+              
+                );
+              
+              // this.router.navigateByUrl('request-approval')
             } else {
               this.resendEmail.next(true)
-              this.notificationService.addNotification(
-                'Email not verified yet, please check your inbox',
-                'info',
-                NotificationEnum.INFO
-              );
+
+                localStorage.clear()
+                this.notificationService.addNotification(
+                  'Email not verified yet, please check your inbox',
+                  'info',
+                  NotificationEnum.WARNING,
+         
+                );
+             
+              
             }
             break;
 
@@ -232,6 +249,7 @@ export class LoginWorkflowService {
             this.router.navigateByUrl('request-approval')
           }
           break;
+
         default:
           break;
       }
@@ -239,7 +257,7 @@ export class LoginWorkflowService {
   }
 
   gotoUrl(token : string, host : string) {
-    localStorage.clear()
+    localStorage.clear();
     setTimeout( () => {
       const url = 'https://'+host+'/chk-credentials/1/1/1?token=' + token
       document.location.href = url
