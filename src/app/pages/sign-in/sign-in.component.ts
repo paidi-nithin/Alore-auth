@@ -25,6 +25,7 @@ export class SignInComponent implements OnInit {
   isPersonalEmail: boolean = false;
   isEmailFormatInvalid: boolean = false;
   headerToken: string = '';
+  timeLeft : number = 60;
 
   constructor(
     private authService: AuthService,
@@ -131,6 +132,15 @@ export class SignInComponent implements OnInit {
   }
 
   forgotPassword() {
+
+    if(this.isForgetPasswordSubmitted){
+      this.notificationService.addNotification(
+        'Try after '+this.timeLeft+' seconds',
+        'Link has already been sent!',
+        NotificationEnum.DANGER
+      );
+    }
+
     if (this.controlStatus('email') && !this.isForgetPasswordSubmitted) {
       this.isForgetPasswordSubmitted = true
       const email = this.formControl.controls['email'].value;
@@ -151,6 +161,18 @@ export class SignInComponent implements OnInit {
           );
         }
       });
+
+      let interval = setInterval(() => {
+        if(this.timeLeft > 0)
+          this.timeLeft--;
+        else{
+          clearInterval(interval)
+        }
+      },1000)
+
+      setTimeout(() => {
+        this.isForgetPasswordSubmitted = false;
+      }, 60000)
     }
   }
 
