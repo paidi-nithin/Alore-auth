@@ -14,9 +14,24 @@ export class ToastNotificationItemComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-    setTimeout(() => {
-      this.display = false
-    }, 2000)
+
+    if (this.notification.status === 'danger' || this.notification.status === 'warning') {
+      setTimeout(() => {
+        this.display = false
+      }, 6000)
+    }
+
+    else if (this.notification.status === 'info') {
+      setTimeout(() => {
+        this.display = false
+      }, 3000)
+    }
+
+    else {
+      setTimeout(() => {
+        this.display = false
+      }, 2000)
+     }
   }
 
 }

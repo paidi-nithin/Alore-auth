@@ -48,7 +48,7 @@
             </div>
 
             <div class="button_Div_Tag_Modal">
-                <button class="popup_Primary_Extra_Small_Button width_ex_sm" (click)="dialogRef.close()" [disabled]="disabledButton == true">
+                <button class="popup_Primary_Extra_Small_Button width_ex_sm" (click)="dialogRef.close(); uploadImage()" [disabled]="disabledButton == true">
                     Save
                 </button>
 

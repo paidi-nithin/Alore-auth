@@ -35,14 +35,14 @@ export class SsoMicrosoftComponent implements OnInit {
         setTimeout(() => {
           window.opener = self;
           window.close();
-        }, 6000)
+        }, 1000)
       },
       (error) => {
         this.message = 'error someting wrong, please retry'
         setTimeout(() => {
           window.opener = self;
           window.close();
-        }, 6000)
+        }, 3000)
       }
     )
   }

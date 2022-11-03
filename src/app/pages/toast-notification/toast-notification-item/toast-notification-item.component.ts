@@ -15,9 +15,8 @@ export class ToastNotificationItemComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-    setTimeout(() => {
-      this.display = false
-    }, 2000)
+    
+  
   }
 
 }

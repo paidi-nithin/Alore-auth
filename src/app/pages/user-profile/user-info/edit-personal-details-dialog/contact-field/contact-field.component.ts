@@ -10,7 +10,7 @@ import { FormControl } from '@angular/forms';
 export class ContactFieldComponent implements OnInit {
   
   contact = new FormControl();
-  @Input() contactNo !: string;
+  @Input() contactNo = '';
   @Output() contactNumberChanges = new EventEmitter<string>();
 
   constructor() { }

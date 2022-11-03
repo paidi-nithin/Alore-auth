@@ -11,8 +11,8 @@ export class PersonalFieldComponent implements OnInit {
   firstName = new FormControl();
   lastName = new FormControl();
   
-  @Input() fName !: string;
-  @Input() lName !: string;
+  @Input() fName = ""
+  @Input() lName = "";
 
   @Output() firstNameChanges = new EventEmitter<string>();
   @Output() lastNameChanges = new EventEmitter<string>();
@@ -21,8 +21,8 @@ export class PersonalFieldComponent implements OnInit {
 
   ngOnInit(): void {
     
-    this.firstName.setValue(this.firstName);
-    this.lastName.setValue(this.lastName);
+    this.firstName.setValue(this.fName);
+    this.lastName.setValue(this.lName);
     
     this.firstName.valueChanges.subscribe((event)=>{
       this.firstNameChanges.emit(event);

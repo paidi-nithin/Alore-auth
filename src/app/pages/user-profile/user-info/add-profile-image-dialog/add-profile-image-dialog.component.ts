@@ -1,7 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, EventEmitter, Output } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
-import { UserSettingService } from 'src/app/service/user-setting.service';
+import { UserInfoService } from 'src/app/service/userInfo.service';
 
+import { ToastNotificationService } from 'src/app/service/toast-notification.service';
+import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 @Component({
   selector: 'app-add-profile-image-dialog',
   templateUrl: './add-profile-image-dialog.component.html',
@@ -13,12 +15,14 @@ export class AddProfileImageDialogComponent implements OnInit {
   isImageUploaded: boolean = false;
   selectedImage: any;
   img : any;
+  fd: any;
 
  
   constructor(
    
     public dialogRef: MatDialogRef<AddProfileImageDialogComponent>,
-    private userSetting : UserSettingService,
+    private userInfoService: UserInfoService,
+    private toastNotification: ToastNotificationService,
   ) { }
 
   ngOnInit(): void {
@@ -27,11 +31,9 @@ export class AddProfileImageDialogComponent implements OnInit {
   onFileSelected(event: any){
 
     this.selectedImage = event.target.files[0];
-    let fd = new FormData();
-    fd.append('image', this.selectedImage, this.selectedImage.name);
-    // Add API for upload image
+    this.fd = new FormData();
+    this.fd.append('file', this.selectedImage, this.selectedImage.name);
     
-
 
     this.img = this.selectedImage;
     this.isImageUploaded = true;
@@ -51,10 +53,23 @@ export class AddProfileImageDialogComponent implements OnInit {
         this.img = reader.result; 
     }
 
-    this.userSetting.uploadImage(fd).subscribe((resp) => {
-        
-    })
+    
 
+  }
+
+  uploadImage(){
+    
+    this.userInfoService.uploadImage(this.fd)
+    .subscribe((res: any) => {
+      if (res.responseCodeJson.code === 200) {
+      
+        this.toastNotification.addNotification(
+          'Image successfully uploaded!',
+          ``,
+          NotificationEnum.SUCCESS
+        )
+      }
+    })
   }
 
 
