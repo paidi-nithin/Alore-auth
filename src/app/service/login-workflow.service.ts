@@ -167,7 +167,12 @@ export class LoginWorkflowService {
               inputValue
             });
             localStorage.clear()
-            this.router.navigateByUrl('sign-up-confirmation?returnto=' + returnUrl);
+            this.notificationService.addNotification(
+              'Invalid email id!!!',
+              'Please check your email id and try again',
+              NotificationEnum.WARNING,
+          
+            );
             break;
 
           case 4:
