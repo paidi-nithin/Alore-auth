@@ -58,7 +58,6 @@ export class ForgotPasswordComponent implements OnInit {
     this.returnUrl = url || '';
 
     this.validatePassword();
-    this.resetPassword();
   }
 
   resetPassword() {

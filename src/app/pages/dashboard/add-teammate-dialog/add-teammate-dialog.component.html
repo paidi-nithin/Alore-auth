@@ -1,0 +1,192 @@
+<section>
+  <!-- tags start here  -->
+
+  <div class="main_Container_Tag">
+    <section class="header_Div_Tag">
+      <div>
+        <section class="header_Tag_Modal">
+          <section class="header_Img_Tag_Modal">
+            <div class="icon_Div_Tag_Modal">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M19.7499 2.73647C19.2671 2.82509 18.6345 3.00143 17.7244 3.25625L7.49851 6.1195C6.06993 6.5195 5.04536 6.80704 4.32311 7.07566C3.55764 7.36035 3.33868 7.55612 3.28224 7.64872C3.06063 8.01233 3.03936 8.46374 3.2258 8.84657C3.27328 8.94407 3.47286 9.15956 4.20817 9.51496C4.90198 9.8503 5.89497 10.2329 7.27961 10.7655L9.94223 11.7895C9.96674 11.799 9.99094 11.8083 10.0149 11.8174C10.433 11.978 10.762 12.1043 11.0465 12.3065C11.297 12.4847 11.5159 12.7036 11.694 12.9541C11.8963 13.2385 12.0226 13.5676 12.1831 13.9857C12.1923 14.0096 12.2016 14.0338 12.211 14.0583L13.235 16.7208C13.7675 18.1055 14.1501 19.0985 14.4854 19.7923C14.8408 20.5276 15.0563 20.7272 15.1538 20.7747C15.5367 20.9611 15.9881 20.9399 16.3517 20.7183C16.4443 20.6618 16.6401 20.4429 16.9247 19.6774C17.1934 18.9551 17.4809 17.9305 17.8809 16.502L20.7443 6.27612C20.9991 5.36608 21.1754 4.73348 21.2641 4.25065C21.3536 3.7628 21.3267 3.55281 21.2848 3.44202C21.1579 3.10707 20.8935 2.84262 20.5585 2.71576C20.4477 2.6738 20.2378 2.64693 19.7499 2.73647ZM19.4791 1.26111C20.0407 1.15804 20.5859 1.12216 21.0898 1.313C21.8267 1.59208 22.4085 2.17386 22.6876 2.91076C22.8784 3.41465 22.8425 3.95988 22.7394 4.52145C22.6369 5.08015 22.4411 5.77927 22.199 6.64375L22.1887 6.68058L19.3254 16.9064L19.3149 16.9438C18.9276 18.3271 18.6237 19.4123 18.3307 20.2003C18.051 20.9521 17.7124 21.6456 17.1323 21.9991C16.3324 22.4867 15.3393 22.5334 14.497 22.1233C13.8863 21.8258 13.484 21.1673 13.1349 20.445C12.7691 19.6881 12.3645 18.6362 11.8489 17.2955L11.835 17.2593L10.811 14.5968C10.6092 14.0721 10.5501 13.9338 10.4716 13.8233C10.3906 13.7095 10.2911 13.61 10.1772 13.529C10.0667 13.4504 9.92846 13.3914 9.40377 13.1896L6.74115 12.1655L6.70496 12.1516C5.36423 11.6359 4.31237 11.2313 3.55542 10.8655C2.83318 10.5164 2.17465 10.1141 1.87722 9.50334C1.46705 8.66111 1.51384 7.668 2.00139 6.86806C2.35492 6.28801 3.04837 5.94938 3.80023 5.66975C4.58821 5.37668 5.67345 5.07282 7.0567 4.68552L7.09407 4.67505L17.32 1.8118L17.3568 1.80149C18.2213 1.55942 18.9204 1.36366 19.4791 1.26111Z"
+                  fill="#334BFA" />
+              </svg>
+
+            </div>
+            <div class="header_Div_Tag_Modal">
+              <h2 class="top_Header_On_Tag_Modal">Share with your teammates</h2>
+
+              <p>Share with your teammates</p>
+            </div>
+          </section>
+          <button class="alore_blue_Close_Button" [disabled]="disabledButton == true" (click)="dialogRef.close()">
+            <img src="../../../../../assets/icons/alore_Blue_Close.svg" alt="" />
+          </button>
+        </section>
+      </div>
+
+      <div class="primary-divider"></div>
+
+      <div class="middle_div_Tag_Modal">
+        <div class="scroll-popup">
+
+          <section>
+            <mat-select #timezoneInput placeholder="Search for a team mate by name or email" class="timeZoneDropDown"
+              [formControl]="shareListSelect" name="item" (focusout)="triggerEvent($event)">
+              <div class="inputContainer">
+                <input type="text" (focus)="(true)" (keyup)="onKeyDown($event.target)"
+                  placeholder="Search for a teammate" />
+              </div>
+              <mat-option (click)="triggerEvent($event)" class="timeZoneOptions"
+                *ngFor="let user of usersfromSameDomailList">
+                <div class="inviteUser">
+                  <div class="user-icon">
+                    <div style="margin-bottom: 15px">
+
+                      <div>
+
+                        <img class="user-profile-image" *ngIf="user.image !== null" [src]="user.image" alt="" />
+
+                        <button *ngIf="user.intials != ''" class="small_Avatar_No_Image_Not_Online user-profile">
+
+                          <span class="small_Avatar_No_Image_Not_Online_Initial"> {{user.intials}} </span>
+
+                        </button>
+
+                        <div *ngIf="user.intials === '' || null" class="medium_Avatar_Image_Not_Online">
+                          <img src="../../../../assets/icons/small_avatar.svg" alt="" />
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="credentials">
+                    <h5 class="name">
+                      {{user.name}}
+                    </h5>
+                    <p class="email">
+                      {{ user.email }}
+                    </p>
+                  </div>
+
+                  <div class="add-user">
+                    <button>+</button>
+                  </div>
+
+                </div>
+
+              </mat-option>
+            </mat-select>
+          </section>
+
+
+
+
+
+          <!-- table section begins -->
+          <section class="table-Section">
+            <table class="main-table">
+              <tbody>
+                <tr class="particular-row" *ngFor="let user of addedUserList">
+
+                  
+                  <td class="user-Details">
+                    <section>
+                      <div class="small_CheckBox_Div">
+                        <mat-checkbox class="checkbox_Small_button">
+                        </mat-checkbox>
+                        <div class="small_Label_Div">
+                        </div>
+                      </div>
+
+                      <!-- AVATAR EXTRA SMALL STARTS HERE  -->
+
+                      <div class="user-icon">
+                        <div style="margin-bottom: 5px">
+
+                          <div>
+
+                            <img class="user-profile-image" *ngIf="user.image !== null" [src]="user.image" alt="" />
+
+                            <button *ngIf="user.intials != ''" class="small_Avatar_No_Image_Not_Online user-profile">
+
+                              <span class="small_Avatar_No_Image_Not_Online_Initial"> {{user.intials}} </span>
+
+                            </button>
+
+                            <div *ngIf="user.intials === '' || null" class="medium_Avatar_Image_Not_Online">
+                              <img src="../../../../assets/icons/small_avatar.svg" alt="" />
+                            </div>
+
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="user_credentials">
+                        <span>{{user.name}}</span>
+                        <span>{{user.email}}</span>
+                      </div>
+                    </section>
+                  </td>
+
+                  <td class="drop-Down">
+                    <button (click)="selectedData = user" class="dropdown-button" [matMenuTriggerFor]="moreOptionBase">
+                      <div class="button-text">{{getRole(user.role)}}</div>
+                      <img class="dropdown-img" src="../assets/icons/more_Dropdown.svg" alt="" />
+
+                    </button>
+                  </td>
+
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="empty_invite" *ngIf="showEmptyState">
+            <img src="../../../../assets/icons/teammates_empty_state.svg" alt="">
+            <p>You haven't share this with anyone</p>
+          </section>
+
+
+
+
+          <!-- view option mat-menu  -->
+
+          <mat-menu class="moreOption moreOptionBase" #moreOptionBase="matMenu">
+            <button (click)="changeUserRole(1)" class="baseEditButton">
+              <p>Creator</p>
+            </button>
+            <button (click)="changeUserRole(2)" class="baseEditButton">
+              <p>Admin</p>
+            </button>
+            <button (click)="changeUserRole(4)" class="baseEditButton">
+              <p>User</p>
+            </button>
+            <button (click)="changeUserRole(5)" class="baseEditButton">
+              <p>Guest</p>
+            </button>
+          </mat-menu>
+
+          <!-- table section ends -->
+
+          <div class="button_Div_Tag_Modal">
+            <button class="popup_Primary_Extra_Small_Button width_ex_sm"
+              (click)="submitTeamMateDetails(); dialogRef.close()" [disabled]="disabledButton == true">
+              Save
+            </button>
+
+            <button class="popup_Secondary_Extra_Small_Button width_ex_sm" (click)="dialogRef.close()"
+              [disabled]="disabledButton == true">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+  </div>
+
+</section>

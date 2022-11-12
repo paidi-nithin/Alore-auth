@@ -12,7 +12,8 @@ export class InvitesDashboardDataComponent implements OnInit {
   disabledButton: boolean = false;
   neutral: boolean = false;
   userData: IInvitationData[] = []
-
+  userDataSize: number = 0;
+  isUserDataLoaded: boolean = false;
 
   constructor(
     private userService: UserControllerService
@@ -25,7 +26,9 @@ export class InvitesDashboardDataComponent implements OnInit {
   getData() {
     this.userService.getAllInvite().subscribe((resp : any) => {
       if (resp.responseCodeJson.code === 200) {
-        this.userData = resp.list
+        this.userData = resp.list;
+        this.userDataSize = resp.list.length;
+        this.isUserDataLoaded = true;
       }
     })
   }

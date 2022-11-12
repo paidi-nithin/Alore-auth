@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ICampaignTabs, IHomeSideBar } from '../../dashboard';
-
+import { MatDialog } from '@angular/material/dialog';
+import { AddTeammateDialogComponent } from './add-teammate-dialog/add-teammate-dialog.component';
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
@@ -53,6 +54,7 @@ export class DashboardComponent implements OnInit {
   activeTab: string = ''
 
   constructor(
+    private dialog: MatDialog,
     private route : Router
   ) { }
 
@@ -84,6 +86,15 @@ export class DashboardComponent implements OnInit {
         link: '/dashboard'
       },
     ];
+  }
+
+  openAddTeamMateDialog() {
+    const dialog = this.dialog.open(AddTeammateDialogComponent, {
+      data: {
+     
+      },
+      backdropClass: 'backdrop-background',
+    });
   }
 
 }
