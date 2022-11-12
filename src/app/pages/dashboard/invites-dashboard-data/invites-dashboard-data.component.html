@@ -1,4 +1,12 @@
-<section class="table-Section">
+<div class="maintainance">
+  <img src="../../../../assets/img/under_maintainance.svg" alt="" srcset="">
+  <div class="text">
+    <p>Section under maintainance</p>
+  </div>
+</div>
+
+
+<section *ngIf="isUserDataLoaded && userData.length > 0" class="table-Section">
   <table class="main-table">
     <tbody>
       <tr *ngFor="let user of userData">
@@ -87,4 +95,14 @@
    </span>
   </button>
 </mat-menu>
+
+
+<!-- <section *ngIf="!isUserDataLoaded && userData.length === 0">
+  <div
+    class="empty-data-message">
+    <img src="../../../../assets/img/empty_state_illustrator.svg" alt="">
+    "Your invite is empty"
+  </div>
+
+</section> -->
 

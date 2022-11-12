@@ -71,6 +71,7 @@ export class UserControllerService {
     };
 
     return this.httpClient.get(
+      
       'https://auth.alore.io:9090/invite/getAllInvitee',
       httpOptions
     );
