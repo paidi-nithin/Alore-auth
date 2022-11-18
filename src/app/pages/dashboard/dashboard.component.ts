@@ -60,6 +60,7 @@ export class DashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.activeTab = 'Users'
+    this.openAddTeamMateDialog()
   }
 
   logout() {
