@@ -1,6 +1,7 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient,  HttpParams, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { IuserProfile } from 'src/app/model/user';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -12,17 +13,68 @@ export class userInviteService {
 
   token = JSON.parse(localStorage.getItem('usrCompObj') || '{}').token;
 
+
+  customHeader = {
+    headers: new HttpHeaders().set(
+      'Authorization',
+      'Bearer ' + this.token
+    ),
+  };
   
 
   getAllTeammates(){
 
-    const customHeader = {
-        headers: new HttpHeaders().set(
-          'Authorization',
-          'Bearer ' + this.token
-        ),
-      };
-
-    return this.httpClient.get('https://auth.alore.io:9090/user/getTeammates', customHeader);
+    return this.httpClient.get('https://auth.alore.io:9090/domain/checkDomain', this.customHeader);
   }
+
+  sendInvitation(payload: any){
+    return this.httpClient.post('https://auth.alore.io:9090/invite/sendInvitationMail', 
+    payload,
+    this.customHeader);
+  }
+
+  
+  getUserList() {
+    return this.httpClient.get(
+      `${environment.coreBackendUrl}/user/getAllUsers`,
+      {}
+    );
+  }
+
+  getSharedUserList(campaignId : string) {
+    let params = new HttpParams()
+      .set('campaignId', campaignId);
+    
+    return this.httpClient.get(
+      `${environment.coreBackendUrl}/permission/getUserList?${params}`,
+      {}
+    );
+  }
+
+  shareCampaign(payload : any[], campaignId: string) {
+    let params = new HttpParams()
+      .set('campaignId', campaignId);
+
+    return this.httpClient.post(
+      `${environment.coreBackendUrl}/share/shareCampaignList?${params}`,
+      payload
+    );
+  }
+
+  updateUserPermission(payload : any[]) {
+    return this.httpClient.post(
+      `${environment.coreBackendUrl}/permission/updateList`,
+      payload
+    );
+  }
+
+  removeUser(payload: any[], campaignId: string){
+    return this.httpClient.post(
+      `${environment.coreBackendUrl}/share/unShareList?campaignId=`+campaignId,
+      payload
+    );
+  }
+
+
+
 }

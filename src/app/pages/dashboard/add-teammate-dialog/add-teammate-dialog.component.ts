@@ -1,111 +1,246 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
-import { NotificationService } from 'src/app/service/notification.service';
+import { Component, Inject, OnInit } from "@angular/core";
+import { FormControl } from "@angular/forms";
+import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { map, Observable, startWith } from "rxjs";
+import { SharePermissionEnum } from "src/app/model/share-permission-enum";
+import { ToastNotificationService } from "src/app/service/toast-notification.service";
 import { NotificationEnum } from '../../../model/notification-enum';
-import { FormControl } from '@angular/forms';
 import { userInviteService } from 'src/app/service/user-invites.service';
+import { IInviteduser,IUserList,IRemoveUserPayload } from '../../../model/invite-user';
+import { AuthService } from "src/app/service/auth.service";
+
+
+interface shareModalData {
+  baseCampaignId: string;
+  campaignId: string;
+}
 
 @Component({
   selector: 'app-add-teammate-dialog',
   templateUrl: './add-teammate-dialog.component.html',
-  styleUrls: ['./add-teammate-dialog.component.scss']
+  styleUrls: [
+    './add-teammate-dialog.component.scss',
+    '../../../../assets/style/default-modal-style.scss'
+    
+  ]
 })
 export class AddTeammateDialogComponent implements OnInit {
+  
 
-  isUserShareDataFetched: boolean = false;
-  disabledButton: boolean = false;
-  shareListSelect = new FormControl();
-  usersfromSameDomailList: any = []
-  searchResults: any[]=[];
-  addedUserList: any[]=[{
-    "name" : "Divyansh Kamboj",
-    "email": "divyansh@alore.io",
-    "image": null,
-    'intials' : "DK"
-  }];
-  onlyTimeZoneNames:any[]=[];
-  selectedData: any;
-  showEmptyState: boolean = false;
-  owner : any = {}
-   
-  ngOnInit(): void {
-
-    this.userInviteService.getAllTeammates().subscribe((resp: any) => {
-      
-      if(resp.object.users === null){
-        this.showEmptyState = true;
-      }
-      
-      else{
-        resp.object.users.forEach((user: any) => {
-      
-        let userInitials = ''
-
-
-        if(user.profilePicture == null || user.profilePicture == ''){
-          userInitials = user.firstName.charAt(0) + user.lastName.charAt(0);
-        }
-
-        this.usersfromSameDomailList.push({
-          "name" : user.firstName +' '+user.lastName,
-          "email": user.emailId,
-          "image": user.profilePicture,
-          'intials' : userInitials
-        })
-      });
-    }
-
-      this.isUserShareDataFetched = true;
-      })
-    
-  }
+  searchUser = new FormControl('');
+  filteredUser!: Observable<IUserList[]>;
+  userList: IUserList[] = [];
+  invitedUserList: IInviteduser[] = [];
+  deSelectUserList: any[] = [];
+  unSelectCampaignId: string = "";
+  tempToken !: string
+  shareAccess = [
+    {
+      label: 'Owner',
+      value: 1
+    },
+    {
+      label: 'Editor',
+      value: 2
+    },
+    {
+      label: 'Viewer',
+      value: 3
+    },
+  ]
+  mailSelectionVisibility: boolean = false
 
   constructor(
+    @Inject(MAT_DIALOG_DATA) public data: shareModalData,
     public dialogRef: MatDialogRef<AddTeammateDialogComponent>,
-    private toastNotification: NotificationService,
-    public userInviteService: userInviteService
-  ) { }
+    private userService: userInviteService,
+    private toastNotification : ToastNotificationService,
+    private authService : AuthService
+  ) {
+  }
 
-  submitTeamMateDetails(){
+  ngOnInit(): void {
+    this.tempToken = JSON.parse(localStorage.getItem('usrCompObj') || '{}').token
+    this.getUserList()
+    // this.getSharedUserList()
+
+    this.searchUser.valueChanges.subscribe((value : string) => {
+      const splittedValue = value.split('.')
+      if (
+        value.includes('@') &&
+        splittedValue[0]?.length > 2 &&
+        splittedValue[1]?.length > 2 &&
+        splittedValue.length >= 2 &&
+        !splittedValue[1].includes(',') &&
+        !splittedValue[0].includes(',')
+      ) {
+        this.mailSelectionVisibility = true
+      } else {
+        this.mailSelectionVisibility = false
+      }
+    })
+  }
+
+  inviteUserByEmail() {
 
   }
 
-  onKeyDown(value:any) { 
-    this.searchResults = this.search(value.value);
-    this.onlyTimeZoneNames = this.searchResults;
-    if(value.value == ''){
-      this.onlyTimeZoneNames = this.addedUserList;
+  inviteUser(userData : IUserList) {
+    const isUserAlreadyExist = this.invitedUserList.filter((data : IInviteduser) => {
+      return data.userId === userData.userId
+    })
+
+    if(!isUserAlreadyExist.length) {
+      const payload = [{
+        sharedWithId: userData.userId,
+        role: SharePermissionEnum.VIEWER
+      }]
+      
+      this.userService.shareCampaign(payload, this.data.campaignId)
+      .subscribe((resp : any) => {
+        if (resp.responseCodeJson.code === 200) {
+          this.getSharedUserList()
+        }
+      })
+    }
+    this.searchUser.setValue('')
+  }
+
+  getSharedUserList() {
+    this.userService.getSharedUserList(this.data.campaignId).subscribe(
+      (resp : any) => {
+        if (resp.responseCodeJson.code === 200) {
+          resp.list.forEach((obj : IInviteduser) => {
+            const isUserAlreadyExist = this.invitedUserList.filter((data : IInviteduser) => {
+              return data.userId === obj.userId
+            })
+            if(!isUserAlreadyExist?.length) {
+              this.invitedUserList.push({
+                ...obj,
+                role: obj.role.toString(),
+                isUserSelected: true
+              })
+            }
+          })
+        }
+      }
+    )
+  }
+
+  getUserList() {
+    this.authService.getTeamList(this.tempToken).subscribe(
+      (resp : any) => {
+        console.log(resp)
+        if (resp.responseCodeJson.code === 200) {
+          this.userList = resp.list
+        }
+        // this.filteredUser = this.searchUser.valueChanges.pipe(
+        //   startWith(''),
+        //   map(state => 
+        //     (state ? this.filterUser(state) : this.userList.slice())
+        //   ),
+        // );
+      }
+    )
+  }
+
+  sendInvite(i: any) {
+    const specificUser = [
+      {
+        "emailId": this.userList[i].emailId,
+        "firstName": this.userList[i].firstName,
+        "lastName": this.userList[i].lastName,
+        "role": this.userList[i].lastName
+      }
+    ]
+
+    console.log(specificUser)
+
+    // this.authService.sendInvitation(data).subscribe((res) => {
+    //   console.log(res)
+    // })
+  }
+
+  updateUserPermission() {
+    const payload : any = this.invitedUserList.map((obj : IInviteduser) => {
+      return {
+        permissionId: obj.permissionId,
+        role: obj.role
+      }
+    })
+    this.userService.updateUserPermission(payload).subscribe((resp : any) => {
+      if (resp.responseCodeJson.code === 200) {
+        this.dialogRef.close('success')
+        this.toastNotification.addNotification(
+          'Success',
+          'User access have been updated',
+          NotificationEnum.SUCCESS
+        )
+      }
+    })
+  }
+
+  getUserLabel(userLabel : string) {
+    if(userLabel.trim()) {
+      return userLabel.substring(0, 2)
+    } else {
+      return ''
     }
   }
 
-  search(value: any) { 
-    let filter = value.toLowerCase();
-    return this.addedUserList.filter((option: string) => option.toLowerCase().includes(filter));
+  isUserExist(userData : IUserList) {
+    const checkUser = this.invitedUserList.filter((obj : IInviteduser) => {
+      return obj.userId === userData.userId
+    })
+    if(checkUser.length >= 1) {
+      return true
+    } else {
+      return false
+    }
   }
 
-  triggerEvent(event:any){
+  filterUser(value: string): IUserList[] {
+    const filterValue = value.toLowerCase();
+
+    return this.userList.filter(user => 
+      user.userEmailId.toLowerCase().includes(filterValue)
+    );
   }
 
-  changeUserRole(index: number){
+  selectValue(userData: any){
+
+    this.unSelectCampaignId = userData.campaignId;
+
+    if(userData.isUserSelected){
+      this.deSelectUserList.push(userData.userId);
+    }
+
+    else{
+        this.deSelectUserList = this.deSelectUserList.filter((user) => {
+        return user.userId != userData.userId
+      })
+    }
 
   }
 
-  getRole(roleType: number) {
-    switch (roleType) {
-      case 1:
+  sendDeselectedUserList(){
+
+      if(this.deSelectUserList.length > 0)
+        this.userService.removeUser(this.deSelectUserList, this.unSelectCampaignId ).subscribe((resp)=> {});
+      
+  }
+
+  
+  getRoleLabel(label: string) {
+    switch (label.toString()) {
+      case SharePermissionEnum.OWNER:
         return 'Owner'
         break;
-      case 2:
-        return 'Creator'
-        break;
-      // case 3:
-      //   return 'Manager'
-      //   break;
-      case 4:
+      case SharePermissionEnum.EDITOR:
         return 'Editor'
         break;
-      case 5:
-        return 'Owner'
+      case SharePermissionEnum.VIEWER:
+        return 'Viewer'
         break;
 
       default:
@@ -113,5 +248,4 @@ export class AddTeammateDialogComponent implements OnInit {
         break;
     }
   }
-
 }

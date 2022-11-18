@@ -268,7 +268,23 @@ export class AuthService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/company/getAllTeam',
+      'https://auth.alore.io:9090/user/getTeammates',
+      customHeader
+    );
+  }
+
+
+  sendInvitation(token: string) {
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      ),
+    };
+
+    return this.httpClient.post(
+      'https://auth.alore.io:9090/invite/sendInvitationMail',
       customHeader
     );
   }
