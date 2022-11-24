@@ -173,4 +173,24 @@
   color: #181818;
 }
 
+.body.scroll-vertical{
+  scrollbar-color: #334bfa #e4e4e4;
+  scrollbar-width: thin;
+}
+
+.body.scroll-vertical::-webkit-scrollbar {
+  width: 5px;
+  height:5px;
+}
+
+/* Track */
+.body.scroll-vertical::-webkit-scrollbar-track {
+  background: #e4e4e4;
+}
+
+/* Handle */
+.body.scroll-vertical::-webkit-scrollbar-thumb {
+  background: #334bfa;
+}
+
 //  Small checkbox button class ends
