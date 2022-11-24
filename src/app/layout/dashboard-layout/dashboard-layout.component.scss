@@ -122,6 +122,8 @@
   }
   
   .scroll-vertical ,.mat-select-panel{
+    scrollbar-color: #334bfa #e4e4e4;
+    scrollbar-width: thin;
     &::-webkit-scrollbar-track {
         border-radius: 50px;
         padding-left: 10px;
