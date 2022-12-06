@@ -2,12 +2,15 @@ import { Component, Inject, OnInit } from "@angular/core";
 import { FormControl } from "@angular/forms";
 import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
 import { map, Observable, startWith } from "rxjs";
-import { SharePermissionEnum } from "src/app/model/share-permission-enum";
+import { SharePermissionEnum, statusMail } from "src/app/model/share-permission-enum";
 import { ToastNotificationService } from "src/app/service/toast-notification.service";
 import { NotificationEnum } from '../../../model/notification-enum';
 import { userInviteService } from 'src/app/service/user-invites.service';
 import { IInviteduser,IUserList,IRemoveUserPayload } from '../../../model/invite-user';
 import { AuthService } from "src/app/service/auth.service";
+import { IUserData } from "src/app/interface/user";
+import { NotificationService } from "src/app/service/notification.service";
+
 
 
 interface shareModalData {
@@ -28,83 +31,95 @@ export class AddTeammateDialogComponent implements OnInit {
   
 
   searchUser = new FormControl('');
-  filteredUser!: Observable<IUserList[]>;
-  userList: IUserList[] = [];
-  invitedUserList: IInviteduser[] = [];
+  filteredUser!: Observable<any[]>;
+  userList: any[] = [];
+  invitedUserList: any[] = [];
+  invitedList: any[] = [];
   deSelectUserList: any[] = [];
   unSelectCampaignId: string = "";
-  tempToken !: string
+  tempToken !: string;
+  roleType: any;
+  userId: any;
+  selectedData!: IUserData
   shareAccess = [
     {
-      label: 'Owner',
+      label: 'Creater',
       value: 1
     },
     {
-      label: 'Editor',
+      label: 'Admin',
       value: 2
     },
     {
-      label: 'Viewer',
-      value: 3
+      label: 'User',
+      value: 4
+    },
+    {
+      label: 'Guest',
+      value: 5
     },
   ]
-  mailSelectionVisibility: boolean = false
+  roleValue: any;
+  mailSelectionVisibility: boolean = false;
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: shareModalData,
     public dialogRef: MatDialogRef<AddTeammateDialogComponent>,
     private userService: userInviteService,
     private toastNotification : ToastNotificationService,
-    private authService : AuthService
+    private authService : AuthService,
+    private notificationService: NotificationService,
   ) {
   }
 
   ngOnInit(): void {
     this.tempToken = JSON.parse(localStorage.getItem('usrCompObj') || '{}').token
-    this.getUserList()
+    this.getUserList();
+    this.allInvite()
     // this.getSharedUserList()
 
-    this.searchUser.valueChanges.subscribe((value : string) => {
-      const splittedValue = value.split('.')
-      if (
-        value.includes('@') &&
-        splittedValue[0]?.length > 2 &&
-        splittedValue[1]?.length > 2 &&
-        splittedValue.length >= 2 &&
-        !splittedValue[1].includes(',') &&
-        !splittedValue[0].includes(',')
-      ) {
-        this.mailSelectionVisibility = true
-      } else {
-        this.mailSelectionVisibility = false
-      }
-    })
+    // this.searchUser.valueChanges.subscribe((value : string) => {
+    //   const splittedValue = value.split('.')
+    //   if (
+    //     value.includes('@') &&
+    //     splittedValue[0]?.length > 2 &&
+    //     splittedValue[1]?.length > 2 &&
+    //     splittedValue.length >= 2 &&
+    //     !splittedValue[1].includes(',') &&
+    //     !splittedValue[0].includes(',')
+    //   ) {
+    //     this.mailSelectionVisibility = true
+    //   } else {
+    //     this.mailSelectionVisibility = false
+    //   }
+    // })
+   
   }
 
   inviteUserByEmail() {
 
   }
 
-  inviteUser(userData : IUserList) {
-    const isUserAlreadyExist = this.invitedUserList.filter((data : IInviteduser) => {
-      return data.userId === userData.userId
-    })
+  // inviteUser(userData : IUserList) {
+  //   const isUserAlreadyExist = this.invitedUserList.filter((data : IInviteduser) => {
+  //     return data.userId === userData.userId
+  //   })
 
-    if(!isUserAlreadyExist.length) {
-      const payload = [{
-        sharedWithId: userData.userId,
-        role: SharePermissionEnum.VIEWER
-      }]
+  //   if(!isUserAlreadyExist.length) {
+  //     const payload = [{
+  //       sharedWithId: userData.userId,
+  //       role: SharePermissionEnum.VIEWER
+  //     }]
       
-      this.userService.shareCampaign(payload, this.data.campaignId)
-      .subscribe((resp : any) => {
-        if (resp.responseCodeJson.code === 200) {
-          this.getSharedUserList()
-        }
-      })
-    }
-    this.searchUser.setValue('')
-  }
+  //     this.userService.shareCampaign(payload, this.data.campaignId)
+  //     .subscribe((resp : any) => {
+  //       if (resp.responseCodeJson.code === 200) {
+  //         this.getSharedUserList()
+  //       }
+  //     })
+  //   }
+  //   this.searchUser.setValue('')
+  // }
 
   getSharedUserList() {
     this.userService.getSharedUserList(this.data.campaignId).subscribe(
@@ -130,9 +145,12 @@ export class AddTeammateDialogComponent implements OnInit {
   getUserList() {
     this.authService.getTeamList(this.tempToken).subscribe(
       (resp : any) => {
-        console.log(resp)
+        
         if (resp.responseCodeJson.code === 200) {
-          this.userList = resp.list
+         
+          this.userList = resp.object.users
+          console.log(this.userList)
+          
         }
         // this.filteredUser = this.searchUser.valueChanges.pipe(
         //   startWith(''),
@@ -144,21 +162,76 @@ export class AddTeammateDialogComponent implements OnInit {
     )
   }
 
-  sendInvite(i: any) {
+  sendInvite(searchUser: any) {
     const specificUser = [
       {
-        "emailId": this.userList[i].emailId,
-        "firstName": this.userList[i].firstName,
-        "lastName": this.userList[i].lastName,
-        "role": this.userList[i].lastName
+        "emailId": searchUser.primaryEmail,
+        "firstName": searchUser.name.givenName,
+        "lastName": searchUser.name.familyName,
+        "role": 4
       }
     ]
+    
+    this.authService.sendInvitation(this.tempToken,specificUser).subscribe((res) => {
+      console.log(res)
+    })
+  }
 
-    console.log(specificUser)
+  changeUserRole(roleId: number) {
+   
+      this.roleType = roleId,
+      this.userId = this.selectedData.userId
 
-    // this.authService.sendInvitation(data).subscribe((res) => {
-    //   console.log(res)
-    // })
+    this.authService.updateRole(this.tempToken,this.roleType,this.userId).subscribe((resp : any) => {
+      if (resp.responseCodeJson.message === 'You are not allowed to update role') {
+        this.notificationService.addNotification(
+          resp.responseCodeJson.message,
+          'info',
+          NotificationEnum.INFO
+        );
+      }
+     
+    })
+  }
+
+
+  getRole(roleType: number) {
+    switch (roleType) {
+      case 1:
+        return 'Creater'
+        break;
+      case 2:
+        return 'Admin'
+        break;
+      case 4:
+        return 'User'
+        break;
+      case 5:
+        return 'Guest'
+        break;
+
+      default:
+        return ''
+        break;
+    }
+  }
+ 
+  // updateUserRole() {
+  //   this.roleType = this.roleValue;
+  //   console.log(this.roleType)
+  //   this.userId = "sdnfdsfksmkfjs";
+
+  //   this.authService.updateRole(this.tempToken, this.userId,this.roleType).subscribe((resp: any) => {
+
+  //   })
+  // }
+  allInvite(){
+    this.authService.getAllInvite(this.tempToken).subscribe((res:any) => {
+      if(res.responseCodeJson.code === 200) {
+         this.invitedList = res.list
+         console.log(this.invitedList)
+      }
+    })
   }
 
   updateUserPermission() {
@@ -168,7 +241,7 @@ export class AddTeammateDialogComponent implements OnInit {
         role: obj.role
       }
     })
-    this.userService.updateUserPermission(payload).subscribe((resp : any) => {
+    this.authService.updateRole(this.tempToken,payload.permissionId, payload.role).subscribe((resp : any) => {
       if (resp.responseCodeJson.code === 200) {
         this.dialogRef.close('success')
         this.toastNotification.addNotification(
@@ -233,19 +306,33 @@ export class AddTeammateDialogComponent implements OnInit {
   
   getRoleLabel(label: string) {
     switch (label.toString()) {
-      case SharePermissionEnum.OWNER:
-        return 'Owner'
+      case SharePermissionEnum.Creater:
+        return 'Creater'
         break;
-      case SharePermissionEnum.EDITOR:
-        return 'Editor'
+      case SharePermissionEnum.Admin:
+        return 'Admin'
         break;
-      case SharePermissionEnum.VIEWER:
-        return 'Viewer'
+      case SharePermissionEnum.User:
+        return 'User'
         break;
+      case SharePermissionEnum.Guest:
+      return 'Guest'
+      break;
 
       default:
         return ''
         break;
     }
   }
+
+  
+  inviteStatus(status: any) {
+    if(status == 1) {
+      return 'accepted'
+    } else {
+      return 'pending'
+    }
+  }
+
+ 
 }
