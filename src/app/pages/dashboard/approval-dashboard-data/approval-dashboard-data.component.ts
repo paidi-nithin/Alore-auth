@@ -15,7 +15,7 @@ export class ApprovalDashboardDataComponent implements OnInit {
 
 
   constructor(
-    private userService: UserControllerService
+    private userService: UserControllerService,
   ) { }
 
   ngOnInit(): void {
@@ -26,6 +26,7 @@ export class ApprovalDashboardDataComponent implements OnInit {
     this.userService.getApprovalList().subscribe((resp: any) => {
       if (resp.responseCodeJson.code === 200) {
         this.userData = resp.list
+        console.log(this.userData)
       }
     })
   }

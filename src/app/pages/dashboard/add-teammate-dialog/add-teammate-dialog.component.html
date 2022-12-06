@@ -58,26 +58,25 @@
           </div>
         </mat-option>
         <mat-option
-            (click)="inviteUser(searchUser)"
             class="search-user-selection-item"
             *ngFor="let searchUser of userList; let i = index"
-            [value]="searchUser.firstName">
+            [value]="searchUser.name.fullName">
               <div
                 class="user-data">
                 <div class="avatar">
-                  {{getUserLabel(searchUser.firstName.trim() || searchUser.emailId) || 'DD'}}
-                </div>
+                  {{ searchUser.name.givenName[0] }}{{ searchUser.name.familyName[0] }}
+                </div> 
                 <div class="user-label">
                   <div class="user-label-name">
-                    {{searchUser.firstName.trim() ? searchUser.firstName : searchUser.emailId}}
+                    {{searchUser.name.fullName.trim() ? searchUser.name.fullName : searchUser.primaryEmail}}
                   </div>
                   <div
-                    *ngIf="searchUser.firstName" 
+                    *ngIf="searchUser.name.fullName" 
                     class="user-label-email">
-                    {{searchUser.emailId}}
+                    {{searchUser.primaryEmail}}
                   </div>
                 </div>
-                <mat-icon (click)="sendInvite(i)">
+                <mat-icon (click)="sendInvite(searchUser)">
                   add
                 </mat-icon>
               </div>
@@ -88,7 +87,7 @@
     <!-- user list data -->
     <div class="user-list-container">
       <div
-        *ngFor="let user of invitedUserList"
+        *ngFor="let user of invitedList"
         class="user-data">
         <mat-checkbox
           (change)="$event ? user.isUserSelected = !user?.isUserSelected || false : null"
@@ -97,31 +96,37 @@
           (click) = "selectValue(user)">
         </mat-checkbox>
         <div class="avatar">
-          {{getUserLabel(user.lastName && user.firstName ? user.firstName+' '+user.lastName : user.emailId)}}
+          {{ user.firstName[0] }}{{ user.lastName[0] }}
         </div>
         <div class="user-label">
           <span>
-            {{
-                user.firstName &&
-                user.lastName ? user.firstName+' '+user.lastName :
-                user.emailId
-            }}
+            {{ user.firstName }} {{ user.lastName }}
           </span>
-          <small *ngIf="user.lastName && user.firstName">
-            {{user.emailId}}
+          <small>
+            {{ inviteStatus(user.role) }}
           </small>
         </div>
-        <mat-form-field
+
+        <button
+            (click)="selectedData = user"
+            class="dropdown-button"
+            [matMenuTriggerFor]="moreOptionBase">
+           <div class="button-text">{{getRole(user.role)}}</div>
+            <img class="dropdown-img" src="../assets/icons/more_Dropdown.svg" alt="" />
+          </button>
+
+        <!-- <mat-form-field
             class="select-input"
             appearance="outline"
             floatLabel="never">
             <mat-select
                 [(ngModel)]="user.role"
-                placeholder="Select a type of block">
+                placeholder={{getRoleLabel(user.role)}}>
                 <mat-select-trigger>
                     {{getRoleLabel(user.role)}}
                 </mat-select-trigger>
                 <mat-option
+                (click)="userRoleValue(access.label)"
                     *ngFor="let access of shareAccess"
                     [value]="access.value.toString()">
                     <div class="custom-select-container">
@@ -131,12 +136,12 @@
                     </div>
                 </mat-option>
             </mat-select>
-        </mat-form-field>
+        </mat-form-field> -->
       </div>
     </div>
 
     <div
-      *ngIf="!invitedUserList.length"
+      *ngIf="!invitedList.length"
       class="empty-user-list">
       <img src="../../../../assets/icons/shared-empty.svg" alt="">
       <span>
@@ -157,5 +162,39 @@
     >
       Cancel
     </button>
+
+
+    <!-- <button (click)="allInvite()">
+      done....
+    </button> -->
+
   </div>
 </div>
+
+<mat-menu class="moreOption moreOptionBase" #moreOptionBase="matMenu">
+  <button
+    (click)="changeUserRole(1)"
+    class="baseEditButton">
+    <p>Creater</p>
+  </button>
+  <button
+    (click)="changeUserRole(2)"
+    class="baseEditButton">
+    <p>Admin</p>
+  </button>
+  <!-- <button
+    (click)="changeUserRole(3)"
+    class="baseEditButton">
+    <p>Manager</p>
+  </button> -->
+  <button
+    (click)="changeUserRole(4)"
+    class="baseEditButton">
+    <p>User</p>
+  </button>
+  <button
+    (click)="changeUserRole(5)"
+    class="baseEditButton">
+    <p>Guest</p>
+  </button>
+</mat-menu>

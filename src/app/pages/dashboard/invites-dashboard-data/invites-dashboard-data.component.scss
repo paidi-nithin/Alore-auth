@@ -3,16 +3,25 @@
     width: 100%;
     height: 82px;
     padding: 0px 27px 0px 27px;
-
-    &:hover {
-      background-color: #1818180d;
-    }
+    border-collapse: collapse;
 
     tbody {
       .user-Details {
         section {
           display: flex;
           column-gap: 12px;
+        }
+      }
+      .particular-row {
+        &:nth-of-type(1n) {
+          background-color: #fff;
+        }
+        &:nth-of-type(2n) {
+          background-color: #1818180d;
+        }
+
+        td {
+          padding: 10px;
         }
       }
 
@@ -23,8 +32,18 @@
         border: 1px solid #18181880;
         border-radius: 10px;
         display: flex;
+        color: #181818B2;
         justify-content: space-around;
         align-items: center;
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 112%;
+
+        .button-text {
+          width: 50px;
+        }
 
         &:hover {
           border: 1px solid #334bfa;
@@ -33,12 +52,11 @@
           .dropdown-img {
             filter: none;
           }
-
         }
 
-
         .dropdown-img {
-          filter: invert(0%) sepia(11%) saturate(6218%) hue-rotate(192deg) brightness(115%) contrast(81%);
+          filter: invert(0%) sepia(11%) saturate(6218%) hue-rotate(192deg)
+            brightness(115%) contrast(81%);
         }
       }
     }
@@ -124,8 +142,8 @@
   .moreOptionBase {
     margin-top: 4px;
     button {
-      height: 60px !important;
-      width: 230px !important;
+      // height: 60px !important;
+      width: 230px;
       // gap: 10px !important;
       padding: 8px 10px !important;
 
@@ -150,14 +168,13 @@
       padding: 10px 5px !important;
 
       .baseEditButton {
-        
         border: none;
         border-radius: 5px;
         background-color: white;
         color: #181818;
         justify-content: center;
         height: 30px;
-        width: 170px;
+        width: 140px;
         font-family: "Inter";
         font-style: normal;
         font-weight: 600;

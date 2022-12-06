@@ -23,7 +23,6 @@ export class userInviteService {
   
 
   getAllTeammates(){
-
     return this.httpClient.get('https://auth.alore.io:9090/domain/checkDomain', this.customHeader);
   }
 

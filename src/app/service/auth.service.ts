@@ -274,7 +274,8 @@ export class AuthService {
   }
 
 
-  sendInvitation(token: string) {
+  sendInvitation(token: string,payload: any) {
+
     const customHeader = {
       headers: new HttpHeaders().set(
         'Authorization',
@@ -284,10 +285,48 @@ export class AuthService {
     };
 
     return this.httpClient.post(
-      'https://auth.alore.io:9090/invite/sendInvitationMail',
+      'https://auth.alore.io:9090/invite/sendInvitationMail', payload,
       customHeader
     );
   }
+
+  getAllInvite(token: string) {
+
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      ),
+    };
+
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/invite/getAllInvitee',
+      customHeader
+    );
+  }
+
+
+  updateRole(token: string, role: any, userId: any) {
+
+    let params = new HttpParams()
+      .set('roleType', role)
+      .set('userId', userId);
+
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      ),
+    };
+
+    return this.httpClient.post(
+      `${environment.coreBackendUrl}/role/updateRole?${params}` ,
+      customHeader
+    );
+  }
+
 
   checkEmailValidity(email: string) {
     const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
