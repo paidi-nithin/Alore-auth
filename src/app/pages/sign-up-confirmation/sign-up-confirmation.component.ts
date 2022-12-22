@@ -23,16 +23,16 @@ export class SignUpConfirmationComponent implements OnInit {
 
     const tempToken = this.authService.tempSignUpUser.value
     if (tempToken?.token) {
-      this.sendEmailVerification()
+      // this.sendEmailVerification()
     }
   }
 
-  sendEmailVerification() {
-    const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
-    this.authService.sendEmailVerification(usrCompObj.token).subscribe((resp) => {
-      console.log(resp)
-    })
-  }
+  // sendEmailVerification() {
+  //   const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
+  //   this.authService.sendEmailVerification(usrCompObj.token).subscribe((resp) => {
+  //     console.log(resp)
+  //   })
+  // }
 
   signIn() {
     // this.authService.signIn(this.authService.tempSignUpUser.value).subscribe((resp) => {

@@ -110,7 +110,7 @@ export class AuthService {
 
     return this.httpClient.get(
       'https://auth.alore.io:9090/user/emailValidation',
-      customHeader
+      customHeader,
     );
   }
 

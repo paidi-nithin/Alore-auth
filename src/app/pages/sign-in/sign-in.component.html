@@ -2,10 +2,7 @@
   <div class="left-side">
     <div class="sign-in-container">
       <div>
-        <img
-          src="../../../assets/icons/new-layout-Icons/signUp-Top.svg"
-          alt=""
-        />
+        <img src="../../../assets/icons/new-layout-Icons/signUp-Top.svg" alt="" />
       </div>
 
       <div class="head">
@@ -19,58 +16,44 @@
         <form [formGroup]="formControl">
           <div class="form-field">
             <label>Email Address</label>
-            <div
-              [ngClass]="{
+            <div 
+            (click)="revertBorderCss()"
+            [ngClass]="{
                 success:
                   controlStatus('email').valid &&
                   controlStatus('email').touched,
                 error:
                   !controlStatus('email').valid &&
                   controlStatus('email').touched
-              }"
-              class="text_Input_Extra_Small"
-            >
-              <input
-                formControlName="email"
-                type="text"
-                placeholder="Enter your business email address"
-              />
+
+              }" [ngClass]="{'normalState': changeInvalid == true}" class="text_Input_Extra_Small">
+              <input formControlName="email" type="text" placeholder="Enter your business email address" />
             </div>
             <span *ngIf="isPersonalEmail">
               Please enter your work email
             </span>
-            <span *ngIf="!isPersonalEmail && isEmailFormatInvalid">
+            <span *ngIf="!isPersonalEmail && isEmailFormatInvalid && !changeInvalid">
               Email format invalid
             </span>
           </div>
           <div class="form-field">
             <label>Password</label>
-            <div
-              [ngClass]="{
+            <div [ngClass]="{
                 success:
                   controlStatus('password').valid &&
                   controlStatus('password').touched,
                 error:
                   !controlStatus('password').valid &&
                   controlStatus('password').touched
-              }"
-              class="text_Input_Extra_Small"
-            >
-              <input
-                formControlName="password"
-                type="password"
-                placeholder="Enter your password"
-              />
+              }" [ngClass]="{'normalState': changeInvalid == true}" class="text_Input_Extra_Small">
+              <input formControlName="password" type="password" placeholder="Enter your password" />
             </div>
           </div>
         </form>
         <p class="forgot-password">
           Forgot Password?
-          <span
-            (click)="forgotPassword()"
-            matTooltip="Please fill email field before click this button"
-            [matTooltipDisabled]="controlStatus('email').valid"
-          >
+          <span (click)="forgotPassword()" matTooltip="Please fill email field before click this button"
+            [matTooltipDisabled]="controlStatus('email').valid">
             Click here
           </span>
         </p>
@@ -81,37 +64,39 @@
         </p>
         <p *ngIf="loginWorkflow.resendEmail.value" class="resend-verification">
           Please verify your e-mail id to proceed further
-          <span (click)="sendEmailVerification()"> Click here </span>
+          <span > Click here </span>
           to resend verification link
         </p>
       </div>
       <div class="footer">
-        <p *ngIf="errorMessage">
+        <!-- <p *ngIf="errorMessage">
           {{errorMessage}}
-        </p>
-        <button
-          (click)="checkingEmailExist()"
-          class="popup_Primary_Large_Button cursor-pointer"
-          [disabled]="!formControl.valid"
-        >
+        </p> -->
+        <button (click)="checkingEmailExist()" class="popup_Primary_Large_Button cursor-pointer"
+          [disabled]="!formControl.valid">
+
+          <div 
+              *ngIf="loginWorkflow.submitButton.value" 
+              class="spinner">
+          </div>
+
+          <span
+          *ngIf="!loginWorkflow.submitButton.value"
+          >
           Sign in
+          </span>
+          
         </button>
         <p class="register">
           Havent signed up? Register
-          <span
-            [queryParams]="{ returnto: returnUrl }"
-            [routerLink]="'sign-up'"
-          >
+          <span [queryParams]="{ returnto: returnUrl }" [routerLink]="'sign-up'">
             here
           </span>
         </p>
       </div>
 
       <div style="margin-bottom: 50px">
-        <img
-          src="../../../assets/icons/new-layout-Icons/signUp-Bottom.svg"
-          alt=""
-        />
+        <img src="../../../assets/icons/new-layout-Icons/signUp-Bottom.svg" alt="" />
       </div>
     </div>
   </div>

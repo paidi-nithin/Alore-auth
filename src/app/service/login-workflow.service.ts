@@ -159,20 +159,20 @@ export class LoginWorkflowService {
          
             break;
 
-          case 3:
-            // "not valid email" :- send link api called.
-            this.submitButton.next(false)
-            this.authService.tempSignUpUser.next({
-              token: token,
-              inputValue
-            });
-            localStorage.clear()
-            this.notificationService.addNotification(
-              'Invalid email id!!!',
-              'Please check your email id and try again',
-              NotificationEnum.WARNING,
+          // case 3:
+          //   // "not valid email" :- send link api called.
+          //   this.submitButton.next(false)
+          //   this.authService.tempSignUpUser.next({
+          //     token: token,
+          //     inputValue
+          //   });
+          //   localStorage.clear()
+          //   this.notificationService.addNotification(
+          //     'Invalid email id!!!',
+          //     'Please check your email id and try again',
+          //     NotificationEnum.WARNING,
           
-            );
+          //   );
             break;
 
           case 4:

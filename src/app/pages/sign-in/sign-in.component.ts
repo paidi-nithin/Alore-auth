@@ -27,6 +27,8 @@ export class SignInComponent implements OnInit {
   headerToken: string = '';
   timeLeft : number = 60;
 
+  changeInvalid: boolean = false
+
   constructor(
     private authService: AuthService,
     private fb: FormBuilder,
@@ -90,10 +92,14 @@ export class SignInComponent implements OnInit {
         this.notificationService.addNotification(
           'Oops! Looks like you need to Sign-Up',
           'warning',
-          NotificationEnum.WARNING
+          NotificationEnum.DANGER
+
         );
         this.authService.tempUserMail.next(email)
-        this.router.navigateByUrl('sign-up?returnTo='+this.returnUrl)
+        this.formControl.controls['email'].setValue("");
+        this.formControl.controls['password'].setValue("");
+        this.changeInvalid = true;
+        // this.router.navigateByUrl('sign-up?returnTo='+this.returnUrl)
       }
     })
   }
@@ -119,8 +125,11 @@ export class SignInComponent implements OnInit {
       },
       (error) => {
         this.loginWorkflow.submitButton.next(false)
+        
+        console.log(error)
         this.notificationService.addNotification(
-          error?.error?.error_description,
+          // error?.error?.error_description,
+          "Using wrong method, try gmail or outlook",
           'info',
           NotificationEnum.INFO
         );
@@ -176,19 +185,19 @@ export class SignInComponent implements OnInit {
     }
   }
 
-  sendEmailVerification() {
-    const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
-    this.loginWorkflow.resendEmail.next(false)
-    this.authService.sendEmailVerification(usrCompObj.token).subscribe((resp) => {
-      if (resp.responseCodeJson.code === 200) {
-        this.notificationService.addNotification(
-          'email verification has been sended',
-          'info',
-          NotificationEnum.INFO
-        );
-      }
-    });
-  }
+  // sendEmailVerification() {
+  //   const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
+  //   this.loginWorkflow.resendEmail.next(false)
+  //   this.authService.sendEmailVerification(usrCompObj.token).subscribe((resp) => {
+  //     if (resp.responseCodeJson.code === 200) {
+  //       this.notificationService.addNotification(
+  //         'email verification has been sended',
+  //         'info',
+  //         NotificationEnum.INFO
+  //       );
+  //     }
+  //   });
+  // }
 
   resendApproval() {
     const emailValue = this.formControl.controls['email'].value?.split('@')[1]
@@ -197,7 +206,7 @@ export class SignInComponent implements OnInit {
 
   triggerFormError(message: string) {
     this.formControl.setErrors({ invalid: true });
-    this.errorMessage = message;
+    this.errorMessage = "Wrong method";
   }
 
   controlStatus(controlName: string) {
@@ -214,5 +223,9 @@ export class SignInComponent implements OnInit {
       }
     })
     return emailValidation.includes(1)
+  }
+
+  revertBorderCss() {
+    this.changeInvalid = false;
   }
 }

@@ -50,6 +50,8 @@ export class SignUpComponent implements OnInit {
   returnUrl: string = '';
   isPersonalEmail: boolean = false;
   isEmailFormatInvalid: boolean = false;
+  tempToken: any;
+  validateToken: any;
 
   formControl = this.fb.group({
     email: [null, [Validators.required, Validators.email]],
@@ -68,6 +70,7 @@ export class SignUpComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.tempToken = JSON.parse(localStorage.getItem('usrCompObj') || '{}').token
     const url = this.activateRoute.snapshot.queryParamMap.get('returnto');
     this.returnUrl = url || '';
     this.validatePassword();
@@ -122,9 +125,12 @@ export class SignUpComponent implements OnInit {
     };
     this.authService.signUp(payload, this.headerToken).subscribe(
       (resp) => {
+  
         this.signIn();
+       
       },
       (error) => {
+        console.log(error)
         this.loginWorkflow.submitButton.next(false)
         this.formControl.controls['email'].setErrors({
           invalid: true,
@@ -148,8 +154,12 @@ export class SignUpComponent implements OnInit {
     const formValue = this.formControl.value;
     this.authService.signIn(formValue).subscribe(
       (resp) => {
+        this.validateToken = resp.access_token;
+        this.emailCheck(btoa(this.validateToken));
+
         if (resp?.access_token) {
           this.loginWorkflow.validateUser(
+
             btoa(resp.access_token), 
             this.returnUrl,
             this.formControl.value
@@ -162,18 +172,24 @@ export class SignUpComponent implements OnInit {
         }
       },
       (error) => {
+        console.log(error)
         this.loginWorkflow.submitButton.next(false)
         this.triggerFormError(
           error?.error?.error_description || ''
         )
       }
     );
+
+    this.router.navigateByUrl("sign-up-confirmation-email")
   }
 
   getApplicationToken() {
     this.authService.getApplicationToken('Blaze-alore').subscribe((resp) => {
       this.headerToken = resp.access_token;
     });
+
+    const tempToken = this.authService.tempSignUpUser.value;
+    console.log(tempToken.token)
   }
 
   triggerFormError(message: string) {
@@ -223,4 +239,21 @@ export class SignUpComponent implements OnInit {
     })
     return emailValidation.includes(1)
   }
+
+  emailCheck(token: any) {
+    // const email = this.formControl.controls['email'].value;
+    // console.log(email)
+    this.authService.sendEmailVerification(token).subscribe((resp => {
+        if(resp.responseCodeJson.code === 200) {
+          this.notificationService.addNotification(
+            resp.responseCodeJson.message,
+            'info',
+            NotificationEnum.INFO
+          );
+        }
+        
+   
+    }));
+  }
+ 
 }
