@@ -3,6 +3,7 @@
       <form
         [formGroup]="formControl">
         <div
+            (click) = "toggleSelectAll()"
             [matTooltip]="formControl.controls['selectAll'].value ?
                           'De-select All' : 'Select All'"
             matTooltipPosition="above"
@@ -18,7 +19,9 @@
         <input
             placeholder="search here..."
             formControlName="searchFilter"
-            type="text">
+            type="text"
+            
+            >
       </form>
     </div>
     <div class="body  scroll-vertical">
@@ -26,7 +29,7 @@
             class="user-container"
             *ngFor="let teammate of getUserList">
             <mat-checkbox
-            class="checkbox_Small_button"
+                class="checkbox_Small_button"
                 [disabled]="teammate.registered"
                 [(ngModel)]="teammate.selected"
                 (ngModelChange)="onSelectUser(teammate)">
@@ -34,18 +37,24 @@
                 class="small_Avatar_No_Image_Not_Online round_{{ teammate.name.fullName.toLowerCase()[0]}}">
                     <span class="small_Avatar_No_Image_Not_Online_Initial">
                     {{getInitial(teammate.name.fullName)}}
+                
                     </span>
                 </div>
                 <p class="user-label">
                     <span>{{teammate.name.fullName}}</span>
                     <small>{{teammate.time}}</small>
+               
                 </p>
         </mat-checkbox>
         </div>
+
+
         <p
             *ngIf="getUserList.length <= 0"
             class="empty-message">
-            User not found
+            Only admin can have access to other teammates list!
+            <br>
+            Please contact your admin
         </p>
     </div>
 </div>

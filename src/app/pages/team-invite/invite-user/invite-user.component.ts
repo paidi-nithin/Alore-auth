@@ -9,20 +9,20 @@ import { EventEmitter } from '@angular/core';
   styleUrls: ['./invite-user.component.scss'],
 })
 export class InviteUserComponent implements OnInit {
-  
+
   formControl = this.fb.group({
     searchFilter: [null],
     selectAll: [true]
   });
   filteredUser: any[] = [];
   selectedUSer: any[] = []
-  @Input()teammates: any[] = [];
-  @Output() updateUserSelection : EventEmitter<any> = new EventEmitter();
+  @Input() teammates: any[] = [];
+  @Output() updateUserSelection: EventEmitter<any> = new EventEmitter();
 
   constructor(
     private authService: AuthService,
     private fb: FormBuilder,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     // on search filter changes
@@ -35,7 +35,40 @@ export class InviteUserComponent implements OnInit {
       })
     })
     this.selectedUSer = this.teammates
-    this.updateUserSelection.emit(this.selectedUSer)
+    this.emitValue()
+    // this.updateUserSelection.emit(this.selectedUSer)
+  }
+
+
+  toggleSelectAll() {
+
+    if (this.formControl.controls['selectAll'].value) {
+      this.getUserList.map((obj) => {
+        obj.selected = false
+      })
+    }
+    else {
+      this.getUserList.map((obj) => {
+        if(obj.registered !== true)
+        obj.selected = true
+      })
+    }
+
+    this.emitValue()
+  }
+
+  addCustomEmail(){
+
+    let email = this.formControl.controls['searchFilter'].value;
+
+    let obj = {
+      selected : true,
+      emailId: email,
+      firstName: email.split('@')[0],
+      lastName: ''
+    }
+    this.formControl.controls['searchFilter'].setValue('')
+    this.selectedUSer.push(obj)
   }
 
   getInitial(name: string): string {
@@ -53,7 +86,7 @@ export class InviteUserComponent implements OnInit {
 
   setAll(): void {
     const selectionControl = this.formControl.controls['selectAll'].value
-    this.teammates.forEach((obj : any) => {
+    this.teammates.forEach((obj: any) => {
       if (!obj.registered) {
         obj.selected = selectionControl
       }
@@ -62,32 +95,37 @@ export class InviteUserComponent implements OnInit {
     this.emitValue()
   }
 
-  onSelectUser(selectedData : any): void {
-    const isDataSelected = this.selectedUSer.filter((obj) => {
+  onSelectUser(selectedData: any): void {
+    const isDataSelected: any = this.selectedUSer.filter((obj) => {
       return obj.id === selectedData.id
     })
-    if (isDataSelected.length <= 0 && selectedData.selected) {
+    
+    if (isDataSelected.selected == false && selectedData.selected) {
       this.selectedUSer.push(selectedData)
-    } else {
+
+    } else if(isDataSelected.selected == true && !selectedData.selected){
       this.selectedUSer = this.selectedUSer.filter((obj) => {
-        return obj.id !== selectedData.id
+          return obj.id !== selectedData.id
       })
     }
+
     this.emitValue()
   }
 
+
   emitValue() {
     const selectedData = this.selectedUSer.filter((obj) => {
-      if (!obj.registered && obj.selected) {
+      if (obj.selected) {
         return obj
       }
     })
+    
     this.updateUserSelection.emit(selectedData)
   }
 
   get getUserList(): any[] {
     const filterControl = this.formControl.controls['searchFilter'].value
     return this.filteredUser.length <= 0 && !filterControl ?
-    this.teammates : this.filteredUser
+      this.teammates : this.filteredUser
   }
 }

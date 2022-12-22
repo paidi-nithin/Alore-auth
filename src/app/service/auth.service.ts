@@ -273,6 +273,21 @@ export class AuthService {
     );
   }
 
+  getAllTeam(token: string){
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      ),
+    };
+
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/company/getAllTeam',
+      customHeader
+    );
+  }
+
 
   sendInvitation(token: string,payload: any) {
 
