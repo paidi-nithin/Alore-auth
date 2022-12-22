@@ -45,6 +45,7 @@ export class TeamInviteComponent implements OnInit {
         lastName: obj?.name?.familyName || obj?.primaryEmail || obj
       }
     })
+
     this.authService.sendInvitaionEmail(payload)
     .subscribe((resp) => {
       if (resp.responseCodeJson.code === 200) {
@@ -77,12 +78,25 @@ export class TeamInviteComponent implements OnInit {
       if (resp?.object?.users?.length >= 1) {
         this.isEmailExist = true
         this.teammateList = resp?.object?.users?.map((item: any) => {
+
+          if(item.already === true){
+            const newObj = {
+              ...item,
+              registered: item.already,
+              selected: false,
+            };
+            return newObj;
+          }
+
+          else{
           const newObj = {
             ...item,
             registered: item.already,
             selected: true,
           };
           return newObj;
+        }
+          
         });
       } else {}
     });

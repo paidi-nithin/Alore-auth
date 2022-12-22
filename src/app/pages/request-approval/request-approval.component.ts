@@ -51,21 +51,19 @@ export class RequestApprovalComponent implements OnInit {
   }
 
   getGroupList() {
-    this.authService.getTeamList(this.tempToken).subscribe(
+    this.authService.getAllTeam(this.tempToken).subscribe(
       (resp : any) => {
         this.listLoader = false
         if (resp.responseCodeJson.code === 200) {
           this.userList = resp.list.map((obj : any) => {
             return {
               selected: true,
-              approvalId: obj.approvalId,
               role: 4,
               ...obj,
               filteredEmail : this.addEmailFilter(obj.emailId),
               userName: obj.firstName && obj.lastName ?
                 obj.firstName+' '+obj.lastName :
                 obj.emailId
-
             }
           })
         } else {
@@ -103,6 +101,7 @@ export class RequestApprovalComponent implements OnInit {
   }
 
   submitRequest(){
+
     this.authService.requestApproval(this.selectedTeam, this.tempToken)
     .subscribe((resp : any) => {
       if (resp.responseCodeJson.code === 200) {

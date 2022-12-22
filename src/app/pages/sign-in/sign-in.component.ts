@@ -153,7 +153,17 @@ export class SignInComponent implements OnInit {
             'info',
             NotificationEnum.INFO
           );
-        } else {
+        } 
+        else if(resp.reqid == 2){
+
+          this.notificationService.addNotification(
+            resp.responseCodeJson.message,
+            'info',
+            NotificationEnum.INFO
+          );
+
+        }
+        else if(resp.reqid == 0){
           this.notificationService.addNotification(
             'Email has been sended to ' + email + ', please check your inbox',
             'info',
