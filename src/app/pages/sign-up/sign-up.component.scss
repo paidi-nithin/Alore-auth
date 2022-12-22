@@ -189,3 +189,45 @@
     left: 45%;
   }
 }
+
+@media only screen and (max-width:490px){
+  .three-dot{
+    display:none;
+  }
+
+  .layout-container {
+
+    height:auto !important;
+  
+    padding: 20px 0px;
+    margin-top: 0px !important;
+
+    .head {
+        margin-bottom: 20px;
+        row-gap: 15px;
+
+        h1 {
+            font-size: 35px;
+            line-height: 39.76px;
+            text-align: center;
+
+            .to{
+                margin-left: 0px !important;
+            }
+        }
+    }
+
+
+    .sign-up-container{
+        margin-top: 0px !important;
+    }
+
+    .body .validation{
+      width: unset;
+      max-width: 360px;
+      column-gap: 5px;
+      row-gap: 5px;
+  }
+}
+
+}

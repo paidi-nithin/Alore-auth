@@ -280,3 +280,16 @@ line-height: 112%;
 // SMALL RADIO BUTTON ENDS HERE
 
 
+@media only screen and (max-width:490px){
+  .signup-unsuccess, .signup-success{
+    padding-top: 20px;
+
+}
+
+.signup-success-title{
+  font-size: 32px;
+  line-height: 112%;
+  margin-top: 0px;
+
+}
+}
