@@ -43,14 +43,15 @@ export interface IApprovalData {
 
 export interface IInvitationData {
     firstName: string;
-    lastName?: any;
+    lastName: string;
     emailId: string;
-    userId?: any;
-    companyId?: any;
+    userId: string;
+    companyId: string;
     profile?: any;
     blocked: number;
     verified: number;
     delete: number;
     role: number;
-    createdDate: Date;
+    createdDate: string;
 }
+

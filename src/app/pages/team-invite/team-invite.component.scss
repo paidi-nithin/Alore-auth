@@ -115,3 +115,26 @@
 //     border: 2px solid #334bfa !important;
 //   }
 // }
+
+
+
+@media only screen and (max-width:490px){
+  .team-invite-container{
+    .head{
+           h1{
+            font-size: 32px;
+    line-height: 38.76px;
+           }
+    } 
+  }
+
+  .layout-container{
+    margin-top:0px !important;
+    padding:20px 0px !important;
+  }
+
+  .invite-user-container {
+   
+    padding: 20px 13px 0px 10px !important;
+}
+}

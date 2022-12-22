@@ -1,6 +1,12 @@
 export enum SharePermissionEnum {
-    OWNER = '1',
-    EDITOR = '2',
-    VIEWER = '3'
+    Creater = '1',
+    Admin = '2',
+    User = '4',
+    Guest = '5'
   }
   
+
+export enum statusMail {
+  Accepted = '1',
+  Pending = '2'
+}
