@@ -42,7 +42,7 @@ export class SsoGoogleComponent implements OnInit {
         setTimeout(() => {
           window.opener = self;
           window.close();
-        }, 3000)
+        }, 1500)
       }
     )
   }

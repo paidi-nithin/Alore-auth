@@ -46,6 +46,8 @@ export class TeamInviteComponent implements OnInit {
       }
     })
 
+    console.log(payload)
+
     this.authService.sendInvitaionEmail(payload)
     .subscribe((resp) => {
       if (resp.responseCodeJson.code === 200) {
