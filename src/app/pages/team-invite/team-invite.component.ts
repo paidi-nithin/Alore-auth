@@ -46,6 +46,8 @@ export class TeamInviteComponent implements OnInit {
       }
     })
 
+    console.log(payload)
+
     this.authService.sendInvitaionEmail(payload)
     .subscribe((resp) => {
       if (resp.responseCodeJson.code === 200) {
@@ -117,7 +119,6 @@ export class TeamInviteComponent implements OnInit {
   }
 
   inviteButtonValidation(selectedUser : any[]) {
-    console.log(this.userList)
     this.userList = selectedUser
     this.inviteButton = selectedUser.length <= 0
   }
