@@ -91,6 +91,7 @@ export class InviteEmailComponent implements OnInit {
         validEmail.push(obj.email)
       }
     })
+    
     this.updateUserSelection.emit(validEmail)
   }
 }

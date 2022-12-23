@@ -117,6 +117,7 @@ export class TeamInviteComponent implements OnInit {
   }
 
   inviteButtonValidation(selectedUser : any[]) {
+    console.log(this.userList)
     this.userList = selectedUser
     this.inviteButton = selectedUser.length <= 0
   }

@@ -152,7 +152,7 @@ export class LoginWorkflowService {
             this.submitButton.next(false)
             localStorage.clear();
             this.notificationService.addNotification(
-                'Please verify your e-mail id to proceed further',
+                'Invitation has not been accepted yet',
                 'info',
                 NotificationEnum.WARNING,
             );
@@ -166,10 +166,10 @@ export class LoginWorkflowService {
               token: token,
               inputValue
             });
-            localStorage.clear()
+            localStorage.clear();
             this.notificationService.addNotification(
-              'Invalid email id!!!',
-              'Please check your email id and try again',
+              'You are not signed-up',
+              'Please sign-up first',
               NotificationEnum.WARNING,
           
             );
@@ -205,27 +205,18 @@ export class LoginWorkflowService {
             localStorage.clear();
             if (resp.responseCodeJson.message === 'get approval from admin') {
            
-                this.notificationService.addNotification(
-                  'You are not signed-up',
-                  'Please sign-up first',
-                  NotificationEnum.WARNING,
-              
-                );
-              
-              // this.router.navigateByUrl('request-approval')
-            } else {
-              this.resendEmail.next(true)
+                this.resendEmail.next(true)
 
                 localStorage.clear()
                 this.notificationService.addNotification(
-                  'Email not verified yet, please check your inbox',
+                  'Email not verified by admin yet, please check your inbox',
                   'info',
                   NotificationEnum.WARNING,
          
                 );
-             
               
-            }
+              // this.router.navigateByUrl('request-approval')
+            } 
             break;
 
           default:

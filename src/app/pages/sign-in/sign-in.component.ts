@@ -135,8 +135,8 @@ export class SignInComponent implements OnInit {
 
     if(this.isForgetPasswordSubmitted){
       this.notificationService.addNotification(
-        'Try after '+this.timeLeft+' seconds',
-        'Link has already been sent!',
+        'Try again after '+this.timeLeft+' seconds',
+        '',
         NotificationEnum.DANGER
       );
     }
