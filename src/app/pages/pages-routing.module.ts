@@ -66,7 +66,7 @@ const routes: Routes = [
       },
       {
         path: 'user-approval',
-        canActivate: [AuthGuard],
+        // canActivate: [AuthGuard],
         component: UserApprovalComponent
       },
       {
@@ -76,7 +76,7 @@ const routes: Routes = [
       },
       {
         path: 'update',
-        canActivate: [AuthGuard],
+        // canActivate: [AuthGuard],
         component: UpdateProfileComponent
       }
       ]

@@ -172,7 +172,7 @@ export class LoginWorkflowService {
               'Please sign-up first',
               NotificationEnum.WARNING,
           
-            );
+             );
             break;
 
           case 4:
