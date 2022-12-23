@@ -51,12 +51,13 @@ export class TeamInviteComponent implements OnInit {
     this.authService.sendInvitaionEmail(payload)
     .subscribe((resp) => {
       if (resp.responseCodeJson.code === 200) {
-        // this.notificationService.addNotification(
-        //   'Invitation email has been sended',
-        //   'success',
-        //   'success-rocket'
-        // )
-        alert('Invitation email has been sended')
+     
+        this.notificationService.addNotification(
+          'Invitation email has been sended',
+          'success',
+          NotificationEnum.INFO
+        );
+       
         if (this.returnUrl) {
           window.location.href = 'https://'+this.returnUrl
         } else {
@@ -111,8 +112,14 @@ export class TeamInviteComponent implements OnInit {
     // } else {
     //   this.router.navigateByUrl('dashboard')
     // }
+    console.log(this.returnUrl)
+    const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
     if (this.returnUrl) {
-      window.location.href = 'https://'+this.returnUrl
+      // window.location.href = 'https://'+this.returnUrl
+      setTimeout( () => {
+        const url = 'https://'+this.returnUrl+'/chk-credentials/1/1/1?token=' + token
+        document.location.href = url
+      }, 500);
     } else {
       this.router.navigateByUrl('dashboard')
     }
