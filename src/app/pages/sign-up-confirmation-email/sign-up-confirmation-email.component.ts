@@ -15,18 +15,19 @@ export class SignUpConfirmationEmailComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    const tempToken = this.authService.tempSignUpUser.value
+    const tempToken = this.authService.tempSignUpUser.value;
+    console.log(tempToken)
     if (tempToken?.token) {
-      this.sendEmailVerification()
+      // this.sendEmailVerification()
     }
   }
 
-  sendEmailVerification() {
-    const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
-    this.authService.sendEmailVerification(usrCompObj.token).subscribe((resp) => {
+  // sendEmailVerification() {
+  //   const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
+  //   this.authService.sendEmailVerification(usrCompObj.token).subscribe((resp) => {
 
-    })
-  }
+  //   })
+  // }
 
   redirectToAlore() {
     window.location.href = 'https://alore.io/'

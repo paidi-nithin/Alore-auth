@@ -28,6 +28,7 @@ export class SsoSectionComponent implements OnInit {
 
   ngOnInit(): void {
     const url = this.route.snapshot.queryParamMap.get('returnto');
+    console.log(url)
     this.returnUrl = url || ''
   }
 
@@ -49,7 +50,8 @@ export class SsoSectionComponent implements OnInit {
   goToLink(url: string){
     // start to watch localstorage changes
     window.addEventListener('storage', () => {
-      const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '{""}')
+      const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
+
       setTimeout(() => {
         // if accesstoken exist, login will be verified
         if (verifyStatus?.access_token) {
