@@ -35,14 +35,14 @@ export class SsoGoogleComponent implements OnInit {
         setTimeout(() => {
           window.opener = self;
           window.close();
-        }, 1000)
+        }, 500)
       },
       (error) => {
         this.message = 'error someting wrong, please retry'
         setTimeout(() => {
           window.opener = self;
           window.close();
-        }, 1500)
+        }, 500)
       }
     )
   }
