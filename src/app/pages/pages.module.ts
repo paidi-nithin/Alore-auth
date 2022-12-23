@@ -47,6 +47,7 @@ import { UserActivityComponent } from './user-profile/user-activity/user-activit
 import { ChangePasswordDialogComponent } from './user-profile/user-security/change-password-dialog/change-password-dialog.component';
 import { AddProfileImageDialogComponent } from './user-profile/user-info/add-profile-image-dialog/add-profile-image-dialog.component';
 import { AddTeammateDialogComponent } from './dashboard/add-teammate-dialog/add-teammate-dialog.component';
+import { AddEmailForgotPasswordComponent } from './forgot-password/add-email-forgot-password/add-email-forgot-password.component';
 
 
 
@@ -96,6 +97,7 @@ import { AddTeammateDialogComponent } from './dashboard/add-teammate-dialog/add-
     ChangePasswordDialogComponent,
     AddProfileImageDialogComponent,
     AddTeammateDialogComponent,
+    AddEmailForgotPasswordComponent,
    
 
   ],

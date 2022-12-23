@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControlStatus, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 import { AuthService } from 'src/app/service/auth.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { NotificationService } from 'src/app/service/notification.service';
+import { AddEmailForgotPasswordComponent } from '../forgot-password/add-email-forgot-password/add-email-forgot-password.component';
 
 @Component({
   selector: 'app-sign-in',
@@ -34,6 +36,7 @@ export class SignInComponent implements OnInit {
     private fb: FormBuilder,
     private route: ActivatedRoute,
     private router: Router,
+    private dialog: MatDialog,
     public loginWorkflow: LoginWorkflowService,
     private notificationService : NotificationService
   ) {
@@ -140,60 +143,60 @@ export class SignInComponent implements OnInit {
     );
   }
 
-  forgotPassword() {
+  // forgotPassword() {
 
-    if(this.isForgetPasswordSubmitted){
-      this.notificationService.addNotification(
-        'Try again after '+this.timeLeft+' seconds',
-        '',
-        NotificationEnum.DANGER
-      );
-    }
+  //   if(this.isForgetPasswordSubmitted){
+  //     this.notificationService.addNotification(
+  //       'Try again after '+this.timeLeft+' seconds',
+  //       '',
+  //       NotificationEnum.DANGER
+  //     );
+  //   }
 
-    if (this.controlStatus('email') && !this.isForgetPasswordSubmitted) {
-      this.isForgetPasswordSubmitted = true
-      const email = this.formControl.controls['email'].value;
-      this.authService.forgotPassword(email).subscribe((resp) => {
-        if (
-          resp.responseCodeJson.message === 'no user with that email id found'
-        ) {
-          this.notificationService.addNotification(
-            'email not found',
-            'info',
-            NotificationEnum.INFO
-          );
-        } 
-        else if(resp.reqid == 2){
+  //   if (this.controlStatus('email') && !this.isForgetPasswordSubmitted) {
+  //     this.isForgetPasswordSubmitted = true
+  //     const email = this.formControl.controls['email'].value;
+  //     this.authService.forgotPassword(email).subscribe((resp) => {
+  //       if (
+  //         resp.responseCodeJson.message === 'no user with that email id found'
+  //       ) {
+  //         this.notificationService.addNotification(
+  //           'email not found',
+  //           'info',
+  //           NotificationEnum.INFO
+  //         );
+  //       } 
+  //       else if(resp.reqid == 2){
 
-          this.notificationService.addNotification(
-            resp.responseCodeJson.message,
-            'info',
-            NotificationEnum.INFO
-          );
+  //         this.notificationService.addNotification(
+  //           resp.responseCodeJson.message,
+  //           'info',
+  //           NotificationEnum.INFO
+  //         );
 
-        }
-        else if(resp.reqid == 0){
-          this.notificationService.addNotification(
-            'Email has been sended to ' + email + ', please check your inbox',
-            'info',
-            NotificationEnum.INFO
-          );
-        }
-      });
+  //       }
+  //       else if(resp.reqid == 0){
+  //         this.notificationService.addNotification(
+  //           'Email has been sended to ' + email + ', please check your inbox',
+  //           'info',
+  //           NotificationEnum.INFO
+  //         );
+  //       }
+  //     });
 
-      let interval = setInterval(() => {
-        if(this.timeLeft > 0)
-          this.timeLeft--;
-        else{
-          clearInterval(interval)
-        }
-      },1000)
+  //     let interval = setInterval(() => {
+  //       if(this.timeLeft > 0)
+  //         this.timeLeft--;
+  //       else{
+  //         clearInterval(interval)
+  //       }
+  //     },1000)
 
-      setTimeout(() => {
-        this.isForgetPasswordSubmitted = false;
-      }, 60000)
-    }
-  }
+  //     setTimeout(() => {
+  //       this.isForgetPasswordSubmitted = false;
+  //     }, 60000)
+  //   }
+  // }
 
   // sendEmailVerification() {
   //   const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
@@ -238,4 +241,12 @@ export class SignInComponent implements OnInit {
   revertBorderCss() {
     this.changeInvalid = false;
   }
+
+
+  forgotPassword() {
+    const dialogRef = this.dialog.open(AddEmailForgotPasswordComponent, {
+      backdropClass: 'backdrop-background',
+    });
+  }
+  
 }
