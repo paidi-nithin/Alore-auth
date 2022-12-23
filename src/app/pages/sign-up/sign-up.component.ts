@@ -145,6 +145,7 @@ export class SignUpComponent implements OnInit {
           this.router.navigateByUrl('')
         } else {
           this.errorMessage = error.error.errorMessage
+          console.log(this.errorMessage)
         }
       }
     );
@@ -164,8 +165,9 @@ export class SignUpComponent implements OnInit {
             this.returnUrl,
             this.formControl.value
           )
-        } else {
-          this.loginWorkflow.submitButton.next(false)
+        } 
+        else {
+          this.loginWorkflow.submitButton.next(false);
           this.triggerFormError(
             resp?.error_description || ''
           )
@@ -173,23 +175,21 @@ export class SignUpComponent implements OnInit {
       },
       (error) => {
         console.log(error)
-        this.loginWorkflow.submitButton.next(false)
+        this.loginWorkflow.submitButton.next(false);
         this.triggerFormError(
           error?.error?.error_description || ''
         )
       }
     );
 
-    this.router.navigateByUrl("sign-up-confirmation-email")
+    this.router.navigateByUrl("sign-up-confirmation")
   }
 
   getApplicationToken() {
     this.authService.getApplicationToken('Blaze-alore').subscribe((resp) => {
       this.headerToken = resp.access_token;
     });
-
     const tempToken = this.authService.tempSignUpUser.value;
-    console.log(tempToken.token)
   }
 
   triggerFormError(message: string) {
@@ -245,11 +245,7 @@ export class SignUpComponent implements OnInit {
     // console.log(email)
     this.authService.sendEmailVerification(token).subscribe((resp => {
         if(resp.responseCodeJson.code === 200) {
-          this.notificationService.addNotification(
-            resp.responseCodeJson.message,
-            'info',
-            NotificationEnum.INFO
-          );
+          
         }
         
    
