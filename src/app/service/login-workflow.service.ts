@@ -171,7 +171,6 @@ export class LoginWorkflowService {
               'You are not signed-up',
               'Please sign-up first',
               NotificationEnum.WARNING,
-          
              );
             break;
 
