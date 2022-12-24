@@ -28,7 +28,7 @@ export class SideTreeStructureComponent implements OnInit {
      link: ''
     },
     {
-     name: 'Blaze by Alore',
+     name: 'Blaze Alore',
      link: 'https://blaze.alore.io/'
     },
     {
