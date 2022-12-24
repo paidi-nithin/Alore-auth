@@ -114,10 +114,12 @@ export class TeamInviteComponent implements OnInit {
     // }
     console.log(this.returnUrl)
     const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    console.log(token)
     if (this.returnUrl) {
       // window.location.href = 'https://'+this.returnUrl
       setTimeout( () => {
         const url = 'https://'+this.returnUrl+'/chk-credentials/1/1/1?token=' + token
+        console.log(url)
         document.location.href = url
       }, 500);
     } else {
