@@ -113,7 +113,7 @@ export class LoginWorkflowService {
     'bigpond.net.au',
   ]
   timeout: any = null;
-  resendEmail = new BehaviorSubject<boolean>(false);
+  // resendEmail = new BehaviorSubject<boolean>(false);
   resendVerification = new BehaviorSubject<boolean>(false);
   userEmail = new BehaviorSubject<string>('');
   submitButton = new BehaviorSubject<boolean>(false);
@@ -124,6 +124,10 @@ export class LoginWorkflowService {
     private notificationService : NotificationService,
     private activateRoute: ActivatedRoute
   ) { }
+
+  // ngOnInit(): void {
+  //   this.resendVerification
+  // }
 
   validateUser(token: string, returnUrl : string, inputValue? : any,) {
     // storing user login token
@@ -204,7 +208,7 @@ export class LoginWorkflowService {
             localStorage.clear();
             if (resp.responseCodeJson.message === 'get approval from admin') {
            
-                this.resendEmail.next(true)
+                // this.resendEmail.next(true)
 
                 localStorage.clear()
                 this.notificationService.addNotification(
@@ -239,8 +243,10 @@ export class LoginWorkflowService {
           break;
         case 2:
           if (returnUrl) {
+            
             this.router.navigateByUrl('request-approval?returnto=' + returnUrl)
           } else {
+            
             this.router.navigateByUrl('request-approval')
           }
           break;
@@ -259,4 +265,5 @@ export class LoginWorkflowService {
       document.location.href = url
     }, 500);
   }
+
 }

@@ -72,6 +72,21 @@ export class AuthService {
     );
   }
 
+
+  userDetailCheck(tokenHeader: string) {
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' + tokenHeader
+      ),
+    };
+
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/user/isDetailsPresent',
+      customHeader
+    );
+  }
+
   checkDomain(tokenHeader: string): Observable<any> {
     const customHeader = {
       headers: new HttpHeaders().set(
