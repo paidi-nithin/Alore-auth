@@ -2,11 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControlStatus, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
+import { BehaviorSubject } from 'rxjs';
 import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 import { AuthService } from 'src/app/service/auth.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { NotificationService } from 'src/app/service/notification.service';
 import { AddEmailForgotPasswordComponent } from '../forgot-password/add-email-forgot-password/add-email-forgot-password.component';
+import { UpdateProfileComponent } from '../update-profile/update-profile.component';
 
 @Component({
   selector: 'app-sign-in',
@@ -17,6 +19,9 @@ import { AddEmailForgotPasswordComponent } from '../forgot-password/add-email-fo
   ],
 })
 export class SignInComponent implements OnInit {
+
+
+
   errorMessage: string = '';
   formControl = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -27,9 +32,14 @@ export class SignInComponent implements OnInit {
   isPersonalEmail: boolean = false;
   isEmailFormatInvalid: boolean = false;
   headerToken: string = '';
-  timeLeft : number = 60;
+  timeLeft: number = 60;
+  updateProfile: any;
 
-  changeInvalid: boolean = false
+  changeInvalid: boolean = false;
+  validToken: any;
+  checkNewUser: any;
+
+  verifiedEmailCheck: any;
 
   constructor(
     private authService: AuthService,
@@ -38,21 +48,22 @@ export class SignInComponent implements OnInit {
     private router: Router,
     private dialog: MatDialog,
     public loginWorkflow: LoginWorkflowService,
-    private notificationService : NotificationService
+    private notificationService: NotificationService
   ) {
     this.getApplicationToken()
   }
 
   ngOnInit(): void {
+    this.updateProfile = JSON.parse(localStorage.getItem('updateProfile') || '[]');
     const url = this.route.snapshot.queryParamMap.get('returnto');
-    const usrCompObj =  JSON.parse(localStorage.getItem('usrCompObj') || '[]  ')
+    const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '[]  ');
     this.returnUrl = url || '';
     if (usrCompObj?.token) {
       this.loginWorkflow.validateUser(usrCompObj.token, this.returnUrl)
     }
 
     const emailControl = this.formControl.controls['email']
-    emailControl.valueChanges.subscribe((value : string) => {
+    emailControl.valueChanges.subscribe((value: string) => {
       const splittedValue = value.split('.')
       const splittedValue2 = value.split('@')
       if (
@@ -61,21 +72,25 @@ export class SignInComponent implements OnInit {
         splittedValue[1]?.length < 1 ||
         splittedValue.length <= 1 ||
         splittedValue[1].includes(',') ||
-        splittedValue[0].includes(',') || 
+        splittedValue[0].includes(',') ||
         this.checkPersonalEmail(value)
       ) {
         this.isPersonalEmail = this.checkPersonalEmail(value)
         this.isEmailFormatInvalid = true
         emailControl.setErrors({
-          invalid : true
+          invalid: true
         })
       } else {
         this.isEmailFormatInvalid = false
         this.isPersonalEmail = false
       }
     })
-    this.formControl.valueChanges.subscribe((value : any) => {
+    this.formControl.valueChanges.subscribe((value: any) => {
       this.errorMessage = ''
+    })
+
+    this.loginWorkflow.resendVerification.subscribe((resp: any) => {
+      console.log(resp)
     })
   }
 
@@ -87,8 +102,11 @@ export class SignInComponent implements OnInit {
 
   checkingEmailExist() {
     const email = this.formControl.controls['email'].value
-    this.authService.verifyUserEmail(this.headerToken, email).subscribe((resp : any) => {
+    this.authService.verifyUserEmail(this.headerToken, email).subscribe((resp: any) => {
       console.log(resp)
+
+      this.verifiedEmailCheck = resp[0].emailVerified;
+
       if (resp.length >= 1) {
         this.signIn()
       } else {
@@ -111,14 +129,24 @@ export class SignInComponent implements OnInit {
     this.loginWorkflow.submitButton.next(true)
     this.authService.signIn(this.formControl.value).subscribe(
       (resp) => {
-        console.log(resp)
+        // console.log(resp)
         if (resp?.access_token) {
+
           // if returnto parameter exist it will be redirect back, else normal validation will be executed
-          this.loginWorkflow.userEmail.next(this.formControl.value.email)
+          this.loginWorkflow.userEmail.next(this.formControl.value.email);
           this.loginWorkflow.validateUser(
             btoa(resp.access_token),
-            this.returnUrl
-          )
+            this.returnUrl,
+          );
+          // this.validToken = btoa(resp.access_token);
+          this.authService.userDetailCheck(btoa(resp.access_token)).subscribe((resp: any) => {
+            this.checkNewUser = resp.object;
+          
+            if (!this.checkNewUser) {
+              
+              this.openUpdateProfile();
+            } 
+          });
         } else {
           this.loginWorkflow.submitButton.next(false)
           this.triggerFormError(
@@ -128,8 +156,6 @@ export class SignInComponent implements OnInit {
       },
       (error) => {
         this.loginWorkflow.submitButton.next(false)
-        
-        console.log(error)
         this.notificationService.addNotification(
           // error?.error?.error_description,
           "Using wrong method, try gmail or outlook",
@@ -141,6 +167,22 @@ export class SignInComponent implements OnInit {
         )
       }
     );
+  }
+
+  // test() {
+  //   this.authService.userDetailCheck(this.validToken).subscribe((resp: any) => {
+  //     this.checkNewUser = resp.object;
+  //     console.log("hiteted")
+  //     console.log(this.checkNewUser);
+  //   })
+  // }
+
+  openUpdateProfile() {
+    const dialog = this.dialog.open(UpdateProfileComponent, {
+      backdropClass: 'backdrop-background',
+      disableClose: true
+
+    });
   }
 
   // forgotPassword() {
@@ -226,10 +268,10 @@ export class SignInComponent implements OnInit {
     return this.formControl.controls[controlName];
   }
 
-  checkPersonalEmail(email : string) : boolean {
+  checkPersonalEmail(email: string): boolean {
     const emailValidation: number[] = []
-    this.loginWorkflow.invalidMailList.forEach((value : string) => {
-      if(email.includes(value)) {
+    this.loginWorkflow.invalidMailList.forEach((value: string) => {
+      if (email.includes(value)) {
         emailValidation.push(1)
       } else {
         emailValidation.push(0)
@@ -248,5 +290,7 @@ export class SignInComponent implements OnInit {
       backdropClass: 'backdrop-background',
     });
   }
-  
+
+
+
 }

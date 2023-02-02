@@ -60,15 +60,13 @@
             Click here
           </span>
         </p>
-        <p *ngIf="loginWorkflow.resendVerification.value" class="resend-verification">
+        <!-- <p *ngIf="loginWorkflow.resendVerification.value && !loginWorkflow.resendEmail.value" class="resend-verification">
           Please ask your admin to accept invitation,
           <span (click)="resendApproval()"> Click here </span>
           to resend approval request
-        </p>
-        <p *ngIf="loginWorkflow.resendEmail.value" class="resend-verification">
-          Please verify your e-mail id to proceed further
-          <span > Click here </span>
-          to resend verification link
+        </p> -->
+        <p *ngIf="this.verifiedEmailCheck == false" class="resend-verification">
+          Please verify your e-mail id to proceed further.
         </p>
       </div>
       <div class="footer">

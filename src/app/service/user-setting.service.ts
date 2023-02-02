@@ -12,7 +12,7 @@ export class UserSettingService {
 
 
 
-  getUpdateProfile(data : IuserProfile) {
+  getUpdateProfile(token: string,data : IuserProfile) {
 
     const payload = {
       firstName: data.firstName,
@@ -20,7 +20,7 @@ export class UserSettingService {
       jobTitle: data.jobTitle,
      }
 
-    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    // const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
     const customHeader = {
       headers: new HttpHeaders().set(
         'Authorization',
