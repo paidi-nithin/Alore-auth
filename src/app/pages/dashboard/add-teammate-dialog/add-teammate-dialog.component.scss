@@ -4,8 +4,13 @@
   row-gap: 20px!important;
 
   .body{
+
+
     .user-list-container{
         // margin-top: 50px;
+      
+        height: 480px;
+        overflow-x: hidden;
         display: flex;
         flex-direction: column;
         gap: 10px;
@@ -386,4 +391,35 @@
 ::ng-deep .mat-checkbox-inner-container {
   width: 24px !important;
   height: 24px !important;
+}
+
+.disabled{
+  background-color: #d3d3d3;
+  color: #181818 !important;
+  cursor:not-allowed;
+
+  &:hover {
+    background-color: #d3d3d3;
+  
+    color: #181818 !important;
+  }
+  &:active {
+    background-color: #d3d3d3;
+    color: #181818 !important;
+  }
+}
+
+
+
+
+
+@media screen and (max-height: 865px){
+  .body .user-list-container{
+    height: 300px !important;
+    margin-top:15px !important;
+  }
+
+  .share-modal-container .action-button{
+    margin-top: 0px !important
+  }
 }

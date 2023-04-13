@@ -13,19 +13,19 @@ export class DashboardComponent implements OnInit {
   payment = [
     {
       title: "Expected Monthly Cost",
-      value: "$74,994.00"
+      value: "-"
     },
     {
       title: "Expected Monthly Cost",
-      value: "$74,994.00"
+      value: "-"
     },
     {
       title: "Expected Monthly Cost",
-      value: "$74,994.00"
+      value: "-"
     },
     {
       title: "Expected Monthly Cost",
-      value: "$74,994.00"
+      value: "-"
     }
   ]
 

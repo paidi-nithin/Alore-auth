@@ -21,10 +21,14 @@ export class HttpConfigInterceptor implements HttpInterceptor {
   intercept(req: HttpRequest<any>, next: HttpHandler):
     Observable<HttpEvent<any>> {
 
-    // in case need to attach token on every request
-    // const authReq = req.clone({
-    //     headers: req.headers.set('Authorization', authToken)
-    // });
+    
+      const authReq = req.clone({
+        headers: req.headers.set(
+          'Authorization',
+          'Bearer ' + JSON.parse(localStorage.getItem('usrCompObj') || '').token || ''
+          // 'Content-Type': 'application/json'
+        ),
+      });
 
     return next.handle(req).pipe(
         map((event: HttpEvent<any>) => {
@@ -32,7 +36,7 @@ export class HttpConfigInterceptor implements HttpInterceptor {
         }),
         catchError((error: HttpErrorResponse) => {
             if (error.error?.error_description !== 'Invalid user credentials') {
-              localStorage.clear()
+              // localStorage.clear()
             }
             return throwError(error);
         })
