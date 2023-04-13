@@ -78,26 +78,53 @@ export class AddTeammateDialogComponent implements OnInit {
     this.allInvite()
     // this.getSharedUserList()
 
-    // this.searchUser.valueChanges.subscribe((value : string) => {
-    //   const splittedValue = value.split('.')
-    //   if (
-    //     value.includes('@') &&
-    //     splittedValue[0]?.length > 2 &&
-    //     splittedValue[1]?.length > 2 &&
-    //     splittedValue.length >= 2 &&
-    //     !splittedValue[1].includes(',') &&
-    //     !splittedValue[0].includes(',')
-    //   ) {
-    //     this.mailSelectionVisibility = true
-    //   } else {
-    //     this.mailSelectionVisibility = false
-    //   }
-    // })
+    this.searchUser.valueChanges.subscribe((value : string) => {
+      const splittedValue = value.split('.')
+      if (
+        value.includes('@') &&
+        splittedValue[0]?.length > 2 &&
+        splittedValue[1]?.length >= 2 &&
+        splittedValue.length >= 2 &&
+        !splittedValue[1].includes(',') &&
+        !splittedValue[0].includes(',')
+      ) {
+        this.mailSelectionVisibility = true
+      } else {
+        this.mailSelectionVisibility = false
+      }
+    })
    
   }
 
   inviteUserByEmail() {
 
+    let email = this.searchUser.value
+    let userObj = localStorage.getItem('usrCompObj') ? JSON.parse(localStorage.getItem('usrCompObj') || '') : '';
+
+
+    this.invitedUserList.push({
+      role: SharePermissionEnum.Guest,
+      emailId: this.searchUser.value
+    })
+
+    
+    const payload = [{
+    
+      emailId: email,
+      firstName: '',
+      lastName: '',
+      role: 4
+
+    }]
+
+    this.authService.sendInvitation(this.tempToken,payload)
+      .subscribe((resp: any) => {
+        if (resp.responseCodeJson.code === 200) {
+          this.allInvite();
+        }
+      })
+
+    this.searchUser.setValue('');
   }
 
   // inviteUser(userData : IUserList) {
@@ -121,26 +148,26 @@ export class AddTeammateDialogComponent implements OnInit {
   //   this.searchUser.setValue('')
   // }
 
-  getSharedUserList() {
-    this.userService.getSharedUserList(this.data.campaignId).subscribe(
-      (resp : any) => {
-        if (resp.responseCodeJson.code === 200) {
-          resp.list.forEach((obj : IInviteduser) => {
-            const isUserAlreadyExist = this.invitedUserList.filter((data : IInviteduser) => {
-              return data.userId === obj.userId
-            })
-            if(!isUserAlreadyExist?.length) {
-              this.invitedUserList.push({
-                ...obj,
-                role: obj.role.toString(),
-                isUserSelected: true
-              })
-            }
-          })
-        }
-      }
-    )
-  }
+  // getSharedUserList() {
+  //   this.userService.getSharedUserList(this.data.campaignId).subscribe(
+  //     (resp : any) => {
+  //       if (resp.responseCodeJson.code === 200) {
+  //         resp.list.forEach((obj : IInviteduser) => {
+  //           const isUserAlreadyExist = this.invitedUserList.filter((data : IInviteduser) => {
+  //             return data.userId === obj.userId
+  //           })
+  //           if(!isUserAlreadyExist?.length) {
+  //             this.invitedUserList.push({
+  //               ...obj,
+  //               role: obj.role.toString(),
+  //               isUserSelected: true
+  //             })
+  //           }
+  //         })
+  //       }
+  //     }
+  //   )
+  // }
 
   getUserList() {
     this.authService.getTeamList(this.tempToken).subscribe(
@@ -148,16 +175,19 @@ export class AddTeammateDialogComponent implements OnInit {
         
         if (resp.responseCodeJson.code === 200) {
          
-          this.userList = resp.object.users
-          console.log(this.userList)
-          
+          this.userList = resp.object.users;
+
         }
-        // this.filteredUser = this.searchUser.valueChanges.pipe(
-        //   startWith(''),
-        //   map(state => 
-        //     (state ? this.filterUser(state) : this.userList.slice())
-        //   ),
-        // );
+
+
+        this.filteredUser = this.searchUser.valueChanges.pipe(
+          startWith(''),
+          map(state => 
+            (state ? this.filterUser(state) : this.userList.slice())
+          ),
+        );
+
+  
       }
     )
   }
@@ -172,8 +202,10 @@ export class AddTeammateDialogComponent implements OnInit {
       }
     ]
     
-    this.authService.sendInvitation(this.tempToken,specificUser).subscribe((res) => {
-      console.log(res)
+    this.authService.sendInvitation(this.tempToken,specificUser).subscribe((res: any) => {
+        if(res.responseCodeJson.code == 200){
+          this.allInvite();
+        }
     })
   }
 
@@ -182,7 +214,7 @@ export class AddTeammateDialogComponent implements OnInit {
       this.roleType = roleId,
       this.userId = this.selectedData.userId
 
-    this.authService.updateRole(this.tempToken,this.roleType,this.userId).subscribe((resp : any) => {
+    this.authService.updateRole(this.roleType,this.userId).subscribe((resp : any) => {
       if (resp.responseCodeJson.message === 'You are not allowed to update role') {
         this.notificationService.addNotification(
           resp.responseCodeJson.message,
@@ -229,7 +261,7 @@ export class AddTeammateDialogComponent implements OnInit {
     this.authService.getAllInvite(this.tempToken).subscribe((res:any) => {
       if(res.responseCodeJson.code === 200) {
          this.invitedList = res.list
-         console.log(this.invitedList)
+       
       }
     })
   }
@@ -241,7 +273,7 @@ export class AddTeammateDialogComponent implements OnInit {
         role: obj.role
       }
     })
-    this.authService.updateRole(this.tempToken,payload.permissionId, payload.role).subscribe((resp : any) => {
+    this.authService.updateRole(payload.permissionId, payload.role).subscribe((resp : any) => {
       if (resp.responseCodeJson.code === 200) {
         this.dialogRef.close('success')
         this.toastNotification.addNotification(
@@ -275,31 +307,37 @@ export class AddTeammateDialogComponent implements OnInit {
   filterUser(value: string): IUserList[] {
     const filterValue = value.toLowerCase();
 
-    return this.userList.filter(user => 
-      user.userEmailId.toLowerCase().includes(filterValue)
+
+    return this.userList.filter(user => {
+      return (user.primaryEmail != undefined &&  user.primaryEmail.toLowerCase().includes(filterValue))
+   
+    }
     );
   }
 
   selectValue(userData: any){
 
-    this.unSelectCampaignId = userData.campaignId;
+    let isUserDataPresent: boolean = false;
+    this.deSelectUserList.map((obj,index) => {
+        if(obj.emailId == userData.emailId){
+          this.deSelectUserList.splice(index, 1);
+          isUserDataPresent = true;
+        }
+    })
 
-    if(userData.isUserSelected){
-      this.deSelectUserList.push(userData.userId);
+    if(!isUserDataPresent){
+      this.deSelectUserList.push(userData)
     }
-
-    else{
-        this.deSelectUserList = this.deSelectUserList.filter((user) => {
-        return user.userId != userData.userId
-      })
-    }
-
   }
+   
 
+  //Deselected user
   sendDeselectedUserList(){
 
       if(this.deSelectUserList.length > 0)
-        this.userService.removeUser(this.deSelectUserList, this.unSelectCampaignId ).subscribe((resp)=> {});
+        this.authService.removeTeammates(this.deSelectUserList) .subscribe((resp)=> {});
+
+        this.dialogRef.close('success')
       
   }
 

@@ -7,6 +7,7 @@ import { LayoutService } from 'src/app/service/layout.service';
 import { UserControllerService } from 'src/app/service/user-controller.service';
 import { NotificationService } from '../../../service/notification.service';
 import { UserDashboardFormComponent } from './user-dashboard-form/user-dashboard-form.component';
+import { AuthService } from '../../../service/auth.service';
 
 @Component({
   selector: 'app-user-dashboard-data',
@@ -16,7 +17,8 @@ import { UserDashboardFormComponent } from './user-dashboard-form/user-dashboard
 export class UserDashboardDataComponent implements OnInit {
 
   userData: IUserData[] = [];
-  selectedData!: IUserData
+  selectedData!: IUserData;
+  userPermission: number = 0;
 
   editData = [
      {
@@ -31,13 +33,24 @@ export class UserDashboardDataComponent implements OnInit {
     private userService: UserControllerService,
     private notificationService: NotificationService,
     private commonService: CommonService,
+    private authService: AuthService,
     private dialog: MatDialog
   ) { }
 
   ngOnInit(): void {
     if (localStorage.getItem('usrCompObj')) {
       this.getData()
+      this.getUserProfile()
     }
+  }
+
+  getUserProfile(){
+    let token = JSON.parse(localStorage.getItem('usrCompObj') || '').token || ''
+    this.authService.getUserRole(token).subscribe((resp: any) => {
+      if(resp.responseCodeJson.code == 200){
+        this.userPermission = resp.object
+      }
+    })
   }
 
   getData() {

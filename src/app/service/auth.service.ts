@@ -28,6 +28,8 @@ export class AuthService {
     ),
   };
   url: string = 'https://auth.alore.io:8443/auth/realms/master/protocol/openid-connect';
+  token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+
 
   constructor(private httpClient: HttpClient) { }
 
@@ -71,6 +73,24 @@ export class AuthService {
       customHeader
     );
   }
+
+  getUserRole(token: string){
+
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' + token
+      ),
+    };
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/user/getUserRole',
+      customHeader
+      
+    );
+   
+  }
+
+
 
 
   userDetailCheck(tokenHeader: string) {
@@ -337,7 +357,7 @@ export class AuthService {
   }
 
 
-  updateRole(token: string, role: any, userId: any) {
+  updateRole(role: any, userId: any) {
 
     let params = new HttpParams()
       .set('roleType', role)
@@ -347,7 +367,7 @@ export class AuthService {
       headers: new HttpHeaders().set(
         'Authorization',
         'Bearer ' +
-        token
+        this.token
       ),
     };
 
@@ -408,5 +428,21 @@ export class AuthService {
       'https://auth.alore.io:8443/auth/admin/realms/master/users?email=' + email,
       customHeader
     );
+  }
+
+  removeTeammates(payload: any){
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      ),
+    };
+
+    return this.httpClient.post('https://auth.alore.io:9090/invite/removeUser', payload,
+      customHeader
+    );
+   
   }
 }
