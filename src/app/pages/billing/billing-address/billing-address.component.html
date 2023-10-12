@@ -1,0 +1,192 @@
+<div class="container">
+    <div class="card_details_container">
+        <!-- <form [formGroup]="paymentForm" class="body">
+
+            <div class="card_details_container">
+                <h3 style="margin-bottom: 11px;">Card details</h3>
+                <p class="card_details_para">Please add your credit card details; we won’t charge you for the next 90 days, and we’ll notify you one week before any charges.</p>
+                <p class="credit_card_no">
+                    Card Number
+                </p>
+                <div class="text_Input_Extra_Small">
+                    <input type="text" 
+                    formControlName="cardNumber" 
+                    placeholder="Card Number" 
+                    [(ngModel)]="cardNumber"
+                    (change)="filledOrNot($event)"/>                
+                </div>
+    
+    
+                <div class="city_zip_code">
+                    <div class="zip_code">
+                        <p class="credit_card_no">
+                            Month
+                        </p>
+                        <div class="text_Input_Extra_Small">
+                            <input type="text" 
+                            formControlName="mm"
+                            placeholder="Month"
+                            [(ngModel)]="month"
+                            (change)="filledOrNot($event)" />
+                        </div>
+                    </div>
+                    <div class="zip_code">
+                        <p class="credit_card_no">
+                            Year
+                        </p>
+                        <div class="text_Input_Extra_Small">
+                            <input type="text" 
+                            formControlName="yy" 
+                            placeholder="Year"
+                            [(ngModel)]="year"
+                            (change)="filledOrNot($event)" />
+                        </div>
+                    </div>
+                    <div class="zip_code">
+                        <p class="credit_card_no">
+                            CVV
+                        </p>
+                        <div class="text_Input_Extra_Small">
+                            <input type="text" 
+                            formControlName="cvv" 
+                            placeholder="CVV"
+                            [(ngModel)]="cvv"
+                            (change)="filledOrNot($event)" />
+                        </div>
+                        <div class="card_error">{{errorMsg}}</div>
+                    </div>
+                   
+                </div> 
+                
+            </div>
+        </form> -->
+
+
+
+         <form [formGroup]="paymentForm" class="body">
+
+            <div class="card_details_container">
+                <h3 style="margin-bottom: 11px;">Card details</h3>
+                <p class="card_details_para">Please add your credit card details; we won’t charge you for the next 90 days, and we’ll notify you one week before any charges.</p>
+                
+                <div class="stripe_card">
+                    <ngx-stripe-card [options]="cardOptions" 
+                    [elementsOptions]="elementsOptions" 
+                    style="margin-bottom: 11px;">        
+                    </ngx-stripe-card>
+                    <div class="card_error">{{errorMsg}}</div>
+                </div>
+    
+                 
+                
+            </div>
+        </form>
+
+        <!-- with ngx stripe  -->
+        <!-- <div class="stripe_card">
+            <ngx-stripe-card [options]="cardOptions" [elementsOptions]="elementsOptions" style="margin-bottom: 50px;">        
+            </ngx-stripe-card>
+        </div> -->
+    
+        <!-- <button type="submit" (click)="createToken()">
+            CREATE TOKEN
+        </button> -->
+    </div>
+    <form [formGroup]="formControl" class="body">
+
+        <div class="billing_address_container">
+            <h3 style="margin-bottom: 11px;">Billing address</h3>
+            <p class="credit_card_no">
+                Name/Company Name*
+            </p>
+            <div class="text_Input_Extra_Small">
+                <input type="text" 
+                formControlName="companyName" 
+                placeholder="Write your Name/Company Name here"
+                [(ngModel)]="companyName"
+                (change)="filledOrNot($event)" />
+            </div>
+
+            <p class="credit_card_no">
+                Address Line 1*
+            </p>
+            <div class="text_Input_Extra_Small">
+                <input type="text" 
+                formControlName="addressLine1" 
+                placeholder="Write your Address Line 1 here"
+                [(ngModel)]="addressLine1"
+                (change)="filledOrNot($event)" />
+            </div>
+
+            <p class="credit_card_no">
+                Address Line 2
+            </p>
+            <div class="text_Input_Extra_Small">
+                <input type="text" formControlName="addressLine2" placeholder="Write your Address Line 2 here" />
+            </div>
+
+            <div class="city_zip_code">
+                <div class="city">
+                    <p class="credit_card_no">
+                        City*
+                    </p>
+                    <div class="text_Input_Extra_Small">
+                        <input type="text" 
+                        formControlName="city" 
+                        placeholder="Write your City here"
+                        [(ngModel)]="city"
+                        (change)="filledOrNot($event)" />
+                    </div>
+                </div>
+             
+                <div class="zip_code">
+                    <p class="credit_card_no">
+                        Phone Number*
+                    </p>
+                    <div class="text_Input_Extra_Small">
+                        <input type="text" 
+                        formControlName="phoneNumber" 
+                        placeholder="Write your Phone Number here" 
+                        [(ngModel)]="phoneNumber"
+                        (change)="filledOrNot($event)"/>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="credit_card_no">
+                Country*
+            </p>
+            <div class="text_Input_Extra_Small">
+                <!-- <button > -->
+
+                <input type="text" 
+                formControlName="country" 
+                placeholder="Select your country here"
+                [matMenuTriggerFor]="moreOptionBase" [(ngModel)]="selectedCountry" />
+          
+
+            </div>
+
+            <!-- <button (click)="onSubmit()" class="save_btn">Save</button> -->
+            <!-- <button  (click)="getCardToken()" class="save_btn" [disabled]="isDisabled">
+               Save createToken
+            </button>  -->
+            <button  (click)="createToken()" class="save_btn" [disabled]="isDisabled">
+                Save 
+             </button>  
+            <button (click)="rediectToChkCredential()" class="save_btn_secondary">Skip</button>
+        </div>
+    </form>
+    <!-- <button (click)="getCardToken()" class="save_btn" [disabled]="isDisabled">Save</button>  
+            <button (click)="rediectToChkCredential()" class="save_btn_secondary">Skip</button> -->
+</div>
+
+<mat-menu class="moreOptionCreate moreOptionCreateBase" #moreOptionBase="matMenu">
+    <button *ngFor="let country of countries; index as indexOfelement"
+        (click)="selectedCountry = country; num = indexOfelement" class="baseEditButton">
+        <!-- <img src="../../../assets/add_to_Work_Campaign.svg" alt=""> -->
+        <span>{{country}}</span>
+    </button>
+
+</mat-menu>

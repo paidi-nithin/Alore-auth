@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { IApprovalData } from 'src/app/interface/user';
+import { AuthService } from 'src/app/service/auth.service';
 import { UserControllerService } from 'src/app/service/user-controller.service';
 
 @Component({
@@ -12,10 +13,12 @@ export class ApprovalDashboardDataComponent implements OnInit {
   disabledButton: boolean = false;
   neutral: boolean = false;
   userData: IApprovalData[] = []
-
+  token !: string;
+  currentRole : number = 3;
 
   constructor(
     private userService: UserControllerService,
+    private authService: AuthService
   ) { }
 
   ngOnInit(): void {
@@ -53,5 +56,30 @@ export class ApprovalDashboardDataComponent implements OnInit {
     } else {
       return `0 Seconds`
     }
+  }
+
+  approveRequest(obj: any, index: number) {
+
+    let selectedUser = []
+    this.userData.splice(index,1)
+    const userData = {
+      approvalId: obj.approvalId,
+      companyId: '',
+      roleType: this.currentRole,
+      userId: obj.users.userId
+    }
+   
+
+    selectedUser.push(userData)
+
+    this.token = JSON.parse(localStorage.getItem('usrCompObj') || '').token || ''
+    console.log(this.token);
+    this.authService.approveUserInvitation(selectedUser, this.token).subscribe((resp: any) => {
+    })
+  }
+
+  rejectRequest(userId: string, index: number) {
+    this.userData.splice(index,1)
+    this.userService.rejectUser(userId).subscribe();
   }
 }

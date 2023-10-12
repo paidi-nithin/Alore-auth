@@ -1,0 +1,93 @@
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { BillingDetails } from '../model/billing';
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class PaymentService {
+
+  constructor(private httpClient: HttpClient) { }
+
+  getAllPlans(){
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    // console.log('token in getAllPlans: ',token);
+    const httpOptions = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      ),
+    };
+
+    return this.httpClient.get('https://auth.alore.io:9090/planDetails/getAllPlans', httpOptions);
+  }
+
+  getPlanDetailByType(type:number){
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    // console.log('token in getPlanDetailByType: ',token);
+    const httpOptions = {
+      headers: new HttpHeaders().set('Authorization','Bearer ' + token)
+    }
+
+    let param = new HttpParams().set('type',type);
+    return this.httpClient.get(`https://auth.alore.io:9090/planDetails/getByType?${param}`,httpOptions);
+  }
+
+  saveBilling(data: any): Observable<any>{
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    // console.log('token in saveBilling: ',token);
+    const httpOptions = {
+      headers : new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' + token
+      )
+    };
+
+   
+
+    const payload = {     
+      firstName: data.firstName,
+      lastName: "",
+      email: "",
+      transactionId: "",
+      address: data.address,
+      countryCode: "",
+      postalCode: data.postalCode,
+      city: data.city,
+      country: data.country,
+      state: "",
+      tokenId: data.tokenId,
+      cardId: data.cardId,
+      brand: data.brand,
+      cvc_check: data.cvc_check,
+      exp_Month: data.exp_Month,
+      exp_Year: data.exp_Year,
+      funding: data.funding,
+      last4Digit: data.last4Digit,
+      clientIp: data.clientIp,
+      couponName: data.couponName,
+      phoneNumber: data.phoneNumber
+    };
+    
+    return this.httpClient.post('https://auth.alore.io:9090/billing/save', payload, httpOptions);
+
+  }
+
+  saveCoupon(data:string): Observable<any>{
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    // console.log('token in saveCoupon: ',token);
+    const param = new HttpParams()
+    .set('couponName', data);
+    const httpOptions = {
+      headers : new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' + token
+      )
+    };
+    return this.httpClient.post(`https://auth.alore.io:9090/coupon/save?${param}`,{}, httpOptions);
+    
+  }
+}
+

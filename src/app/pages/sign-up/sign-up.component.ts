@@ -43,7 +43,7 @@ export class SignUpComponent implements OnInit {
     },
     {
       status: false,
-      label: 'min 8 chars',
+      label: 'min 12 chars',
     },
   ];
   headerToken: string = '';
@@ -212,7 +212,7 @@ export class SignUpComponent implements OnInit {
       this.passwordValidator[2].status =
         /^(?=.*[~`!@#$%^&*()--+={}\[\]|\\:;"'<>,.?/_₹]).*$/.test(value);
       // min 8 length validation
-      this.passwordValidator[4].status = value.length >= 8;
+      this.passwordValidator[4].status = value.length >= 12;
 
       this.passwordValidator.forEach((obj: IPasswordValidator) => {
         if (

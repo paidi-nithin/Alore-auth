@@ -1,5 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
+import { SaveCouponComponent } from 'src/app/pages/update-profile/save-coupon/save-coupon.component';
+// import { error } from 'console';
+import { UpdateProfileComponent } from 'src/app/pages/update-profile/update-profile.component';
+import { AuthService } from 'src/app/service/auth.service';
+import { DialogStateService } from 'src/app/service/dialog-state.service';
 import { LayoutService } from 'src/app/service/layout.service';
 
 @Component({
@@ -10,10 +16,14 @@ import { LayoutService } from 'src/app/service/layout.service';
 export class DashboardLayoutComponent implements OnInit {
 
   leftSidebar: boolean = false;
+  checkNewUser: any;
 
   constructor(
     public layoutService: LayoutService,
-    private router: Router
+    private router: Router,
+    private dialog: MatDialog,
+    private dialogStateService: DialogStateService,
+    private authService: AuthService
   ) { }
 
   ngOnInit(): void {
@@ -22,10 +32,74 @@ export class DashboardLayoutComponent implements OnInit {
     } else {
       this.router.navigateByUrl('')
     }
+
+    // const isDialogOpen = this.dialogStateService.getDialogState();
+    // if (isDialogOpen) {
+    //   this.openUpdateProfile();
+    // }
+
+   this.checkForNewUser();
+    
   }
 
   get isNavTreeShow() {
     let bool: Boolean = this.layoutService.getSidebarStatus;
     return bool;
   }
+
+  checkForNewUser(){
+    let accessToken = localStorage.getItem('responseAccessToken') || '';
+    this.authService.userDetailCheck(btoa(accessToken)).subscribe((resp: any) => {
+      // console.log('response in sign in in dashboard: ',resp);
+      // debugger;
+      this.checkNewUser = resp.object.userDetails;
+      // console.log('checkNewUser: ',this.checkNewUser);
+      // console.log('checkNewUser: ',typeof this.checkNewUser);
+      // console.log('cardDetails: ',resp.object.cardDetails);
+      let cardDetails = resp.object.cardDetails;
+      localStorage.setItem('cardDetails',cardDetails); 
+      if (this.checkNewUser == false)
+      {             
+          this.openUpdateProfile();            
+        
+      }
+      
+      else if(cardDetails == false){
+        this.openCouponPopup();
+      }
+      else{
+        console.log('do nothing');
+      }
+     
+    },
+    (err)=>{
+      console.log('error in isUserDetailPresent in dashboard: ',err);
+    }
+    );
+  }
+
+  openUpdateProfile() {
+    this.dialogStateService.setDialogState(true);
+    if(this.dialogStateService.getDialogState()){
+      const dialog = this.dialog.open(UpdateProfileComponent, {
+        backdropClass: 'backdrop-background',
+        disableClose: false
+  
+      }); 
+    }
+    
+    
+
+  }
+
+  openCouponPopup(){
+    const dialog = this.dialog.open(SaveCouponComponent, {
+      backdropClass: 'backdrop-background',
+      disableClose: true
+
+    });
+  }
+ 
+
+  
 }

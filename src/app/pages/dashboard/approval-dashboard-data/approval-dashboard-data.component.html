@@ -1,4 +1,4 @@
-<div class="maintainance">
+<div  *ngIf="userData.length == 0" class="maintainance"> 
   <img src="../../../../assets/img/under_maintainance.svg" alt="" srcset="">
   <div class="text">
     <p>Section under maintainance</p>
@@ -9,7 +9,7 @@
 <section class="table-Section">
     <table class="main-table">
       <tbody>
-        <tr class="particular-row" *ngFor="let user of userData">
+        <tr class="particular-row" *ngFor="let user of userData; let i = index">
           <td class="user-Details">
             <section>
               <div class="small_CheckBox_Div">
@@ -50,6 +50,10 @@
             Viewer
             <img class="dropdown-img" src="../assets/icons/more_Dropdown.svg" alt="" />
           </button>
+          </td>
+          <td class="three-Dot" style="display: flex; gap:10%; margin-top: 10px;" >
+            <button _ngcontent-fik-c205="" class="popup_Primary_Extra_Extra_Small_Button width_ex_sm" (click)="approveRequest(user, i)"> Approve </button>
+            <button _ngcontent-fik-c205="" class="popup_Delete_Extra_Extra_Small_Button width_ex_sm"  (click)="rejectRequest(user.users.userId, i)"> Reject </button>
           </td>
           <td class="three-Dot" >
             <section class="three-Dot" [matMenuTriggerFor]="moreOption">

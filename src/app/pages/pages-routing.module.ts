@@ -17,6 +17,8 @@ import { SignUpConfirmationEmailComponent } from './sign-up-confirmation-email/s
 import { UpdateProfileComponent } from './update-profile/update-profile.component';
 import { UserProfileComponent } from './user-profile/user-profile.component';
 import { SideMenuComponent } from '../layout/side-menu/side-menu.component';
+import { BillingComponent } from './billing/billing.component';
+import { SaveCouponComponent } from './update-profile/save-coupon/save-coupon.component';
 
 const routes: Routes = [
   {
@@ -78,6 +80,16 @@ const routes: Routes = [
         path: 'update',
         canActivate: [AuthGuard],
         component: UpdateProfileComponent
+      },
+      // {
+      //   path: 'billing',
+      //   component: BillingComponent,
+      //   pathMatch: 'full' 
+      // },
+      {
+        path: 'save-coupon',
+        component: SaveCouponComponent,
+        pathMatch: 'full' 
       }
       ]
   },
@@ -88,6 +100,11 @@ const routes: Routes = [
       {
         path: 'userProfile',
         component: UserProfileComponent,
+        pathMatch: 'full' 
+      },
+      {
+        path: 'billing',
+        component: BillingComponent,
         pathMatch: 'full' 
       }
       

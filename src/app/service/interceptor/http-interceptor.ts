@@ -13,19 +13,35 @@ import { NotificationService } from '../notification.service';
 export class HttpConfigInterceptor implements HttpInterceptor {
   router: any;
 
+
   constructor(
     private commonService: CommonService,
     private notificationSerivce: NotificationService
   ){}
 
+  ngOnInit():void{
+
+    localStorage.setItem('usrCompObj','');
+    localStorage.setItem('token','');
+  }
+
+
   intercept(req: HttpRequest<any>, next: HttpHandler):
     Observable<HttpEvent<any>> {
-
-    
+      // console.log("local: ",localStorage.getItem('usrCompObj'))
+      if(!localStorage.getItem('usrCompObj') || localStorage.getItem('usrCompObj')?.trim()==""){
+        // console.log("inside if")
+        localStorage.setItem('usrCompObj','{}');
+      }
+      const usrObj = JSON.parse(localStorage.getItem('usrCompObj') || '');
+      // console.log(usrObj);
+      
+      const token = JSON.parse(localStorage.getItem('usrCompObj') || '').token;
+      // console.log(token)
       const authReq = req.clone({
         headers: req.headers.set(
           'Authorization',
-          'Bearer ' + JSON.parse(localStorage.getItem('usrCompObj') || '').token || ''
+          'Bearer ' + token || '',
           // 'Content-Type': 'application/json'
         ),
       });

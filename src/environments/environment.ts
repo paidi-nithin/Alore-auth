@@ -3,9 +3,13 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false,
+  production: true,
   coreBackendUrl:'https://auth.alore.io:8443/auth',
   loginKey: 'kEdYkhmwhn6PprwOsxh5ggiYZquoCuai',
+  stripe: {
+    // publicKey: 'pk_test_51NqZuNSDASwkNcp93EBxTRegmtcyy76S040rF0OFVmKmOV8DJ76NWRfDQe148dnaH1HN9xBhSgR3Bx0BFQSHHU0i00rvzQRIf4',
+    publicKey: 'pk_live_ZTTQOkPlDjZhyokyzMJtRVoX00aQi5gXgV'
+  }
   
 };
 
