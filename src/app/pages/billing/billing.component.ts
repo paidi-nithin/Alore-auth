@@ -20,6 +20,7 @@ export class BillingComponent implements OnInit,  OnChanges {
   breadcrumbData: any[]=[];
   userNumber:number = 1;
   plansData:PlanDetails[] = [];
+  
   isChecked: boolean = false;
   planType:number = 0;
   calculatedMonthlyPriceInYear:string = '';
@@ -40,6 +41,7 @@ export class BillingComponent implements OnInit,  OnChanges {
     private fb: FormBuilder,
     private toastNotification: ToastNotificationService,
     private notificationService: NotificationService,
+    // private cdr: ChangeDetectorRef
     ) { }
 
   ngOnInit(): void {
@@ -61,13 +63,20 @@ export class BillingComponent implements OnInit,  OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     this.getPlanDetailByType();
+    // this.cdr.detectChanges();
+    // this.increaseUser();
   }
 
   increaseUser(){
+    this.cdr.detectChanges();
     this.userNumber++;
+
     console.log('userNumber in increaseUser: ',this.userNumber);
-    this.monthlyPrice = parseFloat(this.monthlyPriceInString.replace('$','')) * this.userNumber
+    this.monthlyPrice = parseFloat(this.monthlyPriceInString.replace('$','')) * this.userNumber;  
+    // this.monthlyPrice = '$' + this.monthlyPrice;
     this.yearlyPrice = parseFloat(this.yearlyPriceInString.replace('$',''))*this.userNumber
+    // this.yearlyPrice = '$' + this.yearlyPrice;
+    
   }
 
   decreaseUser(){
@@ -75,7 +84,9 @@ export class BillingComponent implements OnInit,  OnChanges {
       this.userNumber--;
       console.log('userNumber in decreaseOrder: ',this.userNumber)
       this.monthlyPrice = parseFloat(this.monthlyPriceInString.replace('$','')) * this.userNumber
+      this.monthlyPrice = '$' + this.monthlyPrice;
       this.yearlyPrice = parseFloat(this.yearlyPriceInString.replace('$',''))*this.userNumber
+      this.yearlyPrice = '$' + this.yearlyPrice;
     }
 
   }
@@ -141,18 +152,21 @@ export class BillingComponent implements OnInit,  OnChanges {
         this.plansData = response.list;
         console.log('plansData in getPlanDetailByType: ',this.plansData);
         // if(this.planType == 1){
-          this.plansData.forEach((data:any)=>{
-             console.log('data inside forEach loop of getPlanByType: ',data);
-             this.monthlyPrice = this.userNumber * parseFloat(data.monthlyPrice.replace('$',''));
-             this.monthlyPriceInString = data.monthlyPrice;
-             this.monthlyPrice = '$' + this.monthlyPrice;
-            //  console.log('monthlyPrice in number: ',parseFloat(data.monthlyPrice.replace('$','')))
-             this.yearlyPrice = this.userNumber * parseFloat(data.yearlyPrice.replace('$',''));
-             this.yearlyPriceInString = data.yearlyPrice;
-             this.yearlyPrice = '$' + this.yearlyPrice;
-             console.log('monthlyPrice inside forEach loop of getPlanByType: ',this.monthlyPrice);
-             console.log('yearlyPrice inside forEach loop of getPlanByType: ',this.yearlyPrice);  
-          })
+          // this.plansData.map((data:any)=>{
+          //    console.log('data inside forEach loop of getPlanByType: ',data);
+          //    this.monthlyPrice = this.userNumber * parseFloat(data.monthlyPrice.replace('$',''));
+          //    console.log('monthlyPrice dataType: ',typeof  this.monthlyPrice);
+          //    this.monthlyPriceInString = data.monthlyPrice;
+          //    this.monthlyPrice = '$' + this.monthlyPrice;
+          //   //  data.monthlyPrice = this.monthlyPrice;
+          //   //  console.log('monthlyPrice in number: ',parseFloat(data.monthlyPrice.replace('$','')))
+          //   //  this.yearlyPrice = this.userNumber * parseFloat(data.yearlyPrice.replace('$',''));
+          //   //  this.yearlyPriceInString = data.yearlyPrice;
+          //    this.yearlyPrice = '$' + this.yearlyPrice;
+          //    data.yearlyPrice = this.yearlyPrice;
+          //    console.log('monthlyPrice inside forEach loop of getPlanByType: ',this.monthlyPrice);
+          //    console.log('yearlyPrice inside forEach loop of getPlanByType: ',this.yearlyPrice);  
+          // })
         // }
       }
     })
