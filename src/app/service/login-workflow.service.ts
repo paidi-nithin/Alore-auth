@@ -4,6 +4,8 @@ import { BehaviorSubject } from 'rxjs';
 import { NotificationEnum } from '../interface/enum/notification-enum';
 import { AuthService } from './auth.service';
 import { NotificationService } from './notification.service';
+import { MatDialog } from '@angular/material/dialog';
+import { UpdateProfileComponent } from '../pages/update-profile/update-profile.component';
 
 @Injectable({
   providedIn: 'root'
@@ -122,7 +124,8 @@ export class LoginWorkflowService {
     private authService : AuthService,
     private router: Router,
     private notificationService : NotificationService,
-    private activateRoute: ActivatedRoute
+    private activateRoute: ActivatedRoute,
+    
   ) { }
 
   // ngOnInit(): void {
@@ -146,6 +149,7 @@ export class LoginWorkflowService {
     } else {
       // validating user login token
       return this.authService.validateUser(token).subscribe((resp) => {
+        // console.log('response in loginworkflow validate user: ',resp);
         switch (resp.reqid) {
           case 1:
             this.checkDomain(token, returnUrl);
@@ -228,6 +232,8 @@ export class LoginWorkflowService {
       });
     }
   }
+
+
 
   checkDomain(token : string, returnUrl : string) {
     this.authService.checkDomain(token).subscribe((resp) => {

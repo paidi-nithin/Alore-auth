@@ -3,10 +3,12 @@ import { FormGroup, FormControl, Validators, RequiredValidator } from '@angular/
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationEnum } from 'src/app/model/notification-enum';
 import { IuserProfile } from 'src/app/model/user';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ToastNotificationService } from 'src/app/service/toast-notification.service';
 import { UserSettingService } from 'src/app/service/user-setting.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
+import { SaveCouponComponent } from './save-coupon/save-coupon.component';
+import { DialogStateService } from 'src/app/service/dialog-state.service';
 
 
 
@@ -36,15 +38,17 @@ export class UpdateProfileComponent implements OnInit {
   img : any;
   fd: any;
   selectedImage: any;
+  disableUploadBtn:boolean = true;
   
-
   constructor(
     public loginWorkflow: LoginWorkflowService,
     public dialogRef: MatDialogRef<UpdateProfileComponent>,
     private userSetting : UserSettingService,
     private router: Router,
     private route: ActivatedRoute,
-    private toastNotification: ToastNotificationService
+    private toastNotification: ToastNotificationService,
+    private dialog: MatDialog,
+    private dialogStateService: DialogStateService
     
   ) { 
    dialogRef.disableClose = true;
@@ -52,6 +56,7 @@ export class UpdateProfileComponent implements OnInit {
 
   ngOnInit(): void {
     this.token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    // this.saveCoupon();
   }
 
  
@@ -79,6 +84,7 @@ export class UpdateProfileComponent implements OnInit {
     reader.readAsDataURL(files[0]); 
     reader.onload = (_event) => { 
         this.img = reader.result; 
+        this.disableUploadBtn = false;
     }
   }
 
@@ -93,6 +99,7 @@ export class UpdateProfileComponent implements OnInit {
       jobTitle: this.userData.value.jobTitle
     }
     this.userSetting.getUpdateProfile(this.token ,userProfileData).subscribe((resp: any) => { 
+      console.log('response in getUpdateProfile: ',resp);
       if(resp.responseCodeJson.code === 200) {
 
         this.toastNotification.addNotification(
@@ -100,7 +107,9 @@ export class UpdateProfileComponent implements OnInit {
           ``,
           NotificationEnum.SUCCESS
         )
-        this.uploadImage()
+        this.uploadImage();
+        // this.disableUploadBtn = false;
+
       }
     });
 
@@ -116,15 +125,34 @@ export class UpdateProfileComponent implements OnInit {
     
     this.userSetting.uploadImage(this.fd)
     .subscribe((res: any) => {
-      if (res.responseCodeJson.code === 200) {
-      
+      if (res.responseCodeJson.code === 200) {       
         this.toastNotification.addNotification(
           'Image successfully uploaded!',
           ``,
           NotificationEnum.SUCCESS
         )
+        this.dialogStateService.setDialogState(false);
+
+        let cardDetails = localStorage.getItem('cardDetails');
+        // console.log('cardDetails in updateProfile component: ',cardDetails);
+        // console.log('type of cardDetails in updateProfile component: ',typeof cardDetails);
+        if(cardDetails == 'false'){
+          this.openCouponPopup();
+        }
+        
+        
       }
     })
+
+    //this.openCouponPopup()
+  }
+
+  openCouponPopup(){
+    const dialog = this.dialog.open(SaveCouponComponent, {
+      backdropClass: 'backdrop-background',
+      disableClose: true
+
+    });
   }
 
 

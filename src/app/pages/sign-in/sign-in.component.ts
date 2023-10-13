@@ -9,6 +9,7 @@ import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { NotificationService } from 'src/app/service/notification.service';
 import { AddEmailForgotPasswordComponent } from '../forgot-password/add-email-forgot-password/add-email-forgot-password.component';
 import { UpdateProfileComponent } from '../update-profile/update-profile.component';
+import { DialogStateService } from 'src/app/service/dialog-state.service';
 
 @Component({
   selector: 'app-sign-in',
@@ -48,7 +49,8 @@ export class SignInComponent implements OnInit {
     private router: Router,
     private dialog: MatDialog,
     public loginWorkflow: LoginWorkflowService,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    private dialogStateService: DialogStateService
   ) {
     this.getApplicationToken()
   }
@@ -92,6 +94,8 @@ export class SignInComponent implements OnInit {
     this.loginWorkflow.resendVerification.subscribe((resp: any) => {
       console.log(resp)
     })
+
+    // this.openUpdateProfile();
   }
 
   getApplicationToken() {
@@ -131,7 +135,8 @@ export class SignInComponent implements OnInit {
       (resp) => {
         // console.log(resp)
         if (resp?.access_token) {
-
+          // console.log('resp.accessToken: ',resp?.access_token);
+          localStorage.setItem('responseAccessToken',resp?.access_token);
           // if returnto parameter exist it will be redirect back, else normal validation will be executed
           this.loginWorkflow.userEmail.next(this.formControl.value.email);
           this.loginWorkflow.validateUser(
@@ -140,12 +145,18 @@ export class SignInComponent implements OnInit {
           );
           // this.validToken = btoa(resp.access_token);
           this.authService.userDetailCheck(btoa(resp.access_token)).subscribe((resp: any) => {
+            // console.log('response in sign in: ',resp);
+            // debugger;
             this.checkNewUser = resp.object;
-          
-            if (!this.checkNewUser) {
+            
+
+             // if (this.checkNewUser)
+            if (!this.checkNewUser && resp.responseCodeJson.code == 200)
+            {             
+                // this.openUpdateProfile();            
               
-              this.openUpdateProfile();
             } 
+           
           });
         } else {
           this.loginWorkflow.submitButton.next(false)
@@ -178,11 +189,18 @@ export class SignInComponent implements OnInit {
   // }
 
   openUpdateProfile() {
+    this.dialogStateService.setDialogState(true);
     const dialog = this.dialog.open(UpdateProfileComponent, {
       backdropClass: 'backdrop-background',
-      disableClose: true
+      disableClose: false
 
     });
+    
+    // const isDialogOpen = this.dialogStateService.getDialogState();
+    // if (isDialogOpen) {
+    //   this.dialog.open(UpdateProfileComponent);
+    // }
+
   }
 
   // forgotPassword() {

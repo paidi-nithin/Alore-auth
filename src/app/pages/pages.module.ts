@@ -48,6 +48,11 @@ import { ChangePasswordDialogComponent } from './user-profile/user-security/chan
 import { AddProfileImageDialogComponent } from './user-profile/user-info/add-profile-image-dialog/add-profile-image-dialog.component';
 import { AddTeammateDialogComponent } from './dashboard/add-teammate-dialog/add-teammate-dialog.component';
 import { AddEmailForgotPasswordComponent } from './forgot-password/add-email-forgot-password/add-email-forgot-password.component';
+import { BillingComponent } from './billing/billing.component';
+import { BillingAddressComponent } from './billing/billing-address/billing-address.component';
+import { NgxStripeModule } from 'ngx-stripe';
+import { environment } from 'src/environments/environment';
+import { SaveCouponComponent } from './update-profile/save-coupon/save-coupon.component';
 
 
 
@@ -98,6 +103,9 @@ import { AddEmailForgotPasswordComponent } from './forgot-password/add-email-for
     AddProfileImageDialogComponent,
     AddTeammateDialogComponent,
     AddEmailForgotPasswordComponent,
+    BillingComponent,
+    BillingAddressComponent,
+    SaveCouponComponent,
    
 
   ],
@@ -107,6 +115,8 @@ import { AddEmailForgotPasswordComponent } from './forgot-password/add-email-for
     FormsModule,
     ReactiveFormsModule,
     SharedModule,
+    // NgxStripeModule.forRoot(environment.stripe.publicKey)
+    NgxStripeModule.forRoot('pk_live_ZTTQOkPlDjZhyokyzMJtRVoX00aQi5gXgV')
     
    
   ],

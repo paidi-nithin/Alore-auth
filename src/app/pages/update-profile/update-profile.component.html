@@ -116,9 +116,9 @@
                                 <img *ngIf = "!isImageUploaded" src = "../../../../../assets/icon/upload-icon.svg" alt="">
                                 <img *ngIf = "isImageUploaded" width="90" height="90" src = {{img}} alt="">
 
-                                <p class="text-upload">Drag and Drop your file (only .jpg, .png & .jpeg files)</p>
-                                <p class="text-upload">or</p>
-                                <p class="text-upload"> Click <span>here</span> to browse
+                                <p class="text-upload" *ngIf = "!isImageUploaded">Drag and Drop your file (only .jpg, .png & .jpeg files)</p>
+                                <p class="text-upload" *ngIf = "!isImageUploaded">or</p>
+                                <p class="text-upload" *ngIf = "!isImageUploaded"> Click <span>here</span> to browse
                                 </p>
                             </div>
                         </div>
@@ -140,9 +140,10 @@
 
 
                     <div class="next_Button_Div">
-                        <button (click)="getUserData(); dialogRef.close()" class="primary_Normal_Button_Blue width_ex_sml">
+                        <button (click)="getUserData(); dialogRef.close()" class="primary_Normal_Button_Blue width_ex_sml"
+                        [disabled]="disableUploadBtn">
 
-                            <span> Upload</span>
+                            <span > Upload</span>
                         </button>
 
 

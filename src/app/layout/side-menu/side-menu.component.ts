@@ -21,21 +21,21 @@ export class SideMenuComponent implements OnInit {
       icon: 'document',
       link: 'https://campaign.alore.io/',
     },
-    {
-      name: 'Table',
-      icon: 'folder',
-      link: 'http://app.alore.io/',
-    },
-    {
-      name: 'Docs',
-      icon: 'mail',
-      link: 'https://docs.alore.io/',
-    },
-    {
-      name: 'Database',
-      icon: 'search',
-      link: 'http://database.alore.io/',
-    },
+    // {
+    //   name: 'Table',
+    //   icon: 'folder',
+    //   link: 'http://app.alore.io/',
+    // },
+    // {
+    //   name: 'Docs',
+    //   icon: 'mail',
+    //   link: 'https://docs.alore.io/',
+    // },
+    // {
+    //   name: 'Database',
+    //   icon: 'search',
+    //   link: 'http://database.alore.io/',
+    // },
   ];
 
 

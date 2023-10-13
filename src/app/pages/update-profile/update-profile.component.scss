@@ -2,7 +2,8 @@
     width: 660px;
     background: #ffffff;
     padding: 40px 32px;
-    row-gap: 50px;
+    // row-gap: 50px;
+    row-gap: 20px;
     display: flex;
     flex-direction: column;
     cursor: default;
@@ -107,6 +108,7 @@
       display: flex;
   
       .primary_Normal_Button_Blue {
+        margin-top: 11px;
         margin-right: 24px;
         width: 100px;
         padding: 0;
@@ -237,7 +239,7 @@
       width: -webkit-fill-available;
       margin-bottom: 20px;
       position: relative;
-  
+      height: 47px !important;
       input {
         font-family: "Inter";
         font-style: normal;
@@ -458,6 +460,14 @@
     justify-content: center;
     height:100%;
     width:100%;
+    // height: 890px;
+    // height: 760px;
+    // height: 700px;
+    height: 655px;
+  }
+
+  ::ng-deep .mat-dialog-container{
+    overflow: hidden !important;
   }
 
   .dismisable_alert {
@@ -508,13 +518,15 @@
     border-width: 2px;
     border-color: var(--alore-main-blue);
     border-radius: 10px;
-    height: 200px;
+    // height: 200px;
+    height: 100px !important; 
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
     text-align: center;
-    margin-bottom:60px;
+    // margin-bottom:60px;
+    margin-bottom: 5px;
 
     &.uploading {
         background-color: #7f33fa33;
@@ -859,11 +871,12 @@
       }
   }
 
-  .file-input {
-      height: 200px;
-      width: 550px;
-      opacity: 0;
-      background-color: red;
-      position: absolute;
-  }
+  // .file-input {
+  //     // height: 200px;
+  //     height: 100px;
+  //     width: 550px;
+  //     opacity: 0;
+  //     background-color: red;
+  //     position: absolute;
+  // }
 }

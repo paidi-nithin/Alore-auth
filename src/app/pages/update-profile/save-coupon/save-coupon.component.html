@@ -1,0 +1,24 @@
+<div class="container">
+    
+    <form [formGroup]="formControl" class="body">
+
+        <div class="billing_address_container">
+            <h3 style="margin-bottom: 20px;">Apply Coupon</h3>
+            <p class="credit_card_no">
+                Enter Coupon
+            </p>
+            <div class="text_Input_Extra_Small">
+                <input type="text" formControlName="couponName" placeholder="Write your Coupon here" />
+                
+            </div>
+            <div style="color: red; margin-bottom: 10px;" *ngIf="errormsg">{{errormsg}}</div>
+         
+
+            <button (click)="saveCoupon()" class="save_btn">Save</button>
+            <button (click)="openBillingPopup()" class="save_btn_secondary" style="margin-left: 20px;">Skip</button>
+
+        </div>
+    </form>
+</div>
+
+
