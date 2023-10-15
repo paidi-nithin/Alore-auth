@@ -356,7 +356,8 @@ export class BillingAddressComponent implements OnInit {
   // }
 
   rediectToChkCredential(){    
-      this.router.navigateByUrl('dashboard');  
+      // this.router.navigateByUrl('dashboard'); 
+      // this.router.navigateByUrl(''); 
       this.dialogRef.close();
     // this.dialogRefCoupon.close();
   }
