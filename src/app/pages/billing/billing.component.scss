@@ -76,7 +76,7 @@
     line-height: 112%;
     letter-spacing: .02em;
     width: -webkit-fill-available;
-    margin: 15px;
+    margin: 15px 0px;
 
 }
 
@@ -136,19 +136,35 @@
     padding: 3px;
   }
 
+  .upper_part_container{
+    display: flex;
+    justify-content: center;
+    
+  }
 
   .upper_part{
-    padding: 100px;
-    padding-top: 0px;
+    width: 80%;
+    padding: 36px;
+    // padding-top: 0px;
     display: flex;
     flex-direction: row;
     column-gap: 60px;
     justify-content: center;
     margin-left: 12px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    margin-right: 11px;
+    border-radius: 11px;
+  }
+
+  @media only screen and (min-width: 900px){
+    .upper_part{
+      width: 92%;
+    }
   }
 
   .switch {
     position: relative;
+    margin-top: 7px;
   }
   
   .switch label {
@@ -197,6 +213,7 @@
     margin-left: -116px;
     font-family: 'Inter';
     font-weight: 700;
+    padding-left: 2px;
   }
 
   .two_month_off{
@@ -210,6 +227,7 @@
     display: flex;
     flex-direction: row;
     align-items: center;
+    margin-top: -9px;
   }
  
 
@@ -226,6 +244,7 @@
     font-size: 20px;
     height: 21px;
     border: 1px solid #334BFA;
+    text-align: center;
 
   } 
 
@@ -276,6 +295,8 @@
     border-bottom-left-radius: 5px;
     border: none;
   }
+
+
 
   .apply_coupon{
     padding: 14px;
@@ -332,4 +353,15 @@
 }
   }
   
-  
+.red{
+  background-color: #ffeef2;
+  color: #ec6181;
+  text-align: center;
+  font-weight: 500;
+  padding: 8px;
+  margin-left: -12px;
+  margin-right: -12px;
+  border-top-right-radius: 11px;
+  border-top-left-radius: 11px;
+  margin-top: -32px;
+}  

@@ -10,7 +10,7 @@
 </div>
 
 
-
+<div class="upper_part_container">
 <div class="upper_part">
   
     <div class="switch">  
@@ -32,18 +32,22 @@
     <div class="coupon_area">
       <form [formGroup]="formControl" class="body">
         <div class="coupon_details" style="display: flex;">
-          <input type="text" formControlName = "couponName" class="coupon_input" placeholder="Enter coupon code">
+          <input type="text" formControlName = "couponName" class="coupon_input" placeholder="Enter coupon code" required>
           <button class="apply_coupon" (click)="saveCoupon()">Apply</button>
       </div>  
       </form>              
     </div> 
+</div>
 </div>
 
 <div class="billing_container">
   <div class="card_container">
     <div class="row">
       <div class="card" *ngFor="let plan of plansData">
-        <div class="container" *ngIf="planType == 1">
+
+        <!-- for init -->
+        <div class="container"  *ngIf="planType == 0">
+          <p class="red" *ngIf="plan.planName == 'Smart'">Most Popular</p>
           <h4><b style="font-size: 31px;">{{plan.planName}}</b></h4>
           <p class="sub_heading" *ngIf="plan.planName == 'Essential'">Get started with email deliverability</p>
           <p class="sub_heading" *ngIf="plan.planName == 'Smart'">Give your deliverability a huge boost.</p>
@@ -54,11 +58,31 @@
           </p>
           <hr class="horizental_line">
           <p class="monthly_price">Monthly Cost
-            <span>{{plan.monthlyPrice}}</span>
+            <span>${{(+plan.monthlyPrice.substring(1)*userNumber)}}</span>
           </p>
+          <button class="popup_Primary_Large_Button" (click)="openbillingAddressModal()">Choose plan</button>
+        </div>
+        <!-- init end -->
+
+        <div class="container" *ngIf="planType == 1">
+          <p class="red" *ngIf="plan.planName == 'Smart'">Most Popular</p>
+          <h4><b style="font-size: 31px;">{{plan.planName}}</b></h4>
+          <p class="sub_heading" *ngIf="plan.planName == 'Essential'">Get started with email deliverability</p>
+          <p class="sub_heading" *ngIf="plan.planName == 'Smart'">Give your deliverability a huge boost.</p>
+          <hr class="horizental_line">
+          <p class="price">
+            ${{ (+plan.monthlyPrice.substring(1))*userNumber}}
+            <span class="per_year">/month</span>
+          </p>
+          <hr class="horizental_line">
+          <p class="monthly_price">Monthly Cost
+            <span>${{(+plan.monthlyPrice.substring(1)*userNumber)}}</span>
+          </p>
+          <button class="popup_Primary_Large_Button" (click)="openbillingAddressModal()">Choose plan</button>
         </div>
 
         <div class="container" *ngIf="planType == 2">
+          <p class="red" *ngIf="plan.planName == 'Smart'">Most Popular</p>
           <h4><b style="font-size: 31px;">{{plan.planName}}</b></h4>
           <p class="sub_heading" *ngIf="plan.planName == 'Essential'">Get started with email deliverability</p>
           <p class="sub_heading" *ngIf="plan.planName == 'Smart'">Give your deliverability a huge boost.</p>
@@ -70,14 +94,17 @@
           <hr class="horizental_line">
           <div class="monthly_price">Monthly cost
             <div>
-              <span style="text-decoration: line-through; color: gray;" *ngIf="plan.planName == 'Essential'">$29</span>
-              <span style="text-decoration: line-through; color: gray;" *ngIf="plan.planName == 'Smart'">$49</span>
+              <span style="text-decoration: line-through; color: gray;" *ngIf="plan.planName == 'Essential'">${{29*userNumber}}</span>
+              <span style="text-decoration: line-through; color: gray;" *ngIf="plan.planName == 'Smart'">${{49*userNumber}}</span>
               <span>
-                ${{ ((+plan.yearlyPrice.substring(1))/12).toFixed(2)}}
+               ${{ (((+plan.yearlyPrice.substring(1))/12)*userNumber).toFixed(2)}}
+
+               <!-- <span>${{(+plan.monthlyPrice.substring(1)*userNumber)}}</span> -->
               </span>
             </div>
             
           </div>
+          <button class="popup_Primary_Large_Button" (click)="openbillingAddressModal()">Choose plan</button>
         </div>
        
 

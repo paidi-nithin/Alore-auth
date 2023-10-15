@@ -222,7 +222,9 @@ export class BillingAddressComponent implements OnInit {
           // Error creating the token
           // console.log(response.error.message);
           this.errorMsg = response.error.message || '';
+          // this.rediectToChkCredential();
         }
+        // this.rediectToChkCredential();
       });
   }
   // pay(): void {

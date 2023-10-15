@@ -152,6 +152,7 @@ export class SignInComponent implements OnInit {
 
              // if (this.checkNewUser)
             if (!this.checkNewUser && resp.responseCodeJson.code == 200)
+            // if(true)
             {             
                 // this.openUpdateProfile();            
               
