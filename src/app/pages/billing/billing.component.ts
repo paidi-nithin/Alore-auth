@@ -115,10 +115,14 @@ export class BillingComponent implements OnInit,  OnChanges {
       this.planType = 2;
       console.log('planType in toggleChange: ',this.planType);
     }
-    else{
+    else if(!this.isChecked){
       this.planType = 1;
       console.log('planType in toggleChange: ',this.planType);
     }
+    else{
+       this.planType = 0;
+    }
+   
     this.getPlanDetailByType();
     
   }
@@ -126,22 +130,25 @@ export class BillingComponent implements OnInit,  OnChanges {
   getPlanDetailByTypeInitial(){
     this.paymentService.getPlanDetailByType(1).subscribe((response:any)=>{
       console.log('response in getDetailTypeInitial: ',response);
-      if(response.responseCodeJson.code == 200){
-        this.plansData = response.list;
-        console.log('plansData: ',this.plansData);
-        if(this.planType == 1){
-          this.plansData.forEach((data:any)=>{
-            console.log('monthlyData: ',data);
-            console.log('monthlyPriceInYear: ',data.yearlyPrice);
+      // if(response.responseCodeJson.code == 200){
+        // if(this.planType == 1){
+          this.plansData = response.list;
+          console.log('plansData: ',this.plansData);
+        // }
+        
+        // if(this.planType == 1){
+        //   this.plansData.forEach((data:any)=>{
+        //     console.log('monthlyData: ',data);
+        //     console.log('monthlyPriceInYear: ',data.yearlyPrice);
                         
-            console.log('monthlyPrice in getPlanDetailByType: ',data.monthlyPrice);
-            this.monthlyPriceInYear = data.monthlyPrice;
-            this.cdr.detectChanges();
-            console.log(data.yearlyPrice)
+        //     console.log('monthlyPrice in getPlanDetailByType: ',data.monthlyPrice);
+        //     this.monthlyPriceInYear = data.monthlyPrice;
+        //     this.cdr.detectChanges();
+        //     console.log(data.yearlyPrice)
            
-          })
-        }
-      }
+        //   })
+        // }
+      // }
     })
   }
 
@@ -152,21 +159,17 @@ export class BillingComponent implements OnInit,  OnChanges {
         this.plansData = response.list;
         console.log('plansData in getPlanDetailByType: ',this.plansData);
         // if(this.planType == 1){
-          // this.plansData.map((data:any)=>{
-          //    console.log('data inside forEach loop of getPlanByType: ',data);
-          //    this.monthlyPrice = this.userNumber * parseFloat(data.monthlyPrice.replace('$',''));
-          //    console.log('monthlyPrice dataType: ',typeof  this.monthlyPrice);
-          //    this.monthlyPriceInString = data.monthlyPrice;
-          //    this.monthlyPrice = '$' + this.monthlyPrice;
-          //   //  data.monthlyPrice = this.monthlyPrice;
-          //   //  console.log('monthlyPrice in number: ',parseFloat(data.monthlyPrice.replace('$','')))
-          //   //  this.yearlyPrice = this.userNumber * parseFloat(data.yearlyPrice.replace('$',''));
-          //   //  this.yearlyPriceInString = data.yearlyPrice;
-          //    this.yearlyPrice = '$' + this.yearlyPrice;
-          //    data.yearlyPrice = this.yearlyPrice;
-          //    console.log('monthlyPrice inside forEach loop of getPlanByType: ',this.monthlyPrice);
-          //    console.log('yearlyPrice inside forEach loop of getPlanByType: ',this.yearlyPrice);  
-          // })
+        //   this.plansData.map((data:any)=>{
+        //      console.log('data inside forEach loop of getPlanByType: ',data);
+        //      this.monthlyPrice = this.userNumber * parseFloat(data.monthlyPrice.replace('$',''));
+        //      console.log('monthlyPrice dataType: ',typeof  this.monthlyPrice);
+        //      this.monthlyPriceInString = data.monthlyPrice;
+        //      this.monthlyPrice = '$' + this.monthlyPrice;        
+        //      this.yearlyPrice = '$' + this.yearlyPrice;
+        //      data.yearlyPrice = this.yearlyPrice;
+        //      console.log('monthlyPrice inside forEach loop of getPlanByType: ',this.monthlyPrice);
+        //      console.log('yearlyPrice inside forEach loop of getPlanByType: ',this.yearlyPrice);  
+        //   })
         // }
       }
     })
@@ -174,9 +177,10 @@ export class BillingComponent implements OnInit,  OnChanges {
 
   saveCoupon(){
     this.paymentService.saveCoupon(this.formControl.value.couponName).subscribe((resp:any)=>{
+      console.log('couponValue: ',this.formControl.value.couponName);
       // localStorage.setItem('couponName', this.formControl.value.couponName);
       console.log('response of saveCoupon from billing component: ',resp);
-      if(resp.code == 200){
+      if(resp.code == 200 && this.formControl.value.couponName.length != 0){
           this.notificationService.addNotification(
           resp.code.message,
           'Coupon has been applied successfully',
@@ -184,7 +188,7 @@ export class BillingComponent implements OnInit,  OnChanges {
         );       
        
         
-      } else {     
+      } else if(resp.code == 409){     
 
         this.notificationService.addNotification(
           resp.code.message,
@@ -193,6 +197,15 @@ export class BillingComponent implements OnInit,  OnChanges {
         );       
       
       }
+
+      else{
+        this.notificationService.addNotification(
+          resp.code.message,
+          'Please fill the coupon first',
+          NotificationEnum.DANGER
+        );
+      }
+
 
     
     })

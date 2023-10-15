@@ -17,6 +17,7 @@ export class DashboardLayoutComponent implements OnInit {
 
   leftSidebar: boolean = false;
   checkNewUser: any;
+  billingPath: boolean = this.router.url === '/billing'
 
   constructor(
     public layoutService: LayoutService,
@@ -38,7 +39,16 @@ export class DashboardLayoutComponent implements OnInit {
     //   this.openUpdateProfile();
     // }
 
-   this.checkForNewUser();
+    if (this.router.url === '/billing') {
+      // Stop the function execution
+      this.router.navigate(['/billing']);
+    }
+
+    if(!this.billingPath){
+      this.checkForNewUser();
+    }
+
+  
     
   }
 
@@ -65,8 +75,14 @@ export class DashboardLayoutComponent implements OnInit {
       }
       
       else if(cardDetails == false){
+        console.log('inside card details from dashboard comp')
         this.openCouponPopup();
       }
+
+      // else if (this.router.url === '/billing') {
+      //   // Stop the function execution
+      //   this.router.navigate(['/billing']);
+      // }
       else{
         console.log('do nothing');
       }
