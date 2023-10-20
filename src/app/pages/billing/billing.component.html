@@ -2,9 +2,9 @@
     <div class="header-content">
         <div class="header">
           <p>Billing Details</p>
-          <div>
+          <!-- <div>
             <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb>
-          </div>
+          </div> -->
         </div>
     </div>
 </div>
@@ -29,25 +29,20 @@
             <button class="minus_btn" (click)="increaseUser()">+</button>
         </div>      
     </div>
-    <div class="coupon_area">
-      <form [formGroup]="formControl" class="body">
-        <div class="coupon_details" style="display: flex;">
-          <input type="text" formControlName = "couponName" class="coupon_input" placeholder="Enter coupon code" required>
-          <button class="apply_coupon" (click)="saveCoupon()">Apply</button>
-      </div>  
-      </form>              
-    </div> 
+
 </div>
 </div>
 
 <div class="billing_container">
   <div class="card_container">
     <div class="row">
-      <div class="card" *ngFor="let plan of plansData">
+      <div class="card" *ngFor="let plan of plansData; let i = index ">
 
         <!-- for init -->
-        <div class="container"  *ngIf="planType == 0">
-          <p class="red" *ngIf="plan.planName == 'Smart'">Most Popular</p>
+        <div class="container"  *ngIf="planType == 0 ;">
+          <p class="green" *ngIf="plan.planId == '001' && isMonthlyEssentialActivated">Active Plan</p>
+          <p class="green" *ngIf="plan.planId == '002' && isMonthlySmartActivated">Active Plan</p>
+          <p class="red" *ngIf="plan.planName == 'Smart'  && !(plan.planId == '002' && isMonthlySmartActivated) ">Most Popular</p>
           <h4><b style="font-size: 31px;">{{plan.planName}}</b></h4>
           <p class="sub_heading" *ngIf="plan.planName == 'Essential'">Get started with email deliverability</p>
           <p class="sub_heading" *ngIf="plan.planName == 'Smart'">Give your deliverability a huge boost.</p>
@@ -60,12 +55,16 @@
           <p class="monthly_price">Monthly Cost
             <span>${{(+plan.monthlyPrice.substring(1)*userNumber)}}</span>
           </p>
-          <button class="popup_Primary_Large_Button" (click)="openbillingAddressModal()">Choose plan</button>
+          <!-- <button class="popup_Primary_Large_Button" (click)="openbillingAddressModal()">Choose plan</button> -->
+          <button class="popup_Primary_Large_Button" (click)="openCouponPopup(i)">Choose plan</button>
         </div>
         <!-- init end -->
 
+        <!-- monthly plan  -->
         <div class="container" *ngIf="planType == 1">
-          <p class="red" *ngIf="plan.planName == 'Smart'">Most Popular</p>
+          <p class="green" *ngIf="plan.planId == '001' && isMonthlyEssentialActivated">Active Plan</p>
+          <p class="green" *ngIf="plan.planId == '002' && isMonthlySmartActivated">Active Plan</p>
+          <p class="red" *ngIf="plan.planName == 'Smart'  && !(plan.planId == '002' && isMonthlySmartActivated) ">Most Popular</p>
           <h4><b style="font-size: 31px;">{{plan.planName}}</b></h4>
           <p class="sub_heading" *ngIf="plan.planName == 'Essential'">Get started with email deliverability</p>
           <p class="sub_heading" *ngIf="plan.planName == 'Smart'">Give your deliverability a huge boost.</p>
@@ -78,11 +77,17 @@
           <p class="monthly_price">Monthly Cost
             <span>${{(+plan.monthlyPrice.substring(1)*userNumber)}}</span>
           </p>
-          <button class="popup_Primary_Large_Button" (click)="openbillingAddressModal()">Choose plan</button>
-        </div>
+          <!-- <button class="popup_Primary_Large_Button" (click)="openbillingAddressModal()">Choose plan</button> -->
+          <button class="popup_Primary_Large_Button" (click)="openCouponPopup(i)">Choose plan</button>
+        </div> 
+        <!-- monthly plan end  -->
 
+
+        <!-- yearly plan  -->
         <div class="container" *ngIf="planType == 2">
-          <p class="red" *ngIf="plan.planName == 'Smart'">Most Popular</p>
+          <p class="green" *ngIf="plan.planId == '003' && isYearlyEssentialActivated">Active Plan</p>
+          <p class="green" *ngIf="plan.planId == '004' && isYearlySmartActivated">Active Plan</p>
+          <p class="red" *ngIf="plan.planName == 'Smart'  && !(plan.planId == '004' && isYearlySmartActivated) ">Most Popular</p>
           <h4><b style="font-size: 31px;">{{plan.planName}}</b></h4>
           <p class="sub_heading" *ngIf="plan.planName == 'Essential'">Get started with email deliverability</p>
           <p class="sub_heading" *ngIf="plan.planName == 'Smart'">Give your deliverability a huge boost.</p>
@@ -98,13 +103,14 @@
               <span style="text-decoration: line-through; color: gray;" *ngIf="plan.planName == 'Smart'">${{49*userNumber}}</span>
               <span>
                ${{ (((+plan.yearlyPrice.substring(1))/12)*userNumber).toFixed(2)}}
-
+                
                <!-- <span>${{(+plan.monthlyPrice.substring(1)*userNumber)}}</span> -->
               </span>
             </div>
             
           </div>
-          <button class="popup_Primary_Large_Button" (click)="openbillingAddressModal()">Choose plan</button>
+          <!-- <button class="popup_Primary_Large_Button" (click)="openbillingAddressModal()">Choose plan</button> -->
+          <button class="popup_Primary_Large_Button" (click)="openCouponPopup(i)">Choose plan</button>
         </div>
        
 

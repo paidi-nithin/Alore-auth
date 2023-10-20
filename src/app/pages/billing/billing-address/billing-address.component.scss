@@ -250,3 +250,9 @@ ngx-stripe-card button {
 ngx-stripe-card button:hover {
   background-color: #0056b3;
 }
+
+.flex_btn{
+  display: flex;
+  flex-direction: row;
+
+}

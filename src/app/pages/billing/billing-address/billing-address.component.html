@@ -82,15 +82,20 @@
             </div>
         </form>
 
-        <!-- with ngx stripe  -->
-        <!-- <div class="stripe_card">
-            <ngx-stripe-card [options]="cardOptions" [elementsOptions]="elementsOptions" style="margin-bottom: 50px;">        
-            </ngx-stripe-card>
+     
+
+
+        <!-- for new payment  -->
+        <!-- <h2>Collection Payment Intent</h2>
+        <div [formGroup]="stripeTest">
+            <input formControlName="name" />
+            <input formControlName="amount" />
+            <ngx-stripe-card [options]="cardOptions" [elementsOptions]="elementsOptions"></ngx-stripe-card>
+            <button type="submit" (click)="createToken()">
+                PAY
+            </button>
         </div> -->
-    
-        <!-- <button type="submit" (click)="createToken()">
-            CREATE TOKEN
-        </button> -->
+        <!--new payment end  -->
     </div>
     <form [formGroup]="formControl" class="body">
 
@@ -168,14 +173,16 @@
 
             </div>
 
-            <!-- <button (click)="onSubmit()" class="save_btn">Save</button> -->
-            <!-- <button  (click)="getCardToken()" class="save_btn" [disabled]="isDisabled">
-               Save createToken
-            </button>  -->
-            <button  (click)="createToken()" class="save_btn" [disabled]="isDisabled">
-                Save 
-             </button>  
-            <button (click)="rediectToChkCredential()" class="save_btn_secondary">Skip</button>
+            <div class="flex_btn">
+                <button  (click)="createToken()" class="save_btn" [disabled]="isDisabled">
+                    <span [hidden]="isPaymentDone"> Pay ${{data}}  </span> 
+                     <span class="" *ngIf="isPaymentDone">
+                         <img src="../../../../assets/img/spinner.gif" style="height:36px;">
+                     </span>
+                  </button>
+                 <button (click)="rediectToChkCredential()" class="save_btn_secondary">Skip</button>
+            </div>
+            
         </div>
     </form>
     <!-- <button (click)="getCardToken()" class="save_btn" [disabled]="isDisabled">Save</button>  

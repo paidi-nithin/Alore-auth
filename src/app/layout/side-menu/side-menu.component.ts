@@ -38,7 +38,10 @@ export class SideMenuComponent implements OnInit {
     // },
   ];
 
-
+  isProfileLoaded: boolean = false;
+  userImage =  "";
+  isUserImagePresent: boolean = false;
+  userInitials = "";
   constructor(
     public layoutService: LayoutService,
     private router: Router,
@@ -46,6 +49,22 @@ export class SideMenuComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.commonService.getUserProfileImage().subscribe((resp: any) => {
+       console.log('response in sidebar: ',resp); 
+      if(resp.responseCodeJson.code === 200){
+        this.userImage = resp.object.profilePicture;
+
+        if(this.userImage != ""){
+            this.isUserImagePresent = true;
+        }
+
+        else{
+            this.userInitials = resp.object.firstName.charAt(0) + resp.object.lastName.charAt(0);
+        }
+        
+        this.isProfileLoaded = true;
+      }
+    })
   }
 
   get getNavStatus() {
@@ -75,5 +94,9 @@ export class SideMenuComponent implements OnInit {
         this.router.navigateByUrl('')
       }
     })
+  }
+
+  userProfile(){
+    this.router.navigate(['userProfile'])
   }
 }

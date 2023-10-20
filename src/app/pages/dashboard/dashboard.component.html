@@ -47,11 +47,14 @@
       <app-user-dashboard-data *ngSwitchCase="'Users'">
       </app-user-dashboard-data>
   
-      <app-guest-dashboard-data *ngSwitchCase="'Guests'">
+      <app-guest-dashboard-data *ngSwitchCase="'Guests'">  app-billing
       </app-guest-dashboard-data>
   
-      <app-billing-dashboard-data  *ngSwitchCase="'Billing'">
-      </app-billing-dashboard-data>
+      <!-- <app-billing-dashboard-data  *ngSwitchCase="'Billing'">  
+      </app-billing-dashboard-data> -->
+
+      <app-billing  *ngSwitchCase="'Billing'">  
+      </app-billing>
   
       <app-approval-dashboard-data *ngSwitchCase="'Approval'">
       </app-approval-dashboard-data>

@@ -19,26 +19,26 @@ export class SideTreeStructureComponent implements OnInit {
      name: 'Drip Campaigner',
      link: 'http://campaign.alore.io/'
     },
-    {
-     name: 'Inbox by Alore',
-     link: ''
-    },
-    {
-     name: 'Calendar',
-     link: ''
-    },
+    // {
+    //  name: 'Inbox by Alore',
+    //  link: ''
+    // },
+    // {
+    //  name: 'Calendar',
+    //  link: ''
+    // },
     {
      name: 'Blaze Alore',
      link: 'https://blaze.alore.io/'
     },
-    {
-     name: 'Docs by Alore',
-     link: 'https://docs.alore.io/'
-    },
-    {
-     name: 'Tables by Alore',
-     link: 'https://alore.io/'
-    },
+    // {
+    //  name: 'Docs by Alore',
+    //  link: 'https://docs.alore.io/'
+    // },
+    // {
+    //  name: 'Tables by Alore',
+    //  link: 'https://alore.io/'
+    // },
    ]
 
 
