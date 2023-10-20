@@ -14,8 +14,8 @@
             <div style="color: red; margin-bottom: 10px;" *ngIf="errormsg">{{errormsg}}</div>
          
 
-            <button (click)="saveCoupon()" class="save_btn">Save</button>
-            <button (click)="openBillingPopup()" class="save_btn_secondary" style="margin-left: 20px;">Skip</button>
+            <button (click)="saveCoupon('save')" class="save_btn">Save</button>
+            <button (click)="openBillingPopup('skip')" class="save_btn_secondary" style="margin-left: 20px;">Skip</button>
 
         </div>
     </form>

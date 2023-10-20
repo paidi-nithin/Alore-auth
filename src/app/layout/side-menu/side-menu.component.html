@@ -20,6 +20,30 @@
         </div>
     </div>
     <div class="footer">
+
+        <!-- for user profile in sidebar  -->
+        
+        <div (click)="userProfile()" *ngIf="isProfileLoaded" style="margin-bottom: 15px">
+            
+            <div matTooltipClass="small_Primary_Tooltip" matTooltipPosition="above" matTooltip="Profile">
+      
+              <img class="user-profile-image" *ngIf="isUserImagePresent" [src]=userImage alt="" />
+      
+              <button *ngIf="!isUserImagePresent && userInitials!= ''"
+                class="small_Avatar_No_Image_Not_Online round_{{ userInitials[0].toLowerCase() }} user-profile">
+      
+                <span class="small_Avatar_No_Image_Not_Online_Initial"> {{ userInitials }} </span>
+      
+              </button>
+      
+              <div *ngIf="!isUserImagePresent && userInitials === '' || null" class="medium_Avatar_Image_Not_Online">
+                <img src="../../../assets/Image.svg" alt="" />
+              </div>
+      
+            </div>
+      
+          </div>
+        <!-- for user profile in sidebar end  -->
         <button
             
             matTooltipClass="small_Primary_Tooltip"

@@ -17,7 +17,8 @@ export class DashboardLayoutComponent implements OnInit {
 
   leftSidebar: boolean = false;
   checkNewUser: any;
-  billingPath: boolean = this.router.url === '/billing'
+  billingPath: boolean = this.router.url === '/billing';
+  userProfilePath: boolean = this.router.url === '/userProfile'
 
   constructor(
     public layoutService: LayoutService,
@@ -44,9 +45,13 @@ export class DashboardLayoutComponent implements OnInit {
       this.router.navigate(['/billing']);
     }
 
-    if(!this.billingPath){
+    if(!this.billingPath && !this.userProfilePath){
       this.checkForNewUser();
     }
+
+    // if(!this.userProfilePath){
+    //   this.checkForNewUser();
+    // }
 
   
     

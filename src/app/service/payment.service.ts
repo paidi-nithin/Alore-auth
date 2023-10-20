@@ -68,18 +68,20 @@ export class PaymentService {
       last4Digit: data.last4Digit,
       clientIp: data.clientIp,
       couponName: data.couponName,
-      phoneNumber: data.phoneNumber
+      phoneNumber: data.phoneNumber,
+      planId: data.planId
     };
     
     return this.httpClient.post('https://auth.alore.io:9090/billing/save', payload, httpOptions);
 
   }
 
-  saveCoupon(data:string): Observable<any>{
+  saveCoupon(data:any): Observable<any>{
     const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
     // console.log('token in saveCoupon: ',token);
     const param = new HttpParams()
-    .set('couponName', data);
+    .set('couponName', data.couponName)
+    .set('planId', data.planId);
     const httpOptions = {
       headers : new HttpHeaders().set(
         'Authorization',
@@ -89,5 +91,46 @@ export class PaymentService {
     return this.httpClient.post(`https://auth.alore.io:9090/coupon/save?${param}`,{}, httpOptions);
     
   }
+
+  saveCard(data:any):Observable<any>{
+    console.log('data in saveCard: ',data);
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    const httpOptions = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' + token
+      )
+    };
+    const param = new HttpParams().set('customerId', data.customerId).set('cardToken', data.cardToken);
+    return this.httpClient.post(`https://auth.alore.io:9090/payment/saveCard?${param}`,{},httpOptions);
+    
+  }
+
+ createPaymentIntent(data:any):Observable<any>{
+  console.log('data in createPaymentIntent: ',data);
+  console.log('type of amount: ',typeof data.amount);
+  console.log('card in cardPaymentIntent: ',data.card._componentName );
+  const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    const httpOptions = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' + token
+      )
+    };
+    let currencies = ['usd']
+  const param = new HttpParams().set('amount', data.amount*100);
+  // const param = new HttpParams().set('amount', 10*100);
+  return this.httpClient.post(`https://auth.alore.io:9090/payment/createIntent?${param}`,{},httpOptions);
+ }
+
+ getUserPlan():Observable<any>{
+  const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+  const httpOptions = {
+    headers: new HttpHeaders().set('Authorization','Bearer ' + token)
+  }
+  return this.httpClient.get('https://auth.alore.io:9090/planDetails/getUserPlan', httpOptions)
+ }
+
+
 }
 

@@ -81,9 +81,13 @@
 
     .footer {
         display: flex;
-        align-items: flex-end;
+        // align-items: flex-end;
+        align-items: center;
         flex: var(--sidebar-bottom);
 
+        //new added
+        flex-direction: column;
+        //newly added end
         button{
             border-radius: 50%;
             margin-bottom: 32px;
@@ -142,4 +146,20 @@
   z-index: 2;
   left: 20px;
   bottom: -6px;
+}
+
+.user-profile-image {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.small_Avatar_No_Image_Not_Online {
+  width: 32px !important;
+  height: 32px !important;
+
+  .small_Avatar_No_Image_Not_Online_Initial {
+    font-size: 18px !important;
+  }
 }

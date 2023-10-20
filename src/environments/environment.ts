@@ -8,7 +8,8 @@ export const environment = {
   loginKey: 'kEdYkhmwhn6PprwOsxh5ggiYZquoCuai',
   stripe: {
     // publicKey: 'pk_test_51NqZuNSDASwkNcp93EBxTRegmtcyy76S040rF0OFVmKmOV8DJ76NWRfDQe148dnaH1HN9xBhSgR3Bx0BFQSHHU0i00rvzQRIf4',
-    publicKey: 'pk_live_ZTTQOkPlDjZhyokyzMJtRVoX00aQi5gXgV'
+    // publicKey: 'pk_test_51NqZuNSDASwkNcp93EBxTRegmtcyy76S040rF0OFVmKmOV8DJ76NWRfDQe148dnaH1HN9xBhSgR3Bx0BFQSHHU0i00rvzQRIf4'
+    publicKey: 'pk_test_ZAzvBzXQqiehRZqWP2oMl1UU00TZF7OcPV'
   }
   
 };
