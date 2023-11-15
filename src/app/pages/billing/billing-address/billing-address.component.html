@@ -75,6 +75,7 @@
                     style="margin-bottom: 11px;">        
                     </ngx-stripe-card>
                     <div class="card_error">{{errorMsg}}</div>
+                    <div class="card_error" *ngIf="data < 1">Please note a $1 refundable amount will be charged for saving your card.</div>
                 </div>
     
                  
@@ -175,7 +176,8 @@
 
             <div class="flex_btn">
                 <button  (click)="createToken()" class="save_btn" [disabled]="isDisabled">
-                    <span [hidden]="isPaymentDone"> Pay ${{data}}  </span> 
+                    <span [hidden]="isPaymentDone" *ngIf="data > 1"> Pay ${{data}}  </span>
+                    <span [hidden]="isPaymentDone" *ngIf="data < 1"> Pay ${{1}}  </span>  
                      <span class="" *ngIf="isPaymentDone">
                          <img src="../../../../assets/img/spinner.gif" style="height:36px;">
                      </span>

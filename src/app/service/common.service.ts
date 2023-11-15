@@ -40,7 +40,7 @@ export class CommonService {
   getUserProfileImage(){
 
     let token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
-    console.log('token in getProfileImage: ',token);
+    // console.log('token in getProfileImage: ',token);
     const customHeader = {
         headers: new HttpHeaders().set(
         'Authorization',

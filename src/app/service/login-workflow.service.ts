@@ -236,6 +236,7 @@ export class LoginWorkflowService {
 
 
   checkDomain(token : string, returnUrl : string) {
+   
     this.authService.checkDomain(token).subscribe((resp) => {
       this.submitButton.next(false)
       switch (resp.reqid) {

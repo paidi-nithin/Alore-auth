@@ -79,7 +79,7 @@ export class BillingComponent implements OnInit,  OnChanges {
     this.cdr.detectChanges();
     this.userNumber++;
 
-    console.log('userNumber in increaseUser: ',this.userNumber);
+    // console.log('userNumber in increaseUser: ',this.userNumber);
     this.monthlyPrice = parseFloat(this.monthlyPriceInString.replace('$','')) * this.userNumber;  
     // this.monthlyPrice = '$' + this.monthlyPrice;
     this.yearlyPrice = parseFloat(this.yearlyPriceInString.replace('$',''))*this.userNumber
@@ -90,7 +90,7 @@ export class BillingComponent implements OnInit,  OnChanges {
   decreaseUser(){
     if(this.userNumber > 1){
       this.userNumber--;
-      console.log('userNumber in decreaseOrder: ',this.userNumber)
+      // console.log('userNumber in decreaseOrder: ',this.userNumber)
       this.monthlyPrice = parseFloat(this.monthlyPriceInString.replace('$','')) * this.userNumber
       this.monthlyPrice = '$' + this.monthlyPrice;
       this.yearlyPrice = parseFloat(this.yearlyPriceInString.replace('$',''))*this.userNumber
@@ -101,10 +101,10 @@ export class BillingComponent implements OnInit,  OnChanges {
 
   getAllPlans(){
     this.paymentService.getAllPlans().subscribe((resp:any)=>{
-      console.log('response in billingComponet: ',resp);
+      // console.log('response in billingComponet: ',resp);
       if(resp.responseCodeJson.code == 200){
         this.plansData = resp.list;
-        console.log('plansData: ',this.plansData);
+        // console.log('plansData: ',this.plansData);
       }
     })
   }
@@ -118,14 +118,14 @@ export class BillingComponent implements OnInit,  OnChanges {
   onToggleChange(){
     // this.isChecked = event.target.value;
     this.isChecked = !this.isChecked
-    console.log(this.isChecked);
+    // console.log(this.isChecked);
     if(this.isChecked){
       this.planType = 2;
-      console.log('planType in toggleChange: ',this.planType);
+      // console.log('planType in toggleChange: ',this.planType);
     }
     else if(!this.isChecked){
       this.planType = 1;
-      console.log('planType in toggleChange: ',this.planType);
+      // console.log('planType in toggleChange: ',this.planType);
     }
     else{
        this.planType = 0;
@@ -137,28 +137,28 @@ export class BillingComponent implements OnInit,  OnChanges {
 
   getPlanDetailByTypeInitial(){
     this.paymentService.getPlanDetailByType(1).subscribe((response:any)=>{
-      console.log('response in getDetailTypeInitial: ',response);     
+      // console.log('response in getDetailTypeInitial: ',response);     
           this.plansData = response.list;
-          console.log('plansData: ',this.plansData);
+          // console.log('plansData: ',this.plansData);
      
     })
   }
 
   getPlanDetailByType(){
     this.paymentService.getPlanDetailByType(this.planType).subscribe((response:any)=>{
-      console.log('response in getPlanDetailType: ',response);
+      // console.log('response in getPlanDetailType: ',response);
       if(response.responseCodeJson.code == 200){
         this.plansData = response.list;
-        console.log('plansData in getPlanDetailByType: ',this.plansData);    
+        // console.log('plansData in getPlanDetailByType: ',this.plansData);    
       }
     })
   }
 
   saveCoupon(){
     this.paymentService.saveCoupon(this.formControl.value.couponName).subscribe((resp:any)=>{
-      console.log('couponValue: ',this.formControl.value.couponName);
+      // console.log('couponValue: ',this.formControl.value.couponName);
       // localStorage.setItem('couponName', this.formControl.value.couponName);
-      console.log('response of saveCoupon from billing component: ',resp);
+      // console.log('response of saveCoupon from billing component: ',resp);
       if(resp.code == 200 && this.formControl.value.couponName.length != 0){
           this.notificationService.addNotification(
           resp.code.message,
@@ -191,27 +191,27 @@ export class BillingComponent implements OnInit,  OnChanges {
   }
 
   openCouponPopup(index:number){
-    console.log('index of plansData: ',index);
-    console.log(this.plansData[index]);
+    // console.log('index of plansData: ',index);
+    // console.log(this.plansData[index]);
     if(this.plansData[index].planType == 1){
       let monthlyAmountInString = this.plansData[index].monthlyPrice;
-      console.log('monthlyAmountInString: ',monthlyAmountInString);
+      // console.log('monthlyAmountInString: ',monthlyAmountInString);
       let monthlyAmountInInteger = parseFloat(monthlyAmountInString.replace('$', ''));
-      console.log('monthlyAmountInInteger: ',monthlyAmountInInteger);
+      // console.log('monthlyAmountInInteger: ',monthlyAmountInInteger);
       this.totalAmount = monthlyAmountInInteger*this.userNumber;
-      console.log('totalAmount in monthlyPlan: ',this.totalAmount);
+      // console.log('totalAmount in monthlyPlan: ',this.totalAmount);
       this.planId = this.plansData[index].planId;
-      console.log('selectedPlanId: ',this.planId);
+      // console.log('selectedPlanId: ',this.planId);
     }
     if(this.plansData[index].planType == 2){
       let yearlyAmountInString = this.plansData[index].yearlyPrice;
-      console.log('yearlyAmountInString: ',yearlyAmountInString);
+      // console.log('yearlyAmountInString: ',yearlyAmountInString);
       let yearlyAmountInInteger = parseFloat(yearlyAmountInString.replace('$',''));
-      console.log('yearlyAmountInInteger: ',yearlyAmountInInteger);
+      // console.log('yearlyAmountInInteger: ',yearlyAmountInInteger);
       this.totalAmount = yearlyAmountInInteger*this.userNumber;
-      console.log('totalAmount in yearlyPlan: ',this.totalAmount);
+      // console.log('totalAmount in yearlyPlan: ',this.totalAmount);
       this.planId = this.plansData[index].planId;
-      console.log('selectedPlanId: ',this.planId);
+      // console.log('selectedPlanId: ',this.planId);
     }
 
     let planDetails = {
@@ -229,27 +229,48 @@ export class BillingComponent implements OnInit,  OnChanges {
 
   getUserPlan(){
     this.paymentService.getUserPlan().subscribe((res:any)=>{
-      console.log('response in getUserPlan: ',res);
+      // console.log('response in getUserPlan: ',res);
       if(res.responseCodeJson.code == 200){
         // this.isPlanActivated = true;
-        if(res.object.planId == '001'){
-          this.isPlanActivated = true;
-          this.isMonthlyEssentialActivated = true
-        }
-        else if(res.object.planId == '002'){
-          this.isPlanActivated = true;
-          this.isMonthlySmartActivated = true;
-        }
-        else if(res.object.planId == '003'){
-          this.isPlanActivated = true;
-          this.isYearlyEssentialActivated = true
-        }
-        else if(res.object.planId == '004'){
-          this.isPlanActivated = true;
-          this.isYearlySmartActivated = true
-        }
-        else{
-          console.log('No plan activated');
+        // if(res.object.planId == '001'){
+        //   this.isPlanActivated = true;
+        //   this.isMonthlyEssentialActivated = true
+        // }
+        // else if(res.object.planId == '002'){
+        //   this.isPlanActivated = true;
+        //   this.isMonthlySmartActivated = true;
+        // }
+        // else if(res.object.planId == '003'){
+        //   this.isPlanActivated = true;
+        //   this.isYearlyEssentialActivated = true
+        // }
+        // else if(res.object.planId == '004'){
+        //   this.isPlanActivated = true;
+        //   this.isYearlySmartActivated = true
+        // }
+        // else{
+        //   console.log('No plan activated');
+        // }
+
+        switch (res.object.planId) {
+          case '001':
+            this.isPlanActivated = true;
+            this.isMonthlyEssentialActivated = true;
+            break;
+          case '002':
+            this.isPlanActivated = true;
+            this.isMonthlySmartActivated = true;
+            break;
+          case '003':
+            this.isPlanActivated = true;
+            this.isYearlyEssentialActivated = true;
+            break;
+          case '004':
+            this.isPlanActivated = true;
+            this.isYearlySmartActivated = true;
+            break;
+          default:
+            // console.log('No plan activated');
         }
       }
     })
