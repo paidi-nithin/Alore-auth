@@ -117,7 +117,8 @@ import { SaveCouponComponent } from './update-profile/save-coupon/save-coupon.co
     SharedModule,
     // NgxStripeModule.forRoot(environment.stripe.publicKey)
     // NgxStripeModule.forRoot('pk_test_51NqZuNSDASwkNcp93EBxTRegmtcyy76S040rF0OFVmKmOV8DJ76NWRfDQe148dnaH1HN9xBhSgR3Bx0BFQSHHU0i00rvzQRIf4')
-    NgxStripeModule.forRoot('pk_test_ZAzvBzXQqiehRZqWP2oMl1UU00TZF7OcPV')
+    // NgxStripeModule.forRoot('pk_test_ZAzvBzXQqiehRZqWP2oMl1UU00TZF7OcPV')
+    NgxStripeModule.forRoot('pk_live_ZTTQOkPlDjZhyokyzMJtRVoX00aQi5gXgV')
    
   ],
   providers: [

@@ -69,7 +69,8 @@ export class PaymentService {
       clientIp: data.clientIp,
       couponName: data.couponName,
       phoneNumber: data.phoneNumber,
-      planId: data.planId
+      planId: data.planId,
+      transactionAmount: data.transactionAmount
     };
     
     return this.httpClient.post('https://auth.alore.io:9090/billing/save', payload, httpOptions);
@@ -93,7 +94,7 @@ export class PaymentService {
   }
 
   saveCard(data:any):Observable<any>{
-    console.log('data in saveCard: ',data);
+    // console.log('data in saveCard: ',data);
     const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
     const httpOptions = {
       headers: new HttpHeaders().set(
@@ -107,9 +108,9 @@ export class PaymentService {
   }
 
  createPaymentIntent(data:any):Observable<any>{
-  console.log('data in createPaymentIntent: ',data);
-  console.log('type of amount: ',typeof data.amount);
-  console.log('card in cardPaymentIntent: ',data.card._componentName );
+  // console.log('data in createPaymentIntent: ',data);
+  // console.log('type of amount: ',typeof data.amount);
+  // console.log('card in cardPaymentIntent: ',data.card._componentName );
   const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
     const httpOptions = {
       headers: new HttpHeaders().set(

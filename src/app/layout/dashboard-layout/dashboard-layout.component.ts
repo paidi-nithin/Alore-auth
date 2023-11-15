@@ -79,7 +79,8 @@ export class DashboardLayoutComponent implements OnInit {
         
       }
       
-      else if(cardDetails == false){
+      else if(cardDetails == false)      
+    {
         console.log('inside card details from dashboard comp')
         this.openCouponPopup();
       }

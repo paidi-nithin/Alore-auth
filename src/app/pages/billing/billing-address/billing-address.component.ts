@@ -143,11 +143,11 @@ export class BillingAddressComponent implements OnInit {
     this.selectedCountry = this.countries[72];
     const url = this.route.snapshot.queryParamMap.get('returnto');
     this.returnUrl = url || '';
-    console.log('final amount in billingAddressComp: ', this.data);
+    // console.log('final amount in billingAddressComp: ', this.data);
 
    
     this.planId = localStorage.getItem('planId') || '';
-    console.log('planId in billing address comp: ', this.planId);
+    // console.log('planId in billing address comp: ', this.planId);
 
   }
 
@@ -211,13 +211,14 @@ export class BillingAddressComponent implements OnInit {
       last4Digit: this.last4Digit,
       clientIp: this.clientIp,
       couponName: localStorage.getItem('couponName'),
-      planId: this.planId
+      planId: this.planId,
+      transactionAmount: this.data.toString()
     }).subscribe((resp: any) => {
       // debugger;
-      console.log('response in saveBilling: ', resp);
+      // console.log('response in saveBilling: ', resp);
       // console.log('response in saveBilling: ',resp,"    errorMsg: ",this.errorMsg);
       this.customerId = resp.object.customerId;
-      console.log('customerId: ', this.customerId);
+      // console.log('customerId: ', this.customerId);
       if (resp.code == 200 && this.errorMsg == "") {
         this.rediectToChkCredential();
       }
@@ -245,7 +246,7 @@ export class BillingAddressComponent implements OnInit {
       customerId: this.customerId
     }
     this.paymentService.saveCard(data).subscribe((resp: any) => {
-      console.log('response in saveCard from billing comp: ', resp);
+      // console.log('response in saveCard from billing comp: ', resp);
   
     })  
   }
@@ -254,15 +255,16 @@ export class BillingAddressComponent implements OnInit {
 
 
   createPaymentIntent() {
+    this.data = this.data > 1 ? this.data : 1
     let data = {
       amount: this.data,
       card: this.card.element
     }
     this.paymentService.createPaymentIntent(data).subscribe((resp: any) => {
-      console.log('response in createPaymentIntent: ', resp);
-      console.log('response object in createPaymentIntent: ', JSON.parse(resp.object));
+      // console.log('response in createPaymentIntent: ', resp);
+      // console.log('response object in createPaymentIntent: ', JSON.parse(resp.object));
       let piObj = JSON.parse(resp.object)
-      console.log('client secret in createPaymentIntent: ', piObj.client_secret);
+      // console.log('client secret in createPaymentIntent: ', piObj.client_secret);
       this.clientSecret = piObj.client_secret;
       this.pay();
     }) 
@@ -281,7 +283,7 @@ export class BillingAddressComponent implements OnInit {
         },
       },
     }).subscribe((res: any) => {    
-      console.log('res in payment: ', res);
+      // console.log('res in payment: ', res);
       if (res.paymentIntent.status == "succeeded") {
         this.notificationService.addNotification(
           res.status,

@@ -50,7 +50,7 @@ export class SideMenuComponent implements OnInit {
 
   ngOnInit(): void {
     this.commonService.getUserProfileImage().subscribe((resp: any) => {
-       console.log('response in sidebar: ',resp); 
+      //  console.log('response in sidebar: ',resp); 
       if(resp.responseCodeJson.code === 200){
         this.userImage = resp.object.profilePicture;
 

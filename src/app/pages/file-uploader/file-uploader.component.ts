@@ -88,7 +88,7 @@ export class FileUploaderComponent implements OnInit {
       this.selectedFile = event.target.result;
     };
     reader.onerror = (event: any) => {
-      console.log("File could not be read: " + event.target.error.code);
+      // console.log("File could not be read: " + event.target.error.code);
     };
     reader.readAsDataURL(selectedFile);
 

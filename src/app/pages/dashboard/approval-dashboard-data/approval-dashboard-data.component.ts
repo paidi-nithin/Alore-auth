@@ -29,7 +29,7 @@ export class ApprovalDashboardDataComponent implements OnInit {
     this.userService.getApprovalList().subscribe((resp: any) => {
       if (resp.responseCodeJson.code === 200) {
         this.userData = resp.list
-        console.log(this.userData)
+        // console.log(this.userData)
       }
     })
   }
@@ -73,7 +73,7 @@ export class ApprovalDashboardDataComponent implements OnInit {
     selectedUser.push(userData)
 
     this.token = JSON.parse(localStorage.getItem('usrCompObj') || '').token || ''
-    console.log(this.token);
+    // console.log(this.token);
     this.authService.approveUserInvitation(selectedUser, this.token).subscribe((resp: any) => {
     })
   }
