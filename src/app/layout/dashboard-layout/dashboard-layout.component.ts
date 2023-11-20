@@ -35,24 +35,17 @@ export class DashboardLayoutComponent implements OnInit {
       this.router.navigateByUrl('')
     }
 
-    // const isDialogOpen = this.dialogStateService.getDialogState();
-    // if (isDialogOpen) {
-    //   this.openUpdateProfile();
-    // }
-
+  
     if (this.router.url === '/billing') {
       // Stop the function execution
-      this.router.navigate(['/billing']);
+      // this.router.navigate(['/billing']);
     }
 
     if(!this.billingPath && !this.userProfilePath){
-      this.checkForNewUser();
+      // this.checkForNewUser();
     }
 
-    // if(!this.userProfilePath){
-    //   this.checkForNewUser();
-    // }
-
+   
   
     
   }

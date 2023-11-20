@@ -78,7 +78,8 @@ export class PaymentService {
   }
 
   saveCoupon(data:any): Observable<any>{
-    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    // const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    const token = btoa(localStorage.getItem('responseAccessToken') || '{}');
     // console.log('token in saveCoupon: ',token);
     const param = new HttpParams()
     .set('couponName', data.couponName)

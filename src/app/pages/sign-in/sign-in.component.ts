@@ -10,6 +10,7 @@ import { NotificationService } from 'src/app/service/notification.service';
 import { AddEmailForgotPasswordComponent } from '../forgot-password/add-email-forgot-password/add-email-forgot-password.component';
 import { UpdateProfileComponent } from '../update-profile/update-profile.component';
 import { DialogStateService } from 'src/app/service/dialog-state.service';
+import { SaveCouponComponent } from '../update-profile/save-coupon/save-coupon.component';
 
 @Component({
   selector: 'app-sign-in',
@@ -60,8 +61,21 @@ export class SignInComponent implements OnInit {
     const url = this.route.snapshot.queryParamMap.get('returnto');
     const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '[]  ');
     this.returnUrl = url || '';
-    if (usrCompObj?.token) {
-      this.loginWorkflow.validateUser(usrCompObj.token, this.returnUrl)
+    if (usrCompObj?.token) {      
+      // debugger;
+   
+      this.loginWorkflow.validateUser(usrCompObj.token, this.returnUrl);
+      // (() => {        
+      //      this.validateUserByPlan()       
+      // })();
+      // window.location.reload();
+
+    //   setTimeout(() => {
+    //     this.validateUserByPlan() 
+    //   console.log('Delayed task executed after 2000 milliseconds');
+    // }, 2000);
+     
+      
     }
 
     const emailControl = this.formControl.controls['email']
@@ -133,12 +147,13 @@ export class SignInComponent implements OnInit {
     this.loginWorkflow.submitButton.next(true)
     this.authService.signIn(this.formControl.value).subscribe(
       (resp) => {
-        // console.log(resp)
+        console.log(resp)
         if (resp?.access_token) {
-          // console.log('resp.accessToken: ',resp?.access_token);
+          console.log('resp.accessToken: ',resp?.access_token);
           localStorage.setItem('responseAccessToken',resp?.access_token);
           // if returnto parameter exist it will be redirect back, else normal validation will be executed
           this.loginWorkflow.userEmail.next(this.formControl.value.email);
+          this.validateUserByPlan(resp.access_token);
           this.loginWorkflow.validateUser(
             btoa(resp.access_token),
             this.returnUrl,
@@ -181,13 +196,7 @@ export class SignInComponent implements OnInit {
     );
   }
 
-  // test() {
-  //   this.authService.userDetailCheck(this.validToken).subscribe((resp: any) => {
-  //     this.checkNewUser = resp.object;
-  //     console.log("hiteted")
-  //     console.log(this.checkNewUser);
-  //   })
-  // }
+
 
   openUpdateProfile() {
     this.dialogStateService.setDialogState(true);
@@ -310,6 +319,30 @@ export class SignInComponent implements OnInit {
     });
   }
 
+
+  validateUserByPlan(token:any){
+    if (token) {
+      this.authService.validateUserByPlan(btoa(token)).subscribe(
+        (resp:any)=>{
+          console.log('response in validateUserByPlan: ',resp);
+          if(resp.reqid == 6){
+            this.openCouponPopup();
+          }
+          else{
+            return;
+          }
+        }
+      )
+    }
+  }
+
+  openCouponPopup(){
+    const dialog = this.dialog.open(SaveCouponComponent, {
+      backdropClass: 'backdrop-background',
+      disableClose: true
+
+    });
+  }
 
 
 }

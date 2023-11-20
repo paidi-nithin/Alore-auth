@@ -13,5 +13,7 @@ export interface PlanDetails {
     noOfMailSending: number,
     deleted: number,
     validaty: string,
-    planType: number
+    planType: number,
+    warmupDailyLimit: number,
+    warmupMaxLimit: number
 }

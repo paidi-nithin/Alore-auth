@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute } from '@angular/router';
 import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
+import { SaveCouponComponent } from 'src/app/pages/update-profile/save-coupon/save-coupon.component';
 import { UpdateProfileComponent } from 'src/app/pages/update-profile/update-profile.component';
 import { AuthService } from 'src/app/service/auth.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
@@ -21,6 +22,7 @@ export class SsoSectionComponent implements OnInit {
   returnUrl: string = '';
   isWindowOpened: boolean = false;
   checkNewUser: any;
+  // isPlanSelected:boolean = false
   constructor(
     private authService : AuthService,
     private route: ActivatedRoute,
@@ -63,11 +65,22 @@ export class SsoSectionComponent implements OnInit {
           // console.log('verifyStatus?.access_token in sso:  ',verifyStatus?.access_token);
           
           // if returnto parameter exist it will be redirect back, else normal validation will be executed
+          // if(this.loginWorkflow.isPlanSected == true)
           this.loginWorkflow.validateUser(
             btoa(verifyStatus?.access_token),
             this.returnUrl
           )
           localStorage.setItem('responseAccessToken',verifyStatus?.access_token);
+          if(this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io') {
+            // const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+            // this.loginWorkflow.gotoUrl(token,this.returnUrl)
+            console.log("this.returnUrl:  ",this.returnUrl);
+            this.validateUserByPlanForOtherHost(verifyStatus.access_token);
+          } else{
+            this.validateUserByPlan();
+          }
+          
+          // this.validateUserByPlan();
           // this.openUpdateProfile();
           // this.checkForNewUser();
         } else {
@@ -116,5 +129,48 @@ export class SsoSectionComponent implements OnInit {
     }
   
     //update pop up end
+
+    validateUserByPlan(){
+      const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '[]  ');
+      if (usrCompObj?.token) {
+        this.authService.validateUserByPlan(usrCompObj?.token).subscribe(
+          (resp:any)=>{
+            // console.log('response in validateUserByPlan: ',resp);
+            if(resp.reqid == 6){
+              this.openCouponPopup();
+            }            
+            else{
+              return
+            }
+          }
+        )
+      }
+    }
+
+    validateUserByPlanForOtherHost(token:any){
+      console.log("token:   ", token)
+      if (token) {
+        this.authService.validateUserByPlan(btoa(token)).subscribe(
+          (resp:any)=>{
+            console.log('response in validateUserByPlanForOtherHost: ',resp);            
+            if(resp.reqid == 6){ 
+              console.log('resp.reqId in validateUserByPlanForOtherHost: ',resp.reqid);            
+              this.openCouponPopup();
+            }            
+            else{
+              return;
+            }
+          }
+        )
+      }
+    }
+  
+    openCouponPopup(){
+      const dialog = this.dialog.open(SaveCouponComponent, {
+        backdropClass: 'backdrop-background',
+        disableClose: true
+  
+      });
+    }
 
 }
