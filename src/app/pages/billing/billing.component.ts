@@ -35,7 +35,8 @@ export class BillingComponent implements OnInit,  OnChanges {
   isMonthlyEssentialActivated:boolean = false;
   isMonthlySmartActivated:boolean = false;
   isYearlyEssentialActivated:boolean = false;
-  isYearlySmartActivated:boolean = false
+  isYearlySmartActivated:boolean = false;
+  // noOfMailSe
   formControl = this.fb.group({
     couponName: ['', Validators.required],
     
@@ -146,7 +147,7 @@ export class BillingComponent implements OnInit,  OnChanges {
 
   getPlanDetailByType(){
     this.paymentService.getPlanDetailByType(this.planType).subscribe((response:any)=>{
-      // console.log('response in getPlanDetailType: ',response);
+      console.log('response in getPlanDetailType: ',response);
       if(response.responseCodeJson.code == 200){
         this.plansData = response.list;
         // console.log('plansData in getPlanDetailByType: ',this.plansData);    
