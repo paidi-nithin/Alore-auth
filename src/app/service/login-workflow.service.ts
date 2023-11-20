@@ -228,9 +228,9 @@ export class LoginWorkflowService {
             } 
             break;
 
-            case 6:
-            //   this.openCouponPopup();
-            break;
+            // case 6:
+              // this.openCouponPopup();
+            //   break;
           default:
             break;
         }
