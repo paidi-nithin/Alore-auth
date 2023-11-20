@@ -22,7 +22,7 @@ export class SsoSectionComponent implements OnInit {
   returnUrl: string = '';
   isWindowOpened: boolean = false;
   checkNewUser: any;
-  isPlanActivated: boolean = false;
+  // isPlanSelected:boolean = false
   constructor(
     private authService : AuthService,
     private route: ActivatedRoute,
@@ -65,18 +65,18 @@ export class SsoSectionComponent implements OnInit {
           // console.log('verifyStatus?.access_token in sso:  ',verifyStatus?.access_token);
           
           // if returnto parameter exist it will be redirect back, else normal validation will be executed
-          
+          // if(this.loginWorkflow.isPlanSected == true)
           this.loginWorkflow.validateUser(
             btoa(verifyStatus?.access_token),
             this.returnUrl
           )
           localStorage.setItem('responseAccessToken',verifyStatus?.access_token);
-          if(this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io'){
+          if(this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io') {
             // const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
             // this.loginWorkflow.gotoUrl(token,this.returnUrl)
-            this.validateUserByPlanForOtherHost();
-          }
-          else{
+            console.log("this.returnUrl:  ",this.returnUrl);
+            this.validateUserByPlanForOtherHost(verifyStatus.access_token);
+          } else{
             this.validateUserByPlan();
           }
           
@@ -135,9 +135,8 @@ export class SsoSectionComponent implements OnInit {
       if (usrCompObj?.token) {
         this.authService.validateUserByPlan(usrCompObj?.token).subscribe(
           (resp:any)=>{
-            console.log('response in validateUserByPlan: ',resp);
+            // console.log('response in validateUserByPlan: ',resp);
             if(resp.reqid == 6){
-
               this.openCouponPopup();
             }            
             else{
@@ -148,35 +147,24 @@ export class SsoSectionComponent implements OnInit {
       }
     }
 
-    validateUserByPlanForOtherHost(){
-      const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '[]  ');
-      if (usrCompObj?.token) {
-        this.authService.validateUserByPlan(usrCompObj?.token).subscribe(
+    validateUserByPlanForOtherHost(token:any){
+      console.log("token:   ", token)
+      if (token) {
+        this.authService.validateUserByPlan(btoa(token)).subscribe(
           (resp:any)=>{
-            console.log('response in validateUserByPlanForOtherHost: ',resp);
-            // if(resp.reqid == 6 && this.returnUrl)
+            console.log('response in validateUserByPlanForOtherHost: ',resp);            
             if(resp.reqid == 6){ 
-              console.log('resp.reqId in validateUserByPlanForOtherHost: ',resp.reqid);
-              console.log('returnUrl in validateUserByPlanForOtherHost: ',this.returnUrl);             
-              const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
-              console.log('token in validateByPlanForOtherHost: ',token);
-              // this.loginWorkflow.gotoUrl(token,this.returnUrl)
-              this.gotoUrlForPlan(token,this.returnUrl);
+              console.log('resp.reqId in validateUserByPlanForOtherHost: ',resp.reqid);            
+              this.openCouponPopup();
             }            
             else{
-              return
+              return;
             }
           }
         )
       }
-    } 
-   
-
-    gotoUrlForPlan(token : string, host : string) {
-      this.openCouponPopup();
-   
     }
-
+  
     openCouponPopup(){
       const dialog = this.dialog.open(SaveCouponComponent, {
         backdropClass: 'backdrop-background',
@@ -184,7 +172,5 @@ export class SsoSectionComponent implements OnInit {
   
       });
     }
-
- 
 
 }

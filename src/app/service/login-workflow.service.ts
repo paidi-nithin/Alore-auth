@@ -120,6 +120,7 @@ export class LoginWorkflowService {
   resendVerification = new BehaviorSubject<boolean>(false);
   userEmail = new BehaviorSubject<string>('');
   submitButton = new BehaviorSubject<boolean>(false);
+  isPlanSected = new BehaviorSubject<boolean>(false);
 
   constructor(
     private authService : AuthService,
@@ -150,7 +151,7 @@ export class LoginWorkflowService {
     } else {
       // validating user login token
       return this.authService.validateUser(token).subscribe((resp) => {
-        console.log('response in loginworkflow validate user: ',resp);
+        console.log('response in loginworkflow validate user: ',resp);  
         switch (resp.reqid) {
           case 1:
             this.checkDomain(token, returnUrl);

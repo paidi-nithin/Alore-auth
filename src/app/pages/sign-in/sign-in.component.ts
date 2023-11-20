@@ -153,7 +153,7 @@ export class SignInComponent implements OnInit {
           localStorage.setItem('responseAccessToken',resp?.access_token);
           // if returnto parameter exist it will be redirect back, else normal validation will be executed
           this.loginWorkflow.userEmail.next(this.formControl.value.email);
-          // this.validateUserByPlan();
+          this.validateUserByPlan(resp.access_token);
           this.loginWorkflow.validateUser(
             btoa(resp.access_token),
             this.returnUrl,
@@ -320,13 +320,12 @@ export class SignInComponent implements OnInit {
   }
 
 
-  validateUserByPlan(){
-    const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '[]  ');
-    if (usrCompObj?.token) {
-      this.authService.validateUserByPlan(usrCompObj?.token).subscribe(
+  validateUserByPlan(token:any){
+    if (token) {
+      this.authService.validateUserByPlan(btoa(token)).subscribe(
         (resp:any)=>{
           console.log('response in validateUserByPlan: ',resp);
-          if(resp.reqid == 4){
+          if(resp.reqid == 6){
             this.openCouponPopup();
           }
           else{
