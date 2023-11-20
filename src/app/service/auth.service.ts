@@ -70,6 +70,22 @@ export class AuthService {
 
     return this.httpClient.get(
       'https://auth.alore.io:9090/user/validateUser',
+      // 'http://camp-test.alore.io:9092/user/validateUser',
+      customHeader
+    );
+  }
+
+  validateUserByPlan(tokenHeader: string): Observable<any> {
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' + tokenHeader
+      ),
+    };
+
+    return this.httpClient.get(
+      'https://auth.alore.io:9090/user/validateUser',
+      // 'http://camp-test.alore.io:9092/user/validateUser',
       customHeader
     );
   }

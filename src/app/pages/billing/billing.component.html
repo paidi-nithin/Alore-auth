@@ -119,7 +119,7 @@
   </div>
 </div>
 
-<div class="table_container">
+<!-- <div class="table_container">
     <table id="customers">
         <tr>
           <th>Features</th>
@@ -153,4 +153,96 @@
         </tr>
         
       </table>   
+</div> -->
+
+<div class="table_container">
+  <!-- for init  -->
+  <table id="customers" *ngIf="planType == 0 ">
+    <tr>
+      <th>Features</th>
+      <th>Essential</th>
+      <th>Smart</th>
+    </tr>
+    <tr>
+      <td>Number of Mail Sending</td>
+      <td><span class=""> <span>{{plansData[0].noOfMailSending}}</span></span></td>
+      <td><span class=""> <span>{{plansData[1].noOfMailSending}}</span></span></td>
+    </tr>
+    <tr>
+      <td>Number of User</td>
+      <td><span class=""> <span>{{plansData[0].noOfUsers}}</span></span></td>
+      <td><span class=""> <span>{{plansData[1].noOfUsers}}</span></span></td>
+    </tr>
+    <tr>
+      <td>Warmup Daily Limit</td>
+      <td><span class=""> <span>{{plansData[0].warmupDailyLimit}}</span></span></td>
+      <td><span class=""> <span>{{plansData[1].warmupDailyLimit}}</span></span></td>
+    </tr>
+    <tr>
+      <td>Warmup Maximum Limit</td>
+      <td><span class=""> <span>{{plansData[0].warmupMaxLimit}}</span></span></td>
+      <td><span class=""> <span>{{plansData[1].warmupMaxLimit}}</span></span></td>
+    </tr>
+  </table>
+  <!-- for init end  -->
+
+  <!-- for monthly plan  -->
+  <table id="customers" *ngIf="planType == 1 ">
+    <tr>
+      <th>Features</th>
+      <th>Essential</th>
+      <th>Smart</th>
+    </tr>
+    <tr>
+      <td>Number of Mail Sending</td>
+      <td><span class=""> <span>{{plansData[0].noOfMailSending}}</span></span></td>
+      <td><span class=""> <span>{{plansData[1].noOfMailSending}}</span></span></td>
+    </tr>
+    <tr>
+      <td>Number of User</td>
+      <td><span class=""> <span>{{plansData[0].noOfUsers}}</span></span></td>
+      <td><span class=""> <span>{{plansData[1].noOfUsers}}</span></span></td>
+    </tr>
+    <tr>
+      <td>Warmup Daily Limit</td>
+      <td><span class=""> <span>{{plansData[0].warmupDailyLimit}}</span></span></td>
+      <td><span class=""> <span>{{plansData[1].warmupDailyLimit}}</span></span></td>
+    </tr>
+    <tr>
+      <td>Warmup Maximum Limit</td>
+      <td><span class=""> <span>{{plansData[0].warmupMaxLimit}}</span></span></td>
+      <td><span class=""> <span>{{plansData[1].warmupMaxLimit}}</span></span></td>
+    </tr>
+  </table>
+  <!-- for monthly plan end  -->
+
+  <!-- for yearly plan -->
+  <table id="customers" *ngIf="planType == 2">
+    <tr>
+      <th>Features</th>
+      <th>Essential</th>
+      <th>Smart</th>
+    </tr>
+    <tr>
+      <td>Number of Mail Sending</td>
+      <td><span class=""> <span>{{plansData[0].noOfMailSending}}</span></span></td>
+      <td><span class=""> <span>{{plansData[1].noOfMailSending}}</span></span></td>
+    </tr>
+    <tr>
+      <td>Number of User</td>
+      <td><span class=""> <span>{{plansData[0].noOfUsers}}</span></span></td>
+      <td><span class=""> <span>{{plansData[1].noOfUsers}}</span></span></td>
+    </tr>
+    <tr>
+      <td>Warmup Daily Limit</td>
+      <td><span class=""> <span>{{plansData[0].warmupDailyLimit}}</span></span></td>
+      <td><span class=""> <span>{{plansData[1].warmupDailyLimit}}</span></span></td>
+    </tr>
+    <tr>
+      <td>Warmup Maximum Limit</td>
+      <td><span class=""> <span>{{plansData[0].warmupMaxLimit}}</span></span></td>
+      <td><span class=""> <span>{{plansData[1].warmupMaxLimit}}</span></span></td>
+    </tr>
+  </table>
+  <!-- for yearly plan end  -->
 </div>

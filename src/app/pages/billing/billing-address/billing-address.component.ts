@@ -16,6 +16,7 @@ import { SaveCouponComponent } from '../../update-profile/save-coupon/save-coupo
 import { StripeService, StripeCardComponent } from 'ngx-stripe';
 import { NotificationService } from 'src/app/service/notification.service';
 import { NotificationEnum } from 'src/app/model/notification-enum';
+import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 @Component({
   selector: 'app-billing-address',
   templateUrl: './billing-address.component.html',
@@ -136,13 +137,15 @@ export class BillingAddressComponent implements OnInit {
     private cd: ChangeDetectorRef,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private httpClient: HttpClient,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    private loginWorkflow : LoginWorkflowService,
   ) { }
 
   ngOnInit(): void {
     this.selectedCountry = this.countries[72];
     const url = this.route.snapshot.queryParamMap.get('returnto');
     this.returnUrl = url || '';
+    console.log('return url in billing address: ',this.returnUrl);
     // console.log('final amount in billingAddressComp: ', this.data);
 
    
@@ -228,8 +231,40 @@ export class BillingAddressComponent implements OnInit {
 
 
 
-  rediectToChkCredential() {    
-    this.dialogRef.close();    
+  rediectToChkCredential() {  
+    console.log('couponName in localStorage: ',localStorage.getItem('couponName in saveCoupon:'));
+    // if(localStorage.getItem('couponName in saveCoupon:') == 'DFY2023'){
+    //   window.location.reload();
+    // } 
+
+    // for campaign and blaze 
+    localStorage.setItem('skipBilling','true');
+    const host = this.route.snapshot.queryParamMap.get('returnto'); 
+    // if(localStorage.getItem('skipBilling') == 'true' && host){
+    //   localStorage.clear();
+    // setTimeout( () => {
+    //   const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    //   const host = this.route.snapshot.queryParamMap.get('returnto') || '';
+    //   console.log(host)
+    //   const url = 'https://'+host+'/chk-credentials/1/1/1?token=' + token       
+    //   document.location.href = url 
+    // }, 5000);
+    // }
+    //for campaign and blaze end
+
+
+    window.location.reload();
+
+    if(this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io'){
+      const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '');
+      console.log('verifyStatus in billing address: ',verifyStatus);
+      this.loginWorkflow.validateUser(
+        btoa(verifyStatus?.access_token),
+        this.returnUrl
+      )
+    }
+    // this.dialogRef.close(); 
+
   }
 
   filledOrNot(event: any) {
@@ -295,6 +330,19 @@ export class BillingAddressComponent implements OnInit {
       this.dialogRef.close();
       window.location.reload();
     })
+
+
+    setTimeout(()=>{
+      if(this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io'){
+        const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '');
+        console.log('verifyStatus in billing address: ',verifyStatus);
+        this.loginWorkflow.validateUser(
+          btoa(verifyStatus?.access_token),
+          this.returnUrl
+        )
+      }
+    },2000)
+   
   }
 
 

@@ -6,6 +6,7 @@ import { AuthService } from './auth.service';
 import { NotificationService } from './notification.service';
 import { MatDialog } from '@angular/material/dialog';
 import { UpdateProfileComponent } from '../pages/update-profile/update-profile.component';
+import { SaveCouponComponent } from '../pages/update-profile/save-coupon/save-coupon.component';
 
 @Injectable({
   providedIn: 'root'
@@ -125,7 +126,7 @@ export class LoginWorkflowService {
     private router: Router,
     private notificationService : NotificationService,
     private activateRoute: ActivatedRoute,
-    
+    private dialog: MatDialog,    
   ) { }
 
   // ngOnInit(): void {
@@ -149,7 +150,7 @@ export class LoginWorkflowService {
     } else {
       // validating user login token
       return this.authService.validateUser(token).subscribe((resp) => {
-        // console.log('response in loginworkflow validate user: ',resp);
+        console.log('response in loginworkflow validate user: ',resp);
         switch (resp.reqid) {
           case 1:
             this.checkDomain(token, returnUrl);
@@ -226,6 +227,9 @@ export class LoginWorkflowService {
             } 
             break;
 
+            // case 6:
+              // this.openCouponPopup();
+            //   break;
           default:
             break;
         }
@@ -271,6 +275,14 @@ export class LoginWorkflowService {
       //window.open('','_self','_blank')
       document.location.href = url
     }, 500);
+  }
+
+  openCouponPopup(){
+    const dialog = this.dialog.open(SaveCouponComponent, {
+      backdropClass: 'backdrop-background',
+      disableClose: true
+
+    });
   }
 
 }
