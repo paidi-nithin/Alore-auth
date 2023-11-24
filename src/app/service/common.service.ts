@@ -39,8 +39,24 @@ export class CommonService {
 
   getUserProfileImage(){
 
-    let token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    // let token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
     // console.log('token in getProfileImage: ',token);
+
+
+    let token = ''
+    const token1 = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
+    const token2 = btoa(verifyStatus.access_token || '{}');
+  
+  
+    if(token1){
+      token = token1
+    }
+    else{
+      token = token2
+    }
+
+
     const customHeader = {
         headers: new HttpHeaders().set(
         'Authorization',

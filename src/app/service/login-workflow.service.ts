@@ -270,7 +270,7 @@ export class LoginWorkflowService {
   }
 
   gotoUrl(token : string, host : string) {
-    localStorage.clear();
+    // localStorage.clear();
     setTimeout( () => {
       const url = 'https://'+host+'/chk-credentials/1/1/1?token=' + token
       //window.open('','_self','_blank')

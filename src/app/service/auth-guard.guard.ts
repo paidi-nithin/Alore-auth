@@ -25,7 +25,7 @@ export class AuthGuard implements CanActivate {
       if(isAuthorized?.token) {
         return true;
       } else {
-        localStorage.removeItem('usrCompObj')
+        // localStorage.removeItem('usrCompObj');
         this.router.navigateByUrl('');
         return false;
       };

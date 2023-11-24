@@ -150,7 +150,7 @@ export class SignInComponent implements OnInit {
         console.log(resp)
         if (resp?.access_token) {
           console.log('resp.accessToken: ',resp?.access_token);
-          localStorage.setItem('responseAccessToken',resp?.access_token);
+          // localStorage.setItem('responseAccessToken',resp?.access_token);
           // if returnto parameter exist it will be redirect back, else normal validation will be executed
           this.loginWorkflow.userEmail.next(this.formControl.value.email);
           this.validateUserByPlan(resp.access_token);

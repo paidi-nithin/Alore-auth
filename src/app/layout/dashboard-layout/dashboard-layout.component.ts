@@ -56,7 +56,9 @@ export class DashboardLayoutComponent implements OnInit {
   }
 
   checkForNewUser(){
-    let accessToken = localStorage.getItem('responseAccessToken') || '';
+    // let accessToken = localStorage.getItem('responseAccessToken') || '';
+    const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
+    let accessToken = verifyStatus?.access_token
     this.authService.userDetailCheck(btoa(accessToken)).subscribe((resp: any) => {
       // console.log('response in sign in in dashboard: ',resp);
       // debugger;

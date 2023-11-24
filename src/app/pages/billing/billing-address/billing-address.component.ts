@@ -144,7 +144,8 @@ export class BillingAddressComponent implements OnInit {
   ngOnInit(): void {
     this.selectedCountry = this.countries[72];
     const url = this.route.snapshot.queryParamMap.get('returnto');
-    this.returnUrl = url || '';
+    // this.returnUrl = url || '';
+    this.returnUrl = localStorage.getItem('returnUrl') || '';
     console.log('return url in billing address: ',this.returnUrl);
     // console.log('final amount in billingAddressComp: ', this.data);
 
@@ -238,8 +239,8 @@ export class BillingAddressComponent implements OnInit {
     // } 
 
     // for campaign and blaze 
-    localStorage.setItem('skipBilling','true');
-    const host = this.route.snapshot.queryParamMap.get('returnto'); 
+    // localStorage.setItem('skipBilling','true');
+    // const host = this.route.snapshot.queryParamMap.get('returnto'); 
     // if(localStorage.getItem('skipBilling') == 'true' && host){
     //   localStorage.clear();
     // setTimeout( () => {
@@ -253,8 +254,8 @@ export class BillingAddressComponent implements OnInit {
     //for campaign and blaze end
 
 
-    window.location.reload();
-
+    
+    // this.returnUrl = 'campaign.alore.io';
     if(this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io'){
       const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '');
       console.log('verifyStatus in billing address: ',verifyStatus);
@@ -263,7 +264,27 @@ export class BillingAddressComponent implements OnInit {
         this.returnUrl
       )
     }
+    else if(this.returnUrl == ''){
+      window.location.reload();
+    }
+    else{
+      return;
+    }
+
+    // for upgradePlan      
+    // if (localStorage.getItem('responseAccessToken')) {
+    //   console.log('responseAccessToken: ', localStorage.getItem('responseAccessToken'));
+    //   const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '');
+    //   console.log('verifyStatus in billing address: ', verifyStatus);
+    //   this.loginWorkflow.validateUser(
+    //     btoa(verifyStatus?.access_token),
+    //     this.returnUrl
+    //   )
+    // }
+    //for upgragePlan end
     // this.dialogRef.close(); 
+
+    // window.location.reload();
 
   }
 
