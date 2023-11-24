@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 import { SaveCouponComponent } from 'src/app/pages/update-profile/save-coupon/save-coupon.component';
 import { UpdateProfileComponent } from 'src/app/pages/update-profile/update-profile.component';
@@ -29,12 +29,14 @@ export class SsoSectionComponent implements OnInit {
     private loginWorkflow : LoginWorkflowService,
     private notificationService : NotificationService,
     private dialog: MatDialog,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
     const url = this.route.snapshot.queryParamMap.get('returnto');
     console.log(url)
-    this.returnUrl = url || ''
+    this.returnUrl = url || '';
+    localStorage.setItem('returnUrl',this.returnUrl);
   }
 
   getLink(url : string){
@@ -70,7 +72,7 @@ export class SsoSectionComponent implements OnInit {
             btoa(verifyStatus?.access_token),
             this.returnUrl
           )
-          localStorage.setItem('responseAccessToken',verifyStatus?.access_token);
+          // localStorage.setItem('responseAccessToken',verifyStatus?.access_token);
           if(this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io') {
             // const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
             // this.loginWorkflow.gotoUrl(token,this.returnUrl)
@@ -93,7 +95,7 @@ export class SsoSectionComponent implements OnInit {
           );
         }
         // removing watch in local storage
-        localStorage.removeItem('ssoStatus')
+        // localStorage.removeItem('ssoStatus')
         window.removeEventListener('storage', () => {})
       },3000)
     })
@@ -155,7 +157,8 @@ export class SsoSectionComponent implements OnInit {
             console.log('response in validateUserByPlanForOtherHost: ',resp);            
             if(resp.reqid == 6){ 
               console.log('resp.reqId in validateUserByPlanForOtherHost: ',resp.reqid);            
-              this.openCouponPopup();
+              // this.openCouponPopup();
+              this.router.navigateByUrl('billing');
             }            
             else{
               return;

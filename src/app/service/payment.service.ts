@@ -25,10 +25,26 @@ export class PaymentService {
   }
 
   getPlanDetailByType(type:number){
-    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    // const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
     // console.log('token in getPlanDetailByType: ',token);
+    let usrToken = '';
+
+    const token1 = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+
+    const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
+    const token2 = btoa(verifyStatus.access_token || '{}');
+    if(token1){
+      usrToken = token1
+    }
+    else{
+      usrToken = token2
+    }
+
     const httpOptions = {
-      headers: new HttpHeaders().set('Authorization','Bearer ' + token)
+      headers: new HttpHeaders().set(
+        // 'Authorization','Bearer ' + token
+        'Authorization','Bearer ' + usrToken
+        )
     }
 
     let param = new HttpParams().set('type',type);
@@ -79,7 +95,19 @@ export class PaymentService {
 
   saveCoupon(data:any): Observable<any>{
     // const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
-    const token = btoa(localStorage.getItem('responseAccessToken') || '{}');
+    // const token = btoa(localStorage.getItem('responseAccessToken') || '{}');
+    let usrToken = '';
+
+    const token1 = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    const verifyStatus =  JSON.parse(localStorage.getItem('ssoStatus') || '')
+    const token2 = btoa(verifyStatus.access_token || '{}');
+    if(token1){
+      usrToken = token1
+    }
+    else{
+      usrToken = token2
+    }
+  
     // console.log('token in saveCoupon: ',token);
     const param = new HttpParams()
     .set('couponName', data.couponName)
@@ -87,7 +115,8 @@ export class PaymentService {
     const httpOptions = {
       headers : new HttpHeaders().set(
         'Authorization',
-        'Bearer ' + token
+        // 'Bearer ' + token
+        'Bearer ' + usrToken
       )
     };
     return this.httpClient.post(`https://auth.alore.io:9090/coupon/save?${param}`,{}, httpOptions);
@@ -126,7 +155,20 @@ export class PaymentService {
  }
 
  getUserPlan():Observable<any>{
-  const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+  let token = ''
+  const token1 = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+  const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
+  const token2 = btoa(verifyStatus.access_token || '{}');
+
+
+  if(token1){
+    token = token1
+  }
+  else{
+    token = token2
+  }
+
+
   const httpOptions = {
     headers: new HttpHeaders().set('Authorization','Bearer ' + token)
   }

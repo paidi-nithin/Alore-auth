@@ -29,15 +29,15 @@ export class SsoGoogleComponent implements OnInit {
         if(resp.responseCodeJson.code == 200){
           console.log("token res:  ",resp.object);
           this.message = 'login successfully'
-          localStorage.setItem('ssoStatus1',JSON.parse(resp.object));
+          // localStorage.setItem('ssoStatus1',JSON.parse(resp.object));
           localStorage.setItem('ssoStatus', JSON.stringify(resp.object));
         } else {
           localStorage.setItem('ssoStatus', JSON.stringify(resp))
         }
-        // setTimeout(() => {
-        //   window.opener = self;
-        //   window.close();
-        // }, 500)
+        setTimeout(() => {
+          window.opener = self;
+          window.close();
+        }, 500)
       },
       (error) => {
         this.message = 'error someting wrong, please retry'
