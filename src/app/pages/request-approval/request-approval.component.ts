@@ -44,7 +44,7 @@ export class RequestApprovalComponent implements OnInit {
     this.authService.getUserDetail(this.tempToken).subscribe((resp : any) => {
       if (resp?.email) {
         const email = resp.email.split('@')
-        console.log(email)
+        // console.log(email)
         this.mailName = email[1] || ''
       }
     })

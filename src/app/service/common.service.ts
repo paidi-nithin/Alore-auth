@@ -44,15 +44,17 @@ export class CommonService {
 
 
     let token = ''
-    const token1 = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
-    const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
-    const token2 = btoa(verifyStatus.access_token || '{}');
+    // const token1 = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    // const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
+    // const token2 = btoa(verifyStatus.access_token || '{}');
   
   
-    if(token1){
-      token = token1
+    if(JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token){
+      token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
     }
     else{
+      const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
+      const token2 = btoa(verifyStatus.access_token || '{}');
       token = token2
     }
 

@@ -81,7 +81,7 @@ export class SaveCouponComponent implements OnInit {
     // console.log('data in saveCoupon: ',data);
     // this.paymentService.saveCoupon(this.formControl.value.couponName).subscribe((resp:any)=>
     this.paymentService.saveCoupon(data).subscribe((resp:any)=>{
-      console.log('couponValue: ',this.formControl.value.couponName);
+      // console.log('couponValue: ',this.formControl.value.couponName);
       localStorage.setItem('couponName in saveCoupon: ', this.formControl.value.couponName);    
 
       if(resp.responseCodeJson.code == 200 && this.formControl.value.couponName.length != 0){

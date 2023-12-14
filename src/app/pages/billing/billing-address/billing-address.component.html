@@ -150,12 +150,19 @@
                         Phone Number*
                     </p>
                     <div class="text_Input_Extra_Small">
-                        <input type="text" 
+                        <input type="number" 
                         formControlName="phoneNumber" 
                         placeholder="Write your Phone Number here" 
                         [(ngModel)]="phoneNumber"
-                        (change)="filledOrNot($event)"/>
+                        (change)="filledOrNot($event)"
+                        />
                     </div>
+                    <!-- <span class="phone_number_validation" *ngIf="formControl.get('phoneNumber')?.hasError('required') && formControl.get('phoneNumber')?.touched">
+                        Phone number is required.
+                    </span>
+                    <span class="phone_number_validation" *ngIf="formControl.get('phoneNumber')?.hasError('invalidPhoneNumber')">
+                        Enter valid phone number.
+                    </span> -->
                 </div>
 
             </div>

@@ -7,6 +7,8 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class PaymentService {
+  verifyStatus:any;
+  token2:any;
 
   constructor(private httpClient: HttpClient) { }
 
@@ -31,13 +33,20 @@ export class PaymentService {
 
     const token1 = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
 
-    const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
-    const token2 = btoa(verifyStatus.access_token || '{}');
+    if(localStorage.getItem('ssoStatus')){
+      // const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')    
+      this.verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')  
+      this.token2  =  btoa(this.verifyStatus.access_token || '{}');  
+    }
+    
+    // const token2 = btoa(verifyStatus.access_token || '{}');
+   
     if(token1){
       usrToken = token1
     }
     else{
-      usrToken = token2
+      // usrToken = token2
+      usrToken = this.token2
     }
 
     const httpOptions = {
@@ -98,13 +107,15 @@ export class PaymentService {
     // const token = btoa(localStorage.getItem('responseAccessToken') || '{}');
     let usrToken = '';
 
-    const token1 = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
-    const verifyStatus =  JSON.parse(localStorage.getItem('ssoStatus') || '')
-    const token2 = btoa(verifyStatus.access_token || '{}');
-    if(token1){
-      usrToken = token1
+    // const token1 = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    // const verifyStatus =  JSON.parse(localStorage.getItem('ssoStatus') || '')
+    // const token2 = btoa(verifyStatus.access_token || '{}');
+    if(JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token){
+      usrToken = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
     }
     else{
+      const verifyStatus =  JSON.parse(localStorage.getItem('ssoStatus') || '')
+      const token2 = btoa(verifyStatus.access_token || '{}');
       usrToken = token2
     }
   
@@ -155,22 +166,45 @@ export class PaymentService {
  }
 
  getUserPlan():Observable<any>{
-  let token = ''
+  // let token = ''
+  // const token1 = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+  // const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
+  // const token2 = btoa(verifyStatus.access_token || '{}');
+
+
+  // if(token1){
+  //   token = token1
+  // }
+  // else{
+  //   token = token2
+  // }
+
+  let usrToken = '';
+
   const token1 = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
-  const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
-  const token2 = btoa(verifyStatus.access_token || '{}');
 
-
+  if(localStorage.getItem('ssoStatus')){
+    // const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')    
+    this.verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')  
+    this.token2  =  btoa(this.verifyStatus.access_token || '{}');  
+  }
+  
+  // const token2 = btoa(verifyStatus.access_token || '{}');
+ 
   if(token1){
-    token = token1
+    usrToken = token1
   }
   else{
-    token = token2
+    // usrToken = token2
+    usrToken = this.token2
   }
 
 
   const httpOptions = {
-    headers: new HttpHeaders().set('Authorization','Bearer ' + token)
+    headers: new HttpHeaders().set(
+      // 'Authorization','Bearer ' + token
+      'Authorization','Bearer ' + usrToken
+      )
   }
   return this.httpClient.get('https://auth.alore.io:9090/planDetails/getUserPlan', httpOptions)
  }

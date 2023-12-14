@@ -21,8 +21,8 @@ export class HttpConfigInterceptor implements HttpInterceptor {
 
   ngOnInit():void{
 
-    localStorage.setItem('usrCompObj','');
-    localStorage.setItem('token','');
+    // localStorage.setItem('usrCompObj','');
+    // localStorage.setItem('token','');
   }
 
 
@@ -51,8 +51,8 @@ export class HttpConfigInterceptor implements HttpInterceptor {
             return event;
         }),
         catchError((error: HttpErrorResponse) => {
-            if (error.error?.error_description !== 'Invalid user credentials') {
-              // localStorage.clear()
+            if (error.error?.error_description !== 'Invalid user credentials') {             
+              // localStorage.clear();              
             }
             return throwError(error);
         })

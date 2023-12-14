@@ -130,7 +130,7 @@ export class SignUpComponent implements OnInit {
        
       },
       (error) => {
-        console.log(error)
+        // console.log(error)
         this.loginWorkflow.submitButton.next(false)
         this.formControl.controls['email'].setErrors({
           invalid: true,
@@ -145,7 +145,7 @@ export class SignUpComponent implements OnInit {
           this.router.navigateByUrl('')
         } else {
           this.errorMessage = error.error.errorMessage
-          console.log(this.errorMessage)
+          // console.log(this.errorMessage)
         }
       }
     );
@@ -174,7 +174,7 @@ export class SignUpComponent implements OnInit {
         }
       },
       (error) => {
-        console.log(error)
+        // console.log(error)
         this.loginWorkflow.submitButton.next(false);
         this.triggerFormError(
           error?.error?.error_description || ''

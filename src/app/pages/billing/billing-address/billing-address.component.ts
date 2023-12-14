@@ -17,6 +17,7 @@ import { StripeService, StripeCardComponent } from 'ngx-stripe';
 import { NotificationService } from 'src/app/service/notification.service';
 import { NotificationEnum } from 'src/app/model/notification-enum';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
+import { phoneNumberValidator } from './phone-number.validator';
 @Component({
   selector: 'app-billing-address',
   templateUrl: './billing-address.component.html',
@@ -57,7 +58,8 @@ export class BillingAddressComponent implements OnInit {
     addressLine2: ['', Validators.required],
     city: ['', Validators.required],
     // zipCode: ['', Validators.required],
-    phoneNumber: ['', Validators.required, Validators.pattern("^[0-9]*$"), Validators.minLength(10), Validators.maxLength(10)],
+    // phoneNumber: ['', Validators.required, Validators.pattern("^[0-9]*$"), Validators.minLength(10), Validators.maxLength(10)],
+    phoneNumber: ['', [Validators.required, phoneNumberValidator()]],
     country: ['', Validators.required]
   });
   customerId: string = '';
@@ -146,7 +148,7 @@ export class BillingAddressComponent implements OnInit {
     const url = this.route.snapshot.queryParamMap.get('returnto');
     // this.returnUrl = url || '';
     this.returnUrl = localStorage.getItem('returnUrl') || '';
-    console.log('return url in billing address: ',this.returnUrl);
+    // console.log('return url in billing address: ',this.returnUrl);
     // console.log('final amount in billingAddressComp: ', this.data);
 
    
@@ -233,7 +235,7 @@ export class BillingAddressComponent implements OnInit {
 
 
   rediectToChkCredential() {  
-    console.log('couponName in localStorage: ',localStorage.getItem('couponName in saveCoupon:'));
+    // console.log('couponName in localStorage: ',localStorage.getItem('couponName in saveCoupon:'));
     // if(localStorage.getItem('couponName in saveCoupon:') == 'DFY2023'){
     //   window.location.reload();
     // } 
@@ -258,7 +260,7 @@ export class BillingAddressComponent implements OnInit {
     // this.returnUrl = 'campaign.alore.io';
     if(this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io'){
       const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '');
-      console.log('verifyStatus in billing address: ',verifyStatus);
+      // console.log('verifyStatus in billing address: ',verifyStatus);
       this.loginWorkflow.validateUser(
         btoa(verifyStatus?.access_token),
         this.returnUrl
@@ -291,7 +293,7 @@ export class BillingAddressComponent implements OnInit {
   filledOrNot(event: any) {
     if (this.companyName && this.addressLine1 && this.city) {
       // console.log(this.formControl.value.cardNumber);
-      console.log('typing')
+      // console.log('typing')
       this.isDisabled = false; 
     }
   }
@@ -356,7 +358,7 @@ export class BillingAddressComponent implements OnInit {
     setTimeout(()=>{
       if(this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io'){
         const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '');
-        console.log('verifyStatus in billing address: ',verifyStatus);
+        // console.log('verifyStatus in billing address: ',verifyStatus);
         this.loginWorkflow.validateUser(
           btoa(verifyStatus?.access_token),
           this.returnUrl
@@ -367,6 +369,14 @@ export class BillingAddressComponent implements OnInit {
   }
 
 
-
+    //only number will be add
+    keyPress(event: any) {
+      const pattern = /[0-9\+\-\ ]/;
+      let inputChar = String.fromCharCode(event.charCode);
+      if (event.keyCode != 8 && !pattern.test(inputChar)) {
+        event.preventDefault();
+      }
+    }
+    //only number will be add end
 
 }

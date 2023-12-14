@@ -46,7 +46,7 @@ export class SignUpConfirmationComponent implements OnInit {
     //   }
     // })
     if (this.returnUrl) {
-      console.log(this.returnUrl)
+      // console.log(this.returnUrl)
       window.location.href =  'https://'+this.returnUrl
     } else {
       this.router.navigateByUrl('dashboard')
