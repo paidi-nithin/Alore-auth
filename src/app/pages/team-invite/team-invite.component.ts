@@ -46,7 +46,7 @@ export class TeamInviteComponent implements OnInit {
       }
     })
 
-    console.log(payload)
+    // console.log(payload)
 
     this.authService.sendInvitaionEmail(payload)
     .subscribe((resp) => {
@@ -112,14 +112,14 @@ export class TeamInviteComponent implements OnInit {
     // } else {
     //   this.router.navigateByUrl('dashboard')
     // }
-    console.log(this.returnUrl)
+    // console.log(this.returnUrl)
     const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
-    console.log(token)
+    // console.log(token)
     if (this.returnUrl) {
       // window.location.href = 'https://'+this.returnUrl
       setTimeout( () => {
         const url = 'https://'+this.returnUrl+'/chk-credentials/1/1/1?token=' + token
-        console.log(url)
+        // console.log(url)
         document.location.href = url
       }, 500);
     } else {

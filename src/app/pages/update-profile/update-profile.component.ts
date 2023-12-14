@@ -131,14 +131,14 @@ export class UpdateProfileComponent implements OnInit {
           ``,
           NotificationEnum.SUCCESS
         )
-        this.dialogStateService.setDialogState(false);
+        // this.dialogStateService.setDialogState(false);
 
-        let cardDetails = localStorage.getItem('cardDetails');
+        // let cardDetails = localStorage.getItem('cardDetails');
         // console.log('cardDetails in updateProfile component: ',cardDetails);
         // console.log('type of cardDetails in updateProfile component: ',typeof cardDetails);
-        if(cardDetails == 'false'){
-          this.openCouponPopup();
-        }
+        // if(cardDetails == 'false'){
+        //   this.openCouponPopup();
+        // }
         
         
       }

@@ -115,8 +115,8 @@ export class ForgotPasswordComponent implements OnInit {
 
     // validate password confirmation
     validatePasswordControl.valueChanges.subscribe((value) => {
-      console.log(value)
-      console.log(passwordControl.value)
+      // console.log(value)
+      // console.log(passwordControl.value)
       if (value != passwordControl.value) {
         validatePasswordControl.setErrors({ error: true });
         passwordControl.setErrors({ error: true });

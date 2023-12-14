@@ -216,7 +216,7 @@ export class LoginWorkflowService {
            
                 // this.resendEmail.next(true)
 
-                localStorage.clear()
+                // localStorage.clear();
                 this.notificationService.addNotification(
                   'Email not verified by admin yet, please check your inbox',
                   'info',
@@ -224,7 +224,7 @@ export class LoginWorkflowService {
          
                 );
               
-              // this.router.navigateByUrl('request-approval')
+              this.router.navigateByUrl('request-approval')
             } 
             break;
 

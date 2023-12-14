@@ -76,7 +76,7 @@ export class DashboardLayoutComponent implements OnInit {
       
       else if(cardDetails == false)      
     {
-        console.log('inside card details from dashboard comp')
+        // console.log('inside card details from dashboard comp')
         this.openCouponPopup();
       }
 
@@ -85,12 +85,12 @@ export class DashboardLayoutComponent implements OnInit {
       //   this.router.navigate(['/billing']);
       // }
       else{
-        console.log('do nothing');
+        // console.log('do nothing');
       }
      
     },
     (err)=>{
-      console.log('error in isUserDetailPresent in dashboard: ',err);
+      // console.log('error in isUserDetailPresent in dashboard: ',err);
     }
     );
   }

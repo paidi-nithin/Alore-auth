@@ -49,7 +49,7 @@
                   !controlStatus('password').valid &&
                   controlStatus('password').touched
               }" [ngClass]="{'normalState': changeInvalid == true}" class="text_Input_Extra_Small">
-              <input formControlName="password" type="password" placeholder="Enter your password" />
+              <input formControlName="password" type="password" placeholder="Enter your password" (keyup.enter)="checkingEmailExist()" />
             </div>
           </div>
         </form>

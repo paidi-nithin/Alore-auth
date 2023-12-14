@@ -106,7 +106,7 @@ export class SignInComponent implements OnInit {
     })
 
     this.loginWorkflow.resendVerification.subscribe((resp: any) => {
-      console.log(resp)
+      // console.log(resp)
     })
 
     // this.openUpdateProfile();
@@ -160,16 +160,17 @@ export class SignInComponent implements OnInit {
           );
           // this.validToken = btoa(resp.access_token);
           this.authService.userDetailCheck(btoa(resp.access_token)).subscribe((resp: any) => {
-            // console.log('response in sign in: ',resp);
+            console.log('response of userDetailCheck in sign in: ',resp);
             // debugger;
-            this.checkNewUser = resp.object;
-            
+            // this.checkNewUser = resp.object;
+            if(resp.responseCodeJson.code == 409){
+              this.checkNewUser = resp.object.userDetails
+            }           
 
              // if (this.checkNewUser)
-            if (!this.checkNewUser && resp.responseCodeJson.code == 200)
-            // if(true)
+            if (!this.checkNewUser)
             {             
-                // this.openUpdateProfile();            
+                this.openUpdateProfile();           
               
             } 
            
@@ -199,7 +200,7 @@ export class SignInComponent implements OnInit {
 
 
   openUpdateProfile() {
-    this.dialogStateService.setDialogState(true);
+    // this.dialogStateService.setDialogState(true);
     const dialog = this.dialog.open(UpdateProfileComponent, {
       backdropClass: 'backdrop-background',
       disableClose: false
@@ -284,7 +285,7 @@ export class SignInComponent implements OnInit {
 
   resendApproval() {
     const emailValue = this.formControl.controls['email'].value?.split('@')[1]
-    console.log(emailValue)
+    // console.log(emailValue)
   }
 
   triggerFormError(message: string) {
@@ -324,9 +325,10 @@ export class SignInComponent implements OnInit {
     if (token) {
       this.authService.validateUserByPlan(btoa(token)).subscribe(
         (resp:any)=>{
-          console.log('response in validateUserByPlan: ',resp);
+          // console.log('response in validateUserByPlan: ',resp);
           if(resp.reqid == 6){
-            this.openCouponPopup();
+            // this.openCouponPopup();
+            this.router.navigateByUrl('billing');
           }
           else{
             return;

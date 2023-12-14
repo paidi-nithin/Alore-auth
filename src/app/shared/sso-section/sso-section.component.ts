@@ -22,6 +22,7 @@ export class SsoSectionComponent implements OnInit {
   returnUrl: string = '';
   isWindowOpened: boolean = false;
   checkNewUser: any;
+  reqIdForPayment:any;
   // isPlanSelected:boolean = false
   constructor(
     private authService : AuthService,
@@ -56,9 +57,10 @@ export class SsoSectionComponent implements OnInit {
 
   goToLink(url: string){
     // start to watch localstorage changes
+    console.log('url inside gotoLink: ',url);
     window.addEventListener('storage', () => {
       const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
-
+      console.log('verifyStatus inside gotoLink: ',verifyStatus);
       setTimeout(() => {
         // if accesstoken exist, login will be verified
         if (verifyStatus?.access_token) {
@@ -76,7 +78,7 @@ export class SsoSectionComponent implements OnInit {
           if(this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io') {
             // const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
             // this.loginWorkflow.gotoUrl(token,this.returnUrl)
-            console.log("this.returnUrl:  ",this.returnUrl);
+            // console.log("this.returnUrl:  ",this.returnUrl);
             this.validateUserByPlanForOtherHost(verifyStatus.access_token);
           } else{
             this.validateUserByPlan();
@@ -139,7 +141,8 @@ export class SsoSectionComponent implements OnInit {
           (resp:any)=>{
             // console.log('response in validateUserByPlan: ',resp);
             if(resp.reqid == 6){
-              this.openCouponPopup();
+              // this.openCouponPopup();
+              this.router.navigateByUrl('billing');
             }            
             else{
               return
@@ -153,10 +156,12 @@ export class SsoSectionComponent implements OnInit {
       console.log("token:   ", token)
       if (token) {
         this.authService.validateUserByPlan(btoa(token)).subscribe(
-          (resp:any)=>{
-            console.log('response in validateUserByPlanForOtherHost: ',resp);            
+          (resp:any)=>{            
+            // console.log('response in validateUserByPlanForOtherHost: ',resp);                        
             if(resp.reqid == 6){ 
-              console.log('resp.reqId in validateUserByPlanForOtherHost: ',resp.reqid);            
+              // console.log('resp.reqId in validateUserByPlanForOtherHost: ',resp.reqid);
+              this.reqIdForPayment = resp.reqid;
+              // console.log('this.reqIdForPayment: ',this.reqIdForPayment);            
               // this.openCouponPopup();
               this.router.navigateByUrl('billing');
             }            

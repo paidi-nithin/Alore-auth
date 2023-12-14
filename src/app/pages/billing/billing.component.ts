@@ -147,7 +147,7 @@ export class BillingComponent implements OnInit,  OnChanges {
 
   getPlanDetailByType(){
     this.paymentService.getPlanDetailByType(this.planType).subscribe((response:any)=>{
-      console.log('response in getPlanDetailType: ',response);
+      // console.log('response in getPlanDetailType: ',response);
       if(response.responseCodeJson.code == 200){
         this.plansData = response.list;
         // console.log('plansData in getPlanDetailByType: ',this.plansData);    
@@ -279,7 +279,7 @@ export class BillingComponent implements OnInit,  OnChanges {
 
   checkActivePlan(){
    for(let i=0;i<this.plansData.length;i++){
-    console.log(this.plansData[i])
+    // console.log(this.plansData[i])
    }
   }
 
