@@ -34,6 +34,8 @@
             ],
             "styles": [
               "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+              "./node_modules/intl-tel-input/build/css/intlTelInput.css",
+              "node_modules/shepherd.js/dist/css/shepherd.css",
               "src/styles.scss"
             ],
             "scripts": []
@@ -102,6 +104,8 @@
             ],
             "styles": [
               "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+              "./node_modules/intl-tel-input/build/css/intlTelInput.css",
+              "node_modules/shepherd.js/dist/css/shepherd.css",
               "src/styles.scss"
             ],
             "scripts": []

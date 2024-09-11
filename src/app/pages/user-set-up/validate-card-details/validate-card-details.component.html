@@ -1,0 +1,189 @@
+<div class="card-details-container scroll-vertical">
+    <div class="header">
+        <div class="icon_Inside_Header">
+            <img src="../../../../assets/icons/new-layout-Icons/add-card-icon.svg" />
+        </div>
+        <div class="desc">
+            <h3>
+                <span>Enter Your Card Details</span>
+            </h3>
+            <p>Dont Worry, 7 days are free on us. And we won’t charge you without sending a reminder</p>
+        </div>
+    </div>
+    <div class="card-details-form " *ngIf="!getDetailsLoader">
+        <form [formGroup]="cardForm" (ngSubmit)="onSubmit()" class="two-form-holder ">
+            <div class="card-form-data">
+                <div class="form-holder">
+                    <p>Your Full Name*</p>
+                    <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                        <input matInput formControlName="FullName" placeholder="Enter your Full Name"
+                            aria-label="State">
+                    </mat-form-field>
+                </div>
+                <div class="form-holder" style="gap: 8px;" *ngIf="hidecardDetails == false">
+                    <p>Card Number*</p>
+
+                    <ngx-stripe-card [options]="cardOptions" [elementsOptions]="elementsOptions"
+                        style="margin-bottom: 11px; ">
+                    </ngx-stripe-card>
+                    <p class="card_error">{{errorMsg}}</p>
+
+                    <!-- <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                        <input matInput formControlName="cardNumber" placeholder="Enter your your card number"
+                            aria-label="State">
+                    </mat-form-field> -->
+
+                </div>
+                <div class="d-flex">
+                    <!-- <div class="form-holder">
+                        <p>Expiry Month*</p>
+                        
+                        <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                            <mat-select formControlName="country" placeholder="Expiry Month">
+
+                                <mat-option *ngFor="let item of months" [value]="item.viewValue">
+                                    <div class="custom-select-container">
+
+                                        <div class="custom-select-text">
+                                            <p>{{item.viewValue}}</p>
+                                        </div>
+                                    </div>
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        
+                    </div>
+                    <div class="form-holder">
+                        <p>Expiry Year*</p>
+                        
+                        <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                            <input
+                             id = "mat-year-input"     
+                              readonly                     
+                              matInput
+                              [matDatepicker]="dp"
+                              placeholder="ExpiryYear"
+                              formControlName="ExpiryYear"
+                            />
+                            <mat-datepicker-toggle matSuffix [for]="dp"></mat-datepicker-toggle>
+                            <mat-datepicker 
+                              #dp 
+                              startView="multi-year" 
+                              panelClass="example-year-picker"
+                              (yearSelected)="chosenYearHandler($event, dp)">
+                            </mat-datepicker>
+                            
+                          </mat-form-field>
+
+                         
+                          
+                          
+                    </div> -->
+                    <div class="form-holder">
+                        <p>City*</p>
+                        <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                            <input matInput formControlName="city" placeholder="Enter your city " aria-label="State">
+                        </mat-form-field>
+                    </div>
+                    <div class="form-holder">
+                        <p>Coup On Code</p>
+                        <mat-form-field floatLabel="never" class="search-user" appearance="outline" (click) = "openCoupon()">
+                            <input readonly matInput formControlName="coupOnCode" placeholder="CoupOn code" aria-label="State">
+                        </mat-form-field>
+                    </div>
+
+
+                </div>
+
+                <!-- <div class="d-flex">
+                    <div class="form-holder">
+                        <p>CVV*</p>
+                        <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                            <input matInput formControlName="cvc" placeholder="CVV" aria-label="State">
+                        </mat-form-field>
+                    </div>
+                    <div class="form-holder">
+
+                    </div>
+                </div> -->
+            </div>
+            <div class="vertical-line">
+
+            </div>
+            <div class="card-form-data">
+                <div class="form-holder">
+                    <p>Address 1 *</p>
+                    <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                        <input matInput formControlName="Address1" placeholder="Enter your Address " aria-label="State">
+                    </mat-form-field>
+                </div>
+                <div class="form-holder">
+                    <p>Address 2</p>
+                    <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                        <input matInput formControlName="Address2" placeholder="Enter your Address " aria-label="State">
+                    </mat-form-field>
+                </div>
+                <div class="d-flex">
+
+                    <div class="form-holder">
+                        <p>Country*</p>
+                        <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                            <mat-select formControlName="country" placeholder="Select Country">
+
+                                <mat-option *ngFor="let country of countriesList" [value]="country.name">
+                                    <div class="custom-select-container">
+
+                                        <div class="custom-select-text">
+                                            <p>{{country.name}}</p>
+                                        </div>
+                                    </div>
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+
+                    </div>
+
+                    
+
+
+
+                </div>
+                <!-- <div class="d-flex">
+                    <div class="form-holder">
+                        <p>Zip Code*</p>
+                        <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                            <input matInput formControlName="zipCode" placeholder="Expiry Year" aria-label="State">
+                        </mat-form-field>
+                    </div>
+                    <div class="form-holder">
+
+                    </div>
+                </div> -->
+            </div>
+        </form>
+        <P class="card_error" style="text-align: left; margin-bottom: 8px;" *ngIf="coupOnName?.toLowerCase() == 'alr90d' && !getDetailsLoader">
+            Please note a $1 refundable amount will be charged for saving your card.</P>
+        <!-- <p>Total Amount :- planAmount ({{selectedPlanData.totalAmount}}) * No.of Members({{teamLength}}) = $ {{Amount}}</p> -->
+        <button class="primary_Normal_Button_Blue" type="submit" *ngIf="!paymentloader" [disabled] = "cardForm.invalid"  (click)="onSubmit()">Save</button>
+        <button class="primary_Normal_Button_Blue" style="width: 400px;" *ngIf="paymentloader" > {{this.paymentStatus+'......'}}</button>
+
+    </div>
+
+    <div class="skeleton-container loader-inner-body " *ngIf="getDetailsLoader">
+        <div class="sub-skekelton">
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box"></div>
+        </div>
+        <div class="vertical-line"></div>
+        <div class="sub-skekelton">
+
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box"></div>
+        </div>
+
+    </div>
+
+
+</div>

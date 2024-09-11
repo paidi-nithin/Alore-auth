@@ -1,109 +1,117 @@
 .main-menu {
-    border-right: 1px solid var(--alore-light-black);
-    height: 100%;
-    left: 0;
+  border-right: 1px solid var(--alore-light-black);
+  height: 100%;
+  left: 0;
+  display: flex;
+  z-index: 3;
+  background: #ffffff;
+  flex-direction: column;
+  width: 69px;
+  justify-content: center;
+  align-items: center;
+
+  .upper {
+    flex: var(--sidebar-upper);
+    
+
+    .burger_Icon {
+      margin-top: 27px;
+      width: 28px;
+      height: 28px;
+      background-color: #FFF;
+      border: none;
+      border-radius: 5px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0px;
+      @media screen and (min-width:1400px) {
+        margin-top: 24px;
+        
+      }
+
+      &:hover {
+        background: #334BFA33;
+
+        svg {
+          filter: invert(23%) sepia(84%) saturate(3646%) hue-rotate(232deg) brightness(97%) contrast(102%);
+        }
+      }
+
+      &:active {
+        background: #334bfa;
+
+        svg {
+          filter: invert(100%) sepia(0%) saturate(7500%) hue-rotate(330deg) brightness(105%) contrast(100%);
+        }
+      }
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  .center {
+    flex: var(--sidebar-center);
+    margin-top: 50px;
+
+    .icon {
+      border: 2px solid transparent;
+      width: 30px;
+      height: 30px;
+      margin: 10px 0;
+      padding: 7px;
+
+      img {
+        width: 120%;
+        height: 120%;
+        margin-left: -3px;
+        margin-top: -4px;
+      }
+
+      &:hover {
+        background-color: var(--alore-mid-blue);
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      &.active {
+        padding: 7px;
+        // margin-left: 6px;
+        background-color: var(--alore-mid-blue);
+        border-radius: 50px;
+        border: 2px solid var(--alore-main-blue);
+      }
+    }
+  }
+
+  .footer {
     display: flex;
-    z-index: 3;
-    background: #ffffff;
-    flex-direction: column;
-    width: 69px;
-    justify-content: center;
     align-items: center;
+    flex-direction: column;
+    // flex: var(--sidebar-bottom);
 
-    .upper {
-        flex: var(--sidebar-upper);
 
-        .burger_Icon{
-            margin-top: 20px;
-            width: 28px;
-            height: 28px;
-            background-color: #FFF;
-            border: none;
-            border-radius: 5px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 0px;
 
-            &:hover {
-              background: #334BFA33;
+    button {
+      border-radius: 50%;
+      margin-bottom: 32px;
+      padding: 11px;
+      box-shadow: none;
+      border: none;
 
-              img {
-                filter: invert(23%) sepia(84%) saturate(3646%) hue-rotate(232deg) brightness(97%) contrast(102%);
-              }
-            }
+      img {
+        width: 40px;
+        height: 40px;
 
-            &:active {
-              background: #334bfa;
-
-              img {
-                filter: invert(100%) sepia(0%) saturate(7500%) hue-rotate(330deg) brightness(105%) contrast(100%);
-              }
-            }
-
-            img {
-              width: 20px;
-              height: 20px;
-            }
-        }
+      }
     }
 
-    .center {
-        flex: var(--sidebar-center);
 
-        .icon {
-            border: 2px solid transparent;
-            width: 35px;
-            height: 35px;
-            margin: 10px 0;
-            padding: 7px;
-
-            img {
-                width: 120%;
-                height: 120%;
-                margin-left: -3px;
-                margin-top: -4px;
-            }
-
-            &:hover {
-                background-color: var(--alore-mid-blue);
-                border-radius: 50%;
-                cursor: pointer;
-            }
-
-            &.active {
-                background-color: var(--alore-mid-blue);
-                border-radius: 50%;
-                border: 2px solid var(--alore-main-blue);
-            }
-        }
-    }
-
-    .footer {
-        display: flex;
-        // align-items: flex-end;
-        align-items: center;
-        flex: var(--sidebar-bottom);
-
-        //new added
-        flex-direction: column;
-        //newly added end
-        button{
-            border-radius: 50%;
-            margin-bottom: 32px;
-            height: 60px;
-            padding: 11px;
-            box-shadow: none;
-
-            img{
-              width: 40px;
-              height: 40px;
-
-            }
-        }
-    }
+  }
 }
-
 
 .small_Primary_TooltipText {
   width: 60px;
@@ -155,11 +163,113 @@
   cursor: pointer;
 }
 
+
+
+
+@media only screen and (max-width:1366px) {
+
+  ::ng-deep .mat-tooltip.small_Primary_Tooltip {
+    width: unset !important;
+    min-height: 14px !important;
+    border-radius: 10px !important;
+    font-size: 13px !important;
+    padding: 8px 12px !important;
+
+  }
+
+  ::ng-deep .mat-tooltip.small_Primary_Tooltip::after {
+    border-left: 10px solid #334bfa !important;
+    border-top: 10px solid #334bfa !important;
+    bottom: -2px;
+  }
+
+}
+
+@media only screen and (max-width:480px) {
+
+  .main-menu {
+    display: none;
+  }
+
+
+}
+
+.disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+
+}
 .small_Avatar_No_Image_Not_Online {
-  width: 32px !important;
-  height: 32px !important;
+  width: 49px !important;
+  height: 49px !important;
 
   .small_Avatar_No_Image_Not_Online_Initial {
     font-size: 18px !important;
   }
+}
+
+// mattooltip{
+
+  ::ng-deep{
+      .mat-mdc-tooltip .mdc-tooltip__surface {
+          /* background-color: var(--mdc-plain-tooltip-container-color); */
+          background-color: transparent !important;
+          font-size: 15px !important;
+      }
+        .mat-mdc-dialog-container .mdc-dialog__surface {
+          background: transparent !important;
+          border-radius: 20px !important;
+      }
+      .mat-mdc-dialog-container .mdc-dialog__surface {
+        box-shadow: none !important;
+      }
+      
+
+  }
+  
+  // tootl tips
+  .medium_Primary_Tooltip:hover .medium_Primary_TooltipText {
+    left: -4px;
+  top: -7px;
+  transform: translateY(-100%);
+  visibility: visible;
+  opacity: 1;
+  width: 53px;
+  min-height: 24px;
+  border-radius: 10px;
+}
+.medium_Primary_TooltipText::before {
+  content: "";
+  position: absolute;
+  left: 21%;
+  top: 38px;
+  transform: translateX(-500%);
+  transform: rotate(361deg);
+  border: 8px solid;
+  border-color: #334bfa #0000 #0000 #0000;
+}
+.footer{
+.medium_Primary_TooltipText::before {
+  
+  top: 40px;
+  left: 34px;
+  
+}
+.medium_Primary_TooltipText{
+left: -3px !important;
+top: -1px !important;
+
+}
+
+
+}
+.logout-button{
+background: none !important;
+}
+.localspinner{
+  width: 17px;
+  height: 17px;
+  position: absolute;
+  top: 13px;
+  left: 12px;
 }

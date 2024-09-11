@@ -1,0 +1,50 @@
+
+<div class="verify-confirmation-section-container scroll-vertical">
+    <div class="header">
+        <div class="icon_Inside_Header">
+          <img src="../../../../assets/icons/document-file.svg" />
+        </div>
+        <div class="desc">
+          <h3>
+            <span>
+              Confirmation
+            </span>
+          </h3>
+          <p>
+            Confirm your details to proceed.
+          </p>
+        </div>
+      </div>
+      <div class="body" *ngIf="!loader">
+        <div class="confirmation-wraper">
+          <div class="confirmaion-col" *ngFor="let eachkey of confirmationList">
+            <p>{{eachkey.key}} <span>:</span></p>
+             
+            <div>
+            <span class="value">{{eachkey.value}}</span>
+            <span *ngIf="eachkey.key == 'Plan Amount'">{{' '+'/ Per user'}}</span>
+          </div>
+          
+          </div>
+
+        </div>
+        
+        <button class="primary_Normal_Button_Blue" (click)='next()' >
+          <div class="spinner" *ngIf="confirmloader" style="height: 25px; width: 25px;"></div>
+          <span *ngIf="!confirmloader">Confirm</span>
+        </button>
+      </div>
+
+      <div class="body" *ngIf="loader">
+        <div class="skeleton-wrap" *ngFor="let each of [1,2,3,4,5]">
+        <div class="skeleton-box">
+
+        </div>
+        <div class="skeleton-box">
+
+        </div>
+      </div>
+
+      </div>
+    
+    </div>

@@ -29,7 +29,7 @@ export class AuthService {
   };
   url: string = 'https://auth.alore.io:8443/auth/realms/master/protocol/openid-connect';
   token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
-
+  
 
   constructor(private httpClient: HttpClient) { }
 
@@ -69,8 +69,7 @@ export class AuthService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/user/validateUser',
-      // 'http://camp-test.alore.io:9092/user/validateUser',
+      `${environment.backendAPiURl}/user/validateUser`,
       customHeader
     );
   }
@@ -82,10 +81,8 @@ export class AuthService {
         'Bearer ' + tokenHeader
       ),
     };
-
     return this.httpClient.get(
-      'https://auth.alore.io:9090/user/validateUser',
-      // 'http://camp-test.alore.io:9092/user/validateUser',
+      `${environment.backendAPiURl}/user/validateUser`,
       customHeader
     );
   }
@@ -99,7 +96,7 @@ export class AuthService {
       ),
     };
     return this.httpClient.get(
-      'https://auth.alore.io:9090/user/getUserRole',
+      `${environment.backendAPiURl}/user/getUserRole`,
       customHeader
       
     );
@@ -118,7 +115,7 @@ export class AuthService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/user/isDetailsPresent',
+      `${environment.backendAPiURl}/user/isDetailsPresent`,
       customHeader
     );
   }
@@ -132,7 +129,7 @@ export class AuthService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/domain/checkDomain',
+      `${environment.backendAPiURl}/domain/checkDomain`,
       customHeader
     );
   }
@@ -160,20 +157,20 @@ export class AuthService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/user/emailValidation',
+      `${environment.backendAPiURl}/user/emailValidation`,
       customHeader,
     );
   }
 
   verifyEmail(id: any): Observable<any> {
     return this.httpClient.get(
-      'https://auth.alore.io:9090/user/emailVerify?VerificationId=' + id
+      `${environment.backendAPiURl}/user/emailVerify?VerificationId=` + id
     );
   }
 
   forgotPassword(email: any): Observable<any> {
     return this.httpClient.get(
-      'https://auth.alore.io:9090/user/forgetPassword?email=' + email
+      `${environment.backendAPiURl}/user/forgetPassword?email=` + email
     );
   }
 
@@ -183,7 +180,7 @@ export class AuthService {
       password: password,
     };
     return this.httpClient.post(
-      'https://auth.alore.io:9090/user/forgetPasswordChange',
+      `${environment.backendAPiURl}/user/forgetPasswordChange`,
       payload
     );
   }
@@ -201,7 +198,7 @@ export class AuthService {
     };
 
     return this.httpClient.post(
-      `https://auth.alore.io:9090/invite/sendInvitationMail`,
+      `${environment.backendAPiURl}/invite/sendInvitationMail`,
       payload,
       customHeader
     );
@@ -218,7 +215,7 @@ export class AuthService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/user/getTeammates',
+      `${environment.backendAPiURl}/user/getTeammates`,
       customHeader
     );
   }
@@ -228,7 +225,7 @@ export class AuthService {
       .set('code', code);
 
     return this.httpClient.post(
-      'https://auth.alore.io:9090/social/getcode?' + params, {}
+      `${environment.backendAPiURl}/social/getcode?` + params, {}
     );
   }
 
@@ -237,13 +234,13 @@ export class AuthService {
       .set('code', code);
 
     return this.httpClient.post(
-      'https://auth.alore.io:9090/outlook/getToken?' + params, {}
+      `${environment.backendAPiURl}/outlook/getToken?` + params, {}
     );
   }
 
   getSignInLink(url: string) {
     return this.httpClient.get(
-      'https://auth.alore.io:9090/' + url
+      `${environment.backendAPiURl}/` + url
     );
   }
 
@@ -257,7 +254,7 @@ export class AuthService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/approval/getApprovalList',
+      `${environment.backendAPiURl}/approval/getApprovalList`,
       customHeader
     );
   }
@@ -273,7 +270,7 @@ export class AuthService {
     };
 
     return this.httpClient.post(
-      'https://auth.alore.io:9090/approval/approveList',
+      `${environment.backendAPiURl}/approval/approveList`,
       payload,
       customHeader
     );
@@ -289,7 +286,7 @@ export class AuthService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/approval/sendApproval?companyId=' + companyId,
+      `${environment.backendAPiURl}/approval/sendApproval?companyId=` + companyId,
       customHeader
     );
   }
@@ -304,7 +301,7 @@ export class AuthService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/company/addNewTeam',
+      `${environment.backendAPiURl}/company/addNewTeam`,
       customHeader
     );
   }
@@ -319,7 +316,7 @@ export class AuthService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/user/getTeammates',
+      `${environment.backendAPiURl}/user/getTeammates`,
       customHeader
     );
   }
@@ -334,7 +331,7 @@ export class AuthService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/company/getAllTeam',
+      `${environment.backendAPiURl}/company/getAllTeam`,
       customHeader
     );
   }
@@ -351,7 +348,7 @@ export class AuthService {
     };
 
     return this.httpClient.post(
-      'https://auth.alore.io:9090/invite/sendInvitationMail', payload,
+      `${environment.backendAPiURl}/invite/sendInvitationMail`, payload,
       customHeader
     );
   }
@@ -367,29 +364,27 @@ export class AuthService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/invite/getAllInvitee',
+      `${environment.backendAPiURl}/invite/getAllInvitee`,
       customHeader
     );
   }
 
 
   updateRole(role: any, userId: any) {
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+
 
     let params = new HttpParams()
       .set('roleType', role)
-      .set('userId', userId);
+      .set('invitedTo', userId);
 
-    const customHeader = {
-      headers: new HttpHeaders().set(
-        'Authorization',
-        'Bearer ' +
-        this.token
-      ),
-    };
+    const headers = new HttpHeaders()
+      .set('Authorization', `Bearer ${token}`);
 
     return this.httpClient.post(
-      `${environment.coreBackendUrl}/role/updateRole?${params}` ,
-      customHeader
+      `${environment.backendAPiURl}/role/updateRole`,
+      params,
+      { headers: headers }
     );
   }
 
@@ -405,7 +400,7 @@ export class AuthService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/user/checkMail?email=' + email,
+      `${environment.backendAPiURl}/user/checkMail?email=` + email,
       customHeader
     );
   }
@@ -420,14 +415,14 @@ export class AuthService {
     };
 
     return this.httpClient.get(
-      'https://auth.alore.io:9090/user/getUserDetail',
+      `${environment.backendAPiURl}/userSettings/getUserProfile`,
       customHeader
     );
   }
 
   acceptInvitation(invitationId: string) {
     return this.httpClient.get(
-      'https://auth.alore.io:9090/invite/acceptedInvite?inviteId=' + invitationId,
+      `${environment.backendAPiURl}/invite/acceptedInvite?inviteId=` + invitationId,
     );
   }
 
@@ -456,9 +451,35 @@ export class AuthService {
       ),
     };
 
-    return this.httpClient.post('https://auth.alore.io:9090/invite/removeUser', payload,
+    return this.httpClient.post(`${environment.backendAPiURl}/invite/removeUser`, payload,
       customHeader
     );
    
+  }
+
+  saveActivity(type:any) {
+    let token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token,
+      )
+    };
+
+    return this.httpClient.post(`${environment.backendAPiURl}/activity/save?type=${type}`, {}, customHeader)
+  }
+
+  resetPassword(password:any){
+    let token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token,
+      )
+    };
+    return this.httpClient.post(`${environment.backendAPiURl}/user/resetPassword?password=${password}`,{},customHeader)
+
   }
 }

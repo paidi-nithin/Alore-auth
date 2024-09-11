@@ -12,6 +12,7 @@ import { AuthService } from 'src/app/service/auth.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { NotificationService } from 'src/app/service/notification.service';
 import { IPasswordValidator } from '../../interface/password-validator';
+import { DashboardLayoutNotificationService } from 'src/app/service/dashboard-layout-notification.service';
 
 @Component({
   selector: 'app-sign-up',
@@ -22,7 +23,7 @@ import { IPasswordValidator } from '../../interface/password-validator';
   ],
 })
 export class SignUpComponent implements OnInit {
-  
+
   errorMessage: string = '';
   passwordValidator: IPasswordValidator[] = [
     {
@@ -64,7 +65,7 @@ export class SignUpComponent implements OnInit {
     private router: Router,
     private activateRoute: ActivatedRoute,
     public loginWorkflow: LoginWorkflowService,
-    private notificationService: NotificationService
+    private notificationService: DashboardLayoutNotificationService
   ) {
     this.getApplicationToken();
   }
@@ -80,10 +81,10 @@ export class SignUpComponent implements OnInit {
     });
 
     const emailControl = this.formControl.controls['email']
-    if (this.authService.tempUserMail.value) {  
+    if (this.authService.tempUserMail.value) {
       emailControl.setValue(this.authService.tempUserMail.value)
     }
-    emailControl.valueChanges.subscribe((value : string) => {
+    emailControl.valueChanges.subscribe((value: string) => {
       const splittedValue = value.split('.')
       const splittedValue2 = value.split('@')
       if (
@@ -99,7 +100,7 @@ export class SignUpComponent implements OnInit {
         this.isEmailFormatInvalid = true
 
         emailControl.setErrors({
-          invalid : true
+          invalid: true
         })
       } else {
         this.isEmailFormatInvalid = false
@@ -125,9 +126,9 @@ export class SignUpComponent implements OnInit {
     };
     this.authService.signUp(payload, this.headerToken).subscribe(
       (resp) => {
-  
+
         this.signIn();
-       
+
       },
       (error) => {
         // console.log(error)
@@ -142,7 +143,12 @@ export class SignUpComponent implements OnInit {
             'info',
             NotificationEnum.INFO
           );
-          this.router.navigateByUrl('')
+
+          if (this.returnUrl != '' && this.returnUrl) {
+            this.router.navigateByUrl(`/?returnto=${this.returnUrl}`);
+          } else {
+            this.router.navigate(['']);
+          }
         } else {
           this.errorMessage = error.error.errorMessage
           // console.log(this.errorMessage)
@@ -156,16 +162,17 @@ export class SignUpComponent implements OnInit {
     this.authService.signIn(formValue).subscribe(
       (resp) => {
         this.validateToken = resp.access_token;
-        this.emailCheck(btoa(this.validateToken));
+        this.emailCheck(btoa(this.validateToken));   // verification email
 
         if (resp?.access_token) {
           this.loginWorkflow.validateUser(
 
-            btoa(resp.access_token), 
+            btoa(resp.access_token),
             this.returnUrl,
+            'signup',
             this.formControl.value
           )
-        } 
+        }
         else {
           this.loginWorkflow.submitButton.next(false);
           this.triggerFormError(
@@ -182,7 +189,7 @@ export class SignUpComponent implements OnInit {
       }
     );
 
-    this.router.navigateByUrl("sign-up-confirmation")
+    this.router.navigateByUrl("sign-up-confirmation");
   }
 
   getApplicationToken() {
@@ -228,10 +235,10 @@ export class SignUpComponent implements OnInit {
     return this.formControl.controls[controlName];
   }
 
-  checkPersonalEmail(email : string) : boolean {
+  checkPersonalEmail(email: string): boolean {
     const emailValidation: number[] = []
-    this.loginWorkflow.invalidMailList.forEach((value : string) => {
-      if(email.includes(value)) {
+    this.loginWorkflow.invalidMailList.forEach((value: string) => {
+      if (email.includes(value)) {
         emailValidation.push(1)
       } else {
         emailValidation.push(0)
@@ -244,12 +251,12 @@ export class SignUpComponent implements OnInit {
     // const email = this.formControl.controls['email'].value;
     // console.log(email)
     this.authService.sendEmailVerification(token).subscribe((resp => {
-        if(resp.responseCodeJson.code === 200) {
-          
-        }
-        
-   
+      // if (resp.responseCodeJson.code === 200) {
+
+      // }
+
+
     }));
   }
- 
+
 }

@@ -1,0 +1,36 @@
+<div class="user-set-up-sidebar-container">
+    <div>
+        <h1 class="topHeaderOnShareModal">Welcome!</h1>
+        <p class="tag-line">A few steps away to unlocking the power of Alore</p>
+    </div>
+    <div class="steps-list-container-holder" *ngIf="!loader">
+        <!-- <div class="steps-list-container" *ngFor="let item of stepsList; let i = index"  (click) = "goto(item)"> -->
+        <div class="steps-list-container" *ngFor="let item of stepsList; let i = index">
+
+            <div class="step-holder">
+                <div class="status-holder completed-status" *ngIf="item.completed && !item.selected">
+                    <div class="tickmark-holder">
+                        <div class="tick-mark"></div>
+                    </div>
+                </div>
+                <div class="status-holder "
+                    [ngClass]="{'on-step-status': item.selected, 'not-selected-status': !item.selected}"
+                    *ngIf="!item.completed">
+                    <p>{{i + 1}}</p>
+                </div>
+                <p class="step-tittle" [ngClass]="{'completed': item.completed, 'on-step': item.selected}">{{item.name}}
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="skeleton-container steps-list-container skeleton-holder" *ngIf="loader">
+        <div class="skleleton-flex" *ngFor="let _ of iterations">
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box"></div>
+
+        </div>
+      
+      
+
+    </div>
+</div>

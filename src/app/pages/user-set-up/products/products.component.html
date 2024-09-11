@@ -1,0 +1,39 @@
+<div class="porduct-section-container scroll-vertical">
+    <div class="header">
+        <div class="icon_Inside_Header">
+            <img src="../../../../assets/icons/document-file.svg" />
+        </div>
+        <div class="desc">
+            <h3>
+                <span>
+                    Explore Our Products
+                </span>
+            </h3>
+            <p>
+                Choose the product you want to start with.
+            </p>
+        </div>
+    </div>
+    <div class="body">
+        <div class="product-holder">
+            <div class="product-cards" *ngFor="let each of productsList; let i = index" [ngClass]="{'second-text-container': i === 1}">
+                <img src = {{each.imageurl}} class="image-cards" [ngClass]="{'second-image': i === 1}" />
+                <div class="description-container">
+                    <h1>{{each.title}}</h1>
+                    <p >{{each.description}}</p>
+                    <button class="primary_Normal_Button_Blue" *ngIf="!each.loader" (click)="redirectToUrl(each)">Start</button>
+                    <button class="primary_Normal_Button_Blue"  *ngIf="each.loader" ><div class="spinner"></div></button>
+
+                   
+                </div>
+
+                
+            </div>
+        </div>
+        
+
+
+    </div>
+
+
+</div>

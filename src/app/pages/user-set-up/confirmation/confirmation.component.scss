@@ -1,0 +1,113 @@
+.verify-confirmation-section-container{
+    width: auto;
+    background: #ffffff;
+    padding: 40px 32px;
+    height: 480px;
+    width: 1111px;
+    min-width: 660px;
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+    
+    gap: 40px;
+    // row-gap: 50px;
+    @media screen and (max-width:1735px) {
+        max-height: 490px;
+        width: auto;
+        
+    }
+    @media screen and (min-width:1735px) {
+      min-width: 660px;
+      width: 1112px;
+      
+    }
+
+
+
+.header{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+}
+.desc {
+    flex: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    h3 {
+      font-family: 'Inter';
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 23.76px;
+      text-align: left;
+      color: #1D1929;
+
+
+    }
+
+    p {
+      font-family: 'Inter';
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 16.24px;
+      text-align: left;
+      color: #1D1929;
+
+
+    }
+  }
+  .body{
+    display: flex;
+    flex-direction: column;
+    
+    justify-content: center;
+    gap: 30px;
+    .confirmation-wraper{
+      display: flex;
+      flex-direction: column;
+      height: 320px;
+      gap: 30px;
+      width: 100%;
+      flex-wrap: wrap;
+      .confirmaion-col{
+        display: flex;
+        gap: 33px;
+        p{
+          width: 150px;
+          font-family: 'Inter';
+          font-weight: 500;
+          display: flex;
+          justify-content: space-between;
+        
+        }
+        .value{
+          color: #181818;
+          font-family: 'Inter';
+          font-size: 16px;
+          font-weight: 400;
+          line-height: 15.68px;
+          letter-spacing: 0.02em;
+          text-align: left;
+         }
+      }
+    }
+
+  }
+}
+
+.skeleton-wrap{
+  display: flex;
+  gap: 20px;
+  .skeleton-box{
+    width: 100%;
+    height: 50px;
+    border-radius: 11px;
+  }
+}
+.primary_Normal_Button_Blue{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

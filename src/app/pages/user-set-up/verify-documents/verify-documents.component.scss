@@ -1,0 +1,65 @@
+.verify-documents-section-container{
+    width: auto;
+    background: #ffffff;
+    padding: 40px 32px;
+    
+    height: 480px;
+    width: 1111px;
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+    min-width: 660px;
+    gap: 40px;
+    // row-gap: 50px;
+    @media screen and (max-width:1735px) {
+        max-height: 490px;
+        width: auto;
+        
+    }
+  
+
+
+
+.header{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+}
+.desc {
+    flex: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    h3 {
+      font-family: 'Inter';
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 23.76px;
+      text-align: left;
+      color: #1D1929;
+
+
+    }
+
+    p {
+      font-family: 'Inter';
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 16.24px;
+      text-align: left;
+      color: #1D1929;
+
+
+    }
+  }
+
+  .body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+  }
+}

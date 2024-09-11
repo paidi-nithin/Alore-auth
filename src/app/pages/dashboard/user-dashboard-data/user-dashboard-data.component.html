@@ -1,106 +1,133 @@
-<section class="table-Section">
-  <table class="main-table">
+<section class="users-data-table">
+
+  <app-table-loader *ngIf="loader"></app-table-loader>
+  <table *ngIf="!loader" class="main-table">
+    <thead>
+      <tr>
+        <th class="user-name-col col-text-header">
+          <p class="text-overflow">Name</p>
+        </th>
+        <th class="col-text-header mail-address-col-header">
+          <p class="text-overflow">Email Address</p>
+        </th>
+        <th class="col-text-header mail-address-col-header">
+          <p class="text-overflow">Last Login</p>
+        </th>
+        <th class="col-text-header mail-address-col-header">
+          <p class="text-overflow">Status</p>
+        </th>
+        <th class="col-text-header mail-address-col-header">
+          <p class="text-overflow">Role</p>
+        </th>
+        <th class="col-text-header mail-address-col-header threeDots">
+          <p class="text-overflow threeDots">Action</p>
+        </th>
+      </tr>
+    </thead>
     <tbody>
-      <tr class="particular-row" *ngFor="let user of userData">
-        <td class="user-Details">
-          <section>
-            <div class="small_CheckBox_Div">
-              <mat-checkbox class="checkbox_Small_button">
-              </mat-checkbox>
-              <div class="small_Label_Div">
-              </div>
-            </div>
-
-            <!-- AVATAR EXTRA SMALL STARTS HERE  -->
-
-            <button class="extra_Small_Avatar_No_Image_Not_Online round_{{ user.firstName.toLowerCase()[0] }}">
+      <tr *ngFor="let eachuser of userData">
+        <td class="user-tittle">
+          <div class="user-name-holder text-overflow">
+            <button class="extra_Small_Avatar_No_Image_Not_Online round_{{ eachuser.firstName.toLowerCase()[0] }}">
               <span class="extra_Small_Avatar_No_Image_Not_Online_Initial">
-                {{user.firstName[0]}}
+                {{eachuser.firstName[0]}}
               </span>
             </button>
+            <p class="text-overflow">{{ eachuser.firstName +' '+eachuser.lastName }}</p>
 
-            <span>{{user.firstName}} {{user.lastName}}</span>
-
-            <!-- AVATAR EXTRA SMALL ENDS HERE   -->
-          </section>
+          </div>
         </td>
+        <td>
+          <div class="user-emial-address text-overflow">
+            <p class="text-overflow">{{eachuser.emailId}}</p>
+          </div>
+        </td>
+        <td>
+          <div class="created-date text-overflow">
+            <p class="text-overflow" *ngIf="eachuser.lastLogin !=null || eachuser.userStatus !=0">
+              {{getTime(eachuser.lastLogin)}}</p>
+            <button [disabled]="(userPermission != 1 && userPermission != 2)" (click)='sendEmailVerification(eachuser)'
+              *ngIf="eachuser.lastLogin ==null && eachuser.userStatus == 0" style="width: 123px;"
+              class="alt_Button_Blue_With_Icon_Left ">
+              Resend
+            </button>
+          </div>
+        </td>
+        <td>
+          <mat-select class="Status-drop-down timeZoneDropDown text-overflow"
+            [disabled]="getdisableStatus(userPermission)"
+            [ngClass]="getStatusClass(eachuser.userStatus, eachuser.inviteStatus)"
+            [value]="getStatus(eachuser.userStatus, eachuser.inviteStatus, eachuser.role)"
+            (selectionChange)="onSelectionChange($event, eachuser)">
+            <mat-option style="height: 30px;" class="Select column timeZoneOptions text-overflow"
+              [ngStyle]="{'display': i === 2 ? 'none' : 'flex'}" *ngFor="let item of statusOptions; let i = index"
+              [value]="item.StatusText">
+              {{ item.StatusText }}
+            </mat-option>
+          </mat-select>
 
-        <td>{{user.emailId}}</td>
-        <td>{{getTime(user.createdDate)}} ago</td>
-
-        <td class="drop-Down">
-          <button
-            [disabled]="userPermission !== 1"
-            (click)="selectedData = user"
-            class="dropdown-button"
-            [matMenuTriggerFor]="moreOptionBase">
-           <div class="button-text">{{getRole(user.role)}}</div>
-            <img class="dropdown-img" src="../assets/icons/more_Dropdown.svg" alt="" />
+        </td>
+        <td>
+          <button (click)="selectedData = eachuser"
+            [disabled]="eachuser.userId == userId || getdisableStatus(userPermission)"
+            [ngClass]="{'active-button': eachuser.isMenuOpen}" class="dropdown-button"
+            [matMenuTriggerFor]="moreOptionBase" (menuOpened)="toggleMenu(eachuser,true)"
+            (menuClosed)="toggleMenu(eachuser,false)">
+            <div class="button-text">{{getRole(eachuser.role)}}</div>
+            <img class="dropdown-img" src="../assets/icons/more_Dropdown.svg" alt=""
+              [class.rotate]="eachuser.isMenuOpen" />
           </button>
+
+          <mat-menu class="morePermissionOption morePermissionOptionBase" #moreOptionBase="matMenu">
+            <button (click)="changeUserRole(1,eachuser.userId)" class="baseEditButton">
+              <div class="outlet-mat-option-container">
+                <p class="text-control">Super Admin</p>
+                <span>Can delete, edit settings</span>
+              </div>
+            </button>
+            <button class="baseEditButton" (click)="changeUserRole(2,eachuser.userId)">
+              <div class="outlet-mat-option-container">
+                <p class="text-control">Admin</p>
+                <span>Can edit settings, add users</span>
+              </div>
+            </button>
+            <button (click)="changeUserRole(4,eachuser.userId)" class="baseEditButton">
+              <div class="outlet-mat-option-container">
+                <p class="text-control">Editor</p>
+                <span>Can edit, pause, & share</span>
+              </div>
+            </button>
+            <button (click)="changeUserRole(5,eachuser.userId)" class="baseEditButton">
+              <div class="outlet-mat-option-container">
+                <p class="text-control">Viewer</p>
+                <span>Can read, and comment</span>
+              </div>
+            </button>
+          </mat-menu>
+
+
+
+
         </td>
-        <td class="three-Dot">
-          <section class="three-Dot" [matMenuTriggerFor]="moreOption">
-            <svg class="icons_tabs">
-              <use xlink:href="#three-dots" />
-            </svg>
-          </section>
+        <td class="threeDots">
+          <div class="Action-col">
+            <mat-icon [matMenuTriggerFor]="moreOption">
+              more_vert
+            </mat-icon>
+          </div>
+          <mat-menu class="moreOption" #moreOption="matMenu">
+            <!-- [disabled]="eachuser.userId == userId || getdisableStatus(userPermission)" -->
+            <button 
+              (click)="openProfileForm(eachuser)" class="baseEditButton">
+              <span>Update</span>
+            </button>
+            <button [disabled]="eachuser.userId == userId || getdisableStatus(userPermission)"
+              (click)="deleteProfile(eachuser)" class="baseEditButton">
+              <span>Delete</span>
+            </button>
+          </mat-menu>
         </td>
       </tr>
     </tbody>
   </table>
 </section>
-
-
-
-<svg>
-  <symbol id="three-dots">
-    <path fill-rule="evenodd" clip-rule="evenodd"
-      d="M0.342896 1.48569C0.342896 0.728267 0.956906 0.114258 1.71432 0.114258C2.47174 0.114258 3.08575 0.728267 3.08575 1.48569C3.08575 2.24311 2.47174 2.85711 1.71432 2.85711C0.956906 2.85711 0.342896 2.24311 0.342896 1.48569ZM0.342896 8.34283C0.342896 7.58541 0.956905 6.9714 1.71432 6.9714C2.47174 6.9714 3.08575 7.58541 3.08575 8.34283C3.08575 9.10025 2.47174 9.71426 1.71432 9.71426C0.956905 9.71426 0.342896 9.10025 0.342896 8.34283ZM0.342896 15.2C0.342896 14.4426 0.956905 13.8285 1.71432 13.8285C2.47174 13.8285 3.08575 14.4426 3.08575 15.2C3.08575 15.9574 2.47174 16.5714 1.71432 16.5714C0.956905 16.5714 0.342896 15.9574 0.342896 15.2Z"
-      fill="#181818B2" fill-opacity="0.7" />
-  </symbol>
-</svg>
-
-<!-- update and delete option mat menu  -->
-
-<mat-menu class="moreOption" #moreOption="matMenu">
-  <button
-    (click)="openProfileForm()" 
-    class="baseEditButton">
-    <span>Update</span>
-  </button>
-  <button 
-    (click)="deleteProfile()"
-    class="baseEditButton">
-    <span>Delete</span>
-  </button>
-</mat-menu>
-
-<!-- view option mat-menu  -->
-
-<mat-menu class="moreOption moreOptionBase" #moreOptionBase="matMenu">
-  <button
-    (click)="changeUserRole(1)"
-    class="baseEditButton">
-    <p>Super Admin</p>
-  </button>
-  <button
-    (click)="changeUserRole(2)"
-    class="baseEditButton">
-    <p>Admin</p>
-  </button>
-  <!-- <button
-    (click)="changeUserRole(3)"
-    class="baseEditButton">
-    <p>Manager</p>
-  </button> -->
-  <button
-    (click)="changeUserRole(4)"
-    class="baseEditButton">
-    <p>User</p>
-  </button>
-  <button
-    (click)="changeUserRole(5)"
-    class="baseEditButton">
-    <p>Guest</p>
-  </button>
-</mat-menu>

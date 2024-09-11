@@ -1,7 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from 'src/app/service/auth.service';
 import { CommonService } from 'src/app/service/common.service';
 import { LayoutService } from 'src/app/service/layout.service';
+import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-side-menu',
@@ -15,26 +18,31 @@ export class SideMenuComponent implements OnInit {
       name: 'Blaze',
       icon: 'send',
       link: 'https://blaze.alore.io/',
+      loader:false
     },
     {
       name: 'Campaign',
       icon: 'document',
       link: 'https://campaign.alore.io/',
+      loader:false
     },
     // {
     //   name: 'Table',
     //   icon: 'folder',
     //   link: 'http://app.alore.io/',
+    //   loader:false
     // },
     // {
     //   name: 'Docs',
     //   icon: 'mail',
     //   link: 'https://docs.alore.io/',
+    //   loader:false
     // },
     // {
     //   name: 'Database',
     //   icon: 'search',
     //   link: 'http://database.alore.io/',
+    //   loader:false
     // },
   ];
 
@@ -42,10 +50,13 @@ export class SideMenuComponent implements OnInit {
   userImage =  "";
   isUserImagePresent: boolean = false;
   userInitials = "";
+  
   constructor(
     public layoutService: LayoutService,
+    public loginWorkflow: LoginWorkflowService,
     private router: Router,
-    private commonService: CommonService
+    private commonService: CommonService,
+    private authService :AuthService
   ) { }
 
   ngOnInit(): void {
@@ -76,11 +87,33 @@ export class SideMenuComponent implements OnInit {
     this.layoutService.updateSidebarStatus(!this.getNavStatus)
   }
   
-  redirectToUrl(url : string) {
-    window.location.href = url
+  redirectToUrl(item:any) {
+    const url = item.link
+    for (let each of this.menuItem){
+      if(each.name == item.name){
+        each.loader = true
+      } else{
+        each.loader = false
+      }
+    }
+    const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    if(url.includes('campaign')){
+      this.loginWorkflow.validateUser(token,'campaign.alore.io');
+
+    }else if(url.includes('blaze')){
+      this.loginWorkflow.validateUser(token,'blaze.alore.io');
+
+    } else{
+      window.location.href = url;
+    }
+    setTimeout(() => {
+      for (let each of this.menuItem) {
+        each.loader = false;
+      }
+    }, 5000);
   }
   
-  logout() {
+  doLogout() {
     const alert = this.commonService.openAlertDialog(
       'You are attempting to log out of Campaign',
       'Are you sure want to logout ?',
@@ -90,13 +123,25 @@ export class SideMenuComponent implements OnInit {
     );
     alert.afterClosed().subscribe((result : boolean) => {
       if (result) {
-        localStorage.clear()
-        this.router.navigateByUrl('')
+        this.authService.saveActivity(1).subscribe((resp:any) =>{
+          this.loginWorkflow.submitButton.next(false)
+          if(resp.responseCodeJson.code == 200){
+            localStorage.clear();
+            this.router.navigateByUrl('');
+
+          }
+        })
+        
       }
     })
   }
 
   userProfile(){
-    this.router.navigate(['userProfile'])
+    // this.router.navigate(['userProfile'])
+    this.router.navigateByUrl('/userProfile')
+  }
+
+  getIcon(type: string): string {
+    return '../../../assets/icons/icon-'+type+'.svg';
   }
 }

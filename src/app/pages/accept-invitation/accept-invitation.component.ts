@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 import { AuthService } from 'src/app/service/auth.service';
+import { DashboardLayoutNotificationService } from 'src/app/service/dashboard-layout-notification.service';
 import { NotificationService } from 'src/app/service/notification.service';
 
 @Component({
@@ -15,7 +16,7 @@ export class AcceptInvitationComponent implements OnInit {
     private authService : AuthService,
     private route : ActivatedRoute,
     private router : Router,
-    private notificationService : NotificationService
+    private notificationService : DashboardLayoutNotificationService
   ) { }
 
   ngOnInit(): void {
@@ -26,7 +27,7 @@ export class AcceptInvitationComponent implements OnInit {
         'info',
         NotificationEnum.INFO
       );
-      this.router.navigateByUrl('sign-up')
+      this.router.navigateByUrl('')
     })
   }
 

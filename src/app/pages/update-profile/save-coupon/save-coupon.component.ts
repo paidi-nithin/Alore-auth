@@ -7,6 +7,10 @@ import { PaymentService } from 'src/app/service/payment.service';
 import { ToastNotificationService } from 'src/app/service/toast-notification.service';
 import { BillingAddressComponent } from '../../billing/billing-address/billing-address.component';
 import { NotificationService } from 'src/app/service/notification.service';
+import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
+import { RedirectionDetialsComponent } from '../../billing/redirection-detials/redirection-detials.component';
+import { UserControllerService } from 'src/app/service/user-controller.service';
+import { UserSetupNotificationService } from 'src/app/service/user-setup-notification.service';
 
 @Component({
   selector: 'app-save-coupon',
@@ -16,124 +20,221 @@ import { NotificationService } from 'src/app/service/notification.service';
 export class SaveCouponComponent implements OnInit {
   formControl = this.fb.group({
     couponName: ['', Validators.required],
-    
-  });  
-  message:string = '';
-  errormsg:string ='';
-  discountedPrice:number = 0;
-  fullPrice:number = 0;
-  discount:string = '';
+
+  });
+  message: string = '';
+  errormsg: string = '';
+  discountedPrice: any = 0;
+  fullPrice: any = 0;
+  discount: string = '';
+  noOfUsers: any;
+  returnUrl: string = '';
   // discountInNumber:number = 0;
+  couponLoader: any = false;
+  retriveLoader:any=false;
+  coupOnName: any;
   constructor(
     private fb: FormBuilder,
+    private userService: UserControllerService,
     private paymentService: PaymentService,
     private toastNotification: ToastNotificationService,
-    private notificationService: NotificationService,
+    private notificationService: UserSetupNotificationService,
     private dialog: MatDialog,
     public dialogRefCoupon: MatDialogRef<SaveCouponComponent>,
+    private loginWorkflow: LoginWorkflowService,
     @Inject(MAT_DIALOG_DATA) public data: any
-  ) { 
-    
+  ) {
+
   }
 
   ngOnInit(): void {
-    // console.log('data in saveCoupon dialog: ',this.data);
-    // console.log('planId in saveCoupon dialog: ',this.data.planId);
-    // if(this.data == null){
-    //   this.data.totalAmount = 29;
-    //   console.log('totalAmount in saveCoupon if data is null: ',this.data.totalAmount)
-    //   this.data.planId = "001"
-    //   console.log('planId in saveCoupon if data is null: ',this.data.planId)
-    // }
+    this.returnUrl = localStorage.getItem('returnUrl') || '';
+    this.getUsersList()
+    this.retriveCoupon()
 
-
-    // new way 
-    if (this.data == null || this.data == undefined) {
-      this.data = {}; // Initialize this.data if it's null
-      this.data.totalAmount = 29;
-      // console.log('totalAmount in saveCoupon if data is null: ', this.data.totalAmount);
-      this.data.planId = "001";
-      // console.log('planId in saveCoupon if data is null: ', this.data.planId);
-    } else {
-      // Check for specific properties before accessing them
-      if (this.data.totalAmount === undefined) {
-        this.data.totalAmount = 29;
-        // console.log('totalAmount in saveCoupon if data is null: ', this.data.totalAmount);
-      }
-      if (this.data.planId === undefined) {
-        this.data.planId = "001";
-        // console.log('planId in saveCoupon if data is null: ', this.data.planId);
-      }
-    }
-    // new way end
-    
-    localStorage.setItem('planId',this.data.planId);
     this.fullPrice = this.data.totalAmount;
-    // console.log('full price in saveCoupon in ngOnInit: ',this.fullPrice);
   }
 
-  saveCoupon(action:string){
+
+
+
+  getUsersList() {
+    this.userService.getUserData().subscribe((resp: any) => {
+      if (resp.responseCodeJson.code === 200) {
+        this.noOfUsers = resp.list.length
+        localStorage.setItem('TeamList', JSON.stringify(resp.list))
+      }
+    })
+  }
+
+  saveCoupon(action: string) {
+    this.couponLoader = true
     let data = {
       couponName: this.formControl.value.couponName,
-      planId: this.data.planId
-    }
-   
-    // console.log('data in saveCoupon: ',data);
-    // this.paymentService.saveCoupon(this.formControl.value.couponName).subscribe((resp:any)=>
-    this.paymentService.saveCoupon(data).subscribe((resp:any)=>{
-      // console.log('couponValue: ',this.formControl.value.couponName);
-      localStorage.setItem('couponName in saveCoupon: ', this.formControl.value.couponName);    
-
-      if(resp.responseCodeJson.code == 200 && this.formControl.value.couponName.length != 0){
-        this.discount = resp.object;
-        // console.log('discount: ',this.discount);
-        let discountInNumber = parseFloat(this.discount.replace('%', ''));
-        // console.log('discountInNumber: ',discountInNumber);
-        
-        // this.discountedPrice = this.data - (this.data * (discountInNumber/100));
-        this.discountedPrice = this.data.totalAmount - (this.data.totalAmount * (discountInNumber/100));
-        // this.discountedPrice = this.data - 20;
-        // console.log('discountedPrice: ',this.discountedPrice);
-        this.notificationService.addNotification(
-        resp.responseCodeJson.message,
-        'Coupon has been applied successfully',
-        NotificationEnum.SUCCESS
-      );       
-          this.openBillingPopup(action);
+      planId: this.data.planId,
       
-    } else if(resp.responseCodeJson.code == 409){     
-
-      this.notificationService.addNotification(
-        resp.responseCodeJson.message,
-        'Invalid coupon. Please enter correct one',
-        NotificationEnum.WARNING
-      );       
-    
-    }
-
-    else{
-      this.notificationService.addNotification(
-        resp.responseCodeJson.message,
-        'Please fill the coupon first',
-        NotificationEnum.DANGER
-      );
     }
 
     
+    this.paymentService.saveCoupon(data).subscribe((resp: any) => {
+      localStorage.setItem('couponName in saveCoupon: ', this.formControl.value.couponName);
+      this.couponLoader = false;
+
+      if (resp.responseCodeJson.code == 200 && this.formControl.value.couponName.length != 0) {
+        
+        this.discount = resp.object;
+        let discountInNumber = parseFloat(this.discount.replace('%', ''));
+        this.discountedPrice = this.data.totalAmount - (this.data.totalAmount * (discountInNumber / 100));
+
+        if (resp.object == '100%' && this.formControl.value.couponName.toLowerCase() != 'alr90d') {
+          // redirect to creds
+          if(this.data.openBillingAddress != false){
+            this.rediectToChkCredential()
+            this.paymentService.callSubscriptionInfo()
+          } else{
+            this.dialogRefCoupon.close({
+              couponName:this.formControl.value.couponName,
+              discount:this.discount
+            });
+
+          }
+         
+        } else {
+          this.openBillingPopup(action);
+
+        }
+
+        this.notificationService.addNotification(
+          resp.responseCodeJson.message,
+          'Coupon has been applied successfully',
+          NotificationEnum.SUCCESS
+        );
+
+
+      } else if (resp.responseCodeJson.code == 409) {
+
+        this.errormsg = "Invalid CoupOn Code"
+
+      }
+
+      else {
+        this.notificationService.addNotification(
+          resp.responseCodeJson.message,
+          'Please fill the coupon first',
+          NotificationEnum.DANGER
+        );
+      }
+
+
     })
   }
 
-  openBillingPopup(action:string){
-    this.data = action == 'save' ? this.discountedPrice : this.fullPrice;
-    // console.log('data in openBillingPopup from saveCoupon: ',this.data);
-    this.dialogRefCoupon.close();
-    const dialogRef = this.dialog.open(BillingAddressComponent,{
-      backdropClass: 'backdrop-background',
-      // data: this.discountedPrice
-      data: this.data
+  openBillingPopup(action: string) {
+    if(this.data.openBillingAddress != false){
+      this.data = action == 'save' ? parseInt(this.discountedPrice) : parseInt(this.fullPrice);
+      this.dialogRefCoupon.close({
+        couponName:this.formControl.value.couponName,
+        discount:this.discount
+      });
+      let dialogRef = this.dialog.open(BillingAddressComponent, {
+        backdropClass: 'backdrop-background',
+        data: { 
+          finalPricingData: this.data * this.noOfUsers, 
+          couponCode: this.formControl.value.couponName,
+          noOfUsers:this.noOfUsers,
+          planId:this.data.planId,
+          showsave:false
+         }
+      })
+
+      dialogRef.afterClosed().subscribe(result => {
+        this.paymentService.callPlanMethod()
+  
+      });
+
+    } else{
+      this.dialogRefCoupon.close({
+        couponName:this.formControl.value.couponName,
+        discount:this.discount
+      });
+
+    }
+   
+
+    
+
+
+
+  }
+
+  retriveCoupon() {
+    this.retriveLoader = true
+    this.paymentService.retriveCoupon().subscribe((res: any) => {
+      this.retriveLoader = false;
+      if (res.responseCodeJson.code == 200) {
+        this.coupOnName = res.object
+        this.formControl.patchValue({
+          couponName: res.object
+        });
+        
+        
+      }
     })
-    
-    
+
+  }
+
+
+  rediectToChkCredential() {
+
+    if (this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io') {
+
+      const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+
+      this.loginWorkflow.validateUser(
+        token,
+        this.returnUrl
+      )
+      
+      this.dialogRefCoupon.close({
+        couponName:this.formControl.value.couponName,
+        discount:this.discount
+      });
+    }
+    else {
+      this.dialogRefCoupon.close({
+        couponName:this.formControl.value.couponName,
+        discount:this.discount
+      });
+      this.openreifirectionpopup();
+
+
+    }
+
+
+
+
+
+
+
+  }
+
+  openreifirectionpopup() {
+    const dialogRef = this.dialog.open(RedirectionDetialsComponent, {
+      backdropClass: 'backdrop-background',
+    })
+
+    dialogRef.afterClosed().subscribe(result => {
+      this.paymentService.callPlanMethod()
+
+
+
+
+    });
+  }
+
+  close(){
+    this.dialogRefCoupon.close()
+
   }
 
 }

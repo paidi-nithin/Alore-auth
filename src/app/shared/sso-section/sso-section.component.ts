@@ -22,31 +22,30 @@ export class SsoSectionComponent implements OnInit {
   returnUrl: string = '';
   isWindowOpened: boolean = false;
   checkNewUser: any;
-  reqIdForPayment:any;
+  reqIdForPayment: any;
   // isPlanSelected:boolean = false
   constructor(
-    private authService : AuthService,
+    private authService: AuthService,
     private route: ActivatedRoute,
-    private loginWorkflow : LoginWorkflowService,
-    private notificationService : NotificationService,
+    private loginWorkflow: LoginWorkflowService,
+    private notificationService: NotificationService,
     private dialog: MatDialog,
     private router: Router
   ) { }
 
   ngOnInit(): void {
     const url = this.route.snapshot.queryParamMap.get('returnto');
-    console.log(url)
     this.returnUrl = url || '';
-    localStorage.setItem('returnUrl',this.returnUrl);
+    localStorage.setItem('returnUrl', this.returnUrl);
   }
 
-  getLink(url : string){
+  getLink(url: string) {
     if (url === 'social/googleURL') {
       this.googleLoader = true
     } else {
       this.microsoftLoader = true
     }
-    this.authService.getSignInLink(url).subscribe((resp : any) => {
+    this.authService.getSignInLink(url).subscribe((resp: any) => {
       this.googleLoader = false
       this.microsoftLoader = false
       if (resp.responseCodeJson.code === 200) {
@@ -55,130 +54,139 @@ export class SsoSectionComponent implements OnInit {
     })
   }
 
-  goToLink(url: string){
-    // start to watch localstorage changes
-    console.log('url inside gotoLink: ',url);
-    window.addEventListener('storage', () => {
-      const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
-      console.log('verifyStatus inside gotoLink: ',verifyStatus);
-      setTimeout(() => {
-        // if accesstoken exist, login will be verified
-        if (verifyStatus?.access_token) {
-          this.userLoginData = verifyStatus
-          // console.log('verifyStatus in sso: ',verifyStatus);
-          // console.log('verifyStatus?.access_token in sso:  ',verifyStatus?.access_token);
+  // goToLink(url: string) {
+  //   // start to watch localstorage changes
+  //   window.addEventListener('storage', () => {
+  //     const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
+  //     setTimeout(() => {
+  //       // if accesstoken exist, login will be verified
+  //       if (verifyStatus?.access_token) {
+  //         this.userLoginData = verifyStatus
           
-          // if returnto parameter exist it will be redirect back, else normal validation will be executed
-          // if(this.loginWorkflow.isPlanSected == true)
+  //         this.loginWorkflow.validateUser(
+  //           btoa(verifyStatus?.access_token),
+  //           this.returnUrl
+  //         )
+  //         // if (this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io') {
+           
+  //         //   // this.validateUserByPlanForOtherHost(verifyStatus.access_token);
+  //         // } else {
+  //         //   // this.validateUserByPlan();
+  //         // }
+
+        
+  //       } else {
+  //         const errorMessage: string = verifyStatus?.responseCodeJson?.message ||
+  //           'We are facing issue to load your data, please try again or contact support'
+  //         this.notificationService.addNotification(
+  //           errorMessage,
+  //           'warning',
+  //           NotificationEnum.WARNING
+  //         );
+  //       }
+  //       // removing watch in local storage
+  //       // localStorage.removeItem('ssoStatus')
+  //       window.removeEventListener('storage', () => { })
+  //     }, 3000)
+  //   })
+  //   window.open(url, '_blank', 'location=yes,height=570,width=520,scrollbars=yes,status=yes');
+  // }
+
+  
+
+  //for update pop up
+  
+  
+  goToLink(url: string) {
+    const storageEventListener = () => {
+      const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '');
+      setTimeout(() => {
+        // if accesstoken exists, login will be verified
+        if (verifyStatus?.access_token) {
+          this.userLoginData = verifyStatus;
+  
+          // Validate user login
           this.loginWorkflow.validateUser(
             btoa(verifyStatus?.access_token),
             this.returnUrl
-          )
-          // localStorage.setItem('responseAccessToken',verifyStatus?.access_token);
-          if(this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io') {
-            // const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
-            // this.loginWorkflow.gotoUrl(token,this.returnUrl)
-            // console.log("this.returnUrl:  ",this.returnUrl);
-            this.validateUserByPlanForOtherHost(verifyStatus.access_token);
-          } else{
-            this.validateUserByPlan();
-          }
-          
-          // this.validateUserByPlan();
-          // this.openUpdateProfile();
-          // this.checkForNewUser();
+          );
+  
+          // Remove the event listener after validation
+          window.removeEventListener('storage', storageEventListener);
+  
         } else {
-          const errorMessage : string = verifyStatus?.responseCodeJson?.message ||
-                                        'We are facing issue to load your data, please try again or contact support'
+          const errorMessage: string = verifyStatus?.responseCodeJson?.message ||
+            'We are facing an issue loading your data, please try again or contact support';
           this.notificationService.addNotification(
             errorMessage,
             'warning',
             NotificationEnum.WARNING
           );
         }
-        // removing watch in local storage
-        // localStorage.removeItem('ssoStatus')
-        window.removeEventListener('storage', () => {})
-      },3000)
-    })
+      }, 3000);
+    };
+  
+    // Start watching localStorage changes
+    window.addEventListener('storage', storageEventListener);
+  
+    // Open the new window
     window.open(url, '_blank', 'location=yes,height=570,width=520,scrollbars=yes,status=yes');
   }
-
-    //for update pop up
-    openUpdateProfile() {
-      const dialog = this.dialog.open(UpdateProfileComponent, {
-        backdropClass: 'backdrop-background',
-        disableClose: true
   
-      });
-    
-    }
-
-    checkForNewUser(){
-      let accessToken = localStorage.getItem('accessTokenSso') || '';
-      this.authService.userDetailCheck(accessToken).subscribe((resp: any) => {
-        // console.log('response in sign in from sso: ',resp);
-        // debugger;
-        this.checkNewUser = resp.object;
-        
   
-         
-        if (!this.checkNewUser && resp.responseCodeJson.code == 200) 
-        {             
-            this.openUpdateProfile();            
+  
+  openUpdateProfile() {
+    const dialog = this.dialog.open(UpdateProfileComponent, {
+      backdropClass: 'backdrop-background',
+      disableClose: true
+
+    });
+
+  }
+
+
+  validateUserByPlan() {
+    const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '[]  ');
+    if (usrCompObj?.token) {
+      this.authService.validateUserByPlan(usrCompObj?.token).subscribe(
+        (resp: any) => {
           
-        } 
-       
-      });
-    }
-  
-    //update pop up end
-
-    validateUserByPlan(){
-      const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '[]  ');
-      if (usrCompObj?.token) {
-        this.authService.validateUserByPlan(usrCompObj?.token).subscribe(
-          (resp:any)=>{
-            // console.log('response in validateUserByPlan: ',resp);
-            if(resp.reqid == 6){
-              // this.openCouponPopup();
-              this.router.navigateByUrl('billing');
-            }            
-            else{
-              return
-            }
+          if (resp.reqid == 6) {
+            // this.openCouponPopup();
+            this.router.navigateByUrl('billing');
           }
-        )
-      }
-    }
-
-    validateUserByPlanForOtherHost(token:any){
-      console.log("token:   ", token)
-      if (token) {
-        this.authService.validateUserByPlan(btoa(token)).subscribe(
-          (resp:any)=>{            
-            // console.log('response in validateUserByPlanForOtherHost: ',resp);                        
-            if(resp.reqid == 6){ 
-              // console.log('resp.reqId in validateUserByPlanForOtherHost: ',resp.reqid);
-              this.reqIdForPayment = resp.reqid;
-              // console.log('this.reqIdForPayment: ',this.reqIdForPayment);            
-              // this.openCouponPopup();
-              this.router.navigateByUrl('billing');
-            }            
-            else{
-              return;
-            }
+          else {
+            return
           }
-        )
-      }
+        }
+      )
     }
-  
-    openCouponPopup(){
-      const dialog = this.dialog.open(SaveCouponComponent, {
-        backdropClass: 'backdrop-background',
-        disableClose: true
-  
-      });
-    }
+  }
+
+  // validateUserByPlanForOtherHost(token: any) {
+  //   if (token) {
+  //     this.authService.validateUserByPlan(btoa(token)).subscribe(
+  //       (resp: any) => {
+  //         if (resp.reqid == 6) {
+           
+  //           this.reqIdForPayment = resp.reqid;
+           
+  //           this.router.navigateByUrl('billing');
+  //         }
+  //         else {
+  //           return;
+  //         }
+  //       }
+  //     )
+  //   }
+  // }
+
+  openCouponPopup() {
+    const dialog = this.dialog.open(SaveCouponComponent, {
+      backdropClass: 'backdrop-background',
+      disableClose: true
+
+    });
+  }
 
 }

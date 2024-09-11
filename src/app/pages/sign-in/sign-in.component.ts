@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Inject } from '@angular/core';
 import { FormBuilder, FormControlStatus, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
+import { DOCUMENT } from '@angular/common';
 import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 import { AuthService } from 'src/app/service/auth.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
@@ -11,6 +12,8 @@ import { AddEmailForgotPasswordComponent } from '../forgot-password/add-email-fo
 import { UpdateProfileComponent } from '../update-profile/update-profile.component';
 import { DialogStateService } from 'src/app/service/dialog-state.service';
 import { SaveCouponComponent } from '../update-profile/save-coupon/save-coupon.component';
+import { PaymentService } from 'src/app/service/payment.service';
+import { DashboardLayoutNotificationService } from 'src/app/service/dashboard-layout-notification.service';
 
 @Component({
   selector: 'app-sign-in',
@@ -40,6 +43,7 @@ export class SignInComponent implements OnInit {
   changeInvalid: boolean = false;
   validToken: any;
   checkNewUser: any;
+  AddingnewAccount: any
 
   verifiedEmailCheck: any;
 
@@ -50,8 +54,10 @@ export class SignInComponent implements OnInit {
     private router: Router,
     private dialog: MatDialog,
     public loginWorkflow: LoginWorkflowService,
-    private notificationService: NotificationService,
-    private dialogStateService: DialogStateService
+    private notificationService: DashboardLayoutNotificationService,
+    private dialogStateService: DialogStateService,
+    private paymentService: PaymentService,
+    @Inject(DOCUMENT) private document: Document
   ) {
     this.getApplicationToken()
   }
@@ -59,24 +65,53 @@ export class SignInComponent implements OnInit {
   ngOnInit(): void {
     this.updateProfile = JSON.parse(localStorage.getItem('updateProfile') || '[]');
     const url = this.route.snapshot.queryParamMap.get('returnto');
+    // checking for deleting the credentilas;
+    const delUrl = this.route.snapshot.queryParamMap.get('credsDeletions');
+    if (delUrl?.includes('blaze')) {
+      localStorage.clear();
+      window.location.href = 'https://' + delUrl + '/login'
+    } else if (delUrl?.includes('campaign')) {
+      localStorage.clear();
+      window.location.href = 'https://campaign.alore.io/login'
+    } else if (delUrl?.includes('camp-test')){
+      localStorage.clear()
+      window.location.href = 'https://camp-test.alore.io/login'
+    }
+
+
+    this.route.queryParams.subscribe(params => {
+      var newAccount = params['newAccount'];
+
+      if (newAccount) {
+        // wait untill the another user has been logging in
+        this.AddingnewAccount = true;
+      } else {
+        this.AddingnewAccount = false;
+      }
+
+    })
+
+
     const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '[]  ');
     this.returnUrl = url || '';
-    if (usrCompObj?.token) {      
+    if (usrCompObj?.token && !this.AddingnewAccount) {
       // debugger;
-   
+
       this.loginWorkflow.validateUser(usrCompObj.token, this.returnUrl);
       // (() => {        
       //      this.validateUserByPlan()       
       // })();
       // window.location.reload();
 
-    //   setTimeout(() => {
-    //     this.validateUserByPlan() 
-    //   console.log('Delayed task executed after 2000 milliseconds');
-    // }, 2000);
-     
-      
+      //   setTimeout(() => {
+      //     this.validateUserByPlan() 
+      //   console.log('Delayed task executed after 2000 milliseconds');
+      // }, 2000);
+
+
     }
+
+    
 
     const emailControl = this.formControl.controls['email']
     emailControl.valueChanges.subscribe((value: string) => {
@@ -119,13 +154,12 @@ export class SignInComponent implements OnInit {
   }
 
   checkingEmailExist() {
-    const email = this.formControl.controls['email'].value
+    this.loginWorkflow.submitButton.next(true)
+    const email = this.formControl.controls['email'].value;
     this.authService.verifyUserEmail(this.headerToken, email).subscribe((resp: any) => {
-      console.log(resp)
-
-      this.verifiedEmailCheck = resp[0].emailVerified;
-
       if (resp.length >= 1) {
+        this.verifiedEmailCheck = resp[0].emailVerified;
+        this.loginWorkflow.submitButton.next(false);
         this.signIn()
       } else {
         this.notificationService.addNotification(
@@ -134,7 +168,7 @@ export class SignInComponent implements OnInit {
           NotificationEnum.DANGER
 
         );
-        this.authService.tempUserMail.next(email)
+        this.authService.tempUserMail.next(email);
         this.formControl.controls['email'].setValue("");
         this.formControl.controls['password'].setValue("");
         this.changeInvalid = true;
@@ -147,34 +181,33 @@ export class SignInComponent implements OnInit {
     this.loginWorkflow.submitButton.next(true)
     this.authService.signIn(this.formControl.value).subscribe(
       (resp) => {
-        console.log(resp)
         if (resp?.access_token) {
-          console.log('resp.accessToken: ',resp?.access_token);
-          // localStorage.setItem('responseAccessToken',resp?.access_token);
+          const usrCompObj = {
+            token: btoa(resp?.access_token)
+          }
+          localStorage.setItem('usrCompObj', JSON.stringify(usrCompObj));
           // if returnto parameter exist it will be redirect back, else normal validation will be executed
           this.loginWorkflow.userEmail.next(this.formControl.value.email);
-          this.validateUserByPlan(resp.access_token);
+          // this.validateUserByPlan(resp.access_token);
           this.loginWorkflow.validateUser(
             btoa(resp.access_token),
             this.returnUrl,
           );
           // this.validToken = btoa(resp.access_token);
-          this.authService.userDetailCheck(btoa(resp.access_token)).subscribe((resp: any) => {
-            console.log('response of userDetailCheck in sign in: ',resp);
-            // debugger;
-            // this.checkNewUser = resp.object;
-            if(resp.responseCodeJson.code == 409){
-              this.checkNewUser = resp.object.userDetails
-            }           
+          // this.authService.userDetailCheck(btoa(resp.access_token)).subscribe((resp: any) => {
+          //   // debugger;
+          //   // this.checkNewUser = resp.object;
+          //   if (resp.responseCodeJson.code == 409) {
+          //     this.checkNewUser = resp.object.userDetails
+          //   }
 
-             // if (this.checkNewUser)
-            if (!this.checkNewUser)
-            {             
-                this.openUpdateProfile();           
-              
-            } 
-           
-          });
+          //   // if (this.checkNewUser)
+          //   if (!this.checkNewUser) {
+          //     // this.openUpdateProfile();
+
+          //   }
+
+          // });
         } else {
           this.loginWorkflow.submitButton.next(false)
           this.triggerFormError(
@@ -183,16 +216,32 @@ export class SignInComponent implements OnInit {
         }
       },
       (error) => {
-        this.loginWorkflow.submitButton.next(false)
-        this.notificationService.addNotification(
-          // error?.error?.error_description,
-          "Using wrong method, try gmail or outlook",
-          'info',
-          NotificationEnum.INFO
-        );
-        this.triggerFormError(
-          error?.error?.error_description || ''
-        )
+        if (error.status == 401) {
+          this.loginWorkflow.submitButton.next(false)
+          this.notificationService.addNotification(
+            // error?.error?.error_description,
+            "Invalid user Credentials",
+            'info',
+            NotificationEnum.INFO
+          );
+          this.triggerFormError(
+            error?.error?.error_description || ''
+          )
+
+        } else {
+          this.loginWorkflow.submitButton.next(false)
+          this.notificationService.addNotification(
+            // error?.error?.error_description,
+            "Using wrong method, try gmail or outlook",
+            'info',
+            NotificationEnum.INFO
+          );
+          this.triggerFormError(
+            error?.error?.error_description || ''
+          )
+
+        }
+
       }
     );
   }
@@ -206,7 +255,7 @@ export class SignInComponent implements OnInit {
       disableClose: false
 
     });
-    
+
     // const isDialogOpen = this.dialogStateService.getDialogState();
     // if (isDialogOpen) {
     //   this.dialog.open(UpdateProfileComponent);
@@ -321,16 +370,16 @@ export class SignInComponent implements OnInit {
   }
 
 
-  validateUserByPlan(token:any){
+  validateUserByPlan(token: any) {
     if (token) {
       this.authService.validateUserByPlan(btoa(token)).subscribe(
-        (resp:any)=>{
+        (resp: any) => {
           // console.log('response in validateUserByPlan: ',resp);
-          if(resp.reqid == 6){
+          if (resp.reqid == 6) {
             // this.openCouponPopup();
             this.router.navigateByUrl('billing');
           }
-          else{
+          else {
             return;
           }
         }
@@ -338,7 +387,7 @@ export class SignInComponent implements OnInit {
     }
   }
 
-  openCouponPopup(){
+  openCouponPopup() {
     const dialog = this.dialog.open(SaveCouponComponent, {
       backdropClass: 'backdrop-background',
       disableClose: true

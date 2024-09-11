@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 import { AuthService } from 'src/app/service/auth.service';
+import { DashboardLayoutNotificationService } from 'src/app/service/dashboard-layout-notification.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { NotificationService } from 'src/app/service/notification.service';
 
@@ -22,12 +23,13 @@ export class RequestApprovalComponent implements OnInit {
   selectedTeam: any
   tempToken!: string
   returnUrl: string = ''
+  iterations = Array(6).fill(0);
 
   constructor(
     private authService : AuthService,
     private router: Router,
     private route: ActivatedRoute,
-    private notificationService : NotificationService,
+    private notificationService : DashboardLayoutNotificationService,
     private loginWorkflow: LoginWorkflowService
   ) { }
 
@@ -37,24 +39,27 @@ export class RequestApprovalComponent implements OnInit {
 
     this.tempToken = JSON.parse(localStorage.getItem('usrCompObj') || '{}').token
     this.getGroupList()
-    this.getUserDetail()
   }
 
-  getUserDetail() {
-    this.authService.getUserDetail(this.tempToken).subscribe((resp : any) => {
-      if (resp?.email) {
-        const email = resp.email.split('@')
-        // console.log(email)
-        this.mailName = email[1] || ''
-      }
-    })
-  }
+  // getUserDetail() {
+  //   this.authService.getUserDetail(this.tempToken).subscribe((resp : any) => {
+  //     if (resp?.object.emailId) {
+  //       const email = resp.object.emailId.split('@')
+  //       console.log(email)
+  //       this.mailName = email[1] || ''
+  //     }
+  //   })
+  // }
 
   getGroupList() {
+    this.listLoader=true;
     this.authService.getAllTeam(this.tempToken).subscribe(
       (resp : any) => {
         this.listLoader = false
         if (resp.responseCodeJson.code === 200) {
+
+          const email = resp.list[0].emailId.split('@');
+          this.mailName = email[1] || ''
           this.userList = resp.list.map((obj : any) => {
             return {
               selected: true,
@@ -105,7 +110,14 @@ export class RequestApprovalComponent implements OnInit {
     this.authService.requestApproval(this.selectedTeam, this.tempToken)
     .subscribe((resp : any) => {
       if (resp.responseCodeJson.code === 200) {
-        this.router.navigateByUrl('sign-up-confirmation-email?returnto=' + this.returnUrl)
+        if(this.returnUrl != '' && this.returnUrl){
+          this.router.navigateByUrl('sign-up-confirmation-email?returnto=' + this.returnUrl)
+
+        } else{
+          this.router.navigateByUrl('sign-up-confirmation-email')
+
+        }
+        
       } else {
         this.notificationService.addNotification(
           resp.responseCodeJson.message,
@@ -133,7 +145,7 @@ export class RequestApprovalComponent implements OnInit {
   addNewTeam(){
     this.authService.addNewTeam(this.tempToken).subscribe((resp : any) => {
       if (resp.responseCodeJson.code === 200) {
-        if (this.returnUrl) {
+        if (this.returnUrl && this.returnUrl !='') {
           this.router.navigateByUrl('team-invite?returnto=' + this.returnUrl)
         } else {
           this.router.navigateByUrl('team-invite')

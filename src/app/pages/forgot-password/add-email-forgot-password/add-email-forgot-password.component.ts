@@ -4,6 +4,7 @@ import { NotificationEnum } from 'src/app/model/notification-enum';
 import { AuthService } from 'src/app/service/auth.service';
 import { FormBuilder, FormControlStatus, Validators } from '@angular/forms';
 import { NotificationService } from 'src/app/service/notification.service';
+import { DashboardLayoutNotificationService } from 'src/app/service/dashboard-layout-notification.service';
 
 @Component({
   selector: 'app-add-email-forgot-password',
@@ -14,6 +15,7 @@ export class AddEmailForgotPasswordComponent implements OnInit {
 
   isForgetPasswordSubmitted: boolean = false;
   timeLeft : number = 60;
+  loader:any = false;
 
   formControl = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -21,7 +23,7 @@ export class AddEmailForgotPasswordComponent implements OnInit {
 
   constructor(
     public dialogRef: MatDialogRef<AddEmailForgotPasswordComponent>,
-    private notificationService : NotificationService,
+    private notificationService : DashboardLayoutNotificationService,
     private authService: AuthService,
     private fb: FormBuilder,
   ) { }
@@ -41,9 +43,12 @@ export class AddEmailForgotPasswordComponent implements OnInit {
     }
 
     if (this.controlStatus('email') && !this.isForgetPasswordSubmitted) {
+      this.loader = true;
       this.isForgetPasswordSubmitted = true
       const email = this.formControl.controls['email'].value;
+      console.log('emila',email)
       this.authService.forgotPassword(email).subscribe((resp) => {
+        this.loader = false;
         if (
           resp.responseCodeJson.message === 'no user with that email id found'
         ) {
@@ -69,6 +74,8 @@ export class AddEmailForgotPasswordComponent implements OnInit {
             NotificationEnum.INFO
           );
         }
+
+        this.dialogRef.close()
       });
 
       let interval = setInterval(() => {

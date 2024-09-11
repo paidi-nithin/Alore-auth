@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
+import { UserControllerService } from 'src/app/service/user-controller.service';
 
 @Component({
   selector: 'app-user-activity',
@@ -7,108 +8,81 @@ import { Component, OnInit } from '@angular/core';
 })
 export class UserActivityComponent implements OnInit {
   
-  loader: boolean = true;
-  activityItem: any[] = []
+  isLoaded: boolean = false;
+  @Input() activityItem: any[] = [];
   campId: any = '';
   shortName: string = '';
   subShortName: string = '';
 
 
-  constructor() { }
+
+  constructor(
+   
+  ) { }
 
   ngOnInit(): void {
+  
   }
 
   getActivity(activity: number): any {
     switch (activity) {
+      case 0:
+        return {
+          style: 'success',
+          icon: '#login',
+          title: 'Logged in successfully'
+        }
+        break;
+
       case 1:
         return {
-          style: 'small',
-          icon: '',
-          title: ''
-        }
-      case 2:
-        return {
-          style: 'small',
-          icon: '',
-          title: ''
-        }
-      case 3:
-        return {
-          style: 'success',
-          icon: '#success',
-          title: 'Campaign started successfully'
-        }
-        break;
-      case 4:
-        return {
-          style: 'warning',
-          icon: '#pause',
-          title: 'Campaign paused'
-        }
-        break;
-      case 5:
-        return {
           style: 'danger',
-          icon: '#alert',
-          title: 'Integration error'
-        }
-        break;
-      case 6:
-        return {
-          style: 'danger',
-          icon: '#stopped',
-          title: 'Campaign stopped'
-        }
-        break;
-      case 7:
-        return {
-          style: 'success',
-          icon: '#upload',
-          title: 'File upload successful'
-        }
-        break;
-      case 8:
-        return {
-          style: 'info',
-          icon: '#sent',
-          title: 'Daily Report sent'
+          icon: '#logout',
+          title: 'Logged out from device'
         }
         break;
 
-        case 9:
-          return {
-            style: 'danger',
-            icon: '#remove-favorite',
-            title: 'Invite Excepted'
-          }
-          break;
-
-          case 10:
-            return {
-              style: 'success',
-              icon: '#add-to-favorite',
-              title: 'Campaign added to Favourite'
-            }
-            break;
-            
-
-      case 11:
-        return {
-          style: 'danger',
-          icon: '#remove-favorite',
-          title: 'Campaign removed from Favourite'
-        }
-        break;
-
-        case 12:
+        case 2:
           return {
             style: 'success',
-            icon: '#add-to-favorite',
-            title: 'Successfully Integrated'
+            icon: '#success',
+            title: 'Password Updated'
           }
           break;
-     
+
+        case 3:
+          return {
+            style: 'success',
+            icon: '#success',
+            title: 'Password Created'
+          }
+          break;
+
+        case 4:
+          return{
+            style: 'success',
+            icon: '#success',
+            title: 'Team mate Invited'
+
+          }
+          break;
+        case 5:
+          return{
+            style: 'success',
+            icon: '#success',
+            title: 'Approved'
+
+          }
+          break;
+          case 6:
+            return{
+              style: 'danger',
+              icon: '#Deleted',
+              title: 'Team mate Deleted'
+  
+            }
+            break;
+
 
       default:
         return {
@@ -119,6 +93,8 @@ export class UserActivityComponent implements OnInit {
         break;
     }
   }
+
+ 
 
   getTime(dateString: string) {
     const date = new Date(dateString)
@@ -132,5 +108,6 @@ export class UserActivityComponent implements OnInit {
       return num
     }
   }
+
 
 }

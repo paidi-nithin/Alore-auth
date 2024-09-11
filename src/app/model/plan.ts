@@ -1,4 +1,5 @@
 export interface PlanDetails {
+    mostpopular: boolean;
     id: number,
     userId: string,
     companyId: string,
@@ -16,4 +17,6 @@ export interface PlanDetails {
     planType: number,
     warmupDailyLimit: number,
     warmupMaxLimit: number
+    isActive:any;
 }
+

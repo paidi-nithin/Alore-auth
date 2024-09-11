@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { IuserProfile } from 'src/app/model/user';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -29,7 +30,7 @@ export class UserSettingService {
       )
     };
 
-   return this.httpClient.post('https://auth.alore.io:9090/userSettings/updateProfile',
+   return this.httpClient.post(`${environment.backendAPiURl}/userSettings/updateProfile`,
    payload,
    customHeader
    )
@@ -44,6 +45,23 @@ export class UserSettingService {
         token
       )
     };
-    return this.httpClient.post('https://auth.alore.io:9090/userSettings/uploadImage',image,customHeader)
+    return this.httpClient.post(`${environment.backendAPiURl}/userSettings/uploadImage`,image,customHeader)
   }
+
+
+  UpdateOnboardStep(step:any){
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      )
+    };
+    return this.httpClient.post(`${environment.backendAPiURl}/user/updateOnboardStep?step=${step}`,'',customHeader)
+    
+
+  }
+
+  
 }

@@ -1,0 +1,10 @@
+.under_miantainance_screen {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    @media screen and (min-width:1900px){
+        height: 50vh;
+        
+      }
+}

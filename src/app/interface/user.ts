@@ -1,4 +1,5 @@
 export interface IUserData {
+    isMenuOpen: boolean;
     firstName: string;
     lastName: string;
     emailId: string;
@@ -8,8 +9,14 @@ export interface IUserData {
     blocked: number;
     verified: number;
     delete: number;
-    role: number;
+    role: any;
     createdDate: string;
+    status:any;
+    userStatus:any;
+    lastLogin:any;
+    inviteStatus:any
+//   isMenuOpen: boolean = false;
+
 }
 
 export interface Users {

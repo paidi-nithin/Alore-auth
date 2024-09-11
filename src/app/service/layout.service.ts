@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -12,6 +12,8 @@ export class LayoutService {
   databaseBadge = new BehaviorSubject<number>(0);
   templateList = new BehaviorSubject<any[]>([]);
   tickCampaignDetail = new BehaviorSubject<boolean>(true);
+  sidebarStatusUpdate = new BehaviorSubject<boolean>(true);
+  sidebarstatusdata$: Observable<any> = this.sidebarStatusUpdate.asObservable();
 
   constructor(
     private dialog: MatDialog,
@@ -20,6 +22,7 @@ export class LayoutService {
 
   updateSidebarStatus(sidebarStatus : boolean) {
     localStorage.setItem('sidebar', JSON.stringify(sidebarStatus));
+    this.sidebarStatusUpdate.next(sidebarStatus);
   }
 
   get getSidebarStatus() : boolean {
@@ -50,6 +53,8 @@ export class LayoutService {
     localStorage.clear();
     this.router.navigateByUrl('login')
   }
+
+  
 
   uppercaseFirstLetter(str:string) {
     var firstLetter = str.substr(0, 1);

@@ -1,137 +1,29 @@
-.dashboard-container {
-  font-family: "Inter" !important;
-  padding: 30px;
-
-  .main-Container {
-     row-gap: 40px;
-     display: flex;
-     flex-direction: column;
-    .baseHeader {
-      display: flex;
-      justify-content: space-between;
-      height: 70px;
-      .titleContainer {
-        p {
-          font-family: "Inter";
-          font-style: normal;
-          font-weight: 700;
-          font-size: 30px;
-          line-height: 36px;
-          color: #181818;
-          margin-bottom: 12px;
-          overflow: hidden;
-          max-width: 330px;
-          display: -webkit-box;
-          text-overflow: ellipsis;
-          -webkit-line-clamp: 1; /* number of lines to show */
-          line-clamp: 1;
-          -webkit-box-orient: vertical;
-        }
-      }
-
-      .button-Div {
-        display: flex;
-
-        .alt_Button_Blue_With_Icon_Left {
-          width: 250px;
-        }
-
-        .cursor_Pointer {
-          cursor: pointer;
-        }
-      }
-    }
-
-    .card-section {
-      display: flex;
-      column-gap: 40px;
-      .card-body {
-        width: 330px;
-        height: 200px;
-        background: #f8f8f8;
-        border-radius: 8px;
-        padding: 24px 16px;
-
-        .title {
-          font-family: "Inter";
-          font-style: normal;
-          font-weight: 400;
-          font-size: 18px;
-          line-height: 24px;
-          color: #334bfa;
-        }
-
-        .value {
-          font-family: "Inter";
-          font-style: normal;
-          font-weight: 700;
-          font-size: 24px;
-          line-height: 32px;
-          color: #181818;
-        }
-      }
-    }
-  }
-}
-
-
-.icons_tabs {
-  width: 16px;
-  height: 18px;
-}
-
-.tab_Layout_Item{
-  border-radius: 5px 5px 0 0;
-  border-bottom: 2px solid #18181833;
-
-  &:hover {
-    svg {
-      stroke: #334bfa;
-      fill: #334bfa;
-    }
-
-  }
-
-  &:after{
-    display: none;
-  }
-
-  &:active {
-    svg{
-      stroke: #FFF;
-      fill: #FFF;
-    }
-  }
-
-  &.active{
-    border-bottom: 4px solid  var(--alore-main-blue);
-    p{
-      color: var(--alore-main-blue);
-    }
-
-    svg{
-      stroke: var(--alore-main-blue);
-      fill: var(--alore-main-blue);
-    }
-  }
-
-  svg{
-    margin-right: 10px;
-    stroke: #181818;
-    fill: #181818;
-  }
-}
-
-::ng-deep .maintainance{
+.user-management-container{
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  .header{
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 25px;
-
-  .text{
-    font-weight: 800;
-    font-size: larger;
-    color: #FC6693;
+    justify-content: space-between;
+    .heading{
+      font-family: 'Inter';
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 36.31px;
+      text-align: left;
+  
+    }
+    .alt_Button_Blue_With_Icon_Left{
+      width: auto;
+  
+    }
+    .sub-header{
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+      
+  
   }
 }
+

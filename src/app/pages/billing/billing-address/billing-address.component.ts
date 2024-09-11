@@ -2,70 +2,38 @@ import { ChangeDetectorRef, Component, Inject, OnInit, ViewChild } from '@angula
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // import { StripeCardNumberComponent, StripeService } from 'ngx-stripe';
 import { PaymentService } from 'src/app/service/payment.service';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { ActivatedRoute, Router } from '@angular/router';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { SaveCouponComponent } from '../../update-profile/save-coupon/save-coupon.component';
+import { NotificationService } from 'src/app/service/notification.service';
+import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
+import { phoneNumberValidator } from './phone-number.validator';
+import { RedirectionDetialsComponent } from '../redirection-detials/redirection-detials.component';
+import { CardDetailsComponent } from '../card-details/card-details.component';
+import { NotificationEnum } from 'src/app/model/notification-enum';
+import { StripeCardComponent, StripeService } from 'ngx-stripe';
+import { CommunicationService } from 'src/app/service/communication.service';
+import { UserControllerService } from 'src/app/service/user-controller.service';
 import {
   StripeCardElementOptions,
   StripeElementsOptions,
   PaymentIntent,
 } from '@stripe/stripe-js';
-import { switchMap } from 'rxjs/operators';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { ActivatedRoute, Router } from '@angular/router';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { SaveCouponComponent } from '../../update-profile/save-coupon/save-coupon.component';
-import { StripeService, StripeCardComponent } from 'ngx-stripe';
-import { NotificationService } from 'src/app/service/notification.service';
-import { NotificationEnum } from 'src/app/model/notification-enum';
-import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
-import { phoneNumberValidator } from './phone-number.validator';
+import { F } from '@angular/cdk/keycodes';
+import { environment } from 'src/environments/environment';
+
 @Component({
   selector: 'app-billing-address',
   templateUrl: './billing-address.component.html',
   styleUrls: ['./billing-address.component.scss']
 })
 export class BillingAddressComponent implements OnInit {
-  returnUrl: string = '';
-  selectedCountry: string = '';
-  num: number = 0;
-  planId: string = '';
-  countries = ['Afghanistan', 'Albania', 'Algeria', 'Andorra', 'Angola', 'Antigua and Barbuda', 'Argentina', 'Armenia',
-    'Australia', 'Austria', 'Azerbaijan', 'The Bahamas', 'Bahrain', 'Bangladesh', 'Barbados', 'Belarus', 'Belgium',
-    'Belize', 'Benin', 'Bhutan', 'Bolivia', 'Bosnia and Herzegovina', 'Botswana', 'Brazil', 'Brunei', 'Bulgaria',
-    'Burkina Faso', 'Burundi', 'Cabo Verde', 'Cambodia', 'Cameroon', 'Canada', 'Central African Republic', 'Chad',
-    'Chile', 'China', 'Colombia', 'Comoros', 'Croatia', 'Cuba', 'Cyprus', 'Czech Republic', 'Denmark', 'Djibouti',
-    'Dominica', 'Dominican Republic', 'Ecuador', 'Egypt', 'El Salvador', 'Equatorial Guinea', 'Eritrea', 'Estonia',
-    'Eswatini', 'Ethiopia', 'Fiji', 'Finland', 'France', 'Gabon', 'The Gambia', 'Georgia', 'Germany', 'Ghana', 'Greece',
-    'Grenada', 'Guatemala', 'Guinea', 'Guinea-Bissau', 'Guyana', 'Haiti', 'Honduras', 'Hungary', 'Iceland', 'India',
-    'Indonesia', 'Iran', 'Iraq', 'Ireland', 'Israel', 'Italy', 'Jamaica', 'Japan', 'Jordan', 'Kazakhstan', 'Kenya',
-    'Kiribati', 'North Korea', 'South Korea', 'Kosovo', 'Kuwait', 'Kyrgyzstan', 'Laos', 'Latvia', 'Lebanon', 'Lesotho',
-    'Liberia', 'Libya', 'Liechtenstein', 'Lithuania', 'Luxembourg', 'Madagascar', 'Malawi', 'Malaysia', 'Maldives',
-    'Mali', 'Malta', 'Marshall Islands', 'Mauritania', 'Mauritius', 'Mexico', 'Monaco', 'Mongolia', 'Montenegro',
-    'Morocco', 'Mozambique', 'Myanmar (Burma)', 'Namibia', 'Nauru', 'Nepal', 'Netherlands', 'New Zealand',
-    'Nicaragua', 'Niger', 'Nigeria', 'North Macedonia', 'Norway', 'Oman', 'Pakistan', 'Palau', 'Panama',
-    'Papua New Guinea', 'Paraguay', 'Peru', 'Philippines', 'Poland', 'Portugal', 'Qatar', 'Romania', 'Russia',
-    'Rwanda', 'Saint Kitts and Nevis', 'Saint Lucia', 'Saint Vincent and the Grenadines', 'Samoa', 'San Marino',
-    'Sao Tome and Principe', 'Saudi Arabia', 'Senegal', 'Serbia', 'Seychelles', 'Sierra Leone', 'Singapore',
-    'Slovakia', 'Slovenia', 'Solomon Islands', 'Somalia', 'South Africa', 'Spain', 'Sri Lanka', 'Sudan', 'Sudan',
-    'Suriname', 'Sweden', 'Switzerland', 'Syria', 'Taiwan', 'Tajikistan', 'Tanzania', 'Thailand', 'Togo', 'Tonga',
-    'Trinidad and Tobago', 'Tunisia', 'Turkey', 'Turkmenistan', 'Tuvalu', 'Uganda', 'Ukraine',
-    'United Arab Emirates', 'United Kingdom', 'United States', 'Uruguay', 'Uzbekistan', 'Vanuatu', 'Vatican City',
-    'Venezuela', 'Vietnam', 'Yemen', 'Zambia', 'Zimbabwe'
-  ]
-
-  formControl = this.fb.group({
-    companyName: ['', Validators.required],
-    addressLine1: ['', Validators.required],
-    addressLine2: ['', Validators.required],
-    city: ['', Validators.required],
-    // zipCode: ['', Validators.required],
-    // phoneNumber: ['', Validators.required, Validators.pattern("^[0-9]*$"), Validators.minLength(10), Validators.maxLength(10)],
-    phoneNumber: ['', [Validators.required, phoneNumberValidator()]],
-    country: ['', Validators.required]
-  });
-  customerId: string = '';
-  //for stripe
+  cardForm: FormGroup;
+  countriesList: any;
   @ViewChild(StripeCardComponent)
   card!: StripeCardComponent;
+
   cardOptions: StripeCardElementOptions = {
     style: {
       base: {
@@ -73,102 +41,233 @@ export class BillingAddressComponent implements OnInit {
         color: '#31325F',
         fontWeight: '300',
         fontFamily: '"Helvetica Neue", Helvetica, sans-serif',
-
-        fontSize: '18px',
+        fontSize: '15px',
         '::placeholder': {
           color: '#CFD7E0'
         },
-
       }
-    }
+    },
   };
 
   elementsOptions: StripeElementsOptions = {
-    locale: 'en'
+    locale: 'en',
+
   };
 
 
-  //stripe without ngx
-  paymentForm: FormGroup = this.fb.group({
-    cardNumber: ['', [Validators.required]],
-    mm: ['', [Validators.required]],
-    cvv: ['', [Validators.required]],
-    yy: ['']
-  });
-  tokenId: string = '';
-  cardId: string = '';
-  brand: string = '';
-  cvc_check: string = '';
-  exp_Month: number = 0;
-  exp_Year: number = 0;
-  funding: string = '';
-  last4Digit: string = '';
-  clientIp: string = '';
-  errorMsg: string = "";
-  clientSecret: string = "";
-  //ngx end
+  data: any;
+  errorMsg: any;
+  tokenId: any;
+  cardId: any;
+  brand: any;
+  cvc_check: any;
+  exp_Month: any;
+  exp_Year: any;
+  funding: any;
+  last4Digit: any;
+  zipCode: any;
+  clientIp: any;
+  paymentStatus: any;
+  payingLoader: any;
+  getDetailsLoader: any = false;
+  customerId: any
+  clientSecret: any;
+  teamLength: any;
+  // coupOnvariables
+  discountPercentage: any;
+  coupOnName: any;
+  // amounnt to be detected
+  Amount: any;
+  hidecardDetails: any = false;
+  paymentloader: any = false;
+  planId: any;
+  couponapplied: any = false;
+  returnUrl:any;
 
-  //variable to check disable btn
-  cardNumber: string = '';
-  month: string = '';
-  year: string = '';
-  cvv: string = '';
-  companyName: string = '';
-  addressLine1: string = '';
-  city: string = '';
-  zipCode: string = '';
-  phoneNumber: string = '';
-  // country:string = ''
-  isDisabled: boolean = true;
-  isPaymentDone: boolean = false;
-
-
-  // for payment 
-  stripeTest!: FormGroup;
-  // payment end 
 
   constructor(
     private fb: FormBuilder,
-    private paymentService: PaymentService,
     private stripeService: StripeService,
-    private http: HttpClient,
+    private billingService: PaymentService,
+    private communicationService: CommunicationService,
+    private userService: UserControllerService,
+    private dialog: MatDialog,
     private router: Router,
-    private route: ActivatedRoute,
-    public dialogRef: MatDialogRef<BillingAddressComponent>,
-    public dialogRefCoupon: MatDialogRef<SaveCouponComponent>,
-    private cd: ChangeDetectorRef,
-    @Inject(MAT_DIALOG_DATA) public data: any,
-    private httpClient: HttpClient,
+    private cdr: ChangeDetectorRef, // Inject ChangeDetectorRef,
     private notificationService: NotificationService,
-    private loginWorkflow : LoginWorkflowService,
-  ) { }
+    public dialogref: MatDialogRef<BillingAddressComponent>,
+    @Inject(MAT_DIALOG_DATA) public plandetails: any,
+    private loginWorkflow: LoginWorkflowService,
+  ) {
+    this.cardForm = this.fb.group({
+      FullName: ['', [Validators.required]],
+      cardNumber: [''],
+      Address1: ['', [Validators.required]],
+      Address2: [''],
+      city: ['', [Validators.required]],
+      country: ['India', [Validators.required]],
+      coupOnCode: ['']
+
+    });
+  }
 
   ngOnInit(): void {
-    this.selectedCountry = this.countries[72];
-    const url = this.route.snapshot.queryParamMap.get('returnto');
-    // this.returnUrl = url || '';
+    this.countriesList = this.billingService.countries;
+    console.log(this.plandetails)
     this.returnUrl = localStorage.getItem('returnUrl') || '';
-    // console.log('return url in billing address: ',this.returnUrl);
-    // console.log('final amount in billingAddressComp: ', this.data);
 
-   
-    this.planId = localStorage.getItem('planId') || '';
-    // console.log('planId in billing address comp: ', this.planId);
+    this.Amount = this.plandetails.plandetailsObject.planAmount
+    this.planId = this.plandetails.plandetailsObject.planId;
+    this.returnUrl = localStorage.getItem('returnUrl') || '';
+    this.openCoupon()
+
+    this.getCardDetails();
+    this.getTeamList();
 
   }
 
 
 
-  //for stripe
+
+  openCoupon() {
+    let planDetails = {
+      totalAmount: this.Amount,
+      planId: this.planId,
+      openBillingAddress: false,
+      couponname: this.cardForm.get('coupOnCode')?.value
+
+    }
+    const dialog = this.dialog.open(SaveCouponComponent, {
+      backdropClass: 'backdrop-background',
+      disableClose: false,
+      data: planDetails
+    });
+    dialog.afterClosed().subscribe((res: any) => {
+      if (res) {
+        this.coupOnName = res.couponName;
+        this.couponapplied = true;
+        this.discountPercentage = res.discount;
+        this.getCardDetails()
+        this.checkForCoupOn()
+        if (environment.validCoupons.includes(this.coupOnName?.toLowerCase()) && this.discountPercentage == '100%') {
+          this.hidecardDetails = true;
+          this.next()
+    
+        }
+
+
+      }
+
+    })
+  }
+
+  checkForCoupOn() {
+    if (environment.validCoupons.includes(this.coupOnName?.toLowerCase()) && this.discountPercentage == '100%') {
+      this.hidecardDetails = true;
+
+    } else {
+      if (this.coupOnName?.toLowerCase() == 'alr90d') {
+        this.hidecardDetails = false;
+        this.Amount = 1
+      } else {
+        this.Amount = this.Amount * this.teamLength
+
+      }
+      this.hidecardDetails = false
+
+    }
+
+  }
+
+  onSubmit(): void {
+    if (this.cardForm.invalid) {
+      // Mark all fields as touched to trigger validation errors
+      Object.values(this.cardForm.controls).forEach(control => {
+        control.markAsTouched();
+      });
+
+
+    } else {
+      if (!this.couponapplied && this.cardForm.get('coupOnCode')?.value) {
+        this.applycoupon()
+      }
+      this.SaveBillingInfo()
+
+
+    }
+  }
+
+  applycoupon() {
+    let data = {
+      couponName: this.cardForm.get('coupOnCode')?.value,
+      planId: this.planId,
+    }
+    this.billingService.saveCoupon(data).subscribe((res: any) => { })
+  }
+  // step-1
+  // saving billing info
+
+  SaveBillingInfo() {
+    this.paymentloader = true;
+    this.paymentStatus = "saving Info"
+
+    let countryCode = ''
+    for (let eachCountry of this.countriesList) {
+      if (eachCountry.name == this.cardForm.value.country) {
+        countryCode = eachCountry.code
+      }
+    }
+
+    const PayloadToSend = {
+      firstName: this.cardForm.value.FullName,
+      lastName: "",
+      transactionId: '',
+      address: this.cardForm.value.Address1,
+      addressLine2: this.cardForm.value.Address2,
+      countryCode: countryCode,
+      postalCode: '',
+      city: this.cardForm.value.city,
+      country: this.cardForm.value.country,
+      state: "",
+      phoneNumber: ''
+    }
+    this.billingService.saveBilling(PayloadToSend).subscribe((res: any) => {
+      if (res.responseCodeJson.code == 200) {
+        const objectDetails = res.object;
+        this.customerId = objectDetails.customerId
+        if (this.hidecardDetails == false) {
+          this.IntialisethePayment(this.customerId)
+
+
+        } else {
+          this.next()
+        }
+      }
+
+    })
+
+  }
+
+  // step:2
+  // processing the payment
+
+  IntialisethePayment(customerId: any) {
+    if (this.customerId) {
+      this.createToken()
+    }
+
+  }
+
+
+
   createToken(): void {
-    this.isPaymentDone = true;
-    const name = 'Alore';
+    this.paymentStatus = "Processing Payment"
     this.stripeService
-      .createToken(this.card.element, { name })
+      .createToken(this.card.element, { name: this.cardForm.get('FullName')?.value })
       .subscribe((response: any) => {
-        // console.log('response in createToken: ',response);
         if (response.token) {
-          // Use the token          
+          // Use the token      
+          this.errorMsg = '';
           this.tokenId = response.token.id;
           this.cardId = response.token.card.id;
           this.brand = response.token.card.brand;
@@ -179,204 +278,237 @@ export class BillingAddressComponent implements OnInit {
           this.last4Digit = response.token.card.last4;
           this.zipCode = response.token.card.address_zip;
           this.clientIp = response.token.client_ip;
+          this.savecardDetails()
 
 
-          this.saveBillingDetails();
         }
         else if (response.error) {
-
+          this.paymentStatus = ''
+          this.payingLoader = false;
           this.errorMsg = response.error.message || '';
         }
 
       });
   }
 
+  // step:3
+  // saving card details
 
+  savecardDetails() {
 
-
-  saveBillingDetails() {   
-    this.paymentService.saveBilling({
-      firstName: this.formControl.value.companyName,
-      lastName: "",
-      email: "",
-      transactionId: "",
-      address: this.formControl.value.addressLine1,
-      countryCode: "",     
-      postalCode: this.zipCode,
-      phoneNumber: this.formControl.value.phoneNumber,
-      city: this.formControl.value.city,
-      country: this.formControl.value.country,
-      state: "",
-      tokenId: this.tokenId,
-      cardId: this.cardId,
+    this.paymentStatus = 'saving Card Details'
+    const payload = {
+      transactionAmount: '$' + this.Amount,
+      noOfUsers: this.teamLength,
+      couponId: "",
+      couponName: this.coupOnName,
+      planId: this.planId,
       brand: this.brand,
-      cvc_check: this.cvc_check,
+      cvc_Check: this.cvc_check,
       exp_Month: this.exp_Month,
       exp_Year: this.exp_Year,
       funding: this.funding,
+      cardId: this.cardId,
       last4Digit: this.last4Digit,
       clientIp: this.clientIp,
-      couponName: localStorage.getItem('couponName'),
-      planId: this.planId,
-      transactionAmount: this.data.toString()
-    }).subscribe((resp: any) => {
-      // debugger;
-      // console.log('response in saveBilling: ', resp);
-      // console.log('response in saveBilling: ',resp,"    errorMsg: ",this.errorMsg);
-      this.customerId = resp.object.customerId;
-      // console.log('customerId: ', this.customerId);
-      if (resp.code == 200 && this.errorMsg == "") {
-        this.rediectToChkCredential();
-      }
-    }) 
-    this.createPaymentIntent();
-  }
-
-
-
-  rediectToChkCredential() {  
-    // console.log('couponName in localStorage: ',localStorage.getItem('couponName in saveCoupon:'));
-    // if(localStorage.getItem('couponName in saveCoupon:') == 'DFY2023'){
-    //   window.location.reload();
-    // } 
-
-    // for campaign and blaze 
-    // localStorage.setItem('skipBilling','true');
-    // const host = this.route.snapshot.queryParamMap.get('returnto'); 
-    // if(localStorage.getItem('skipBilling') == 'true' && host){
-    //   localStorage.clear();
-    // setTimeout( () => {
-    //   const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
-    //   const host = this.route.snapshot.queryParamMap.get('returnto') || '';
-    //   console.log(host)
-    //   const url = 'https://'+host+'/chk-credentials/1/1/1?token=' + token       
-    //   document.location.href = url 
-    // }, 5000);
-    // }
-    //for campaign and blaze end
-
-
-    
-    // this.returnUrl = 'campaign.alore.io';
-    if(this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io'){
-      const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '');
-      // console.log('verifyStatus in billing address: ',verifyStatus);
-      this.loginWorkflow.validateUser(
-        btoa(verifyStatus?.access_token),
-        this.returnUrl
-      )
-    }
-    else if(this.returnUrl == ''){
-      window.location.reload();
-    }
-    else{
-      return;
-    }
-
-    // for upgradePlan      
-    // if (localStorage.getItem('responseAccessToken')) {
-    //   console.log('responseAccessToken: ', localStorage.getItem('responseAccessToken'));
-    //   const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '');
-    //   console.log('verifyStatus in billing address: ', verifyStatus);
-    //   this.loginWorkflow.validateUser(
-    //     btoa(verifyStatus?.access_token),
-    //     this.returnUrl
-    //   )
-    // }
-    //for upgragePlan end
-    // this.dialogRef.close(); 
-
-    // window.location.reload();
-
-  }
-
-  filledOrNot(event: any) {
-    if (this.companyName && this.addressLine1 && this.city) {
-      // console.log(this.formControl.value.cardNumber);
-      // console.log('typing')
-      this.isDisabled = false; 
-    }
-  }
-
-  sendTokenToServer() {
-    let data = {
-      cardToken: this.tokenId,
+      tokenId: this.tokenId,
       customerId: this.customerId
     }
-    this.paymentService.saveCard(data).subscribe((resp: any) => {
-      // console.log('response in saveCard from billing comp: ', resp);
-  
-    })  
+
+    this.billingService.saveBillingCardDetails(payload).subscribe((res: any) => {
+      if (res.code == 200) {
+        this.createPaymentIntent()
+      }
+
+    })
+
   }
-
-
+  // step:4
+  // creating Payment Intent
 
 
   createPaymentIntent() {
-    this.data = this.data > 1 ? this.data : 1
+    this.paymentStatus = 'creating Payment Intent'
+
+
     let data = {
-      amount: this.data,
-      card: this.card.element
+      amount: this.Amount,
+      customerId: this.customerId
     }
-    this.paymentService.createPaymentIntent(data).subscribe((resp: any) => {
-      // console.log('response in createPaymentIntent: ', resp);
-      // console.log('response object in createPaymentIntent: ', JSON.parse(resp.object));
-      let piObj = JSON.parse(resp.object)
-      // console.log('client secret in createPaymentIntent: ', piObj.client_secret);
-      this.clientSecret = piObj.client_secret;
-      this.pay();
-    }) 
+
+    this.billingService.createPaymentIntent(data).subscribe((resp: any) => {
+
+      this.clientSecret = resp.object;
+      this.confirmingCardPayment()
+
+    })
   }
 
- 
-  pay() {
-    setTimeout(() => {
-      this.sendTokenToServer();
-    }, 1000) 
+
+  // step:5
+  // confirming card payment
+
+
+  confirmingCardPayment() {
+    this.paymentStatus = 'confirming Card Payment';
+    const confirmIntentPayload = {
+      status: 0,
+      statusMessage: "",
+      paymentMethodId: "",
+      couponName: this.coupOnName ? this.coupOnName : '',
+      planId: this.planId,
+      transactionAmount: '$' + this.Amount,
+      customerId: this.customerId,
+      noOfUsers: this.teamLength,
+    }
+
     this.stripeService.confirmCardPayment(this.clientSecret, {
       payment_method: {
         card: this.card.element,
-        billing_details: {        
-          name: this.formControl.value.companyName
+        billing_details: {
+          name: this.cardForm.value.FullName,
         },
       },
-    }).subscribe((res: any) => {    
-      // console.log('res in payment: ', res);
-      if (res.paymentIntent.status == "succeeded") {
-        this.notificationService.addNotification(
-          res.status,
-          'Your payment has been successfully processed, thank you for your order!',
-          NotificationEnum.SUCCESS
-        );
+    }).subscribe(
+      (res: any) => {
+        if (res.paymentIntent && res.paymentIntent.status === "succeeded") {
+          this.errorMsg = '';
+          this.paymentStatus = 'Payment In Progress';
+          confirmIntentPayload.status = 1;
+          confirmIntentPayload.statusMessage = res.paymentIntent.status;
+          confirmIntentPayload.paymentMethodId = res.paymentIntent.payment_method;
+          this.notificationService.addNotification(
+            'Your payment has been successfully processed, thank you for your subscription!',
+            'success',
+            NotificationEnum.SUCCESS
+          );
+
+
+        } else if (res.error) {
+          confirmIntentPayload.status = 2
+          confirmIntentPayload.statusMessage = res.error.message;
+          this.paymentStatus = ''
+          this.errorMsg = res.error.message
+
+          this.notificationService.addNotification(
+            res.error.message,
+            'error',
+            NotificationEnum.DANGER
+          );
+
+        }
+        this.confirmIntent(confirmIntentPayload);
+      },
+      (error: any) => {
+        console.error('Error occurred:', error);
+        confirmIntentPayload.status = 2;
+        confirmIntentPayload.statusMessage = 'Error'
+
+        this.confirmIntent(confirmIntentPayload);
+
       }
-      this.isPaymentDone = false;
-      this.dialogRef.close();
-      window.location.reload();
+    );
+  }
+
+  confirmIntent(payload: any) {
+    this.billingService.confirmIntent(payload).subscribe((res: any) => {
+      this.paymentloader = false;
+      if (res.code == 200) {
+        this.paymentStatus = 'Payment Done'
+        this.next()
+      } else {
+        this.dialogref.close()
+
+      }
+      // this.rediectToChkCredential()
     })
-
-
-    setTimeout(()=>{
-      if(this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io'){
-        const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '');
-        // console.log('verifyStatus in billing address: ',verifyStatus);
-        this.loginWorkflow.validateUser(
-          btoa(verifyStatus?.access_token),
-          this.returnUrl
-        )
-      }
-    },2000)
-   
   }
 
 
-    //only number will be add
-    keyPress(event: any) {
-      const pattern = /[0-9\+\-\ ]/;
-      let inputChar = String.fromCharCode(event.charCode);
-      if (event.keyCode != 8 && !pattern.test(inputChar)) {
-        event.preventDefault();
+  next() {
+    this.dialogref.close(true)
+  }
+
+
+
+
+
+  getCardDetails(): void {
+    this.getDetailsLoader = true
+    this.billingService.retrivebillingAddress().subscribe((resp: any) => {
+
+      this.retriveCoupon()
+
+      if (resp.responseCodeJson.code == 200) {
+        const userobject = resp.object;
+
+        if (userobject) {
+          this.cardForm.patchValue({
+            FullName: userobject?.firstName,
+            Address1: userobject?.address,
+            Address2: userobject?.addressLine2,
+            city: userobject?.city,
+            coupOnCode: userobject?.couponName,
+            country: userobject?.country
+
+          });
+          this.coupOnName = userobject?.couponName
+
+        }
+
+
+
+
+
+
+        // Manually trigger change detection after patching values
+        this.cdr.detectChanges();
+      } else {
+        this.openCoupon();
       }
-    }
-    //only number will be add end
+    });
+  }
+
+  retriveCoupon() {
+    this.billingService.retriveCoupon().subscribe((res: any) => {
+      this.getDetailsLoader = false;
+      if (res.responseCodeJson.code == 200) {
+        this.coupOnName = res.object
+        this.cardForm.patchValue({
+          coupOnCode: res.object
+        });
+        if (environment.validCoupons.includes(this.coupOnName?.toLowerCase())) {
+          this.discountPercentage = '100%'
+          this.hidecardDetails = true;
+
+
+
+        }
+        this.checkForCoupOn()
+
+      }
+    })
+
+  }
+
+  getTeamList() {
+    this.userService.getUserData().subscribe((resp: any) => {
+      if (resp.responseCodeJson.code === 200) {
+        this.teamLength = resp.list.length
+        this.checkForCoupOn()
+      }
+    })
+
+  }
+
+  close() {
+    this.dialogref.close()
+
+  }
+
+
+
+
+
 
 }

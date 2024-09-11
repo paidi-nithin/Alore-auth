@@ -1,5 +1,4 @@
-<div
-  class="create-new-campaign-base-container default-modal">
+<div class="create-new-campaign-base-container default-modal">
   <div class="header">
     <div class="icon_Inside_Header">
       <img class="header-wallet-icon" src="../../../../../assets/icons/common_css/setting_Icon_Popup_Modal.svg" alt="">
@@ -17,7 +16,7 @@
     </div>
   </div>
 
-  <form [formGroup]="formControl" class="body">
+  <form [formGroup]="userForm" class="body">
 
     <section class="input_Main_Div">
       <p>First Name
@@ -28,7 +27,7 @@
       </p>
 
       <button class="text_Input_Extra_Small">
-        <input formControlName="campaign_name" input type="text" placeholder="Enter Campaign Name" id="check" />
+        <input formControlName="firstName" type="text" placeholder="Enter First Name" id="check" />
       </button>
 
     </section>
@@ -42,7 +41,7 @@
       </p>
 
       <button class="text_Input_Extra_Small">
-        <input formControlName="campaign_name" input type="text" placeholder="Enter Campaign Name" id="check" />
+        <input formControlName="lastName" type="text" placeholder="Enter Last Name" id="check" />
       </button>
 
     </section>
@@ -55,17 +54,15 @@
         </span>
       </p>
 
-      <button class="text_Input_Extra_Small">
-        <input formControlName="campaign_name" input type="text" placeholder="Enter Campaign Name" id="check" />
+      <button class="text_Input_Extra_Small" [matMenuTriggerFor]="moreOptionBase" [disabled]="data.userId == userId || getdisableStatus(userPermission)">
+        <input readonly="true" formControlName="Role" type="text" placeholder="Choose role" id="check" [disabled]="true" />
       </button>
-
     </section>
   </form>
 
   <div class="footer">
-    <button [disabled]="!formControl.valid" class="primary_Normal_Button_Blue  cursor_Pointer">
-      
-      <span>Create</span>
+    <button class="primary_Normal_Button_Blue cursor_Pointer" [disabled]="userForm.invalid" (click)="UpdateTheDetails()">
+      <span>Save</span>
     </button>
     <button class="secondary_Normal_Button_Blue" (click)="dialogRef.close()">
       Cancel
@@ -73,21 +70,19 @@
   </div>
 </div>
 
-
 <!-- select base mat menu  -->
 
 <mat-menu class="moreOption moreOptionBase" #moreOptionBase="matMenu">
-  <button
-    (click)="formControl.controls['type'].setValue('Work Campaign Base')"
-    class="baseEditButton">
-    <!-- <img src="../../../assets/add_to_Work_Campaign.svg" alt=""> -->
-    <span>Work Campaign Base</span>
+  <button (click)="changeUserRole(1)" class="baseEditButton">
+    <p>Super Admin</p>
   </button>
-  <button
-    (click)="formControl.controls['type'].setValue('My Campaign Base')"
-    class="baseEditButton">
-    <!-- <img src="../../../assets/edit.svg" alt=""> -->
-    <span>My Campaign Base</span>
+  <button (click)="changeUserRole(2)" class="baseEditButton">
+    <p>Admin</p>
   </button>
-
+  <button (click)="changeUserRole(4)" class="baseEditButton">
+    <p>Editor</p>
+  </button>
+  <button (click)="changeUserRole(5)" class="baseEditButton">
+    <p>Viewer</p>
+  </button>
 </mat-menu>

@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PagesRoutingModule } from './pages-routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -53,7 +53,31 @@ import { BillingAddressComponent } from './billing/billing-address/billing-addre
 import { NgxStripeModule } from 'ngx-stripe';
 import { environment } from 'src/environments/environment';
 import { SaveCouponComponent } from './update-profile/save-coupon/save-coupon.component';
-
+import { UserDashboardDeleteFormComponent } from './dashboard/user-dashboard-data/user-dashboard-delete-form/user-dashboard-delete-form.component';
+import { RedirectionDetialsComponent } from './billing/redirection-detials/redirection-detials.component';
+import { BillingSubsciptionInfoComponent } from './billing-subsciption-info/billing-subsciption-info.component';
+import { TableLoaderComponent } from './table-loader/table-loader.component';
+import { CardDetailsComponent } from './billing/card-details/card-details.component';
+import { CancelSubscriptionConfirmationComponent } from './billing-subsciption-info/cancel-subscription-confirmation/cancel-subscription-confirmation.component';
+import { ProductUpdatesComponent } from './dashboard/product-updates/product-updates.component';
+import { AlertsComponent } from './dashboard/alerts/alerts.component';
+import { DomainsInUseComponent } from './dashboard/domains-in-use/domains-in-use.component';
+import { StatsComponent } from './dashboard/stats/stats.component';
+import { BillingWithoutSubscriptionComponent } from './billing-without-subscription/billing-without-subscription.component';
+import { SideMenuComponent } from '../layout/side-menu/side-menu.component';
+import { UserSetUpComponent } from './user-set-up/user-set-up.component';
+import { ValidatePhNoComponent } from './user-set-up/validate-ph-no/validate-ph-no.component';
+import { NgxIntlTelInputModule } from 'ngx-intl-tel-input';
+import { ValidateCardDetailsComponent } from './user-set-up/validate-card-details/validate-card-details.component';
+import { PlansComponent } from './user-set-up/plans/plans.component';
+import { UnderDevelopementSectionComponent } from './under-developement-section/under-developement-section.component';
+import { VerifyDocumentsComponent } from './user-set-up/verify-documents/verify-documents.component';
+import { ConfirmationComponent } from './user-set-up/confirmation/confirmation.component';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { ActivePlanComponent } from './user-set-up/active-plan/active-plan.component';
+import { OrganizationInfoComponent } from './user-set-up/organization-info/organization-info.component';
+import { ProductsComponent } from './user-set-up/products/products.component';
 
 
 @NgModule({
@@ -106,6 +130,29 @@ import { SaveCouponComponent } from './update-profile/save-coupon/save-coupon.co
     BillingComponent,
     BillingAddressComponent,
     SaveCouponComponent,
+    UserDashboardDeleteFormComponent,
+    RedirectionDetialsComponent,
+    BillingSubsciptionInfoComponent,
+    TableLoaderComponent,
+    CardDetailsComponent,
+    CancelSubscriptionConfirmationComponent,
+    ProductUpdatesComponent,
+    AlertsComponent,
+    DomainsInUseComponent,
+    StatsComponent,
+    BillingWithoutSubscriptionComponent,
+    UserSetUpComponent,
+    ValidatePhNoComponent,
+    ValidateCardDetailsComponent,
+    PlansComponent,
+    UnderDevelopementSectionComponent,
+    VerifyDocumentsComponent,
+    ConfirmationComponent,
+    ActivePlanComponent,
+    OrganizationInfoComponent,
+    ProductsComponent,
+
+    
    
 
   ],
@@ -115,10 +162,13 @@ import { SaveCouponComponent } from './update-profile/save-coupon/save-coupon.co
     FormsModule,
     ReactiveFormsModule,
     SharedModule,
-    // NgxStripeModule.forRoot(environment.stripe.publicKey)
-    // NgxStripeModule.forRoot('pk_test_51NqZuNSDASwkNcp93EBxTRegmtcyy76S040rF0OFVmKmOV8DJ76NWRfDQe148dnaH1HN9xBhSgR3Bx0BFQSHHU0i00rvzQRIf4')
-    // NgxStripeModule.forRoot('pk_test_ZAzvBzXQqiehRZqWP2oMl1UU00TZF7OcPV')
-    NgxStripeModule.forRoot('pk_live_ZTTQOkPlDjZhyokyzMJtRVoX00aQi5gXgV')
+    NgxIntlTelInputModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+    
+    
+    
+    NgxStripeModule.forRoot(environment.stripe.publicKey)
    
   ],
   providers: [
@@ -127,6 +177,7 @@ import { SaveCouponComponent } from './update-profile/save-coupon/save-coupon.co
       useClass: HttpConfigInterceptor,
       multi: true
     }
-  ]
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class PagesModule { }

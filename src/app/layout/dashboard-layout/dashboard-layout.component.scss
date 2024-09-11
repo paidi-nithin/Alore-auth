@@ -6,7 +6,7 @@
     ::ng-deep .mat-drawer-content {
       background-color: #ffffff;
       overflow-y: auto;
-      overflow-x: hidden;
+      overflow-x: auto;
     }
   
     .side-item {
@@ -19,6 +19,8 @@
       width: 100%;
       overflow-x: hidden;
       margin-right: 70px;
+      padding: 40px 30px 40px 30px;
+      // border:  1px solid var(--alore-main-blue);
       // padding-bottom: 20px;
     }
   
@@ -143,3 +145,12 @@
     }
   }
   
+ @media screen and (max-width:1400px) {
+  .content-container{
+    padding: 30px 20px 30px 20px !important;
+
+
+  }
+  
+  
+ }

@@ -1,0 +1,240 @@
+<div class="card-details-container scroll-vertical">
+  <div class="header">
+    <div class="icon_Inside_Header">
+      <img src="../../../../assets/icons/new-layout-Icons/dollar-icon.svg" />
+    </div>
+    <div class="desc">
+      <h3>
+        <span>Select Your Plan</span>
+      </h3>
+      <p>Dont Worry, 7 days are free on us. And we won’t charge you without sending a reminder</p>
+    </div>
+  </div>
+  <div class="pricing-body-wraper scroll-vertical" *ngIf="!plansloader">
+
+    <div class="features-col">
+      <div class="header-wraper">
+
+      </div>
+      <div class="form-data-structure" style="position: relative;
+    top: 44px;">
+
+        <p class="tag" [ngClass]="{'custom-label':planTypeFlag}">Monthly</p>
+        <form class="mb-20" [formGroup]="PlansTypeFromControl">
+          <label class="toggle_Primary_Medium_Label media-mt-30 medail-label-30">
+            <input type="checkbox" class="toggle_Primary_Medium_Input" formControlName="toggle"
+              [checked]="planTypeFlag" />
+            <span class="toggle_Primary_Medium_Inner round"></span>
+          </label>
+        </form>
+        <p class="tag" [ngClass]="{'custom-label':planTypeFlag == false}">Yearly</p>
+        <p class="error_State_Text">-20%</p>
+
+      </div>
+
+      <div class="category-body-wraper self-styles">
+
+        <div class="category " *ngFor="for let each of categories ">
+          <p>{{each.name}}</p>
+          <div class="medium_Primary_Tooltip">
+            <img src="../../../assets/icons/new-layout-Icons/info-grey.svg" />
+            <span class="medium_Primary_TooltipText" >{{each.tip}}</span>
+
+          </div>
+
+
+
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+    <div class="features-holder">
+      <div class="features-col " *ngFor="let each of plans; let i = index"  [ngClass]="{
+        'active-popular-class-sm': each.ActivePlan,
+        'most-popular-class': i === 2
+      }"
+        style="align-items: center;">
+        <div class="header-wraper">
+
+          <div class="most-popular-tag" *ngIf="each.mostpopular && !each.ActivePlan">
+            <p>MOST POPULAR</p>
+
+          </div>
+          <div class="active-tag tag-adjustment" style="height: 27px; " *ngIf="each.ActivePlan">
+            <p>ACTIVE PLAN</p>
+          </div>
+          <div class="most-popular-tag most-popular-hide" style="height: 27px; " *ngIf="!each.mostpopular && !each.ActivePlan">
+            
+
+          </div>
+
+          <h1>${{getplanPrice(each)}}</h1>
+          <div class="plan-desciption-holder">
+            <p class="Intro">{{each.name}}</p>
+            <p class="For_most_businesses">{{each.description}}</p>
+
+          </div>
+
+        </div>
+        <div class="form-data-structure">
+
+        </div>
+
+        <div class="category-body-wraper ">
+
+          <div class="category status" *ngFor="for let eachcheck of each.planDetails ">
+            <img *ngIf="eachcheck.status == 'check'&& each.mostpopular == false && each.ActivePlan  == false" src="../../../assets/icons/new-layout-Icons/tick-mark.svg" />
+            <img *ngIf="eachcheck.status != 'check' && each.mostpopular == false && each.ActivePlan  == false" src="../../../assets/icons/new-layout-Icons/cross.svg" />
+            <div *ngIf="eachcheck.status == 'check' && (each.mostpopular == true ||  each.ActivePlan  == true)"
+              src="../../../assets/icons/new-layout-Icons/cross.svg">
+              <div class="tick-mark">
+                <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M11.7725 1.83337L6.06833 9.57421C5.93229 9.7547 5.72944 9.87296 5.50535 9.90242C5.28126 9.93188 5.05473 9.87007 4.87666 9.73087L0.80333 6.47421C0.443884 6.18656 0.385681 5.66199 0.67333 5.30254C0.960978 4.94309 1.48555 4.88489 1.845 5.17254L5.24166 7.89004L10.4308 0.84754C10.601 0.592198 10.8977 0.451025 11.2032 0.480071C11.5086 0.509117 11.7734 0.703681 11.8924 0.986517C12.0114 1.26935 11.9653 1.59469 11.7725 1.83337Z"
+                    fill="white" />
+                </svg>
+
+
+              </div>
+            </div>
+            <div *ngIf="eachcheck.status == 'cross' && (each.mostpopular == true ||  each.ActivePlan  == true)"
+              src="../../../assets/icons/new-layout-Icons/cross.svg">
+              <div class="tick-mark">
+                <svg width="9" height="9" viewBox="0 0 9 9" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2.2603 0.255393L4.18643 3.65312L6.12962 0.255393H7.98757L5.26598 4.61903L8.0103 8.98267H6.15234L4.18643 5.7213L2.22621 8.98267H0.362571L3.07848 4.61903L0.396662 0.255393H2.2603Z" fill="#ffffff"/>
+                  </svg>
+                  
+
+
+              </div>
+            </div>
+
+            <p>{{eachcheck.description}}</p>
+
+          </div>
+
+
+        </div>
+
+        <div class="footer">
+          <button class="primary_Normal_Button_Blue medium_Primary_Tooltip" *ngIf="!each.ActivePlan" [disabled]="userPermission != 1"
+            (click)="selectThisPlan(each)">Select Plan
+            <span class="medium_Primary_TooltipText" *ngIf="userPermission != 1" >Only super admins can select the plans</span>
+          </button>
+
+            <button class="primary_Normal_Button_Blue" [ngStyle]="{'background-color': each.mostPopular ? '#1BD2A4 ' : 'var(--alore-main-blue) '}" *ngIf="each.ActivePlan" 
+            (click)="next()">Next</button>
+            
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+
+
+  </div>
+
+  <!--////////////////////////////// small screen ///////////////////////////////////////// -->
+  <div class="pricing-body-wraper-sm-md-outer-holder">
+    <div class="form-data-structure">
+
+      <p class="tag" [ngClass]="{'custom-label':planTypeFlag}">Monthly</p>
+      <form class="mb-20" [formGroup]="PlansTypeFromControl">
+        <label class="toggle_Primary_Medium_Label media-mt-30 medail-label-30">
+          <input type="checkbox" class="toggle_Primary_Medium_Input" formControlName="toggle"
+            [checked]="planTypeFlag" />
+          <span class="toggle_Primary_Medium_Inner round"></span>
+        </label>
+      </form>
+      <p class="tag" [ngClass]="{'custom-label':planTypeFlag == false}">Yearly</p>
+      <p class="error_State_Text">-20%</p>
+
+    </div>
+
+    <div class="pricing-body-wraper-sm-md " *ngIf="!plansloader">
+
+      <div class="plan-card" *ngFor="let each of plans; let i = index" [ngClass]="{
+       'active-popular-class-sm': each.ActivePlan,
+       'most-popular-class-sm': i === 2}">
+        <div class=" tag-adjustment" style="height: 27px;" *ngIf="!each.ActivePlan && !each.mostpopular"></div>
+        <div class="active-tag tag-adjustment" style="height: 27px;" *ngIf="each.ActivePlan">
+          <p>ACTIVE PLAN</p>
+        </div>
+        <div class="most-popular-tag" *ngIf="each.mostpopular && !each.ActivePlan">
+          <div class="most-popular-container">
+            <p>MOST POPULAR</p>
+          </div>
+        </div>
+        <div class="header-sm">
+          <h1>${{getplanPrice(each)}}</h1>
+          <div>
+            <p class="Intro-sm">{{each.name}}</p>
+            <p class="intro-description">{{each.description}}</p>
+          </div>
+        </div>
+        <div class="features-provided" [ngClass]="{'pos-realtive':!each.mostpopular}">
+          <div class="category status" *ngFor="let eachcheck of each.planDetails; let i = index">
+            <img *ngIf="eachcheck.status == 'check' && each.mostpopular == false && each.ActivePlan  == false"
+              src="../../../assets/icons/new-layout-Icons/tick-mark.svg" />
+            <img *ngIf="eachcheck.status != 'check' && each.mostpopular == false && each.ActivePlan  == false"
+              src="../../../assets/icons/new-layout-Icons/cross.svg" />
+
+            <div *ngIf="eachcheck.status == 'check' && (each.mostpopular == true ||  each.ActivePlan  == true)"
+              src="../../../assets/icons/new-layout-Icons/cross.svg">
+              <div class="tick-mark">
+                <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M11.7725 1.83337L6.06833 9.57421C5.93229 9.7547 5.72944 9.87296 5.50535 9.90242C5.28126 9.93188 5.05473 9.87007 4.87666 9.73087L0.80333 6.47421C0.443884 6.18656 0.385681 5.66199 0.67333 5.30254C0.960978 4.94309 1.48555 4.88489 1.845 5.17254L5.24166 7.89004L10.4308 0.84754C10.601 0.592198 10.8977 0.451025 11.2032 0.480071C11.5086 0.509117 11.7734 0.703681 11.8924 0.986517C12.0114 1.26935 11.9653 1.59469 11.7725 1.83337Z"
+                    fill="white" />
+                </svg>
+              </div>
+            </div>
+            <div *ngIf="eachcheck.status == 'cross' && (each.mostpopular == true ||  each.ActivePlan  == true)"
+              src="../../../assets/icons/new-layout-Icons/cross.svg">
+              <div class="tick-mark">
+                <svg width="9" height="9" viewBox="0 0 9 9" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2.2603 0.255393L4.18643 3.65312L6.12962 0.255393H7.98757L5.26598 4.61903L8.0103 8.98267H6.15234L4.18643 5.7213L2.22621 8.98267H0.362571L3.07848 4.61903L0.396662 0.255393H2.2603Z" fill="#ffffff"/>
+                  </svg>
+                  
+
+
+              </div>
+            </div>
+            <p>{{categories[i].name +' '}}
+              <span class="descript" *ngIf="eachcheck.description != 'Yes' && eachcheck.description != 'No'">
+                ({{eachcheck.description}}) </span>
+            </p>
+          </div>
+        </div>
+        <button class="primary_Normal_Button_Blue medium_Primary_Tooltip" [ngClass]="{'primary_Normal_Button_Blue_green': each.mostpopular}"
+          (click)="selectThisPlan(each)" *ngIf="!each.ActivePlan"  [disabled]="userPermission != 1">Select Plan
+          <span class="medium_Primary_TooltipText" *ngIf="userPermission != 1" >Only super admins can select the plans</span>
+        </button>
+        <button class="primary_Normal_Button_Blue" *ngIf="each.ActivePlan" 
+            (click)="next()">Next</button>
+          
+      </div>
+
+    </div>
+  </div>
+
+  <div class="skeleton-container" *ngIf="plansloader">
+    <div class="skeleton-box features-col">
+
+    </div>
+    <div class="skeleton-box features-col">
+
+    </div>
+    <div class="skeleton-box features-col">
+
+    </div>
+
+
+  </div>

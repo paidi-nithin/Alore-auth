@@ -30,6 +30,7 @@ export class SsoMicrosoftComponent implements OnInit {
           this.message = 'login successfully'
           localStorage.setItem('ssoStatus', JSON.stringify(resp.object))
         } else {
+          this.message = resp.responseCodeJson.message
           localStorage.setItem('ssoStatus', JSON.stringify(resp))
         }
         setTimeout(() => {

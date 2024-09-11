@@ -276,7 +276,7 @@ p {
 
     &::-webkit-scrollbar-thumb {
         padding-left: 10px;
-        background-color:  #18181833;
+        background-color:  var(--alore-main-blue);
     }
 }
 
@@ -440,4 +440,323 @@ p {
 
 button{
   cursor: pointer;
+}
+
+// tooltip
+.tooltip-custom {
+  min-width: 100px;
+  width: auto;
+  min-height: 34px;
+  max-height: auto;
+  border: none;
+  background: #334bfa;
+  border-radius: 14px !important;
+  color: #fff;
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 130%;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: unset !important;
+  position: relative;
+
+  &.bottom{
+    &::after{
+      position: absolute;
+      content: "";
+      width: 0.1px;
+      height: 0.1px;
+      border-left: 12px solid #334bfa;
+      border-top: 12px solid #334bfa;
+      display: block;
+      margin-top: -15px;
+      z-index: 2;
+      left: 62px;
+      transform: rotate(225deg) ;
+      bottom: 42px ;
+    }
+  }
+}
+
+
+@media only screen and (max-width: 1366px) {
+
+.tooltip-custom {
+  min-width: 83px !important;
+  min-height: 14px !important;
+  font-size: 12px !important;
+  padding: 8px 7px !important;
+  border-radius:10px !important;
+}
+
+.tooltip-custom.bottom::after {
+  left: 45px !important;
+  bottom: 23px !important;
+}
+
+::ng-deep .mat-tooltip.tooltip-custom.bottom.mat-tooltip-show {
+  margin: 6px 14px !important;
+}
+}
+
+// phone number validator styling
+
+.validate-phone-number-outer-holder {
+  .phone-number-validator {
+    margin-top: 2px;
+    .iti {
+      width: 100%; // Ensure the component spans full width
+      position: relative;
+
+      .iti__flag-container {
+        // position: absolute;
+        // top: 50%;
+        // transform: translateY(-50%);
+        // left: 10px; // Adjust positioning as needed
+        position: absolute;
+        top: -63px;
+        height: 56px;
+        transform: translateY(-50%);
+        left: 0px;
+        width: 207px;
+        z-index: 1;
+        border: 1px solid #18181866;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 10px;
+
+        .iti__flag {
+          margin-left: 17px;
+          width: 20px; // Adjust flag size as needed
+          height: 15px;
+          box-shadow: none; // Remove any unnecessary shadow or outline
+        }
+      }
+
+      input.form-control {
+        padding-left: 17px !important;
+        height: 56px;
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid #18181866;
+        font-family: "Inter";
+        font-size: 14px;
+        font-weight: 400;
+        margin-top: 25px;
+        :hover{
+          border: 1px solid var(--alore-main-blue);
+        }
+      }
+      .selected-dial-code{
+        margin-left: -5px !important;
+       
+        font-family: "Inter";
+        font-size: 14px;
+        line-height: 16.24px;
+        text-align: left;
+        position: relative;
+        left: 14px;
+        bottom: 1px;
+    
+      }
+    }
+  }
+  .iti__arrow {
+    
+    border: none !important;
+    background-repeat: no-repeat;
+    height: 10px;
+    width: 30px;
+    background-image: url('./assets/icons/drop-down.svg');
+    position: relative;
+    left: 105px;
+    
+
+}
+
+.validate-phone-number-outer-holder .phone-number-validator .iti input.form-control :hover {
+ 
+  border: 1px solid var(--alore-main-blue) !important;
+}
+.dropdown-toggle{
+  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 188px;
+
+}
+.iti__country-list{
+  position: relative;
+  border: none;
+  height: 300px;
+  padding: 10px 5px 10px 5px;
+}
+.dropdown-menu.show{
+  display: block;
+  width: 496px;
+ 
+  border: 2px solid var(--alore-main-blue);
+
+}
+.search-container input {
+  height: 50px;
+  border: 1px solid var(--alore-main-blue);
+  font-family: "Inter";
+}
+li.iti__country {
+  cursor: pointer;
+  font-size: 14px;
+  height: 40px;
+  border-radius: 5px;
+  .iti__country-name{
+    margin-left: 20px;
+  }
+
+ 
+}
+li.iti__country:hover {
+  background: #334BFA33 !important;
+  color:var(--alore-main-blue);
+  font-size: 14px;
+}
+li.iti__country:active {
+  background: var(--alore-main-blue) !important;
+  color:white;
+  font-size: 14px;
+}
+.iti__country-list {
+  &::-webkit-scrollbar-track {
+    border-radius: 50px;
+    padding-left: 10px;
+    background-color: #e4e4e4;
+}
+
+&::-webkit-scrollbar {
+    width: 3px;
+    padding-left: 10px;
+    border-radius: 50px;
+    background-color: #acacac;
+}
+
+&::-webkit-scrollbar-thumb {
+    padding-left: 10px;
+    background-color:  #334BFA;
+}
+
+}
+
+
+}
+ngx-intl-tel-input.ng-invalid.ng-touched input {
+	border: 2px solid var(--alore-debit-red);
+}
+
+ngx-intl-tel-input input:hover {
+	border: 2px solid var(--alore-main-blue) !important;
+}
+
+ngx-intl-tel-input input:focus {
+	border: 2px solid var(--alore-main-blue) !important;
+}
+
+// angular sheperd styling
+
+.shepherd-header {
+  background: white !important;
+  padding: 15px  1em 10px 1em !important;
+}
+
+
+.shepherd-element.shepherd-has-title[data-popper-placement^=bottom]>.shepherd-arrow:before {
+  background-color: #ffffff !important; 
+}
+
+.custom-class_shepherd-left{
+  left: 15px !important;
+  .shepherd-arrow:before {
+ 
+    border-bottom: 1px solid #334bfa;
+    border-left: 1px solid #334bfa;
+    border-top: none;
+    border-right: none;
+  }
+}
+
+
+.custom-class_shepherd-right{
+  right:15px !important;
+}
+
+.shepherd-cancel-icon{
+  font-size: 20px !important;
+  color: #334BFA !important;
+  height: 20px !important;
+  width: 20px !important;
+   
+    :hover{
+      border: 1px solid var(--alore-main-blue) !important;
+      border-radius: 50%;
+     
+       display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      height: 20px !important;
+      width: 20px !important;
+      background-color:rgba(51, 75, 250, 0.2);
+    }
+}
+
+.shepherd-text {
+ 
+  font-size: 14px !important;
+}
+.shepherd-title {
+      
+      font-weight: 500 !important;
+     
+      color: #181818 !important;
+  
+
+}
+.shepherd-text {
+  color: #181818 !important;
+  font-weight: 400 !important;
+  padding: 1em 1em 10px 1em !important;
+}
+.shepherd-footer{
+  justify-content: space-between !important;
+}
+.shepherd-button{
+  background: none !important;
+  color: blue !important;
+  font-family: 'Inter' !important;
+  font-family: 'Inter' !important;
+  padding: 0px !important;
+}
+.shepherd-footer{
+  margin-top: 21.5px !important;
+}
+
+.shepherd-content{
+  padding-left: 5px !important;
+  padding-right: 9px !important;
+  padding-bottom: 8px !important;
+  border: 1px solid #334bfa;
+}
+
+.shepherd-cancel-icon{
+  position: relative;
+    left: 10px;
+}
+
+.shepherd-arrow:before {
+ 
+  border-top: 1px solid #334bfa;
+  border-right: 1px solid #334bfa;
 }

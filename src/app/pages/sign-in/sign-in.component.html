@@ -30,7 +30,7 @@
                   controlStatus('email').touched
 
               }" [ngClass]="{'normalState': changeInvalid == true}" class="text_Input_Extra_Small">
-              <input formControlName="email" type="text" placeholder="Enter your business email address" />
+              <input formControlName="email" class = "inputtext-localstyle" type="text" placeholder="Enter your business email address" />
             </div>
             <span *ngIf="isPersonalEmail">
               Please enter your work email
@@ -49,7 +49,7 @@
                   !controlStatus('password').valid &&
                   controlStatus('password').touched
               }" [ngClass]="{'normalState': changeInvalid == true}" class="text_Input_Extra_Small">
-              <input formControlName="password" type="password" placeholder="Enter your password" (keyup.enter)="checkingEmailExist()" />
+              <input formControlName="password" class = "inputtext-localstyle" type="password" placeholder="Enter your password" (keyup.enter)="checkingEmailExist()" />
             </div>
           </div>
         </form>
@@ -90,9 +90,9 @@
         </button>
         <p class="register">
           Havent signed up? Register
-          <span [queryParams]="{ returnto: returnUrl }" [routerLink]="'sign-up'">
+          <span [queryParams]="returnUrl ? { returnto: returnUrl } : null" [routerLink]="'sign-up'">
             here
-          </span>
+        </span>
         </p>
       </div>
 

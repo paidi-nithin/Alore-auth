@@ -1,128 +1,77 @@
-<div class="upate-page-form">
+<div class="upate-page-form scroll-vertical">
 
-    <div class="create-new-campaign-base-container">
+    <div class="create-new-campaign-base-container ">
         <div>
             <div class="header">
                 <div class="icon_Inside_Header">
-                    <img src="../../../assets/icons/setting_Icon_Popup_Modal.svg" />
+                    <img src="../../../assets/icons/new-layout-Icons/profile-icon.svg" />
                 </div>
                 <div class="desc">
                     <h3>
 
                         <span>
-                            Update Profile
+                            Enter Personal Details
                         </span>
                     </h3>
                     <p>
-                        update your information
+                        Info in, high open rates out!
                     </p>
                 </div>
-                <!-- <div class="close_Button_Div">
-        <button  class="alore_blue_Close_Button">
-          <img src="../assets/icons/alore_Blue_Close.svg" alt="" />
-        </button>
-      </div> -->
+                <div class="close_Button_Div">
+                    <!-- <button  class="alore_blue_Close_Button">
+          <img src="../assets/icons/alore_Blue_Close.svg" alt="" (click)="close()" />
+        </button> -->
+                </div>
             </div>
         </div>
-        <div>
+        <div *ngIf="!getDataLoader">
             <form [formGroup]="userData" class="body">
                 <section class="input_Main_Div">
-
-
-                    <p> First Name * <span mattooltipclass="small_Primary_Tooltip" mat-raised-button=""
-                            mattooltipposition="above" matTooltip="First Name" class="mat-tooltip-trigger info_icon">
-                            <img src="../../../assets/icons/info_About_Time_Zone.svg" alt=""></span>
-                        <!---->
-                    </p>
-
-
-                    <div class="campaign-name-container">
-                        <div class="text_Input_Extra_Small">
-                            <input input="" formControlName="firstName" type="text" id="check" placeholder="First Name"
-                                class="ng-untouched ng-pristine ng-invalid" required>
-                        </div>
-                        <!---->
+                    <div class="form-holder">
+                        <p> First Name *</p>
+                        <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                            <input matInput formControlName="firstName" placeholder="Enter your First Name "
+                                aria-label="State">
+                        </mat-form-field>
                     </div>
-
-
-                    <p> Last Name * <span mattooltipclass="small_Primary_Tooltip" mat-raised-button=""
-                            mattooltipposition="above" matTooltip="Last Name" class="mat-tooltip-trigger info_icon">
-                            <img src="../../../assets/icons/info_About_Time_Zone.svg" alt=""></span>
-                        <!---->
-                    </p>
-
-
-                    <div class="campaign-name-container">
-                        <div class="text_Input_Extra_Small">
-                            <input input="" formControlName="lastName" type="text" id="check" placeholder="Last Name"
-                                class="ng-untouched ng-pristine ng-invalid" required>
-                        </div>
-                        <!---->
+                    <div class="form-holder">
+                        <p> Last Name *</p>
+                        <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                            <input matInput formControlName="lastName" placeholder="Enter your Last Name * "
+                                aria-label="State">
+                        </mat-form-field>
                     </div>
-
-
-
-                    <p>Job Title<span mattooltipclass="small_Primary_Tooltip" mat-raised-button=""
-                            mattooltipposition="above" matTooltip="Job Title" class="mat-tooltip-trigger info_icon">
-                            <img src="../../../assets/icons/info_About_Time_Zone.svg" alt=""></span>
-                        <!---->
-                    </p>
-
-
-
-                    <div class="text_Input_Extra_Small">
-                        <input input="" type="text" id="check" formControlName="jobTitle" placeholder="Enter Job Title"
-                            class="ng-untouched ng-pristine ng-invalid">
+                    <div class="form-holder">
+                        <p> Job Title</p>
+                        <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                            <input matInput formControlName="jobTitle" placeholder="Enter your Job title "
+                                aria-label="State">
+                        </mat-form-field>
                     </div>
-
-
                     <div class="dismisable_alert">
-                        <div class="icon">
-                            <img [src]="url" alt="">
-
-                        </div>
-
 
                         <div class="dismisable_contnet">
 
-                            <h6>Upload/Remove profile picture</h6>
-                            <p>Don’t worry you can always edit it back</p>
+                            <p>Profile Picture</p>
 
                         </div>
-
-
-
-
-                        <div class="close_Button_Div">
-                            <button class="alore_blue_Close_Button">
-                                <img src="../assets/icons/alore_Blue_Close.svg" alt="" />
-                            </button>
-                        </div>
-
-
                     </div>
-
-
-
-                    <div  class="file-uploader-container">
+                    <div class="file-uploader-container">
 
                         <div>
                             <input type="file" class="file-input" (change)="onFileSelected($event)">
-                            <div  class="upload-desc">
-
-                                <!-- <img [src]="url" alt="">
-                                <img src="" alt=""> -->
-
-                                <img *ngIf = "!isImageUploaded" src = "../../../../../assets/icon/upload-icon.svg" alt="">
-                                <img *ngIf = "isImageUploaded" width="90" height="90" src = {{img}} alt="">
-
-                                <p class="text-upload" *ngIf = "!isImageUploaded">Drag and Drop your file (only .jpg, .png & .jpeg files)</p>
-                                <p class="text-upload" *ngIf = "!isImageUploaded">or</p>
-                                <p class="text-upload" *ngIf = "!isImageUploaded"> Click <span>here</span> to browse
-                                </p>
+                            <div class="upload-desc">
+                                <img *ngIf="!isImageUploaded" src="../../../assets/icons/upload_file_icon.svg" alt="">
+                                <img *ngIf="isImageUploaded" width="90" height="90" src={{img}} alt="">
+                                <div class="image-upload-container">
+                                    <p class="text-upload" *ngIf="!isImageUploaded">Drag and Drop your file</p>
+                                    <p class="text-upload" *ngIf="!isImageUploaded">or</p>
+                                    <p class="text-upload" *ngIf="!isImageUploaded"> Click <span>here</span> to browse
+                                    </p>
+                                </div>
                             </div>
                         </div>
-                
+
                     </div>
 
                     <svg style="display: none;">
@@ -140,21 +89,32 @@
 
 
                     <div class="next_Button_Div">
-                        <button (click)="getUserData(); dialogRef.close()" class="primary_Normal_Button_Blue width_ex_sml"
-                        [disabled]="disableUploadBtn">
-
-                            <span > Upload</span>
+                        <button (click)="submit()" class="primary_Normal_Button_Blue width_ex_sml"
+                            [disabled]="!userData.valid">
+                            <div class="spinner" *ngIf="saveLoader"></div>
+                            <span *ngIf="!saveLoader"> Save</span>
                         </button>
 
 
-                        <!-- <button
-                        (click)="dialogRef.close()"
-                        class="secondary_Normal_Button_Blue width_ex_sml">
-                            Cancel
-                        </button> -->
+
                     </div>
                 </section>
             </form>
+        </div>
+
+        <div class="loader-body" *ngIf="getDataLoader">
+            <div class="skeleton-container loader-inner-body">
+                <div class="skeleton-box"></div>
+                <div class="skeleton-box"></div>
+                <div class="skeleton-box"></div>
+                <div class="skeleton-box"></div>
+                <div class="skeleton-box">
+
+                </div>
+
+            </div>
+
+
         </div>
     </div>
 

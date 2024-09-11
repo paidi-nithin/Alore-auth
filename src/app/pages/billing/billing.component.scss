@@ -1,369 +1,29 @@
-.billing_container {
-    padding: 100px;
-}
+.header-Container {
+  // padding: 50px 32px;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
 
-.card {
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
-    transition: 0.3s;
-    width: 25%;
-    // border-radius: 11px;
-    border-radius: 20px;
-    // border-color: #334BFA;
-}
-
-// .card:active{
-//   border: 1px solid #334BFA;
-// }
-
-@media only screen and (min-width: 900px) {
-  .card {
-    // background-color: lightblue;
-    width: 33%;
-  }
-}
-
-.card:hover {
-    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
-
-}
-
-.container {
-    // padding: 2px 15px;
-    padding: 2px 11px;
-}
-
-.container h4 {
-    padding-top: 20px;
-}
-
-.horizental_line {
-    margin: 24px 0;
-}
-
-.price {
-    // padding: 65px;
-    padding: 62px;
-    font-size: 31px;
-    font-weight: 900;
-    padding-bottom: 23px;
-    text-align: center;
-}
-
-.per_year {
-    font-size: 16px;
-    font-weight: 700;
-    color: gray;
-}
-
-.sub_heading {
-    // font-weight: 700;
-    font-weight: 400;
-    color: gray;
-    margin-top: 11px;
-}
-
-.monthly_price {
-    font-weight: 700;
-    // color: gray;
+  .header-content {
+    width: 100%;
     display: flex;
     justify-content: space-between;
-}
+  }
 
-.popup_Primary_Large_Button {
-    height: 43px;
-    background: #334bfa;
-    border-radius: 5px;
-    border: none;
-    color: #fff;
-    font-family: Inter;
-    font-style: normal;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 112%;
-    letter-spacing: .02em;
-    width: -webkit-fill-available;
-    margin: 15px 0px;
-
-}
-
-.row{
+  .header {
     display: flex;
-    // row-gap: 12px;
-    flex-direction: row;
-    column-gap: 76px;
-    justify-content: center;
-}
+    flex-direction: column;
 
-#customers {
-    font-family: Arial, Helvetica, sans-serif;
-    border-collapse: collapse;
-    // width: 100%;
-    width: 70%;
-  }
-  
-  #customers td, #customers th {
-    border: 1px solid #ddd;
-    padding: 8px;
-  }
-  
-  #customers tr:nth-child(even){background-color: #f2f2f2;}
-  
-  #customers tr:hover {background-color: #ddd;}
-  
-  #customers th {
-    padding-top: 12px;
-    padding-bottom: 12px;
-    text-align: left;
-    // background-color: #04AA6D;
-    background-color: #c9c7c7;
-    // color: white;
-    color: black;
-  }
-
-  .table_container{
-    padding: 100px;
-    // color: #c9c7c7;
-    align-items: center;
-    display: flex;
-    flex-direction: column-reverse;
-  }
-
-  .tick_mark{
-    border-radius: 50%;
-    background-color: #334bfa;
-    color: white;
-    padding: 3px;
-  }
-
-  .cross_mark{
-    border-radius: 50%;
-    background-color: gray;
-    color: white;
-    padding: 3px;
-  }
-
-  .upper_part_container{
-    display: flex;
-    justify-content: center;
-    // justify-content: space-around;
-    
-  }
-
-  .upper_part{
-    width: 80%;
-    padding: 36px;
-    // padding-top: 0px;
-    display: flex;
-    flex-direction: row;
-    column-gap: 60px;
-    // justify-content: center;
-    justify-content: space-around;
-    margin-left: 12px;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
-    margin-right: 11px;
-    border-radius: 11px;
-  }
-
-  @media only screen and (min-width: 900px){
-    .upper_part{
-      // width: 92%;
-      // width: 71%;
-      width: 56%;
+    p {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 36px;
+      color: #181818;
+      margin-bottom: 12px;
     }
   }
-
-  // @media only screen and (max-width: 899px){
-  //   .upper_part{
-  //     width: 92%;
-  //   }
-  // }
-
-
-
-  .switch {
-    position: relative;
-    margin-top: 7px;
-    margin-right: -79px;
-  }
-  
-  .switch label {
-    width: 55px;
-    height: 23px;
-    background-color: #999;
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-radius: 50px;
-  }
-  
-  .switch input[type="checkbox"] {
-    visibility: hidden;
-  }
-  
-  .switch label:after {
-    content: '';
-    width: 21px;
-    height: 21px;
-    border-radius: 50px;
-    position: absolute;
-    top: 1px;
-    left: 1px;
-    transition: 100ms;
-    background-color: white;
-  }
-  
-  .switch .look:checked + label:after {
-    left: 32px;
-  }
-  
-  .switch .look:checked + label {
-    // background-color: lightsteelblue;
-    background-color: #334bfa;
-  }
-
-
-  .billed_yearly{
-    margin-left: 44px;
-    font-family: 'Inter';
-    font-weight: 700;
-  }
-
-  .billed_monthly{
-    margin-left: -116px;
-    font-family: 'Inter';
-    font-weight: 700;
-    padding-left: 2px;
-  }
-
-  .two_month_off{
-    margin-left: 63px;
-    font-family: 'Inter';
-    font-weight: 700;
-    color: red;
-  }
-
-  .user_count{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    margin-top: -9px;
-    margin-right: -71px;
-  }
- 
-
-  .number_of_user{
-    font-family: "Inter";
-    font-weight: 700;
-    margin-right: 11px;
-  }
-
-  .user_innput{
-    width: 30px;
-    padding: 9px;
-    font-weight: 700;
-    font-size: 20px;
-    height: 21px;
-    border: 1px solid #334BFA;
-    text-align: center;
-
-  } 
-
-  .plus_btn{
-    width: 30px;
-    padding: 9px;
-    font-weight: 700;
-    font-size: 20px;
-    padding-left: 11px;
-    padding-right: 22px;
-    // border: 1px solid gray;
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
-    background-color: #334BFA;
-    border: #334BFA;
-    color: #ffffff;
-  }
-
-  .minus_btn{
-    width: 30px;
-    padding: 9px;
-    font-weight: 700;
-    font-size: 20px;
-    padding-left: 11px;
-    padding-right: 22px;
-    // border: 1px solid gray;
-    border-top-right-radius: 5px;
-    border-bottom-right-radius: 5px;
-    background-color: #334BFA;
-    border: #334BFA;
-    color: #ffffff;
-  }
-
-  .user_number_box{
-    border:  gray;
-    border-radius: 5px;
-    display: flex;
-  }
-
-  .coupon_input{
-    padding: 9px;
-    font-weight: 400;
-    font-size: 16pxpx;
-    height: 22px;    
-    font-family: 'Inter';
-    width: 200px; 
-    // border-top-left-radius: 5px;
-    border-top-left-radius: 11px;
-    border-bottom-left-radius: 5px;
-    border-bottom-left-radius: 11px;
-    border: none;
-  }
-
-
-
-  .apply_coupon{
-    padding: 14px;
-    background-color: #334BFA;
-    border: #334BFA;
-    color: white;
-    padding-left: 30px;
-    padding-right: 30px;
-    font-family: 'Inter';
-    font-weight: 700;
-    border-top-right-radius: 5px;
-    border-bottom-right-radius: 5px;
-  }
-
-  .coupon_details{
-    border: 1px solid #334BFA;
-    border-radius: 8px;
-  }
-
-  .header-Container {
-    padding: 50px 32px;
-    display: flex;
-    justify-content: space-between;
-    flex-direction: row;
-
-    .header-content{
-      width: 100%;
-      display:  flex;
-      justify-content: space-between;
-    }
-
-    .header {
-      display: flex;
-      flex-direction: column;
-
-      p{
-        font-family: 'Inter';
-        font-style: normal;
-        font-weight: 700;
-        font-size: 30px;
-        line-height: 36px;
-        color: #181818;
-        margin-bottom: 12px;
-    }
-    }
 
 
   .button-Div {
@@ -372,41 +32,1071 @@
       width: 160px;
       margin-right: 15px
     }
+  }
 }
+
+// .plans-outer-container {
+//   width: 100%;
+//   display: flex;
+//   flex-direction: column;
+//   gap: 20px;
+
+
+
+//   .pricing-tab-body-wraper {
+//     font-family: 'Inter';
+
+//     .pricing-tab-full-body-wrap {
+//       display: flex;
+//       flex-direction: row;
+//       flex-wrap: wrap;
+
+//       gap: 20px;
+
+//       @media screen and (max-width:1510px) {
+//         justify-content: space-between;
+//         gap: 40px;
+
+//       }
+
+//       .plans-card-wraper {
+//         display: flex;
+//         flex-direction: column;
+//         gap: 24px;
+//         align-items: center;
+//         flex: 1;
+//         padding: 24px;
+//         border: 1px solid #1818181A;
+//         border-radius: 10px;
+
+//         @media screen and (max-width:1630px) {
+//           flex: none;
+//           width: 44%;
+
+//         }
+
+//         @media screen and (max-width:1510px) {
+//           flex: none;
+//           width: 40%;
+
+
+//         }
+
+//         @media screen and (max-width:1000px) {
+//           flex: 1;
+
+//         }
+
+//         .active-pricing-tag {
+//           background: #24CA491A;
+//           display: flex;
+//           justify-content: center;
+//           align-items: center;
+//           width: 100%;
+//           padding: 9px;
+
+
+
+
+//         }
+
+//         .pricing-tab-card {
+//           display: flex;
+//           flex-direction: column;
+//           align-items: center;
+//           gap: 7px;
+
+//           .plan-title {
+//             line-height: normal;
+//             text-align: center;
+//             font-weight: 600;
+//             font-size: 32px;
+//             font-family: 'Inter';
+
+
+//           }
+
+//           .plan_price {
+//             font-family: 'Inter';
+//             display: flex;
+//             flex-direction: row;
+//             align-items: center;
+//             gap: 7px;
+//             margin-top: 24px;
+
+//             .dollar-icon {
+//               font-size: 48px;
+//               letter-spacing: normal;
+//               color: #98a1ac;
+//             }
+
+//             .price {
+//               font-size: 57px;
+//             }
+
+//             .duration {
+//               font-size: 14px;
+//               color: #98a1ac;
+//             }
+//           }
+
+
+//         }
+
+//         .primary_Normal_Button_Blue {
+//           width: 100% !important;
+
+//         }
+
+//         .plan-Features-description-wraper {
+//           display: flex;
+//           flex-direction: column;
+//           gap: 17px;
+//           width: 100%;
+
+//           .s-divider-horizontal {
+//             background-color: #98a1ac;
+
+//             height: 1px;
+//             position: relative;
+//             width: calc(100% + 48px);
+//             left: -24px;
+
+//           }
+
+//           .plan-features {
+//             display: flex;
+//             flex-direction: row;
+//             align-items: center;
+//             gap: 15px;
+
+//             p {
+//               font-family: 'Inter';
+//               font-size: 14px;
+//             }
+//           }
+
+//         }
+
+
+//       }
+//     }
+//   }
+
+//   //   .u-feature-table-row.u-pricing-table-head {
+//   //     padding-top: 1.5rem;
+//   //     padding-bottom: 1.5rem;
+//   // }
+//   // .u-feature-table-row {
+//   //     grid-column-gap: 0rem;
+//   //     grid-row-gap: 0rem;
+//   //     grid-template-rows: auto;
+//   //     grid-template-columns: 1.25fr 1fr 1fr 1fr 1fr;
+//   //     grid-auto-columns: 1fr;
+//   //     padding: 1rem 2.5rem;
+//   //     display: grid;
+//   // }
+
+// }
+
+
+// .pricing-container {
+//   border-radius: 10px;
+//   padding: 24px;
+//   display: flex;
+//   flex-direction: column;
+//   gap: 17px;
+
+// }
+
+// .plans {
+//   display: flex;
+//   justify-content: space-between;
+//   gap: 20px;
+
+// }
+
+// .plan {
+//   width: 232px;
+//   height: 181.93px;
+
+
+
+//   gap: 20px;
+//   display: flex;
+//   flex-direction: column;
+// }
+
+// .plan h3 {
+//   font-family: 'Inter';
+//   font-size: 36px;
+//   font-weight: 700;
+//   line-height: 46px;
+//   text-align: center;
+//   color: #01477B;
+
+
+// }
+
+// .plan {
+//   .plan-name {
+//     font-family: 'Inter';
+//     font-size: 28px;
+//     font-weight: 600;
+//     line-height: 46px;
+//     letter-spacing: -1px;
+//     text-align: center;
+
+//   }
+
+//   .plan-data {
+//     font-family: 'Inter';
+//     font-size: 15px;
+//     font-weight: 500;
+//     line-height: 19px;
+//     text-align: center;
+//     color: #181818;
+
+
+//   }
+// }
+
+
+// .plan-features-container{
+//   display: flex;
+//   justify-content: space-between;
+//   gap: 20px;
+
+// }
+// .category-holder-data{
+//   width:263px;
+//   display: flex;
+//   flex-direction: column;
+//   gap: 10px;
+
+
+// }
+// .status{
+//   justify-content: center;
+// }
+
+
+
+
+
+
+
+
+.pricing-body-wraper {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  overflow: auto;
+
+  .features-holder {
+    display: flex;
+    flex-direction: row;
+    gap:12px;
+    background-color: transparent;
+
+    .primary_Normal_Button_Blue{
+      height: 50px;
+      font-family: 'Inter';
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 16.24px;
+      text-align: center;
+      
+
+
+    }
+
+    .most-popular-class {
+
+      background-color: var(--alore-main-blue);
+      box-shadow: 0px 42px 34px 0px #5243C24B;
+      border-radius: 26px;
+
+      h1,
+      p {
+        color: #ffffff !important;
+      }
+      .For_most_businesses{
+        @media screen and (max-width:1590px) {
+          font-size: 13px !important;
+          
+        }
+      }
+
+      .category {
+        img {
+          display: none;
+        }
+      }
+
+      .primary_Normal_Button_Blue{
+        background: #1BD2A4 !important ;
+        // color: #181818;
+        
+
+      }
+
+
+
+    }
+  }
+
+  .features-col {
+    display: flex;
+    flex-direction: column;
+    width: 292px;
+    height: 829px;
+    padding: 20px 30px 20px 30px;
+    gap: 14px;
+    opacity: 0px;
+
+    @media screen and (max-width:1900px) {
+      width: 33%;
+      min-width: auto;
+      padding: 17px 16px;
+    }
+
+    .align-item-center {
+      align-items: center;
+    }
+
+    .header-wraper {
+      max-width: 232px;
+      height: 188px;
+      display: flex;
+      flex-direction: column;
+      gap: 23px;
+      align-items: center;
+
+      h1 {
+        font-family: Inter;
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 46px;
+        text-align: center;
+        color: #181818;
+
+
+      }
+
+      .plan-desciption-holder {
+        display: flex;
+        flex-direction: column;
+        background-color: transparent;
+
+        p {
+          font-family: 'Inter';
+          font-size: 15px;
+          font-weight: 500;
+          line-height: 19px;
+          text-align: center;
+
+        }
+
+        .Intro {
+          font-family: 'Inter';
+          font-size: 28px;
+          font-weight: 600;
+          line-height: 46px;
+          letter-spacing: -1px;
+          text-align: center;
+
+        }
+
+      }
+
+
+    }
+
+    .form-data-structure {
+      display: flex;
+      align-items: center;
+      width: 191px;
+      height: 24px;
+      gap: 5px;
+
+      .tag {
+        font-family: 'Inter';
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 15.68px;
+        letter-spacing: 0.02em;
+        text-align: left;
+        color: #181818E5;
+
+
+      }
+
+      .custom-label {
+        color: #18181880;
+
+      }
+
+    }
+
+    .category-body-wraper {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: transparent;
+
+      .category {
+        max-width: 263px;
+        height: 41px;
+        padding: 10px 0;
+        gap: 10px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        background-color: transparent;
+
+
+        p {
+          font-family: 'Inter';
+          font-size: 15px;
+          font-weight: 500;
+          line-height: 18.15px;
+          text-align: left;
+          color: #181818;
+
+        }
+
+        img {
+          cursor: pointer;
+
+        }
+
+
+      }
+    }
+
+    
+
+  }
+
+  .self-styles {
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+  }
+
+  .most-popular-tag {
+    width: 121px;
+    height: 27px;
+    background: #1BD2A4;
+    padding: 6px;
+    border-radius: 20px;
+
+    p {
+      font-family: 'Inter';
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 12.1px;
+      letter-spacing: 0.8333333134651184px;
+      text-align: center;
+      color: #181818;
+
+
+
+    }
+
+
+  }
+
+  .most-popular-hide {
+    width: 121px;
+    height: 27px;
+    background: white;
+    padding: 6px;
+    border-radius: 20px;
+
+    p {
+      font-family: 'Inter';
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 12.1px;
+      letter-spacing: 0.8333333134651184px;
+      text-align: center;
+      color: #ffffff;
+      user-select: none;
+
+
+
+    }
+
+  }
+}
+
+.tick-mark {
+  width: 20px;
+  height: 20px;
+  top: 10px;
+  left: 88px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+
+  background: #FFFFFF33;
+
+
+}
+
+
+.medium_Primary_Tooltip:hover .medium_Primary_TooltipText {
+  left: 157px;
+  top: 0;
+  transform: translateY(-100%);
+  visibility: visible;
+  opacity: 1;
+}
+
+
+.skeleton-container{
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  .skeleton-box{
+    display: flex;
+  flex-direction: column;
+  width: 292px  !important;
+  height: 829px;
+  padding: 20px 30px 20px 30px;
+  gap: 14px;
+  opacity: 0px;
+
+  @media screen and (max-width:1900px) {
+    width: 20% !important;
+    min-width: auto;
+    padding: 17px 16px;
+  }
+
   }
   
-.red{
-  background-color: #ffeef2;
-  color: #ec6181;
-  text-align: center;
-  font-weight: 500;
-  padding: 8px;
-  margin-left: -12px;
-  margin-right: -12px;
-  // border-top-right-radius: 11px;
-  // border-top-left-radius: 11px;
-  // margin-top: -32px;
-  border-top-right-radius: 20px;
-  border-top-left-radius: 20px;
-  margin-top: -20px;
-}  
 
-.green{
-  background-color: #C8E6C9;
-  color: #1B5E20;
-  text-align: center;
-  font-weight: 500;
-  padding: 8px;
-  margin-left: -12px;
-  margin-right: -12px;
-  // border-top-right-radius: 11px;
-  // border-top-left-radius: 11px;
-  border-top-right-radius: 20px;
-  border-top-left-radius: 20px;
-  // margin-top: -32px;
-  margin-top: -20px;
-} 
-
-.coupon_area{
-  margin-right: -123px;
 }
+
+.active-popular-class-sm{
+  background-color: #1BD2A4 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 26px;
+  h1{
+    color: white !important;
+  }
+  .primary_Normal_Button_Blue{
+    background-color: var(--alore-main-blue) !important;
+    color: #ffffff !important;
+  }
+  .intro-description{
+    color: #ffffff !important;
+  }
+  .category{
+    p{
+      color: #ffffff !important;
+    }
+  }
+}
+.active-tag{
+     width: 121px;
+    height: 27px;
+    background: var(--alore-main-blue);
+    padding: 6px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    p {
+      font-family: 'Inter';
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 12.1px;
+      letter-spacing: 0.8333333134651184px;
+      text-align: center;
+      color: #ffffff;
+
+
+
+    }
+}
+
+.footer{
+  .medium_Primary_TooltipText {
+    left: 51px !important;
+   
+}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// <!-- *********************************************************** pricing-old-code-start ************************************************************* -->
+
+
+// .billing_container {
+//     padding: 100px;
+// }
+
+// .card {
+//     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+//     transition: 0.3s;
+//     width: 25%;
+//     // border-radius: 11px;
+//     border-radius: 20px;
+//     // border-color: #334BFA;
+// }
+
+// // .card:active{
+// //   border: 1px solid #334BFA;
+// // }
+
+// @media only screen and (min-width: 900px) {
+//   .card {
+//     // background-color: lightblue;
+//     width: 33%;
+//   }
+// }
+
+// .card:hover {
+//     box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+
+// }
+
+// .container {
+//     // padding: 2px 15px;
+//     padding: 2px 11px;
+// }
+
+// .container h4 {
+//     padding-top: 20px;
+// }
+
+// .horizental_line {
+//     margin: 24px 0;
+// }
+
+// .price {
+//     // padding: 65px;
+//     padding: 62px;
+//     font-size: 31px;
+//     font-weight: 900;
+//     padding-bottom: 23px;
+//     text-align: center;
+// }
+
+// .per_year {
+//     font-size: 16px;
+//     font-weight: 700;
+//     color: gray;
+// }
+
+// .sub_heading {
+//     // font-weight: 700;
+//     font-weight: 400;
+//     color: gray;
+//     margin-top: 11px;
+// }
+
+// .monthly_price {
+//     font-weight: 700;
+//     // color: gray;
+//     display: flex;
+//     justify-content: space-between;
+// }
+
+// .popup_Primary_Large_Button {
+//     height: 43px;
+//     border-radius: 5px;
+//     border: none;
+//     color: #fff;
+//     font-family: Inter;
+//     font-style: normal;
+//     font-weight: 700;
+//     font-size: 14px;
+//     line-height: 112%;
+//     letter-spacing: .02em;
+//     width: -webkit-fill-available;
+//     margin: 15px 0px;
+
+// }
+
+// .row{
+//     display: flex;
+//     // row-gap: 12px;
+//     flex-direction: row;
+//     column-gap: 76px;
+//     justify-content: center;
+// }
+
+// #customers {
+//     font-family: Arial, Helvetica, sans-serif;
+//     border-collapse: collapse;
+//     // width: 100%;
+//     width: 70%;
+//   }
+
+//   #customers td, #customers th {
+//     border: 1px solid #ddd;
+//     padding: 8px;
+//   }
+
+//   #customers tr:nth-child(even){background-color: #f2f2f2;}
+
+//   #customers tr:hover {background-color: #ddd;}
+
+//   #customers th {
+//     padding-top: 12px;
+//     padding-bottom: 12px;
+//     text-align: left;
+//     // background-color: #04AA6D;
+//     background-color: #c9c7c7;
+//     // color: white;
+//     color: black;
+//   }
+
+//   .table_container{
+//     padding: 0px 70px 0px 70px;
+//     // color: #c9c7c7;
+//     align-items: center;
+//     display: flex;
+//     flex-direction: column-reverse;
+//   }
+
+//   .tick_mark{
+//     border-radius: 50%;
+//     background-color: #334bfa;
+//     color: white;
+//     padding: 3px;
+//   }
+
+//   .cross_mark{
+//     border-radius: 50%;
+//     background-color: gray;
+//     color: white;
+//     padding: 3px;
+//   }
+
+//   .upper_part_container{
+//     display: flex;
+//     justify-content: center;
+//     // justify-content: space-around;
+
+//   }
+
+//   .upper_part{
+//     width: 80%;
+//     padding: 36px;
+//     // padding-top: 0px;
+//     display: flex;
+//     flex-direction: row;
+//     column-gap: 0px;
+//     // justify-content: center;
+//     justify-content: space-around;
+//     margin-left: 12px;
+//     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+//     margin-right: 11px;
+//     border-radius: 11px;
+//   }
+
+//   @media only screen and (min-width: 900px){
+//     .upper_part{
+//       // width: 92%;
+//       // width: 71%;
+//       width: 56%;
+//     }
+//   }
+
+//   // @media only screen and (max-width: 899px){
+//   //   .upper_part{
+//   //     width: 92%;
+//   //   }
+//   // }
+
+
+
+//   .switch {
+//     position: relative;
+//     margin-top: 7px;
+//     margin-right: -79px;
+//   }
+
+//   .switch label {
+//     width: 55px;
+//     height: 23px;
+//     background-color: #999;
+//     position: absolute;
+//     top: 0;
+//     left: 0;
+//     border-radius: 50px;
+//   }
+
+//   .switch input[type="checkbox"] {
+//     visibility: hidden;
+//   }
+
+//   .switch label:after {
+//     content: '';
+//     width: 21px;
+//     height: 21px;
+//     border-radius: 50px;
+//     position: absolute;
+//     top: 1px;
+//     left: 1px;
+//     transition: 100ms;
+//     background-color: white;
+//   }
+
+//   .switch .look:checked + label:after {
+//     left: 32px;
+//   }
+
+//   .switch .look:checked + label {
+//     // background-color: lightsteelblue;
+//     background-color: #334bfa;
+//   }
+
+
+//   .billed_yearly{
+//     margin-left: 44px;
+//     font-family: 'Inter';
+//     font-weight: 700;
+//   }
+
+//   .billed_monthly{
+//     margin-left: -116px;
+//     font-family: 'Inter';
+//     font-weight: 700;
+//     padding-left: 2px;
+//   }
+
+//   .two_month_off{
+//     margin-left: 63px;
+//     font-family: 'Inter';
+//     font-weight: 700;
+//     color: red;
+//   }
+
+//   .user_count{
+//     display: flex;
+//     flex-direction: row;
+//     align-items: center;
+//     margin-top: -9px;
+//     margin-right: -71px;
+//   }
+
+
+//   .number_of_user{
+//     font-family: "Inter";
+//     font-weight: 700;
+//     margin-right: 11px;
+//   }
+
+//   .user_innput{
+//     width: 30px;
+//     padding: 9px;
+//     font-weight: 700;
+//     font-size: 20px;
+//     height: 21px;
+//     border: 1px solid #334BFA;
+//     text-align: center;
+
+//   } 
+
+//   .plus_btn{
+//     width: 30px;
+//     padding: 9px;
+//     font-weight: 700;
+//     font-size: 20px;
+//     padding-left: 11px;
+//     padding-right: 22px;
+//     // border: 1px solid gray;
+//     border-top-left-radius: 5px;
+//     border-bottom-left-radius: 5px;
+//     background-color: #334BFA;
+//     border: #334BFA;
+//     color: #ffffff;
+//   }
+
+//   .minus_btn{
+//     width: 30px;
+//     padding: 9px;
+//     font-weight: 700;
+//     font-size: 20px;
+//     padding-left: 11px;
+//     padding-right: 22px;
+//     // border: 1px solid gray;
+//     border-top-right-radius: 5px;
+//     border-bottom-right-radius: 5px;
+//     background-color: #334BFA;
+//     border: #334BFA;
+//     color: #ffffff;
+//   }
+
+//   .user_number_box{
+//     border:  gray;
+//     border-radius: 5px;
+//     display: flex;
+//   }
+
+//   .coupon_input{
+//     padding: 9px;
+//     font-weight: 400;
+//     font-size: 16pxpx;
+//     height: 22px;    
+//     font-family: 'Inter';
+//     width: 200px; 
+//     // border-top-left-radius: 5px;
+//     border-top-left-radius: 11px;
+//     border-bottom-left-radius: 5px;
+//     border-bottom-left-radius: 11px;
+//     border: none;
+//   }
+
+
+
+//   .apply_coupon{
+//     padding: 14px;
+//     background-color: #334BFA;
+//     border: #334BFA;
+//     color: white;
+//     padding-left: 30px;
+//     padding-right: 30px;
+//     font-family: 'Inter';
+//     font-weight: 700;
+//     border-top-right-radius: 5px;
+//     border-bottom-right-radius: 5px;
+//   }
+
+//   .coupon_details{
+//     border: 1px solid #334BFA;
+//     border-radius: 8px;
+//   }
+
+//   .header-Container {
+//     // padding: 50px 32px;
+//     display: flex;
+//     justify-content: space-between;
+//     flex-direction: row;
+
+//     .header-content{
+//       width: 100%;
+//       display:  flex;
+//       justify-content: space-between;
+//     }
+
+//     .header {
+//       display: flex;
+//       flex-direction: column;
+
+//       p{
+//         font-family: 'Inter';
+//         font-style: normal;
+//         font-weight: 700;
+//         font-size: 30px;
+//         line-height: 36px;
+//         color: #181818;
+//         margin-bottom: 12px;
+//     }
+//     }
+
+
+//   .button-Div {
+
+//     .cursor_Pointer {
+//       width: 160px;
+//       margin-right: 15px
+//     }
+// }
+//   }
+
+// .red{
+//   background-color: #ffeef2;
+//   color: #ec6181;
+//   text-align: center;
+//   font-weight: 500;
+//   padding: 8px;
+//   margin-left: -12px;
+//   margin-right: -12px;
+
+//   border-top-right-radius: 20px;
+//   border-top-left-radius: 20px;
+//   margin-top: -20px;
+// }  
+
+// .green{
+//   background-color: #C8E6C9;
+//   color: #1B5E20;
+
+//   text-align: center;
+//   font-weight: 500;
+//   padding: 8px;
+//   margin-left: -12px;
+//   margin-right: -12px;
+//   // border-top-right-radius: 11px;
+//   // border-top-left-radius: 11px;
+//   border-top-right-radius: 20px;
+//   border-top-left-radius: 20px;
+//   // margin-top: -32px;
+//   margin-top: -20px;
+// } 
+
+// .coupon_area{
+//   margin-right: -123px;
+// }
+// .dumby{
+//     height: 16px;
+// }
+
+// @media screen and (max-width:1400px) {
+//   .billing_container{
+//     padding: 50px;
+//   }
+//   .price{
+//     padding: 20px;
+//   }
+
+//     .upper_part {
+//         width: 80% !important;
+//     }
+//     .row {
+//       display: flex;
+//       flex-direction: row;
+//       justify-content: center;
+//   }
+//   .sub_heading[_ngcontent-vit-c247] {
+//     font-weight: 400;
+//     color: gray;
+//     margin-top: 11px;
+//     font-size: 16px;
+// }
+
+//   .card {
+//       width: 45% !important;
+//   }
+//   #customers{
+//     font-family: Arial, Helvetica, sans-serif;
+//     border-collapse: collapse;
+//     width: 105%;
+// }
+
+
+
+// }
+// <!-- *********************************************************** pricing-old-code-start ************************************************************* -->

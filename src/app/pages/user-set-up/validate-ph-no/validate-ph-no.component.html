@@ -1,0 +1,112 @@
+<div class="validate-phone-number-outer-holder">
+
+  <div class="header">
+    <div class="icon_Inside_Header">
+      <img src="../../../assets/icons/new-layout-Icons/profile-icon.svg" />
+    </div>
+    <div class="desc">
+      <h3>
+        <span>
+          Validate Your Phone Number
+        </span>
+      </h3>
+      <p>
+        Check your number - keep us all real!
+      </p>
+    </div>
+  </div>
+
+  <div class="phone-number-block" *ngIf="phonenumberBolck && !loader">
+    <div class="content-container">
+      <div class="phone-number-validators countrycode-container">
+        <h2 class="country-code-label">Country Code*</h2>
+      
+      </div>
+      <div class="phone-number-validator">
+        <h2>Phone Number*</h2>
+        <form [formGroup]="phoneForm" (ngSubmit)="onSubmit()">
+          <ngx-intl-tel-input 
+          [cssClass]="'form-control custom-country-selector'" 
+          [preferredCountries]="['in']" 
+          [enableAutoCountrySelect]="true"
+          [enablePlaceholder]="true" 
+          [searchCountryFlag]="true"
+          [searchCountryField]="[SearchCountryField.Iso2, SearchCountryField.Name]" 
+          [selectFirstCountry]="false"
+          [selectedCountryISO]="CountryISO.India" 
+          [enableFlags]="false"
+          [separateDialCode]="separateDialCode"
+          name="phone" 
+          formControlName="phone">
+        </ngx-intl-tel-input>
+
+        </form>
+      </div>
+    </div>
+    <div class="button-holder-footer">
+
+   
+    <button class="primary_Normal_Button_Blue extra_Primry_styling" type="submit" [disabled]="!phoneForm.valid"
+      (click)="onSubmit()">
+      <div class="spinner" *ngIf="getotpLoader"></div>
+      <span *ngIf="!getotpLoader">Get OTP</span>
+    </button>
+    <!-- <button class="secondary_Normal_Button_Blue extra_Primry_styling" type="submit" (click)="skip()">
+     
+      <span *ngIf="!getotpLoader">Skip </span>
+    </button> -->
+  </div>
+  </div>
+
+  <!-- otp-input.component.html -->
+  <div class="otp-container" *ngIf="showotpBlock && !loader">
+    <img src="../assets/backButtonLarge.svg" (click)="backTophoneNumber()" alt="" />
+    <p>We have sent a 6 digit OTP to your mobile number {{this.phoneForm.value.phone.internationalNumber}}</p>
+    <div class="otp-input-container">
+      <input type="number" maxlength="1" [(ngModel)]="otp.digit1" (ngModelChange)="isOtpValid()"
+        (input)="onInput($event, 0)" #otp0>
+      <input type="number" maxlength="1" [(ngModel)]="otp.digit2" (ngModelChange)="isOtpValid()"
+        (input)="onInput($event, 1)" #otp1>
+      <input type="number" maxlength="1" [(ngModel)]="otp.digit3" (ngModelChange)="isOtpValid()"
+        (input)="onInput($event, 2)" #otp2>
+      <input type="number" maxlength="1" [(ngModel)]="otp.digit4" (ngModelChange)="isOtpValid()"
+        (input)="onInput($event, 3)" #otp3>
+      <input type="number" maxlength="1" [(ngModel)]="otp.digit5" (ngModelChange)="isOtpValid()"
+        (input)="onInput($event, 4)" #otp4>
+      <input type="number" maxlength="1" [(ngModel)]="otp.digit6" (ngModelChange)="isOtpValid()"
+        (input)="onInput($event, 5)" #otp5>
+    </div>
+    <p class="Error_msg" *ngIf="InvalidOtpMSG">Invalid OTP !!!</p>
+    <div class="bottom-container">
+      <button class="primary_Normal_Button_Blue extra_Primry_styling" [disabled]="!isOtpValid()" (click)="verify()">
+        <span *ngIf="!verifyOtpLoader">Verify</span>
+        <div class="spinner" *ngIf="verifyOtpLoader"></div>
+      </button>
+      <button class="secondary_Normal_Button_Blue" *ngIf="timeLeft == 0" (click)="resendOtp()"><span
+          *ngIf="!resendLoader">Resend </span>
+        <div class="spinner" *ngIf="resendLoader"></div>
+      </button>
+      <p class="time-left-container" *ngIf="timeLeft > 0">{{timeLeft}} sec</p>
+    </div>
+  </div>
+
+  <div class = "verified-number-container" *ngIf="!loader &&verifiedPhNumber!=0 && verifiedPhNumber">
+    <img src = "../../../../assets/icons/verified.svg" />
+    <p>Your phonenumber is verified  {{'+'+verifiedPhNumber}}</p>
+    <span (click)="backTophoneNumber()">Verify another phoneNumber</span>
+
+  </div>
+
+  <div class="skeleton-container loader-inner-body " *ngIf="loader" >
+    <div class="sub-skekelton">
+      <div class="skeleton-box"></div>
+        <div class="skeleton-box"></div>
+        <div class="skeleton-box"></div>
+    </div>
+   
+
+</div>
+
+
+
+</div>

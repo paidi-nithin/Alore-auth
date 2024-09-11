@@ -1,6 +1,6 @@
 <div class="breadcrumb">
   <button 
-    (click)="navigate(link.link)"
+    (click)="navigate(link.link,link.name)"
     class="breadcrumb-list"
     *ngFor="let link of data; let i = index">
     <span 

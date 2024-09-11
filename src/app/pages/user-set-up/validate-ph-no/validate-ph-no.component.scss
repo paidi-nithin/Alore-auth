@@ -1,0 +1,205 @@
+.validate-phone-number-outer-holder{
+  width: 1112px;
+    min-width: 660px;
+    background: #ffffff;
+    padding: 40px 32px;
+    row-gap: 20px;
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+    gap: 40px;
+    // row-gap: 50px;
+
+    @media screen and (max-width:1735px) {
+      max-height: 490px;
+      width: auto;
+      
+  }
+    
+
+    .header{
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 26px;
+    }
+    .desc {
+        flex: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+  
+        h3 {
+          font-family: 'Inter';
+          font-size: 18px;
+          font-weight: 700;
+          line-height: 23.76px;
+          text-align: left;
+          color: #1D1929;
+  
+  
+        }
+  
+        p {
+          font-family: 'Inter';
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 16.24px;
+          text-align: left;
+          color: #1D1929;
+  
+  
+        }
+      }
+      .phone-number-validator{
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 550px;
+        h2{
+            font-family: 'Inter';
+            position: relative;
+            top: 24px;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 15.68px;
+            letter-spacing: 0.02em;
+            text-align: left;
+            color: #181818;
+
+        }
+      }
+      .phone-number-block{
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 40px;
+      }
+      /* otp-input.component.scss */
+.otp-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    img{
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+    }
+   
+    .otp-input-container {
+      display: flex;
+      justify-content: flex-start;
+      gap: 21px;
+      img{
+        height: 20px;
+        width: 20px;
+      }
+      input {
+        width: 40px;
+        height: 40px;
+        text-align: center;
+        font-size: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        &:hover{
+            border: 1px solid var(--alore-main-blue);
+        }
+        &:focus{
+            border: 2px solid var(--alore-main-blue);
+            color: var(--alore-main-blue);
+            caret-color: var(--alore-main-blue);
+        }
+      }
+    }
+    .primary_Normal_Button_Blue {
+      
+      padding: 10px 20px;
+     
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      
+    }
+    p:last-child {
+      margin-top: 20px;
+      color: blue;
+      cursor: pointer;
+    }
+    .bottom-container{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 378px;
+        .time-left-container{
+            margin: 0px;
+        }
+    }
+  }
+  .extra_Primry_styling{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .spinner{
+      width: 25px;
+      height: 25px;
+    }
+  }
+  .Error_msg{
+    font-family: 'Inter';
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 15.68px;
+        text-align: left;
+        color: #FA336F;
+  }
+  .verified-number-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    width: 460px;
+    span{
+      font-size: 12px;
+      color: var(--alore-main-blue);
+      cursor: pointer;
+      
+    }
+
+    span:hover{
+      text-decoration: underline;
+    }
+  }
+
+  .sub-skekelton{
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    :nth-child(2){
+      width: 200px !important;
+    }
+
+  }
+  .country-code-label{
+    margin-bottom: 4px;
+    position: relative;
+    top: -71px;
+    font-family: 'Inter';
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 15.68px;
+    letter-spacing: 0.02em;
+    text-align: left;
+    color: #181818;
+  }
+  .countrycode-container{
+    margin-top: 40px;
+  }
+  
+}
+.button-holder-footer{
+  display: flex;
+  gap: 20px;
+}

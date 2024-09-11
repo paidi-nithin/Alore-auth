@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 import { IPasswordValidator } from 'src/app/interface/password-validator';
 import { AuthService } from 'src/app/service/auth.service';
+import { DashboardLayoutNotificationService } from 'src/app/service/dashboard-layout-notification.service';
 import { NotificationService } from 'src/app/service/notification.service';
 
 @Component({
@@ -44,18 +45,19 @@ export class ForgotPasswordComponent implements OnInit {
     },
   ];
   returnUrl: string = '';
+  loader:any=false;
 
   constructor(
     private authService: AuthService,
     private fb: FormBuilder,
     private route: ActivatedRoute,
     private router: Router,
-    private notificationService: NotificationService
+    private notificationService: DashboardLayoutNotificationService
   ) {}
 
   ngOnInit(): void {
     const url = this.route.snapshot.queryParamMap.get('returnto');
-    this.returnUrl = url || '';
+    this.returnUrl = localStorage.getItem('returnUrl') || '';
 
     this.validatePassword();
   }
@@ -64,8 +66,10 @@ export class ForgotPasswordComponent implements OnInit {
     const emailId = this.route.snapshot.queryParamMap.get('id');
     const password = this.formControl.controls['password'].value;
     if (emailId) {
+      this.loader = true;
       this.authService.submitForgotPassword(emailId, password).subscribe((resp) => {
-        if (resp.responseCodeJson.message === 'link expired') {
+        this.loader = false;
+        if (resp.message === 'link expired') {
           this.notificationService.addNotification(
             'Reset password link expired',
             'info',
@@ -129,5 +133,14 @@ export class ForgotPasswordComponent implements OnInit {
 
   controlStatus(controlName: string) {
     return this.formControl.controls[controlName];
+  }
+
+  redirectoSigninpage(){
+    if (this.returnUrl != '' && this.returnUrl) {
+      this.router.navigateByUrl(`/?returnto=${this.returnUrl}`);
+    } else {
+      this.router.navigate(['']);
+    }
+
   }
 }

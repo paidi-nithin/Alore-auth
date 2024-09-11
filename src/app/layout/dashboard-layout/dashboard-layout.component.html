@@ -14,7 +14,7 @@
         </div>
     </div>
 
-    <div *ngIf="!layoutService.getSidebarStatus">
+    <div *ngIf="!layoutService.getSidebarStatus" >
         <app-side-tree-structure></app-side-tree-structure>
     </div>
 
@@ -48,6 +48,8 @@
     <!-- custom alert toastr -->
     <div class="float-notification-container">
         <div class="flex-container">
+            <!-- <app-dashboard-noticiations style="display: contents;">
+            </app-dashboard-noticiations> -->
             <app-toast-notification style="display: contents;">
             </app-toast-notification>
         </div>

@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { environment } from 'src/environments/environment';
 
 
 @Injectable({
@@ -20,20 +21,73 @@ export class UserInfoService {
     
   
     uploadImage(file: FormData) {
+        const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+        const customHeader = {
+            headers: new HttpHeaders().set(
+                'Authorization',
+                'Bearer ' + token
+            ),
+        };
         
         const payload = {
             file : file
         }
-        return this.httpClient.post('https://auth.alore.io:9090/userSettings/uploadImage',file,this.customHeader)
+        return this.httpClient.post(`${environment.backendAPiURl}/userSettings/uploadImage`,file,customHeader)
     }
 
-    getUserProfile(){
-        return this.httpClient.get("https://auth.alore.io:9090/userSettings/getUserProfile",this.customHeader);
+    getUserProfile() {
+        const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+        const customHeader = {
+            headers: new HttpHeaders().set(
+                'Authorization',
+                'Bearer ' + token
+            ),
+        };
+
+        return this.httpClient.get(`${environment.backendAPiURl}/userSettings/getUserProfile`, customHeader);
+
     }
 
     updateUserProfile(payload : any){
+        const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+        const customHeader = {
+            headers: new HttpHeaders().set(
+                'Authorization',
+                'Bearer ' + token
+            ),
+        };
 
-        return this.httpClient.post('https://auth.alore.io:9090/userSettings/updateProfile',payload,this.customHeader)
+        return this.httpClient.post(`${environment.backendAPiURl}/userSettings/updateProfile`,payload,customHeader)
 
     }
+
+    updateStatus(userId:any,status:any){
+        const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+        const customHeader = {
+            headers: new HttpHeaders().set(
+                'Authorization',
+                'Bearer ' + token
+            ),
+        };
+        return this.httpClient.post(`${environment.backendAPiURl}/user/updateStatus?userId=${userId}&status=${status}`,'',customHeader)
+
+
+    }
+
+
+    UpdateOnboardStatus() {
+        const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+        const customHeader = {
+            headers: new HttpHeaders().set(
+                'Authorization',
+                'Bearer ' + token
+            ),
+        };
+        return this.httpClient.post(
+            `${environment.backendAPiURl}/onboarding/completed`,
+            '', 
+            customHeader
+        );
+    }
+    
 }

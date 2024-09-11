@@ -9,9 +9,10 @@ import { AuthService } from 'src/app/service/auth.service';
   styleUrls: ['./sign-up-confirmation-email.component.scss']
 })
 export class SignUpConfirmationEmailComponent implements OnInit {
-
+  returnUrl:any;
   constructor(
     public authService : AuthService,
+    private router:Router
   ) { }
 
   ngOnInit(): void {
@@ -20,6 +21,8 @@ export class SignUpConfirmationEmailComponent implements OnInit {
     if (tempToken?.token) {
       // this.sendEmailVerification()
     }
+
+    this.returnUrl = localStorage.getItem('returnUrl')
   }
 
   // sendEmailVerification() {
@@ -30,7 +33,16 @@ export class SignUpConfirmationEmailComponent implements OnInit {
   // }
 
   redirectToAlore() {
-    window.location.href = 'https://alore.io/'
+
+    
+    if(this.returnUrl){
+      this.router.navigateByUrl(`/?returnto=${this.returnUrl}`);
+    } else{
+      this.router.navigate(['']);
+    }
+    
+    // window.location.href = 'https://www.alore.io/'
+                            
   }
 
 }

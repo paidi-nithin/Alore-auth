@@ -1,0 +1,212 @@
+.verify-documents-section-container {
+    width: auto;
+    background: #ffffff;
+    padding: 40px 32px;
+
+    height: 480px;
+    width: 1111px;
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+    min-width: 660px;
+    gap: 40px;
+
+    // row-gap: 50px;
+    @media screen and (max-width:1735px) {
+        max-height: 490px;
+        width: auto;
+
+    }
+
+
+
+
+    .header {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .desc {
+        flex: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        h3 {
+            font-family: 'Inter';
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 23.76px;
+            text-align: left;
+            color: #1D1929;
+
+
+        }
+
+        p {
+            font-family: 'Inter';
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 16.24px;
+            text-align: left;
+            color: #1D1929;
+
+
+        }
+    }
+
+    .body {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .planCard {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 13px;
+        box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+        border-radius: 10px;
+        padding: 14px;
+        cursor: pointer;
+        width: 290px;
+        height: 331px;
+    }
+
+    .top-des {
+        font-family: 'Inter';
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 19.36px;
+        text-align: left;
+        gap: 7px;
+        display: flex;
+        flex-direction: column;
+
+        h1 {
+            font-family: "Inter";
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 23.76px;
+            text-align: left;
+            color: #1D1929;
+        }
+
+        p {
+            font-family: "Inter";
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 18.2px;
+            letter-spacing: 0.03em;
+            text-align: left;
+            color: #18181899;
+
+        }
+
+    }
+
+    .amount-container {
+        font-family: 'Inter';
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 19.36px;
+        text-align: left;
+
+        h1 {
+            font-family: "Inter";
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 23.76px;
+            text-align: left;
+            color: #1D1929;
+        }
+
+        p {
+            font-family: "Inter";
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 18.2px;
+            letter-spacing: 0.03em;
+            text-align: left;
+            color: #18181899;
+
+        }
+
+        .sub-span {
+            font-family: "Inter";
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 18.2px;
+            letter-spacing: 0.03em;
+            text-align: left;
+            color: #18181899;
+        }
+
+
+
+    }
+
+    .amount-container {
+        border-top: 1px solid #18181833;
+        border-bottom: 1px solid #18181833;
+        height: 136px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .cost-per-month {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+
+        h3 {
+            font-size: 14px;
+        }
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .Active-plan-tag {
+        background: #24CA491A;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        top: -14px;
+        width: 307px;
+        border-radius: 10px 10px 0px 0px;
+        right: 14px;
+        padding: 6px;
+
+        p {
+            color: #1BD2A4;
+
+        }
+
+
+    }
+
+    .skeleton-container {
+        width: 290px;
+
+        .skeleton-box {
+            height: 331px !important;
+        }
+    }
+    .empty-screen{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+}

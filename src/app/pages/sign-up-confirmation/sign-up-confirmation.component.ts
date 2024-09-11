@@ -18,7 +18,13 @@ export class SignUpConfirmationComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const url = this.route.snapshot.queryParamMap.get('returnto');
+    let url = this.route.snapshot.queryParamMap.get('returnto');
+    if(!url){
+       url = localStorage.getItem('returnUrl')
+    } else{
+       url = this.route.snapshot.queryParamMap.get('returnto');
+
+    }
     this.returnUrl = url || '';
 
     const tempToken = this.authService.tempSignUpUser.value
@@ -35,21 +41,11 @@ export class SignUpConfirmationComponent implements OnInit {
   // }
 
   signIn() {
-    // this.authService.signIn(this.authService.tempSignUpUser.value).subscribe((resp) => {
-    //   if (resp?.access_token) {
-    //     if (this.returnUrl) {
-    //       const url = this.returnUrl + '/chk-credentials/1/1/' + resp.access_token
-    //       document.location.href = url
-    //     } else {
-    //       window.location.href = 'https://alore.io'
-    //     }
-    //   }
-    // })
-    if (this.returnUrl) {
-      // console.log(this.returnUrl)
-      window.location.href =  'https://'+this.returnUrl
-    } else {
-      this.router.navigateByUrl('dashboard')
-    }
+    window.location.href = 'https://www.alore.io/'
+    // if (this.returnUrl) {
+    //   window.location.href =  'https://'+this.returnUrl
+    // } else {
+    //   this.router.navigateByUrl('dashboard')
+    // }
   }
 }

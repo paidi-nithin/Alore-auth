@@ -1,12 +1,16 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Subject } from 'rxjs';
 import { NotificationEnum } from '../interface/enum/notification-enum';
 import { AuthService } from './auth.service';
 import { NotificationService } from './notification.service';
 import { MatDialog } from '@angular/material/dialog';
 import { UpdateProfileComponent } from '../pages/update-profile/update-profile.component';
 import { SaveCouponComponent } from '../pages/update-profile/save-coupon/save-coupon.component';
+import { DashboardLayoutNotificationService } from './dashboard-layout-notification.service';
+import { environment } from 'src/environments/environment';
+import { UserInfoService } from './userInfo.service';
+import { UserTeamInfoService } from './user-team-info.service';
 
 @Injectable({
   providedIn: 'root'
@@ -121,37 +125,93 @@ export class LoginWorkflowService {
   userEmail = new BehaviorSubject<string>('');
   submitButton = new BehaviorSubject<boolean>(false);
   isPlanSected = new BehaviorSubject<boolean>(false);
+  skipButton = new BehaviorSubject<boolean>(false) // for user approval loader
+
+  // strogin the validate call values
+  rv_Token: any;
+  rv_returnurl: any;
+  userPermission: any;
+
 
   constructor(
-    private authService : AuthService,
+    private authService: AuthService,
     private router: Router,
-    private notificationService : NotificationService,
+    private notificationService: DashboardLayoutNotificationService,
     private activateRoute: ActivatedRoute,
-    private dialog: MatDialog,    
+    private dialog: MatDialog,
+    private teamInfoService:UserTeamInfoService
   ) { }
 
-  // ngOnInit(): void {
-  //   this.resendVerification
-  // }
+  ngOnInit(): void {
+    
+  }
 
-  validateUser(token: string, returnUrl : string, inputValue? : any,) {
+  retriveInfo(token:any): Promise<boolean> {
+    return new Promise((resolve, reject) => {
+
+      this.teamInfoService.retriveTeaminfoWithToken(token).subscribe(
+        (res: any) => {
+          if (res.responseCodeJson.code === 200) {
+            
+            resolve(true);
+          } else {
+            resolve(false);
+          }
+        },
+        (error) => {
+          reject(false);
+        }
+      );
+    });
+  }
+  
+
+  validateUser(token: string, returnUrl: string, source?: any, inputValue?: any,) {
+
+    this.rv_Token = token;
+    this.rv_returnurl = returnUrl;
+    this.skipButton.next(true)
     // storing user login token
     const url = this.activateRoute.snapshot.queryParamMap.get('returnto');
+    // console.log("return to url",url)
     const redirect = this.activateRoute.snapshot.queryParamMap.get('redirectTo');
+    // console.log("redirect to url",redirect)
 
-    if (!url || this.router.url.includes('sign-up') || redirect) {
+
+    if (!url || source == 'signup' || redirect) {
+
       const usrCompObj = {
-        token : token
+        token: token
       }
       localStorage.setItem('usrCompObj', JSON.stringify(usrCompObj));
     }
 
     if (redirect) {
       return this.router.navigateByUrl('user-approval')
-    } else {
+    }
+    else {
       // validating user login token
-      return this.authService.validateUser(token).subscribe((resp) => {
-        console.log('response in loginworkflow validate user: ',resp);  
+      // console.log("token from the billing page",token);
+      return this.authService.validateUser(token).subscribe(async (resp) => {
+       
+        if (resp.responseCodeJson.code == 200) {
+          const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
+          localStorage.setItem('usrCompObj', JSON.stringify({
+            ...usrCompObj,
+            userid: resp.object.userId,
+            onBoarding:resp.object.guideSteps
+          }));
+          const logoutsavedStatus = localStorage.getItem('LogoutSavedStatus');
+          if (!logoutsavedStatus && source != 'signup') {
+            this.authService.saveActivity(0).subscribe((resp: any) => {
+              if (resp.responseCodeJson.code == 200) {
+                localStorage.setItem('LogoutSavedStatus', 'true');
+              }
+            });
+
+
+          }
+        }
         switch (resp.reqid) {
           case 1:
             this.checkDomain(token, returnUrl);
@@ -162,11 +222,10 @@ export class LoginWorkflowService {
             this.submitButton.next(false)
             localStorage.clear();
             this.notificationService.addNotification(
-                'Invitation has not been accepted yet',
-                'info',
-                NotificationEnum.WARNING,
+              'Invitation has not been accepted yet',
+              'info',
+              NotificationEnum.WARNING,
             );
-         
             break;
 
           case 3:
@@ -176,12 +235,16 @@ export class LoginWorkflowService {
               token: token,
               inputValue
             });
-            localStorage.clear();
-            this.notificationService.addNotification(
-              'You are not signed-up',
-              'Please sign-up first',
-              NotificationEnum.WARNING,
-             );
+            if (source != 'signup') {
+              localStorage.clear();
+              this.notificationService.addNotification(
+                'You are not signed-up',
+                'Please sign-up first',
+                NotificationEnum.WARNING,
+              );
+            }
+
+
             break;
 
           case 4:
@@ -189,23 +252,11 @@ export class LoginWorkflowService {
             // show dashboard (screen not ready yet)
             // redirect to dashboard
             //if return url exist it will redirect back
-            this.submitButton.next(false)
-            if (returnUrl) {
-              this.gotoUrl(token, returnUrl);
-            }
-            else {
-              // this.router.navigateByUrl('dashboard');
-              if (url) {
-                window.location.href = 'https://'+url
-              } else {
-                const usrCompObj =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')
-                localStorage.setItem('usrCompObj', JSON.stringify({
-                  ...usrCompObj,
-                  email: this.userEmail.value
-                }));
-                this.router.navigateByUrl('dashboard')
-              }
-            }
+           
+            this.getuserRole(token, returnUrl, url, resp, 'OnBoardComplete')
+
+
+
             break;
 
           case 5:
@@ -213,24 +264,46 @@ export class LoginWorkflowService {
             this.submitButton.next(false);
             localStorage.clear();
             if (resp.responseCodeJson.message === 'get approval from admin') {
-           
-                // this.resendEmail.next(true)
 
-                // localStorage.clear();
-                this.notificationService.addNotification(
-                  'Email not verified by admin yet, please check your inbox',
-                  'info',
-                  NotificationEnum.WARNING,
-         
-                );
-              
+              // this.resendEmail.next(true)
+
+              // localStorage.clear();
+              this.notificationService.addNotification(
+                'Email not verified by admin yet, please check your inbox',
+                'info',
+                NotificationEnum.WARNING,
+
+              );
               this.router.navigateByUrl('request-approval')
-            } 
+            }
             break;
+          // if the user didn't have any plan 
+          // need to redirect it to billing page
+          case 6:
 
-            // case 6:
-              // this.openCouponPopup();
-            //   break;
+            this.getuserRole(token, returnUrl, url, resp, 'No-active-paln');
+
+            // if (returnUrl != '' && returnUrl == environment.scrapperURl) {
+            //   if (token && returnUrl) {
+            //     this.gotoUrl(token, returnUrl);
+            //   }
+            // } else {
+            //   localStorage.setItem('sidebar', 'true');
+            //   this.router.navigateByUrl('/dashboard/plans');
+            // }
+
+
+
+            break;
+          case 7:
+            // Profile deleted - notify the user  to sign up again
+            this.submitButton.next(false);
+            this.notificationService.addNotification(
+              'Your profile has  deleted. Please sign up again.',
+              'info',
+              NotificationEnum.WARNING
+            );
+            break;
           default:
             break;
         }
@@ -240,25 +313,30 @@ export class LoginWorkflowService {
 
 
 
-  checkDomain(token : string, returnUrl : string) {
-   
+  checkDomain(token: string, returnUrl: string) {
     this.authService.checkDomain(token).subscribe((resp) => {
       this.submitButton.next(false)
       switch (resp.reqid) {
+        case 0:
+
+          // this.notificationService.addNotification(
+          //   resp.responseCodeJson.message,
+          //   'info',
+          //   NotificationEnum.WARNING,
+          // );
+          break;
         case 1:
           // show invite teammate screen
-          if (returnUrl) {
+          if (returnUrl != '' && returnUrl) {
             this.router.navigateByUrl('team-invite?returnto=' + returnUrl)
           } else {
             this.router.navigateByUrl('team-invite')
           }
           break;
         case 2:
-          if (returnUrl) {
-            
+          if (returnUrl != '' && returnUrl) {
             this.router.navigateByUrl('request-approval?returnto=' + returnUrl)
           } else {
-            
             this.router.navigateByUrl('request-approval')
           }
           break;
@@ -269,21 +347,135 @@ export class LoginWorkflowService {
     });
   }
 
-  gotoUrl(token : string, host : string) {
-    // localStorage.clear();
-    setTimeout( () => {
-      const url = 'https://'+host+'/chk-credentials/1/1/1?token=' + token
+  gotoUrl(token: string, host: string) {
+    setTimeout(() => {
+      const url = 'https://' + host + '/chk-credentials/1/1/1?token=' + token
       //window.open('','_self','_blank')
       document.location.href = url
     }, 500);
   }
 
-  openCouponPopup(){
+  openCouponPopup() {
     const dialog = this.dialog.open(SaveCouponComponent, {
       backdropClass: 'backdrop-background',
       disableClose: true
-
     });
   }
+
+
+  getuserRole(token: any, returnUrl: any, url: any, validateResp: any, status: any) {
+    this.authService.getUserRole(token).subscribe((resp: any) => {
+      if (resp.responseCodeJson.code == 200) {
+        this.userPermission = resp.object;
+        this.checkForsetupStatus(token, returnUrl, url, validateResp, status)
+        const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
+        localStorage.setItem('usrCompObj', JSON.stringify({
+          ...usrCompObj,
+          role: this.userPermission
+        }));
+       }
+      //  else{
+      //   this.userPermission = 1;
+      //   this.checkForsetupStatus(token, returnUrl, url, validateResp, status)
+      //   const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
+      //   localStorage.setItem('usrCompObj', JSON.stringify({
+      //     ...usrCompObj,
+      //     role: this.userPermission
+      //   }));
+
+      // } 
+    })
+
+  }
+
+  checkForsetupStatus(token: any, returnUrl: any, url: any, validateResp: any, status: any) {
+    var onboardStep = validateResp.object.onboardStep
+    if (this.userPermission == 1) {
+      if (onboardStep < 6) {
+        this.router.navigateByUrl('/user-setup')
+      } else {
+        if (status != 'No-active-paln') {
+          this.successfullloginState(token, returnUrl, url)
+        } else {
+          this.billingstate(returnUrl, token)
+        }
+
+      }
+    } else {
+      if (onboardStep < 5) {
+        this.router.navigateByUrl('/user-setup')
+      } else {
+        if (status != 'No-active-paln') {
+          this.successfullloginState(token, returnUrl, url)
+        } else {
+          this.billingstate(returnUrl, token)
+        }
+
+      }
+
+
+    }
+
+
+  }
+
+  // successfullloginState(token: any, returnUrl: any, url: any) {
+  //   if (token && returnUrl && returnUrl != '') {
+  //     this.gotoUrl(token, returnUrl);
+  //   }
+  //   else {
+  //     // this.router.navigateByUrl('dashboard');
+  //     if (url) {
+  //       window.location.href = 'https://' + url
+  //     } else {
+  //       const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
+  //       localStorage.setItem('usrCompObj', JSON.stringify({
+  //         ...usrCompObj,
+  //         email: this.userEmail.value
+  //       }));
+  //       this.router.navigateByUrl('dashboard')
+  //     }
+  //   }
+  // }
+  async successfullloginState(token: any, returnUrl: any, url: any): Promise<void> {
+    // Check if `retriveInfo` returns true before proceeding
+    const infoRetrieved = await this.retriveInfo(token);
+    if (infoRetrieved) {
+      this.submitButton.next(false);
+      if (token && returnUrl && returnUrl !== '') {
+        this.gotoUrl(token, returnUrl);
+      } else {
+        if (url) {
+          window.location.href = 'https://' + url;
+        } else {
+          const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}');
+          localStorage.setItem('usrCompObj', JSON.stringify({
+            ...usrCompObj,
+            email: this.userEmail.value
+          }));
+          this.router.navigateByUrl('dashboard');
+        }
+      }
+    } else {
+      this.router.navigateByUrl('/user-organization-info')
+    }
+  }
+  
+
+  billingstate(returnUrl: any, token: any) {
+    this.submitButton.next(false);
+    if (returnUrl != '' && returnUrl == environment.scrapperURl) {
+      if (token && returnUrl) {
+        this.gotoUrl(token, returnUrl);
+      }
+    } else {
+      localStorage.setItem('sidebar', 'true');
+      this.router.navigateByUrl('/dashboard/plans');
+    }
+  }
+
+
+
+
 
 }

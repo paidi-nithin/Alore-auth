@@ -62,9 +62,9 @@
     <app-user-info *ngIf="tabLayoutActive === 0"></app-user-info>
 
     <!-- Security tab -->
-    <app-user-security *ngIf="tabLayoutActive === 1"></app-user-security>
+    <app-user-security [lastPasswordChangeDate] = "lastPasswordChangeDate" *ngIf="tabLayoutActive === 1"></app-user-security>
 
     <!-- Activity tab -->
-    <app-user-activity *ngIf="tabLayoutActive === 2"></app-user-activity>
+    <app-user-activity [activityItem] = "activityList"  *ngIf="tabLayoutActive === 2"></app-user-activity>
 
   </div>

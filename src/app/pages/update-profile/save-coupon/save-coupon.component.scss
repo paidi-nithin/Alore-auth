@@ -152,6 +152,14 @@
     font-weight: 700;
     font-size: 14px;
     line-height: 116%;
+
+    
+}
+.save_btn:disabled {
+  background: rgba(24, 24, 24, .1);
+  color: #18181880;
+  box-shadow: none;
+  cursor: no-drop;
 }
 
 .save_btn_secondary{
@@ -161,7 +169,7 @@
     color: #334bfa;
     font-family: 'Inter';
     font-weight: 700;
-    width: 128px;
+    // width: 128px;
     height: 43px;
     padding: 4px 15px;   
     border-radius: 5px;    
@@ -170,3 +178,199 @@
     line-height: 116%;
 }
 
+.save_btn_secondary:active{
+  background-color: #334bfa;
+  color: #f9f9f9;
+
+}
+
+.localbutton-spinner{
+  height: 20px;
+  width: 20px;
+  margin-left: 40px;
+
+}
+
+
+// new coup on styling
+
+.container{
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  .header{
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    p{
+      font-family: "Inter";
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 16.24px;
+      text-align: left;
+      color: #1D1929;
+    }
+    .desc{
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    
+  }
+  .body{
+    display: flex;
+    flex-direction: column;
+    gap: 43px;
+  }
+
+  
+  
+  
+      ::ng-deep input {
+        margin-top: -0.125em;
+        font-family: 'Inter';
+        font-size: 14px;
+        // font-weight: 300;
+        line-height: 16.24px;
+        text-align: left;
+    }
+  
+    ::ng-deep .mat-form-field-infix {
+        border-top: 0.9375em solid transparent !important;
+        padding: 0px !important;
+        padding-top: 4px !important;
+    }
+  
+    ::ng-deep .mat-form-field {
+        width: 100%;
+       
+    }
+  
+    ::ng-deep .main_Container_Tag {
+  
+        height: 100%;
+  
+    }
+    ::ng-deep .header_Div_Tag h5 {
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 112%;
+        letter-spacing: 0.02em;
+        color: #181818;
+        margin-bottom: 8px;
+    }
+  
+    ::ng-deep .mat-form-field-appearance-outline ::ng-deep .mat-form-field-flex {
+        margin-top: 0px !important;
+        height: 56px;
+    }
+    ::ng-deep.mat-form-field-appearance-outline:not(.mat-form-field-disabled) .mat-form-field-flex:hover .mat-form-field-outline {
+        color: var(--alore-main-blue) !important;
+        opacity: 1;
+    }
+    ::ng-deep.mat-form-field-appearance-outline .mat-form-field-outline{
+        height: 56px;
+       
+  
+    }
+    ::ng-deep.mat-form-field-appearance-outline .mat-form-field-outline-end {
+        border-radius: 10px 10px 10px 10px !important;
+        border-left-style: solid;
+        flex-grow: 1;
+    }
+    ::ng-deep.mat-form-field-appearance-outline .mat-form-field-outline-start {
+        border-radius: 5px 0 0 5px;
+        border-right-style: none;
+        display: none;
+    }
+    ::ng-deep.mat-select-value {
+        font-size: 14px;
+    }
+  
+     .form-holder {
+          display: flex;
+          flex-direction: column;
+          gap: 3px;
+         
+  
+          p {
+              font-family: 'Inter';
+              font-size: 14px;
+              font-weight: 400;
+              line-height: 15.68px;
+              letter-spacing: 0.02em;
+              text-align: left;
+              color: #181818;
+  
+  
+          }
+  
+  
+  
+          ::ng-deep input {
+              margin-top: -0.125em;
+              font-family: 'Inter';
+              font-size: 14px;
+              // font-weight: 300;
+              line-height: 16.24px;
+              text-align: left;
+          }
+      
+          ::ng-deep .mat-form-field-infix {
+              border-top: 0.9375em solid transparent !important;
+              padding: 0px !important;
+              padding-top: 4px !important;
+          }
+      
+          ::ng-deep .mat-form-field {
+              width: 100%;
+             
+          }
+      
+          ::ng-deep .main_Container_Tag {
+      
+              height: 100%;
+      
+          }
+          ::ng-deep .header_Div_Tag h5 {
+              font-weight: 600;
+              font-size: 14px;
+              line-height: 112%;
+              letter-spacing: 0.02em;
+              color: #181818;
+              margin-bottom: 8px;
+          }
+      
+          ::ng-deep .mat-form-field-appearance-outline ::ng-deep .mat-form-field-flex {
+              margin-top: 0px !important;
+              height: 56px;
+          }
+          ::ng-deep.mat-form-field-appearance-outline:not(.mat-form-field-disabled) .mat-form-field-flex:hover .mat-form-field-outline {
+              color: var(--alore-main-blue) !important;
+              opacity: 1;
+          }
+          ::ng-deep.mat-form-field-appearance-outline .mat-form-field-outline{
+              height: 56px;
+             
+  
+          }
+          ::ng-deep.mat-form-field-appearance-outline .mat-form-field-outline-end {
+              border-radius: 10px 10px 10px 10px !important;
+              border-left-style: solid;
+              flex-grow: 1;
+          }
+          ::ng-deep.mat-form-field-appearance-outline .mat-form-field-outline-start {
+              border-radius: 5px 0 0 5px;
+              border-right-style: none;
+              display: none;
+          }
+          ::ng-deep.mat-select-value {
+              font-size: 14px;
+          }
+          
+  
+  
+  
+      }
+    }

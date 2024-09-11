@@ -1,0 +1,84 @@
+<div class="stripe-card-container">
+    <form [formGroup]="paymentForm" class="body">
+
+        <div class="card_details_container">
+            <div class="header">
+                <div class="controller">
+                    <div class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="26" height="26"
+                            fill="#334bfa">
+                            <path
+                                d="M64 32C28.7 32 0 60.7 0 96v32H576V96c0-35.3-28.7-64-64-64H64zM576 224H0V416c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V224zM112 352h64c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm112 16c0-8.8 7.2-16 16-16H368c8.8 0 16 7.2 16 16s-7.2 16-16 16H240c-8.8 0-16-7.2-16-16z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Card details</h3>
+                        <p class="card_details_para">Please add your credit card details. </p>
+
+                    </div>
+                </div>
+                <button (click)="dialogRef.close()" class="alore_blue_Close_Button cose_button">
+                    <img src="../assets/icons/alore_Blue_Close.svg" alt="" />
+                </button>
+            </div>
+            <br>
+            <p class="charge-msg" *ngIf="data?.finalPricingData <= 1 && data?.couponCode.toLowerCase() == 'alr90d'">we won’t charge you for the next
+                90
+                days, and we’ll notify you one week before any charges.</p>
+            <div class = "skeleton local_sketeletonloader" *ngIf="!stripeLoaded">
+                
+
+            </div>
+
+            <div class="stripe_card " id="card-element" *ngIf="stripeLoaded">
+                <ngx-stripe-card [options]="cardOptions" [elementsOptions]="elementsOptions"
+                    style="margin-bottom: 11px;">
+                </ngx-stripe-card>
+                <P class="card_error">{{errorMsg}}</P>
+                <P class="card_error" *ngIf="data?.finalPricingData <= 1 && data?.couponCode.toLowerCase() == 'alr90d'">
+                    Please note a $1 refundable amount will be charged for saving your card.</P>
+            </div>
+
+
+
+            <div class = "skeleton local_sketeletonloader" style="margin-top: 95px; height: 56px;" *ngIf="!stripeLoaded">
+                
+
+            </div>
+            <div class ="footer-section" *ngIf="stripeLoaded">
+
+            
+            <p *ngIf="data.finalPricingData>1" class="UserCountFinalAmount">{{'Plan price '+ '($'+ data.finalPricingData/data.noOfUsers + ')'+ ' * No of users '+'('+data.noOfUsers +')' +' = '+'$'+data.finalPricingData}}</p>
+
+            <button class="primary_Normal_Button_Blue" (click)="createToken()"
+                *ngIf="data?.finalPricingData >1 && !paymentStatus ">
+                <span>Pay {{'$'+data?.finalPricingData}}</span>
+                <!-- <span *ngIf="paymentStatus">{{paymentStatus+'....'}}</span> -->
+
+
+            </button>
+            <button class="primary_Normal_Button_Blue" *ngIf="data?.finalPricingData >1 && paymentStatus ">
+
+                <span>{{paymentStatus+'....'}}</span>
+
+
+            </button>
+
+            <button class="primary_Normal_Button_Blue" (click)="createToken()"
+                *ngIf="data?.finalPricingData <=1 && !paymentStatus">
+                Pay {{'$'+1}}
+
+            </button>
+            <button class="primary_Normal_Button_Blue" *ngIf="data?.finalPricingData <=1 && paymentStatus">
+                <span>{{paymentStatus+'......'}}</span>
+
+            </button>
+
+        </div>
+
+        </div>
+    </form>
+
+    
+
+</div>

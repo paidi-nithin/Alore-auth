@@ -17,9 +17,21 @@ export class SsoGoogleComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    const param = this.route.snapshot.queryParamMap.get('code')
+    const param = this.route.snapshot.queryParamMap.get('code');
+    
     if (param) {
       this.verifyCode(param)
+    } else{
+      const errorParam = this.route.snapshot.queryParamMap.get('error');
+      if(errorParam == 'access_denied'){
+       
+        setTimeout(() => {
+          window.opener = self;
+          window.close();
+        }, 500)
+        
+      }
+      
     }
   }
 
@@ -29,9 +41,9 @@ export class SsoGoogleComponent implements OnInit {
         if(resp.responseCodeJson.code == 200){
           // console.log("token res:  ",resp.object);
           this.message = 'login successfully'
-          // localStorage.setItem('ssoStatus1',JSON.parse(resp.object));
           localStorage.setItem('ssoStatus', JSON.stringify(resp.object));
         } else {
+          this.message = resp.responseCodeJson.message
           localStorage.setItem('ssoStatus', JSON.stringify(resp))
         }
         setTimeout(() => {

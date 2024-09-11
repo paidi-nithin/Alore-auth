@@ -1,20 +1,57 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { AlertModalComponent } from '../shared/alert-modal/alert-modal.component';
 import { AlertComponent } from '../shared/alert/alert.component';
 import { NotificationService } from './notification.service';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { BehaviorSubject, Observable, Subject } from 'rxjs';
+import { AuthService } from './auth.service';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
-export class CommonService {
+export class CommonService implements OnInit {
+
+  userRole:any = 0
+
+  private userPermissionSubject: BehaviorSubject<number> = new BehaviorSubject<number>(0);
+  userPermission$: Observable<number> = this.userPermissionSubject.asObservable();
+  private updateTab = new Subject<void>();
+  callingUpdatetab$ = this.updateTab.asObservable();
 
   constructor(
     private dialog : MatDialog,
     private notificationService : NotificationService,
-    private httpClient:HttpClient
+    private httpClient:HttpClient,
+    private authservice:AuthService
   ) { }
+  ngOnInit(): void {
+    
+  }
+
+  callTabMethod(activeTab:any) {
+    this.updateTab.next(activeTab);
+  }
+
+
+
+
+
+
+
+  setUserPermission(permission: number) {
+    this.userPermissionSubject.next(permission);
+  }
+
+  getUserPermission(): Observable<number> {
+    return this.userPermission$;
+  }
+
+  
+
+
+  
 
 
   openAlertDialog(
@@ -66,6 +103,6 @@ export class CommonService {
         token,
     )};
 
-    return this.httpClient.get("https://auth.alore.io:9090/user/getUserImage", customHeader )
+    return this.httpClient.get(`${environment.backendAPiURl}/user/getUserImage`, customHeader )
   }
 }

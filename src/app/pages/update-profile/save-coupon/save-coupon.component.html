@@ -1,5 +1,5 @@
-<div class="container">
-    
+<!-- <div class="container">
+
     <form [formGroup]="formControl" class="body">
 
         <div class="billing_address_container">
@@ -9,16 +9,74 @@
             </p>
             <div class="text_Input_Extra_Small">
                 <input type="text" formControlName="couponName" placeholder="Write your Coupon here" />
-                
+
             </div>
             <div style="color: red; margin-bottom: 10px;" *ngIf="errormsg">{{errormsg}}</div>
-         
 
-            <button (click)="saveCoupon('save')" class="save_btn">Save</button>
-            <button (click)="openBillingPopup('skip')" class="save_btn_secondary" style="margin-left: 20px;">Skip</button>
 
+            <button (click)="saveCoupon('save')" class="save_btn" [disabled]="!formControl.get('couponName')?.valid">
+                <div *ngIf="couponLoader" class="spinner localbutton-spinner"></div>
+                <span *ngIf="!couponLoader">Apply coupon</span>
+
+            </button>
+            <button *ngIf="data.calledFrom != 'signup-Process'"  (click)="openBillingPopup('skip')" class="save_btn_secondary" style="margin-left: 20px;">I don't
+                have coupon
+            </button>
         </div>
     </form>
+</div> -->
+<div class="container">
+    <div class="header">
+        <div class="header">
+            <div class="icon_Inside_Header">
+                <img src="../../../../assets/icons/coupon.svg" />
+            </div>
+            <div class="desc">
+                <h3>
+                    <span>
+                        Apply Coupon
+                    </span>
+                </h3>
+                <p>
+                    Enter the couponCode to get the offers
+                </p>
+            </div>
+
+        </div>
+        <button class="alore_blue_Close_Button cose_button" (click)="close()">
+            <img src="../assets/icons/alore_Blue_Close.svg" alt="" />
+        </button>
+
+    </div>
+    <form [formGroup]="formControl" class="body" *ngIf="!retriveLoader">
+
+        <div class="form-holder">
+            <p> Enter CoupOn</p>
+            <mat-form-field floatLabel="never" class="search-user" appearance="outline" style="height: 70px;">
+                <input matInput formControlName="couponName" placeholder="Enter couponCode " aria-label="State">
+            </mat-form-field>
+            <p *ngIf="errormsg" class="error_State_Text">{{errormsg}}</p>
+        </div>
+
+        <div class="bottom-holder">
+            <button (click)="saveCoupon('save')" class="save_btn" [disabled]="!formControl.get('couponName')?.valid">
+                <div *ngIf="couponLoader" class="spinner localbutton-spinner"></div>
+                <span *ngIf="!couponLoader">Apply coupon</span>
+            </button>
+            <button *ngIf="data.calledFrom != 'signup-Process'" (click)="openBillingPopup('skip')"
+                class="save_btn_secondary" style="margin-left: 20px;">I don't
+                have coupon
+            </button>
+
+
+        </div>
+
+
+
+    </form>
+    <div class="skeleton-container" style="margin-top: 20px;" *ngIf="retriveLoader">
+        <div class="skeleton-box "></div>
+    </div>
+
+
 </div>
-
-

@@ -27,7 +27,11 @@ import { AlertModalComponent } from './alert-modal/alert-modal.component';
 import { ToastNotificationComponent } from './toast-notification/toast-notification.component';
 import { ToastNotificationItemComponent } from './toast-notification/toast-notification-item/toast-notification-item.component';
 import { AlertComponent } from './alert/alert.component';
-
+import { DashboardNoticiationsComponent } from './dashboard-noticiations/dashboard-noticiations.component';
+import { DashboardNoticicationItemComponent } from './dashboard-noticiations/dashboard-noticication-item/dashboard-noticication-item.component';
+import { TeamLengthExceededPopupComponent } from './team-length-exceeded-popup/team-length-exceeded-popup.component';
+import { UserSetupNotificationsComponent } from './user-setup-notifications/user-setup-notifications.component';
+import { UserSetupNotificationItemComponent } from './user-setup-notifications/user-setup-notification-item/user-setup-notification-item.component';
 let materialModule = [
   MatSidenavModule,
   MatTreeModule,
@@ -45,6 +49,7 @@ let materialModule = [
   MatAutocompleteModule,
   MatTooltipModule,
   MatSelectModule,
+  
   MatDatepickerModule,
   MatNativeDateModule,
   MatRadioModule,
@@ -56,11 +61,14 @@ let component = [
   FileUploaderComponent,
   ToastNotificationComponent,
   AlertComponent,
-  ToastNotificationItemComponent
+  DashboardNoticiationsComponent,
+  DashboardNoticicationItemComponent,
+  ToastNotificationItemComponent,
+  UserSetupNotificationsComponent
 ];
 
 @NgModule({
-  declarations: [...component, AlertModalComponent],
+  declarations: [...component, AlertModalComponent, TeamLengthExceededPopupComponent, UserSetupNotificationsComponent, UserSetupNotificationItemComponent],
   imports: [...materialModule, CommonModule],
   exports: [...materialModule, ...component],
 })

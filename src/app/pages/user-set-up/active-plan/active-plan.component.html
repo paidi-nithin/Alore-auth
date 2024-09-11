@@ -1,0 +1,68 @@
+<div class="verify-documents-section-container scroll-vertical">
+    <div class="header">
+        <div class="icon_Inside_Header">
+            <img src="../../../../assets/icons/new-layout-Icons/dollar-icon.svg" />
+        </div>
+        <div class="desc">
+            <h3>
+                <span>
+                    Active Plan
+                </span>
+            </h3>
+            <p>
+                Active plan
+            </p>
+        </div>
+    </div>
+    <div class="body"  *ngIf="!showEmptyMsg">
+        <div class="planCard" *ngIf="!billingLoader && !showEmptyMsg">
+            <div class="status Active-plan-tag">
+                <p>Active</p>
+
+            </div>
+            <div class="top-des">
+                <h1 >{{planDetails.planName}}</h1>
+                <p  *ngIf= "!getDescriptCondition(planDetails.planId)">Get started with email deliverability</p>
+                <p  *ngIf= "getDescriptCondition(planDetails.planId)">Give your deliverability a huge boost.</p>
+            </div>
+            <div class="amount-container">
+                <h1 *ngIf="planDetails.planType ==1">{{planDetails.monthlyPrice}}/<span class="sub-span">month</span></h1>
+                <h1 *ngIf="planDetails.planType ==2">{{planDetails.yearlyPrice}}/<span class="sub-span">Year</span></h1>
+                <p>(per user)</p>
+
+            </div>
+            <div class="cost-per-month">
+                <h3>Monthly Cost</h3>
+                <h3 *ngIf="planDetails.planType ==1">{{planDetails.monthlyPrice}}</h3>
+                
+                <div *ngIf="planDetails.planType == 2" class="bottom-deducted-amount">
+                    <h3 class="monthly-strike-through-amount">{{planDetails.monthlyPrice}}</h3>
+                    <h3 >{{planDetails.monthlydeductedPrice}}</h3>
+                </div>
+
+            </div>
+            <button class="primary_Normal_Button_Blue" (click)="next()">Next</button>
+
+            
+
+        </div>
+        
+        <div class="skeleton-container "*ngIf="billingLoader">
+            <div class="skeleton-box"></div>
+                
+           
+    
+        </div>
+    
+
+    </div>
+    <div class="empty-screen" *ngIf="showEmptyMsg">
+        <img src="../../../../assets/icons/shared-empty.svg"/>
+        <p class="error_State_Text">No active plan detected. Contact your super admin to proceed further.</p>
+
+
+    </div>
+
+
+
+</div>

@@ -30,6 +30,7 @@
     // width: 50%;
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     display: flex;
     width: 600px;
   }
@@ -75,9 +76,9 @@ line-height: 112%;
   font-size: 16px;
   font-weight: 400;
   line-height: 20px;
-  display: flex;
-  flex-direction: column;
-  row-gap: 20px;
+  // display: flex;
+  // flex-direction: column;
+  // row-gap: 20px;
   color: #181818;
 }
 

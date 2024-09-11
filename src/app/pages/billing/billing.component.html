@@ -1,249 +1,176 @@
-<div class="header-Container">
-    <div class="header-content">
-        <div class="header">
-          <p>Billing Details</p>
-          <!-- <h2>Billing Details</h2> -->
-          <!-- <div>
-            <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb>
-          </div> -->
-        </div>
-    </div>
-</div>
-
-
-<div class="upper_part_container">
-<div class="upper_part">
-  
-    <div class="switch">  
-      <span class="billed_monthly">Billed Monthly</span>    
-        <input id="checkbox1" class="look" type="checkbox" [(ngModel)]="isChecked" (click)="onToggleChange()">
-        <label for="checkbox1"></label>
-        <span class="billed_yearly">Billed Yearly</span>
-        <div class="two_month_off">2 months off</div>
-    </div>
-    <div class="user_count">
-        <span class="number_of_user">For how many users ?</span>
-        <div class="user_number_box">
-            <button class="plus_btn" (click)="decreaseUser()">-</button>
-            <input type="number" class="user_innput" name="user_number" value={{userNumber}} 
-            [(ngModel)]="userNumber">
-            <button class="minus_btn" (click)="increaseUser()">+</button>
-        </div>      
-    </div>
-
-</div>
-</div>
-
-<div class="billing_container">
-  <div class="card_container">
-    <div class="row">
-      <div class="card" *ngFor="let plan of plansData; let i = index ">
-
-        <!-- for init -->
-        <div class="container"  *ngIf="planType == 0 ;">
-          <p class="green" *ngIf="plan.planId == '001' && isMonthlyEssentialActivated">Active Plan</p>
-          <p class="green" *ngIf="plan.planId == '002' && isMonthlySmartActivated">Active Plan</p>
-          <p class="red" *ngIf="plan.planName == 'Smart'  && !(plan.planId == '002' && isMonthlySmartActivated) ">Most Popular</p>
-          <h4><b style="font-size: 31px;">{{plan.planName}}</b></h4>
-          <p class="sub_heading" *ngIf="plan.planName == 'Essential'">Get started with email deliverability</p>
-          <p class="sub_heading" *ngIf="plan.planName == 'Smart'">Give your deliverability a huge boost.</p>
-          <hr class="horizental_line">
-          <p class="price">
-            ${{ (+plan.monthlyPrice.substring(1))*userNumber}}
-            <span class="per_year">/month</span>
-          </p>
-          <hr class="horizental_line">
-          <p class="monthly_price">Monthly Cost
-            <span>${{(+plan.monthlyPrice.substring(1)*userNumber)}}</span>
-          </p>
-          <!-- <button class="popup_Primary_Large_Button" (click)="openbillingAddressModal()">Choose plan</button> -->
-          <button class="popup_Primary_Large_Button" (click)="openCouponPopup(i)">Choose plan</button>
-        </div>
-        <!-- init end -->
-
-        <!-- monthly plan  -->
-        <div class="container" *ngIf="planType == 1">
-          <p class="green" *ngIf="plan.planId == '001' && isMonthlyEssentialActivated">Active Plan</p>
-          <p class="green" *ngIf="plan.planId == '002' && isMonthlySmartActivated">Active Plan</p>
-          <p class="red" *ngIf="plan.planName == 'Smart'  && !(plan.planId == '002' && isMonthlySmartActivated) ">Most Popular</p>
-          <h4><b style="font-size: 31px;">{{plan.planName}}</b></h4>
-          <p class="sub_heading" *ngIf="plan.planName == 'Essential'">Get started with email deliverability</p>
-          <p class="sub_heading" *ngIf="plan.planName == 'Smart'">Give your deliverability a huge boost.</p>
-          <hr class="horizental_line">
-          <p class="price">
-            ${{ (+plan.monthlyPrice.substring(1))*userNumber}}
-            <span class="per_year">/month</span>
-          </p>
-          <hr class="horizental_line">
-          <p class="monthly_price">Monthly Cost
-            <span>${{(+plan.monthlyPrice.substring(1)*userNumber)}}</span>
-          </p>
-          <!-- <button class="popup_Primary_Large_Button" (click)="openbillingAddressModal()">Choose plan</button> -->
-          <button class="popup_Primary_Large_Button" (click)="openCouponPopup(i)">Choose plan</button>
-        </div> 
-        <!-- monthly plan end  -->
-
-
-        <!-- yearly plan  -->
-        <div class="container" *ngIf="planType == 2">
-          <p class="green" *ngIf="plan.planId == '003' && isYearlyEssentialActivated">Active Plan</p>
-          <p class="green" *ngIf="plan.planId == '004' && isYearlySmartActivated">Active Plan</p>
-          <p class="red" *ngIf="plan.planName == 'Smart'  && !(plan.planId == '004' && isYearlySmartActivated) ">Most Popular</p>
-          <h4><b style="font-size: 31px;">{{plan.planName}}</b></h4>
-          <p class="sub_heading" *ngIf="plan.planName == 'Essential'">Get started with email deliverability</p>
-          <p class="sub_heading" *ngIf="plan.planName == 'Smart'">Give your deliverability a huge boost.</p>
-          <hr class="horizental_line">
-          <p class="price">
-            ${{ (+plan.yearlyPrice.substring(1))*userNumber}}
-            <span class="per_year">/year</span>
-          </p>
-          <hr class="horizental_line">
-          <div class="monthly_price">Monthly cost
-            <div>
-              <span style="text-decoration: line-through; color: gray;" *ngIf="plan.planName == 'Essential'">${{29*userNumber}}</span>
-              <span style="text-decoration: line-through; color: gray;" *ngIf="plan.planName == 'Smart'">${{49*userNumber}}</span>
-              <span>
-               ${{ (((+plan.yearlyPrice.substring(1))/12)*userNumber).toFixed(2)}}
-                
-               <!-- <span>${{(+plan.monthlyPrice.substring(1)*userNumber)}}</span> -->
-              </span>
-            </div>
-            
-          </div>
-          <!-- <button class="popup_Primary_Large_Button" (click)="openbillingAddressModal()">Choose plan</button> -->
-          <button class="popup_Primary_Large_Button" (click)="openCouponPopup(i)">Choose plan</button>
-        </div>
-       
-
+<div class="header-Container" *ngIf="!hideHeader">
+  <div class="header-content">
+    <div class="header">
+      <p>Admin Portal</p>
+      <!-- <h2>Billing Details</h2> -->
+      <div>
+        <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb>
       </div>
     </div>
   </div>
 </div>
 
-<!-- <div class="table_container">
-    <table id="customers">
-        <tr>
-          <th>Features</th>
-          <th>Essential</th>
-          <th>Smart</th>
-        </tr>
-        <tr>
-          <td>Essential content email</td>
-          <td><span class=""> <span><img src="../../../assets/icons/Mark Green with Background.png"></span></span></td>
-          <td><span class=""> <span><img src="../../../assets/icons/Mark Green with Background.png"></span></span></td>
-        </tr>
-        <tr>
-          <td>DNS check</td>
-          <td><span class=""> <span><img src="../../../assets/icons/Mark Green with Background.png"></span></span></td>
-          <td><span class=""> <span><img src="../../../assets/icons/Mark Green with Background.png"></span></span></td>
-        </tr>
-        <tr>
-          <td>Deliverability score</td>
-          <td><span class=""> <span><img src="../../../assets/icons/Mark Green with Background.png"></span></span></td>
-          <td><span class=""> <span><img src="../../../assets/icons/Mark Green with Background.png"></span></span></td>
-        </tr>
-        <tr>
-          <td>Smart cluster</td>
-          <td><span class=""> <span><img src="../../../assets/icons/icon-checkmark-billing.png"></span></span></td>
-          <td><span class=""> <span><img src="../../../assets/icons/Mark Green with Background.png"></span></span></td>
-        </tr>
-        <tr>
-          <td>Smart content email</td>
-          <td><span class=""> <span><img src="../../../assets/icons/icon-checkmark-billing.png"></span></span></td>
-          <td><span class=""> <span><img src="../../../assets/icons/Mark Green with Background.png"></span></span></td>
-        </tr>
-        
-      </table>   
-</div> -->
 
-<div class="table_container">
-  <!-- for init  -->
-  <table id="customers" *ngIf="planType == 0 ">
-    <tr>
-      <th>Features</th>
-      <th>Essential</th>
-      <th>Smart</th>
-    </tr>
-    <tr>
-      <td>Number of Mail Sending</td>
-      <td><span class=""> <span>{{plansData[0].noOfMailSending}}</span></span></td>
-      <td><span class=""> <span>{{plansData[1].noOfMailSending}}</span></span></td>
-    </tr>
-    <tr>
-      <td>Number of User</td>
-      <td><span class=""> <span>{{plansData[0].noOfUsers}}</span></span></td>
-      <td><span class=""> <span>{{plansData[1].noOfUsers}}</span></span></td>
-    </tr>
-    <tr>
-      <td>Warmup Daily Limit</td>
-      <td><span class=""> <span>{{plansData[0].warmupDailyLimit}}</span></span></td>
-      <td><span class=""> <span>{{plansData[1].warmupDailyLimit}}</span></span></td>
-    </tr>
-    <tr>
-      <td>Warmup Maximum Limit</td>
-      <td><span class=""> <span>{{plansData[0].warmupMaxLimit}}</span></span></td>
-      <td><span class=""> <span>{{plansData[1].warmupMaxLimit}}</span></span></td>
-    </tr>
-  </table>
-  <!-- for init end  -->
 
-  <!-- for monthly plan  -->
-  <table id="customers" *ngIf="planType == 1 ">
-    <tr>
-      <th>Features</th>
-      <th>Essential</th>
-      <th>Smart</th>
-    </tr>
-    <tr>
-      <td>Number of Mail Sending</td>
-      <td><span class=""> <span>{{plansData[0].noOfMailSending}}</span></span></td>
-      <td><span class=""> <span>{{plansData[1].noOfMailSending}}</span></span></td>
-    </tr>
-    <tr>
-      <td>Number of User</td>
-      <td><span class=""> <span>{{plansData[0].noOfUsers}}</span></span></td>
-      <td><span class=""> <span>{{plansData[1].noOfUsers}}</span></span></td>
-    </tr>
-    <tr>
-      <td>Warmup Daily Limit</td>
-      <td><span class=""> <span>{{plansData[0].warmupDailyLimit}}</span></span></td>
-      <td><span class=""> <span>{{plansData[1].warmupDailyLimit}}</span></span></td>
-    </tr>
-    <tr>
-      <td>Warmup Maximum Limit</td>
-      <td><span class=""> <span>{{plansData[0].warmupMaxLimit}}</span></span></td>
-      <td><span class=""> <span>{{plansData[1].warmupMaxLimit}}</span></span></td>
-    </tr>
-  </table>
-  <!-- for monthly plan end  -->
 
-  <!-- for yearly plan -->
-  <table id="customers" *ngIf="planType == 2">
-    <tr>
-      <th>Features</th>
-      <th>Essential</th>
-      <th>Smart</th>
-    </tr>
-    <tr>
-      <td>Number of Mail Sending</td>
-      <td><span class=""> <span>{{plansData[0].noOfMailSending}}</span></span></td>
-      <td><span class=""> <span>{{plansData[1].noOfMailSending}}</span></span></td>
-    </tr>
-    <tr>
-      <td>Number of User</td>
-      <td><span class=""> <span>{{plansData[0].noOfUsers}}</span></span></td>
-      <td><span class=""> <span>{{plansData[1].noOfUsers}}</span></span></td>
-    </tr>
-    <tr>
-      <td>Warmup Daily Limit</td>
-      <td><span class=""> <span>{{plansData[0].warmupDailyLimit}}</span></span></td>
-      <td><span class=""> <span>{{plansData[1].warmupDailyLimit}}</span></span></td>
-    </tr>
-    <tr>
-      <td>Warmup Maximum Limit</td>
-      <td><span class=""> <span>{{plansData[0].warmupMaxLimit}}</span></span></td>
-      <td><span class=""> <span>{{plansData[1].warmupMaxLimit}}</span></span></td>
-    </tr>
-  </table>
-  <!-- for yearly plan end  -->
+
+<div class="pricing-body-wraper" *ngIf="!billingLoader">
+
+  <div class="features-col">
+    <div class="header-wraper">
+
+    </div>
+    <div class="form-data-structure">
+
+      <p class="tag" [ngClass]="{'custom-label':planTypeFlag}">Monthly</p>
+      <form class="mb-20" [formGroup]="PlansTypeFromControl">
+        <label class="toggle_Primary_Medium_Label media-mt-30 medail-label-30">
+          <input type="checkbox" class="toggle_Primary_Medium_Input" formControlName="toggle"
+            [checked]="planTypeFlag" />
+          <span class="toggle_Primary_Medium_Inner round"></span>
+        </label>
+      </form>
+      <p class="tag" [ngClass]="{'custom-label':planTypeFlag == false}">Yearly</p>
+      <p class="error_State_Text">-20%</p>
+
+    </div>
+
+    <div class="category-body-wraper self-styles">
+
+      <div class="category medium_Primary_Tooltip" *ngFor="for let each of categories ">
+        <p>{{each.name}}</p>
+        <img src="../../../assets/icons/new-layout-Icons/info-grey.svg" />
+        <span class="medium_Primary_TooltipText" [style.left.px]="each.name.length * 7">{{each.tip}}</span>
+
+
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+  <div class="features-holder">
+    <div class="features-col " *ngFor="let each of plans; let i = index" [ngClass]="{
+      'active-popular-class-sm': each.ActivePlan,
+      'most-popular-class': i === 2
+    }" style="align-items: center;">
+      <div class="header-wraper">
+
+        <!-- <div class="most-popular-tag" *ngIf="each.mostpopular">
+          <p>MOST POPULAR</p>
+
+        </div>
+        <div class="most-popular-tag most-popular-hide" *ngIf="!each.mostpopular">
+          <p>MOST POPULAR</p>
+
+        </div> -->
+        <div class="most-popular-tag" *ngIf="each.mostpopular && !each.ActivePlan">
+          <p>MOST POPULAR</p>
+
+        </div>
+        <div class="active-tag tag-adjustment" style="height: 27px; " *ngIf="each.ActivePlan">
+          <p>ACTIVE PLAN</p>
+        </div>
+        <div class="most-popular-tag most-popular-hide" style="height: 27px; margin-bottom: 15px; "
+          *ngIf="!each.mostpopular && !each.ActivePlan">
+
+
+        </div>
+
+        <h1>${{getplanPrice(each)}}</h1>
+        <div class="plan-desciption-holder">
+          <p class="Intro">{{each.name}}</p>
+          <p class="For_most_businesses">{{each.description}}</p>
+
+        </div>
+
+      </div>
+      <div class="form-data-structure">
+
+      </div>
+
+      <div class="category-body-wraper ">
+
+        <div class="category status" *ngFor="for let eachcheck of each.planDetails ">
+          <img *ngIf="eachcheck.status == 'check'&& each.mostpopular == false && each.ActivePlan  == false"
+            src="../../../assets/icons/new-layout-Icons/tick-mark.svg" />
+          <img *ngIf="eachcheck.status != 'check' && each.mostpopular == false && each.ActivePlan  == false"
+            src="../../../assets/icons/new-layout-Icons/cross.svg" />
+          <div *ngIf="eachcheck.status == 'check' && (each.mostpopular == true ||  each.ActivePlan  == true)"
+            src="../../../assets/icons/new-layout-Icons/cross.svg">
+            <div class="tick-mark">
+              <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M11.7725 1.83337L6.06833 9.57421C5.93229 9.7547 5.72944 9.87296 5.50535 9.90242C5.28126 9.93188 5.05473 9.87007 4.87666 9.73087L0.80333 6.47421C0.443884 6.18656 0.385681 5.66199 0.67333 5.30254C0.960978 4.94309 1.48555 4.88489 1.845 5.17254L5.24166 7.89004L10.4308 0.84754C10.601 0.592198 10.8977 0.451025 11.2032 0.480071C11.5086 0.509117 11.7734 0.703681 11.8924 0.986517C12.0114 1.26935 11.9653 1.59469 11.7725 1.83337Z"
+                  fill="white" />
+              </svg>
+
+
+            </div>
+          </div>
+          <div *ngIf="eachcheck.status == 'cross' && (each.mostpopular == true ||  each.ActivePlan  == true)"
+            src="../../../assets/icons/new-layout-Icons/cross.svg">
+            <div class="tick-mark">
+              <svg width="9" height="9" viewBox="0 0 9 9" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M2.2603 0.255393L4.18643 3.65312L6.12962 0.255393H7.98757L5.26598 4.61903L8.0103 8.98267H6.15234L4.18643 5.7213L2.22621 8.98267H0.362571L3.07848 4.61903L0.396662 0.255393H2.2603Z"
+                  fill="#ffffff" />
+              </svg>
+
+
+
+            </div>
+          </div>
+
+          <p>{{eachcheck.description}}</p>
+
+        </div>
+
+
+      </div>
+
+      <div class="footer">
+        <!-- <button class="primary_Normal_Button_Blue" (click)="openbillingaddress(each)" [disabled]="userpermission != 1 ">Select Plan</button> -->
+        <button class="primary_Normal_Button_Blue medium_Primary_Tooltip" (click)="openbillingaddress(each)"
+          *ngIf="!each.ActivePlan" [disabled]="userpermission != 1">Select Plan
+          <span class="medium_Primary_TooltipText" *ngIf="userpermission != 1">Only super admins can select the
+            plans</span>
+        </button>
+
+        <button class="primary_Normal_Button_Blue" *ngIf="each.ActivePlan"
+          [ngStyle]="{'background-color': each.mostPopular ? '#1BD2A4 ' : 'var(--alore-main-blue) !important'}"
+          (click)="openreifirectionpopup()">
+          Explore
+        </button>
+
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+
+
+</div>
+
+
+<div class="skeleton-container" *ngIf="billingLoader">
+  <div class="skeleton-box features-col">
+
+  </div>
+
+  <div class="skeleton-box features-col">
+
+  </div>
+  <div class="skeleton-box features-col">
+
+  </div>
+  <div class="skeleton-box features-col">
+
+  </div>
+
 </div>

@@ -7,6 +7,8 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { CommonService } from '../common.service';
 import { NotificationService } from '../notification.service';
+import { Router } from '@angular/router';
+import { LoginWorkflowService } from '../login-workflow.service';
 
 /** Pass untouched request through to the next request handler. */
 @Injectable()
@@ -16,7 +18,9 @@ export class HttpConfigInterceptor implements HttpInterceptor {
 
   constructor(
     private commonService: CommonService,
-    private notificationSerivce: NotificationService
+    private notificationSerivce: NotificationService,
+    private route: Router,
+    private loginService:LoginWorkflowService
   ){}
 
   ngOnInit():void{
@@ -51,9 +55,15 @@ export class HttpConfigInterceptor implements HttpInterceptor {
             return event;
         }),
         catchError((error: HttpErrorResponse) => {
-            if (error.error?.error_description !== 'Invalid user credentials') {             
-              // localStorage.clear();              
+          if (error?.error?.status === 403  || error?.error?.error === 'Forbidden') {
+            const returnUrl = localStorage.getItem('returnUrl') || '';
+            if (returnUrl != '' && returnUrl) {
+              this.route.navigateByUrl(`/?returnto=${returnUrl}`);
+            } else {
+              this.route.navigate(['']);
             }
+            localStorage.clear();
+          } 
             return throwError(error);
         })
     );

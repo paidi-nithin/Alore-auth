@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { SaveCouponComponent } from 'src/app/pages/update-profile/save-coupon/save-coupon.component';
 // import { error } from 'console';
 import { UpdateProfileComponent } from 'src/app/pages/update-profile/update-profile.component';
@@ -19,6 +20,8 @@ export class DashboardLayoutComponent implements OnInit {
   checkNewUser: any;
   billingPath: boolean = this.router.url === '/billing';
   userProfilePath: boolean = this.router.url === '/userProfile'
+  subscription:any|Subscription
+  sidebarstatus:any
 
   constructor(
     public layoutService: LayoutService,
@@ -29,21 +32,16 @@ export class DashboardLayoutComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    if (localStorage.getItem('usrCompObj')) {
-      localStorage.setItem('sidebar', 'true')
-    } else {
-      this.router.navigateByUrl('')
-    }
+    this.subscription = this.layoutService.sidebarstatusdata$.subscribe((res:any) =>{
+      this.sidebarstatus = JSON.parse(localStorage.getItem('sidebar') || res)    
+    })
+    // if (localStorage.getItem('usrCompObj')) {
+    //   localStorage.setItem('sidebar', 'true')
+    // } else {
+    //   this.router.navigateByUrl('')
+    // }
 
   
-    if (this.router.url === '/billing') {
-      // Stop the function execution
-      // this.router.navigate(['/billing']);
-    }
-
-    if(!this.billingPath && !this.userProfilePath){
-      // this.checkForNewUser();
-    }
 
    
   
@@ -60,34 +58,19 @@ export class DashboardLayoutComponent implements OnInit {
     const verifyStatus = JSON.parse(localStorage.getItem('ssoStatus') || '')
     let accessToken = verifyStatus?.access_token
     this.authService.userDetailCheck(btoa(accessToken)).subscribe((resp: any) => {
-      // console.log('response in sign in in dashboard: ',resp);
-      // debugger;
       this.checkNewUser = resp.object.userDetails;
-      // console.log('checkNewUser: ',this.checkNewUser);
-      // console.log('checkNewUser: ',typeof this.checkNewUser);
-      // console.log('cardDetails: ',resp.object.cardDetails);
       let cardDetails = resp.object.cardDetails;
       localStorage.setItem('cardDetails',cardDetails); 
       if (this.checkNewUser == false)
       {             
-          this.openUpdateProfile();            
+                      
         
       }
       
       else if(cardDetails == false)      
     {
-        // console.log('inside card details from dashboard comp')
         this.openCouponPopup();
-      }
-
-      // else if (this.router.url === '/billing') {
-      //   // Stop the function execution
-      //   this.router.navigate(['/billing']);
-      // }
-      else{
-        // console.log('do nothing');
-      }
-     
+      }  
     },
     (err)=>{
       // console.log('error in isUserDetailPresent in dashboard: ',err);

@@ -9,10 +9,12 @@
     </div>
 
 
-    <div class="date">
-      <span class="subHeading">Last set on 15th Jan, 2022 ( 2year, 2months and 3 days ago)</span>
+    <div class="date" *ngIf="lastPasswordChangeDate !== ''">
+      <span class="subHeading"> {{ formatLastPasswordChangeDate(lastPasswordChangeDate) }}</span>
     </div>
-
+    <div class="date" *ngIf="lastPasswordChangeDate == ''">
+      <span class="subHeading"> Password has not been changed yet </span>
+    </div>
 
     <div class="change-password">
         <button class="primary_Normal_Button_Blue width_ex_sml" (click)="changePasswordDialog()"   [disabled]="disabledButton == true">

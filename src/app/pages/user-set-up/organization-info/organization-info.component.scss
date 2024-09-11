@@ -1,0 +1,582 @@
+.card-details-container {
+    min-width: 660px;
+    width: 1112px;
+    background: #ffffff;
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+    overflow: auto;
+    gap: 40px;
+  
+    // row-gap: 50px;
+    @media screen and (max-width:1735px) {
+      max-height: 490px;
+      width: auto;
+  
+    }
+    @media screen and (max-width:1240px) {
+      height: auto;
+      max-height: fit-content;
+      
+      
+    }
+  
+  
+    .header {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      align-items: center;
+    }
+  
+    .desc {
+      flex: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+  
+      h3 {
+        font-family: 'Inter';
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 23.76px;
+        text-align: left;
+        color: #1D1929;
+  
+  
+      }
+  
+      p {
+        font-family: 'Inter';
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 16.24px;
+        text-align: left;
+        color: #1D1929;
+  
+  
+      }
+    }
+  
+    .form-holder {
+      display: flex;
+      flex-direction: column;
+  
+  
+      p {
+        font-family: 'Inter';
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 15.68px;
+        letter-spacing: 0.02em;
+        text-align: left;
+        color: #181818;
+  
+  
+      }
+  
+  
+  
+      ::ng-deep input {
+        margin-top: -0.125em;
+        font-family: 'Inter';
+        font-size: 14px;
+        // font-weight: 300;
+        line-height: 16.24px;
+        text-align: left;
+      }
+  
+      ::ng-deep .mat-form-field-infix {
+        border-top: 0.9375em solid transparent !important;
+        padding: 0px !important;
+        padding-top: 5px !important;
+      }
+  
+      ::ng-deep .mat-form-field {
+        width: 100%;
+  
+      }
+  
+      ::ng-deep .main_Container_Tag {
+  
+        height: 100%;
+  
+      }
+  
+      ::ng-deep .header_Div_Tag h5 {
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 112%;
+        letter-spacing: 0.02em;
+        color: #181818;
+        margin-bottom: 8px;
+      }
+  
+      ::ng-deep .mat-form-field-appearance-outline ::ng-deep .mat-form-field-flex {
+        margin-top: 0px !important;
+        height: 56px;
+      }
+  
+      ::ng-deep.mat-form-field-appearance-outline:not(.mat-form-field-disabled) .mat-form-field-flex:hover .mat-form-field-outline {
+        color: var(--alore-main-blue) !important;
+        opacity: 1;
+      }
+  
+      ::ng-deep.mat-form-field-appearance-outline .mat-form-field-outline {
+        height: 56px;
+  
+  
+      }
+  
+      ::ng-deep.mat-form-field-appearance-outline .mat-form-field-outline-end {
+        border-radius: 10px 10px 10px 10px !important;
+        border-left-style: solid;
+        flex-grow: 1;
+      }
+  
+      ::ng-deep.mat-form-field-appearance-outline .mat-form-field-outline-start {
+        border-radius: 5px 0 0 5px;
+        border-right-style: none;
+        display: none;
+      }
+  
+      ::ng-deep.mat-select-value {
+        font-size: 14px;
+      }
+  
+  
+  
+  
+    }
+  
+    .vertical-line {
+      border: 1px solid #18181833;
+  
+      height: auto;
+      gap: 0px;
+      border: 1px 0px 0px 0px;
+      transform: rotate(0deg);
+  
+      @media screen and (max-width:1735px) {
+        display: none;
+  
+      }
+  
+  
+    }
+  
+    .two-form-holder {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+  
+      @media screen and (max-width:1735px) {
+        flex-direction: column;
+        gap: 8px;
+  
+      }
+    }
+  
+    .card-form-data {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      width: 550px;
+  
+      .d-flex {
+        display: flex;
+        justify-content: space-between;
+      }
+  
+      @media screen and (max-width:1735px) {
+        gap: 11px;
+  
+  
+      }
+  
+      ::ng-deep.mat-select-arrow {
+        background-image: url('../../../../assets/icons/drop-down.svg');
+        background-size: cover;
+        width: 21px !important;
+        height: 12px !important;
+        transition: transform 0.3s ease; // Smooth rotation transition
+        border-left: none;
+        border-right: none;
+        border-top: none;
+        margin-top: 11px;
+      }
+  
+  
+  
+  
+      ::ng-deep.mat-select[aria-expanded="true"] .mat-select-trigger .mat-select-arrow-wrapper .mat-select-arrow {
+        transform: rotate(360deg) !important; // Rotates the arrow
+        background-image: url('../../../../assets/icons/drop-blue-Down.svg');
+        transition: transform 0.3s ease; // Smooth rotation transition
+        margin-top: 11px;
+        width: 21px !important;
+        height: 12px !important;
+      }
+  
+  
+  
+  
+  
+  
+    }
+  
+  }
+  
+  ::ng-deep {
+    
+    .mat-select-panel {
+        border: 2px solid var(--alore-main-blue) !important;
+        border-radius: 10px !important;
+        box-shadow: 0 8px 12px #00000014, 0 4px 48px #00000014;
+        padding: 10px 5px 10px 5px;
+        scrollbar-color: var(--alore-main-blue) #e4e4e4;
+        scrollbar-width: thin;
+        position: relative;
+        top: 52px;
+        min-width: calc(96% + 32px) !important;
+        left: 6px;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+  
+      .mat-option.mat-active {
+  
+        background: var(--alore-main-blue) !important;
+        color: white !important;
+        font-family: 'Inter';
+        font-size: 14px !important;
+      }
+  
+      .mat-option:hover:not(.mat-option-disabled),
+      .mat-option:focus:not(.mat-option-disabled) {
+        /* background: rgba(0, 0, 0, 0.04); */
+        background: var(--alore-hover-alt);
+        color: var(--alore-main-blue);
+      }
+  
+      .mat-option {
+        border-radius: 5px;
+      }
+  
+  
+    }
+  
+    // mat calender-styling
+    .mat-calendar-period-button {
+      pointer-events: none;
+    }
+  
+    .mat-calendar-arrow.mat-calendar-invert {
+      display: none;
+    }
+  
+    .mat-datepicker-content .mat-calendar {
+      border: 1px solid var(--alore-main-blue);
+      border-radius: 10px;
+    }
+  
+    @media (hover: hover) {
+      .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover>.mat-calendar-body-cell-content:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+        background-color: var(--alore-hover-alt);
+        color: white;
+      }
+    }
+  
+    .mat-calendar-body-today:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+      border: none;
+      background: var(--alore-main-blue);
+      color: white;
+    }
+  
+    ::ng-deep {
+      mat-month-view {
+        .mat-calendar-body-selected {
+          background-color: #fa7f33;
+          border-radius: 8px;
+          height: 40px;
+          width: 36px;
+          top: 0px;
+          color: white !important;
+  
+        }
+  
+        .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover>.mat-calendar-body-cell-content:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+          color: #334bfa !important;
+          background: rgba(51, 75, 250, 0.2) !important;
+        }
+  
+        .mat-calendar-body-cell-content {
+          font-family: 'Inter';
+          font-size: 14px;
+          font-weight: 500;
+          line-height: 15.68px;
+          letter-spacing: 0.02em;
+          text-align: center;
+          color: #181818;
+  
+  
+  
+        }
+  
+        .mat-calendar-body-cell {
+  
+          &:hover:not(.mat-calendar-body-range-start):not(.mat-calendar-body-range-end) {
+            .mat-calendar-body-cell-content {
+              background-color: rgba(250, 127, 51, 0.4);
+  
+              border-radius: 8px;
+              color: #181818;
+            }
+          }
+        }
+  
+        .mat-calendar-body-today {
+          border: none;
+          height: 40px;
+          width: 36px;
+          background-color: #33fae3;
+          border-radius: 8px;
+          color: #fff !important;
+        }
+  
+        .mat-calendar-body-in-preview:not(.mat-calendar-body-preview-start) {
+          background-color: rgba(250, 127, 51, 0.4);
+          width: 100% !important;
+          height: 80% !important;
+  
+          .mat-calendar-body-preview-start {
+            height: 100% !important;
+            top: 0% !important;
+          }
+  
+          .mat-calendar-body-preview-end {
+            height: 100% !important;
+            top: 0% !important;
+            background-color: rgba(250, 127, 51, 0.4) !important;
+          }
+  
+          .mat-calendar-body-cell-preview {
+            border: none;
+          }
+        }
+  
+        .mat-calendar-body-in-range {
+          .mat-calendar-body-cell-preview {
+            background-color: rgba(250, 127, 51, 0.4);
+            width: 100% !important;
+            height: 70% !important;
+            // &::before{
+            //     width: 74% !important;
+            // }
+          }
+  
+          &::before {
+            background-color: transparent;
+            // width: 74% !important;
+          }
+        }
+  
+        .mat-calendar-body-range-start,
+        .mat-calendar-body-range-end {
+          width: 10px;
+  
+          .mat-calendar-body-cell-content {
+            width: 36px;
+            background: #fa7f33;
+            // box-shadow: inset 0px 4px 4px rgba(0, 0, 0, 0.25);
+            color: white;
+          }
+  
+          .mat-calendar-body-cell-preview {
+            width: 10px;
+          }
+        }
+  
+        .mat-calendar-body-range-start {
+          .mat-calendar-body-cell-preview {
+            margin-left: 10px;
+          }
+        }
+  
+        .mat-calendar-body-range-end {
+          .mat-calendar-body-cell-preview {
+            margin-right: 10px;
+          }
+        }
+      }
+  
+      .mat-calendar-controls {
+        justify-content: space-between;
+        position: relative;
+        margin-bottom: 16px;
+  
+        .mat-calendar-spacer {
+          display: none;
+        }
+  
+        .mat-calendar-period-button {
+          position: absolute;
+          width: 250px;
+          left: 14px;
+  
+          .mat-button-wrapper {
+            font-style: normal;
+            font-weight: 700;
+            font-size: 18px;
+            // line-height: 135%;
+          }
+  
+          &:hover {
+            background-color: transparent;
+  
+            .mat-button-focus-overlay {
+              display: none;
+            }
+  
+            .mat-ripple {
+              display: none;
+            }
+          }
+        }
+  
+        .mat-calendar-previous-button {
+          // border: 1px solid var(--alore-main-blue);
+          // color: var(--alore-main-blue);
+          background-image: url('../../../../assets/icons/new-layout-Icons/lefttArrowCal.svg');
+          background-color: white;
+          background-repeat: no-repeat;
+  
+          // &:hover {
+          //   background-image: url("../../../assets/icon/menu_Collapse_Button_Hover.svg");
+          // }
+          // &:active {
+          //   background-image: url("../../../assets/icon/menu_Collapse_Button_Pressed.svg");
+  
+          // }
+          &::after {
+            display: none;
+          }
+        }
+  
+        .mat-calendar-next-button {
+          background-image: url('../../../../assets/icons/new-layout-Icons/rightArrowCal.svg');
+          background-color: white;
+          background-repeat: no-repeat;
+  
+  
+          &::after {
+            display: none;
+          }
+        }
+      }
+  
+      .mat-calendar-header {
+        //   border-bottom: 2px dashed rgba(24, 24, 24, 0.2);
+        padding: 0px;
+      }
+    }
+  }
+  
+  ngx-stripe-card {
+    border: 1px solid #b9afaf66;
+    border-radius: 10px;
+    padding: 16px;
+    background-color: #f9f9f9;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    height: 16px;
+    padding-bottom: 20px;
+  
+    &:hover {
+  
+      border: 2px solid var(--alore-main-blue);
+  
+    }
+  
+  
+  }
+  
+  .card_error {
+    color: red !important;
+    font-size: 15px;
+    width: 100%;
+    text-align: center;
+  
+  }
+  
+  .loader-inner-body {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    
+    gap: 40px;
+    .sub-skekelton{
+      width: 46% !important;
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+  
+      :nth-child(4){
+        width: 250px !important;
+      }
+      
+     
+    }
+    .skeleton-box {
+      width: 85% !important;
+    }
+    
+    .vertical-line {
+      border: 1px solid #18181833;
+  
+      height: auto;
+      gap: 0px;
+      border: 1px 0px 0px 0px;
+      transform: rotate(0deg);
+  
+      @media screen and (max-width:1735px) {
+        display: none;
+  
+      }
+  
+  
+    }
+  
+    @media screen and (max-width: 1735px) {
+          display: flex;
+          flex-direction: column;
+         
+          .sub-skekelton{
+            gap: 40px;
+            display: flex;
+            flex-direction: column;
+            width: 100% !important;
+  
+          }
+          
+      
+  
+  }
+  }
+.goals-collection{
+    .mat-select-panel{
+        top: -37px;
+    }
+}
+
+
+  .primary_Normal_Button_Blue{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .spinner{
+      width: 25px;
+      height: 25px;
+    }
+  }

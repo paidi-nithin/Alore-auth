@@ -2,9 +2,14 @@ export const environment = {
   production: true,
   coreBackendUrl:'https://auth.alore.io:8443',
   loginKey: 'kEdYkhmwhn6PprwOsxh5ggiYZquoCuai',
+  scrapperURl:'camp-test.alore.io',
+  // backendAPiURl:'https://camp-test.alore.io:9092',
+  backendAPiURl:'https://auth.alore.io:9090',
   stripe: {
-    // publicKey: 'test_51Npk_qZuNSDASwkNcp93EBxTRegmtcyy76S040rF0OFVmKmOV8DJ76NWRfDQe148dnaH1HN9xBhSgR3Bx0BFQSHHU0i00rvzQRIf4',
-    // publicKey: 'pk_test_ZAzvBzXQqiehRZqWP2oMl1UU00TZF7OcPV'
-    publicKey: 'pk_live_ZTTQOkPlDjZhyokyzMJtRVoX00aQi5gXgV'
-  }
+    publicKey: 'pk_live_ZTTQOkPlDjZhyokyzMJtRVoX00aQi5gXgV',
+    Testkey: 'pk_test_ZAzvBzXQqiehRZqWP2oMl1UU00TZF7OcPV',
+    skKey:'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'
+
+  },
+  validCoupons: ['dfy2023', 'btt2023', 'masteroaug'], // with out chargin anything
 };

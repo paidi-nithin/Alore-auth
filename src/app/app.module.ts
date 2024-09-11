@@ -16,6 +16,11 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { LoginWorkflowService } from './service/login-workflow.service';
 import { SaveCouponComponent } from './pages/update-profile/save-coupon/save-coupon.component';
 import { BillingAddressComponent } from './pages/billing/billing-address/billing-address.component';
+import { UserSetUpLayoutComponent } from './layout/user-set-up-layout/user-set-up-layout.component';
+import { SetUpSidebarComponent } from './layout/user-set-up-layout/set-up-sidebar/set-up-sidebar.component';
+import { UserDetailsCollectionLayoutComponent } from './layout/user-details-collection-layout/user-details-collection-layout.component';
+import { UserDetailsCollectionSidebarComponent } from './layout/user-details-collection-sidebar/user-details-collection-sidebar.component';
+import { ShepherdService } from 'angular-shepherd';
 
 
 @NgModule({
@@ -25,6 +30,10 @@ import { BillingAddressComponent } from './pages/billing/billing-address/billing
     DashboardLayoutComponent,
     SideMenuComponent,
     SideTreeStructureComponent,
+    UserSetUpLayoutComponent,
+    SetUpSidebarComponent,
+    UserDetailsCollectionLayoutComponent,
+    UserDetailsCollectionSidebarComponent,
     // SaveCouponComponent,
     // BillingAddressComponent,
      
@@ -42,6 +51,7 @@ import { BillingAddressComponent } from './pages/billing/billing-address/billing
     MatDialogModule
   ],
   providers: [
+    ShepherdService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: HttpConfigInterceptor,

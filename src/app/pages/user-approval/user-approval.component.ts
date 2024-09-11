@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationEnum } from 'src/app/interface/enum/notification-enum';
 import { AuthService } from 'src/app/service/auth.service';
+import { DashboardLayoutNotificationService } from 'src/app/service/dashboard-layout-notification.service';
 import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { NotificationService } from 'src/app/service/notification.service';
 
@@ -19,6 +20,7 @@ export class UserApprovalComponent implements OnInit {
   totalUserSelected: number = 0
   userList: any[] = []
   loader: boolean = false;
+  skiploader:any=false;
   listLoader: boolean = true;
   returnUrl: string = '';
   roles: any[] = [
@@ -31,11 +33,11 @@ export class UserApprovalComponent implements OnInit {
       id : 2
     },
     {
-      label : 'User',
+      label : 'Editor',
       id : 4
     },
     {
-      label : 'Guest',
+      label : 'Viewer',
       id : 5
     },
   ]
@@ -43,9 +45,9 @@ export class UserApprovalComponent implements OnInit {
   constructor(
     private authService : AuthService,
     private router: Router,
-    private notificationService : NotificationService,
+    private notificationService : DashboardLayoutNotificationService,
     private route: ActivatedRoute,
-    private loginWorkflow: LoginWorkflowService
+    public loginWorkflow: LoginWorkflowService
   ) { }
 
   ngOnInit(): void {
@@ -157,17 +159,28 @@ export class UserApprovalComponent implements OnInit {
   }
 
   skipPage(){
-    // const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
-    // if (this.returnUrl) {
-    //   this.loginWorkflow.gotoUrl(token, this.returnUrl)
-    // } else {
-    //   this.router.navigateByUrl('dashboard')
-    // }
-    if (this.returnUrl) {
-      window.location.href = 'https://'+this.returnUrl
-    } else {
-      this.router.navigateByUrl('dashboard')
-    }
+    this.skiploader = true;
+
+      const returnUrl = localStorage.getItem('returnUrl') || '';
+      const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+      if(returnUrl == 'campaign.alore.io' || returnUrl == 'blaze.alore.io'){
+        
+        this.loginWorkflow.validateUser(
+          token,
+          returnUrl
+        )
+      } 
+      else{
+        this.loginWorkflow.validateUser(
+          token,''
+        )
+      } 
+
+      setTimeout(() => {
+        this.skiploader = false;
+       }, 5000);
+   
+ 
   }
 
   getUserRole(roleType: number) {
@@ -182,10 +195,10 @@ export class UserApprovalComponent implements OnInit {
       //   return 'Manager'
       //   break;
       case 4:
-        return 'User'
+        return 'Editor'
         break;
       case 5:
-        return 'Guest'
+        return 'Viewer'
         break;
 
       default:

@@ -19,6 +19,24 @@ import { UserProfileComponent } from './user-profile/user-profile.component';
 import { SideMenuComponent } from '../layout/side-menu/side-menu.component';
 import { BillingComponent } from './billing/billing.component';
 import { SaveCouponComponent } from './update-profile/save-coupon/save-coupon.component';
+import { BillingSubsciptionInfoComponent } from './billing-subsciption-info/billing-subsciption-info.component';
+import { ProductUpdatesComponent } from './dashboard/product-updates/product-updates.component';
+import { AlertsComponent } from './dashboard/alerts/alerts.component';
+import { DomainsInUseComponent } from './dashboard/domains-in-use/domains-in-use.component';
+import { StatsComponent } from './dashboard/stats/stats.component';
+import { BillingWithoutSubscriptionComponent } from './billing-without-subscription/billing-without-subscription.component';
+import { UserSetUpLayoutComponent } from '../layout/user-set-up-layout/user-set-up-layout.component';
+import { UserSetUpComponent } from './user-set-up/user-set-up.component';
+import { ValidatePhNoComponent } from './user-set-up/validate-ph-no/validate-ph-no.component';
+import { ValidateCardDetailsComponent } from './user-set-up/validate-card-details/validate-card-details.component';
+import { PlansComponent } from './user-set-up/plans/plans.component';
+import { VerifyDocumentsComponent } from './user-set-up/verify-documents/verify-documents.component';
+import { ConfirmationComponent } from './user-set-up/confirmation/confirmation.component';
+import { ActivePlanComponent } from './user-set-up/active-plan/active-plan.component';
+import { InvitesDashboardDataComponent } from './dashboard/invites-dashboard-data/invites-dashboard-data.component';
+import { OrganizationInfoComponent } from './user-set-up/organization-info/organization-info.component';
+import { UserDetailsCollectionLayoutComponent } from '../layout/user-details-collection-layout/user-details-collection-layout.component';
+import { ProductsComponent } from './user-set-up/products/products.component';
 
 const routes: Routes = [
   {
@@ -30,9 +48,41 @@ const routes: Routes = [
         canActivate: [AuthGuard],
         component: DashboardComponent
       },
+      {
+        path: 'plans',
+        canActivate: [AuthGuard],
+        component: BillingComponent
+      },
+      {
+        path: 'billing-page',
+        canActivate: [AuthGuard],
+        component: BillingSubsciptionInfoComponent
+      },
+      {
+        path:'product-updates',
+        component:ProductUpdatesComponent
+      },
+      {
+        path:'alerts',
+        component:AlertsComponent
+      }
+      ,{
+        path:'domains-in-use',
+        component :DomainsInUseComponent
+      },
+      {
+        path:'stats',
+        component :StatsComponent
+      },
+      {
+        path:'invites',
+        component:InvitesDashboardDataComponent
+      }
+     
      
     ]
   },
+  
   {
     path: '',
     component: LoginLayoutComponent,
@@ -81,16 +131,17 @@ const routes: Routes = [
         canActivate: [AuthGuard],
         component: UpdateProfileComponent
       },
-      // {
-      //   path: 'billing',
-      //   component: BillingComponent,
-      //   pathMatch: 'full' 
-      // },
+      {
+        path: 'billing',
+        component: BillingWithoutSubscriptionComponent,
+        
+      },
       {
         path: 'save-coupon',
         component: SaveCouponComponent,
         pathMatch: 'full' 
-      }
+      },
+     
       ]
   },
   {
@@ -104,11 +155,67 @@ const routes: Routes = [
       },
       {
         path: 'billing',
-        component: BillingComponent,
+        component: BillingWithoutSubscriptionComponent,
         pathMatch: 'full' 
       }
       
     ]
+  },
+  {
+    path:'user-setup',
+    component :UserSetUpLayoutComponent,
+    children:[
+      {
+        path: '',
+        component: UserSetUpComponent
+      },
+      {
+        path:'ph-no-validation',
+        component:ValidatePhNoComponent
+      },
+      {
+        path:'validate-card',
+        component:ValidateCardDetailsComponent
+      },
+      {
+        path:'select-plan',
+        component: PlansComponent
+      },
+      {
+        path:'active-plan',
+        component:ActivePlanComponent
+
+      },
+      {
+        path :'verify-documents',
+        component:VerifyDocumentsComponent
+      },
+      {
+        path :'confirmation',
+        component:ConfirmationComponent
+      }
+      
+    ]
+
+  },
+  {
+    path:'user-organization-info',
+    component :UserDetailsCollectionLayoutComponent,
+    children:[
+      {
+        path:'',
+        component:OrganizationInfoComponent
+
+      },
+      {
+        path:'explore',
+        component:ProductsComponent
+      }
+      
+     
+      
+    ]
+
   },
 
 ];

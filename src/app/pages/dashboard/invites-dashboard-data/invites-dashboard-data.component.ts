@@ -6,11 +6,14 @@ import { CommonService } from 'src/app/service/common.service';
 import { NotificationService } from 'src/app/service/notification.service';
 import { UserControllerService } from 'src/app/service/user-controller.service';
 import { UserDashboardFormComponent } from '../user-dashboard-data/user-dashboard-form/user-dashboard-form.component';
+import { Subscription } from 'rxjs';
+import '../../billing-subsciption-info/billing-subsciption-info.component.scss'
+import '../../dashboard/user-dashboard-data/user-dashboard-data.component.scss'
 
 @Component({
   selector: 'app-invites-dashboard-data',
   templateUrl: './invites-dashboard-data.component.html',
-  styleUrls: ['./invites-dashboard-data.component.scss']
+  styleUrls: ['./invites-dashboard-data.component.scss','../../billing-subsciption-info/billing-subsciption-info.component.scss','../../dashboard/user-dashboard-data/user-dashboard-data.component.scss']
 })
 export class InvitesDashboardDataComponent implements OnInit {
   [x: string]: any;
@@ -18,10 +21,13 @@ export class InvitesDashboardDataComponent implements OnInit {
   disabledButton: boolean = false;
   neutral: boolean = false;
   userData: any;
-
+  userId:any
+  loader:any=false
   userDataSize: number = 0;
   isUserDataLoaded: boolean = false;
-  selectedData!: IUserData
+  selectedData!: IUserData;
+  userPermission:any;
+  permissionsubscription:Subscription|undefined
 
   constructor(
     private userService: UserControllerService,
@@ -31,11 +37,30 @@ export class InvitesDashboardDataComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+
+    this.permissionsubscription = this.commonService.getUserPermission().subscribe(permission => {
+      this.userPermission = permission;
+      
+    });
+
+    if(!this.userPermission){
+      const userCompObject = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
+      this.userPermission = userCompObject.role
+      
+    }
+     this.userId = JSON.parse(localStorage.getItem('usrCompObj') || '').userid || ''
     this.getData()
   }
 
+  ngOnDestroy(){
+    this.permissionsubscription?.unsubscribe()
+
+  }
+
   getData() {
+    this.loader = true
     this.userService.getAllInvite().subscribe((resp : any) => {
+      this.loader = false
       if (resp.responseCodeJson.code === 200) {
         this.userData = resp.list;
         this.userDataSize = resp.list.length;
@@ -43,6 +68,20 @@ export class InvitesDashboardDataComponent implements OnInit {
       }
     })
   }
+
+  get breadcrumbData() {
+    return [
+      {
+        name: 'Admin Portal',
+        link: '/dashboard',
+      },
+      {
+        name: 'invites',
+        link: '/dashboard'
+      },
+    ];
+  }
+
 
   getTime(date : Date){
     if (date) {
@@ -68,12 +107,12 @@ export class InvitesDashboardDataComponent implements OnInit {
     }
   }
 
-  changeUserRole(roleId: number) {
+  changeUserRole(roleId: number,userid:any) {
     const payload = {
-      companyId: this.selectedData.companyId,
-      roleType: roleId,
-      userId: this.selectedData.userId
+      userId: userid,
+      roleType: roleId
     }
+    
     this.userService.updateUserRole(payload).subscribe((resp : any) => {
       if (resp.responseCodeJson.message === 'You are not allowed to update role') {
         this.notificationService.addNotification(
@@ -98,10 +137,10 @@ export class InvitesDashboardDataComponent implements OnInit {
       //   return 'Manager'
       //   break;
       case 4:
-        return 'User'
+        return 'Editor'
         break;
       case 5:
-        return 'Guest'
+        return 'Viewer'
         break;
 
       default:
@@ -110,12 +149,19 @@ export class InvitesDashboardDataComponent implements OnInit {
     }
   }
 
-  openProfileForm() {
+  openProfileForm(user:any) {
+    
     const dialog = this.dialog.open(UserDashboardFormComponent, {
+      data :user
       
     })
+    dialog.afterClosed().subscribe(() =>{
+      this.getData()
+
+    })
   }
-  deleteProfile() {
+  deleteProfile(data?:any) {
+    
     const alert = this.commonService.openAlertDialog(
       'Hold on',
       'Are you sure want to delete this profile ?',
@@ -126,6 +172,25 @@ export class InvitesDashboardDataComponent implements OnInit {
     alert.afterClosed().subscribe((result) => {
       if (result) {
         // delete action here
+        const paylodList = [
+          {
+            "emailId":data.emailId ,
+            "firstName":data.firstName ,
+            "lastName":data.lastName ,
+            "role": 0
+          }
+        ]
+        this.userService.RemoveUserInvite(paylodList).subscribe((res:any) =>{
+          if(res.responseCodeJson.code == 200){
+            this.getData()
+            this.notificationService.addNotification(
+              "Deleted successfully",
+               "Warning",
+               NotificationEnum.DANGER
+            )
+          }
+        })
+
       }
     });
   }

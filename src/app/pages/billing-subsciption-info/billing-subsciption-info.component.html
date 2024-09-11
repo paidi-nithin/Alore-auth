@@ -1,0 +1,166 @@
+<div class="header">
+  <div class="sub-header">
+    <p class="heading">Admin Portal</p>
+    <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb>
+  </div>
+
+
+
+
+
+
+
+  <app-table-loader *ngIf="subscriptionDetailsLoader"></app-table-loader>
+  <section class="table-Section">
+    <div class="header-section">
+      <h1>Subscription Details</h1>
+
+
+    </div>
+
+    <br>
+    <table class="main-table" *ngIf="subscriptionDetails">
+      <thead>
+        <tr>
+          <th>Plan Name</th>
+          <th>Plan Type</th>
+          <th>Status</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>No.of.Users</th>
+          <th>Card No</th>
+          <th>Subscription Amount</th>
+          <th>Action</th>
+
+          <!-- <th>Column 6 Heading</th>
+                <th>Column 7 Heading</th>
+                <th>Column 8 Heading</th> -->
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="particular-row">
+          <td class="user-Details">
+            {{ subscriptionDetails.planName? subscriptionDetails.planName : 'NA'}}
+          </td>
+          <td>{{ subscriptionDetails.interval}}</td>
+
+
+          <td>
+            <div [class.green_status]="subscriptionDetails.status === 'active'"
+              [class.red_status]="subscriptionDetails.status !== 'active'">
+              {{subscriptionDetails.status}}
+            </div>
+
+
+          </td>
+          <td> {{subscriptionDetails.subscriptionStartDate| date: 'dd MMM yyyy' }}</td>
+          <td>{{subscriptionDetails.subscriptionEndDate| date: 'dd MMM yyyy' }}</td>
+          <td>{{ subscriptionDetails.noOfUsers}}</td>
+          <!-- <td>{{this.SubscriptionCardNumber?'************'+this.SubscriptionCardNumber:'NA'}}</td> -->
+          <td>
+            <p class="card-no"><span *ngIf="this.SubscriptionCardNumber" class="monospace-stars">************</span>
+              {{ this.SubscriptionCardNumber ? this.SubscriptionCardNumber : 'NA' }} </p>
+          </td>
+
+          <td>{{subscriptionDetails.subscriptionAmount}}</td>
+
+          <td>
+            <div *ngIf="subscriptionDetails" class="threeDots" [matMenuTriggerFor]="moreOption">
+              <mat-icon>
+                more_vert
+              </mat-icon>
+
+            </div>
+
+          </td>
+
+
+
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="!subscriptionDetails">
+      <p class="EmptyMsg">No subscriptions found</p>
+
+    </div>
+  </section>
+
+
+
+
+
+  <app-table-loader *ngIf="billingHistoryLoader"></app-table-loader>
+
+
+
+  <section class="table-Section" style="margin-top: 40px;" *ngIf="!billingHistoryLoader">
+    <h1>Payment History</h1>
+    <br>
+    <table class="main-table" *ngIf="billingHistoryList.length >0">
+      <thead>
+        <tr>
+          <th>Active Plan</th>
+          <th>Date Of Payment</th>
+          <th>Payment Status</th>
+          <th>Coupon</th>
+          <th>Card No</th>
+          <th>Transaction Amount</th>
+
+          <!-- <th>Column 7 Heading</th>
+                <th>Column 8 Heading</th> -->
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="particular-row" *ngFor="let history of billingHistoryList">
+          <td class="user-Details">
+            {{ history.planName? history.planName : 'NA'}}
+          </td>
+
+
+          <td>{{getTime(history.createDate)}} </td>
+          <td>
+            <div [class.green_status]="history.paymentStatus ==1" [class.red_status]="history.paymentStatus != 1">
+              {{getpayment(history.paymentStatus)}}
+            </div>
+          </td>
+          <td> {{ history.couponName? history.couponName : 'NA' }}</td>
+          <td>
+            <p class="stars"> <span *ngIf="history.cardNo" style="font-size: 16px;"
+                class="monospace-stars">************</span>
+              <span *ngIf="history.cardNo">{{ history.cardNo }}</span>
+              <span *ngIf="!history.cardNo">NA</span>
+            </p>
+          </td>
+
+          <td>{{ history.transactionAmount? history.transactionAmount : 'NA' }}</td>
+
+
+
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="billingHistoryList.length == 0">
+      <p class="EmptyMsg"> No Billing History Found</p>
+
+    </div>
+  </section>
+
+  <mat-menu class="moreOption" #moreOption="matMenu">
+    <button *ngIf="subscriptionDetails?.status != 'canceled'" class="baseEditButton"
+      [disabled]="isCouponDisabled(subscriptionDetails?.couponName)" (click)="cancelSubscription()">
+      <span>Cancel Subscription</span>
+    </button>
+
+    <!-- <button *ngIf="subscriptionDetails?.status != 'canceled'" class="baseEditButton" (click)="EditCardDetails()">
+      <span>Update card Details</span>
+    </button> -->
+    <button *ngIf="subscriptionDetails?.status != 'canceled'" class="baseEditButton" (click)="EditBillingDetials()">
+      <span>Update Billing Details</span>
+    </button>
+    <button *ngIf="subscriptionDetails?.status != 'canceled'" class="baseEditButton" (click)="ShiftToBillingSection()">
+      <span>Upgrade & Downgrade Plan</span>
+    </button>
+    <button *ngIf="subscriptionDetails?.status == 'canceled'" class="baseEditButton" (click)="EditCardDetails()">
+      <span>Renew Subscription</span>
+    </button>
+  </mat-menu>

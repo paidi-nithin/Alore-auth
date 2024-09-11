@@ -1,20 +1,22 @@
-<div [style.width.px]='width' class="main-sidebar" [ngClass]="{'hide': display == true}" >
-  <div class="header">
-    <p class="text">Admin Panel</p>
-    <button (click)="toggleSidebar()"
+<div class = "main-sidebar">
+
+  <div class = 'data-structure'>
+    <div class = "header">
+      <h1 class="sidebar_heading">Admin Panel</h1>
+      <button (click)="toggleSidebar()"
       class="menu_Collapse_Button_Large display_Flex item_Center content_Center button-collapse">
       <img src="../assets/backButtonLarge.svg" alt="" />
     </button>
-  </div>
-  <div class="left-folder-subsection">
-    <div
-      (click)="changeSidebar(item.name)"
-      *ngFor="let item of treeData">
-      <div
-        [class.active]="getLocalActiveProduct === item.name" 
-        class="content">
-        {{ item.name }}
+    </div>
+
+    <div class="content_tree_container" >
+      <div class = "content-item" (click) = "GotoPage(item)" id = {{item.name}} *ngFor=" let item of treeData" [ngClass]="{'selected-item': item.selected}">
+        <p>{{item.name}}</p>
       </div>
     </div>
+
+
   </div>
+
+
 </div>

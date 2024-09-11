@@ -1,0 +1,235 @@
+
+
+<div class="biiling-plans">
+<app-billing [hideHeader]="true"></app-billing>
+</div>
+
+<!-- 
+<div class="header-Container">
+    <div class="header-content">
+      <div class="header">
+        <p>Plan Details</p>
+      
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="upper_part_container">
+    <div class="upper_part">
+  
+      <div class="switch">
+        <span class="billed_monthly">Billed Monthly</span>
+        <input id="checkbox1" class="look" type="checkbox" [(ngModel)]="isChecked" (click)="onToggleChange()">
+        <label for="checkbox1"></label>
+        <span class="billed_yearly">Billed Yearly</span>
+        <div class="two_month_off">2 months off</div>
+      </div>
+     
+  
+    </div>
+  </div>
+  
+  <div class="billing_container">
+    <div class="card_container">
+  
+      <div class="row" *ngIf="billingLoader">
+        <div class="skeleton-box card " style="height: 300px;"></div>
+        <div class="skeleton-box card " style="height: 300px;"></div>
+  
+  
+  
+      </div>
+      <div class="row" *ngIf="!billingLoader">
+        <div class="card" *ngFor="let plan of plansData; let i = index ">
+  
+          <div class="container" *ngIf="planType == 0 ;">
+            <p class="green" *ngIf="plan.planId == '001' && isMonthlyEssentialActivated">Active Plan</p>
+            <p class="green" *ngIf="plan.planId == '002' && isMonthlySmartActivated">Active Plan</p>
+            <p class = "dumby" *ngIf="!plan.isActive && !plan.mostpopular"></p>
+            <p class="red" *ngIf="plan.planName == 'Smart'  && !(plan.planId == '002' && isMonthlySmartActivated) ">Most
+              Popular</p>
+            <h4><b style="font-size: 31px;">{{plan.planName}}</b></h4>
+            <p class="sub_heading" *ngIf="plan.planName == 'Essential'">Get started with email deliverability</p>
+            <p class="sub_heading" *ngIf="plan.planName == 'Smart'">Give your deliverability a huge boost.</p>
+            <hr class="horizental_line">
+            <p class="price">
+              ${{ (+plan.monthlyPrice.substring(1))*userNumber}}
+              <span class="per_year">/month (Peruser)</span>
+            </p>
+            <hr class="horizental_line">
+            <p class="monthly_price">Monthly Cost
+              <span>${{(+plan.monthlyPrice.substring(1)*userNumber)}}</span>
+            </p>
+            <button *ngIf="!plan.isActive" matTooltipClass="tooltip-custom"
+              [matTooltip]="userpermission !== 1 ? 'only super admin can choose plans' : ''" [disabled]='userpermission != 1'
+              class="popup_Primary_Large_Button" (click)="openCouponPopup(i)">Choose
+              plan</button>
+  
+            <button *ngIf="plan.isActive"  class="popup_Primary_Large_Button"
+              (click)="rediectToChkCredential()">Explore now</button>
+  
+          </div>
+        
+          <div class="container" *ngIf="planType == 1">
+            <p class="green" *ngIf="plan.planId == '001' && isMonthlyEssentialActivated">Active Plan</p>
+            <p class="green" *ngIf="plan.planId == '002' && isMonthlySmartActivated">Active Plan</p>
+            <p class = "dumby" *ngIf="!plan.isActive && !plan.mostpopular"></p>
+  
+            <p class="red" *ngIf="plan.planName == 'Smart'  && !(plan.planId == '002' && isMonthlySmartActivated)">Most
+              Popular</p>
+            <h4><b style="font-size: 31px;">{{plan.planName}}</b></h4>
+            <p class="sub_heading" *ngIf="plan.planName == 'Essential'">Get started with email deliverability</p>
+            <p class="sub_heading" *ngIf="plan.planName == 'Smart'">Give your deliverability a huge boost.</p>
+            <hr class="horizental_line">
+            <p class="price">
+              ${{ (+plan.monthlyPrice.substring(1))*userNumber}}
+              <span class="per_year">/month (Peruser)</span>
+            </p>
+            <hr class="horizental_line">
+            <p class="monthly_price">Monthly Cost
+              <span>${{(+plan.monthlyPrice.substring(1)*userNumber)}}</span>
+            </p>
+            <button *ngIf="!plan.isActive" matTooltipClass="tooltip-custom"
+              [matTooltip]="userpermission !== 1 ? 'only super admin can choose plans' : ''" [disabled]='userpermission != 1'
+              class="popup_Primary_Large_Button" (click)="openCouponPopup(i)">Choose
+              plan</button>
+  
+            <button *ngIf="plan.isActive"  class="popup_Primary_Large_Button"
+              (click)="rediectToChkCredential()">Explore now</button>
+          </div>
+     
+          <div class="container" *ngIf="planType == 2">
+            <p class="green" *ngIf="plan.planId == '003' && isYearlyEssentialActivated">Active Plan</p>
+            <p class="green" *ngIf="plan.planId == '004' && isYearlySmartActivated">Active Plan</p>
+            
+            <p class = "dumby" *ngIf="!plan.isActive && !plan.mostpopular"></p>
+  
+            <p class="red" *ngIf="plan.planName == 'Smart'  && !(plan.planId == '004' && isYearlySmartActivated) ">Most
+              Popular</p>
+            <h4><b style="font-size: 31px;">{{plan.planName}}</b></h4>
+            <p class="sub_heading" *ngIf="plan.planName == 'Essential'">Get started with email deliverability</p>
+            <p class="sub_heading" *ngIf="plan.planName == 'Smart'">Give your deliverability a huge boost.</p>
+            <hr class="horizental_line">
+            <p class="price">
+              ${{ (+plan.yearlyPrice.substring(1))*userNumber}}
+              <span class="per_year">/year (Peruser)</span>
+            </p>
+            <hr class="horizental_line">
+            <div class="monthly_price">Monthly cost
+              <div>
+                <span style="text-decoration: line-through; color: gray;"
+                  *ngIf="plan.planName == 'Essential'">${{29*userNumber}}</span>
+                <span style="text-decoration: line-through; color: gray;"
+                  *ngIf="plan.planName == 'Smart'">${{49*userNumber}}</span>
+                <span>
+                  ${{ (((+plan.yearlyPrice.substring(1))/12)*userNumber).toFixed(2)}}
+  
+                  
+                </span>
+              </div>
+  
+            </div>
+            <button *ngIf="!plan.isActive" matTooltipClass="tooltip-custom"
+              [matTooltip]="userpermission !== 1 ? 'only super admin can choose plans' : ''" [disabled]='userpermission != 1'
+              class="popup_Primary_Large_Button" (click)="openCouponPopup(i)">Choose
+              plan</button>
+  
+            <button *ngIf="plan.isActive"  class="popup_Primary_Large_Button"
+              (click)="rediectToChkCredential()">Explore now</button>
+          </div>
+  
+  
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+  
+  <div class="table_container">
+    <table id="customers" *ngIf="planType == 0 ">
+      <tr>
+        <th>Features</th>
+        <th>Essential</th>
+        <th>Smart</th>
+      </tr>
+      <tr>
+        <td>Number of Mail Sending</td>
+        <td><span class=""> <span>{{plansData[0]?.noOfMailSending}}</span></span></td>
+        <td><span class=""> <span>{{plansData[1]?.noOfMailSending}}</span></span></td>
+      </tr>
+      <tr>
+        <td>Number of User</td>
+        <td><span class=""> <span>{{plansData[0]?.noOfUsers}}</span></span></td>
+        <td><span class=""> <span>{{plansData[1]?.noOfUsers}}</span></span></td>
+      </tr>
+      <tr>
+        <td>Warmup Daily Limit</td>
+        <td><span class=""> <span>{{plansData[0]?.warmupDailyLimit}}</span></span></td>
+        <td><span class=""> <span>{{plansData[1]?.warmupDailyLimit}}</span></span></td>
+      </tr>
+      <tr>
+        <td>Warmup Maximum Limit</td>
+        <td><span class=""> <span>{{plansData[0]?.warmupMaxLimit}}</span></span></td>
+        <td><span class=""> <span>{{plansData[1]?.warmupMaxLimit}}</span></span></td>
+      </tr>
+    </table>
+   
+    <table id="customers" *ngIf="planType == 1 ">
+      <tr>
+        <th>Features</th>
+        <th>Essential</th>
+        <th>Smart</th>
+      </tr>
+      <tr>
+        <td>Number of Mail Sending</td>
+        <td><span class=""> <span>{{plansData[0].noOfMailSending}}</span></span></td>
+        <td><span class=""> <span>{{plansData[1].noOfMailSending}}</span></span></td>
+      </tr>
+      <tr>
+        <td>Number of User</td>
+        <td><span class=""> <span>{{plansData[0].noOfUsers}}</span></span></td>
+        <td><span class=""> <span>{{plansData[1].noOfUsers}}</span></span></td>
+      </tr>
+      <tr>
+        <td>Warmup Daily Limit</td>
+        <td><span class=""> <span>{{plansData[0].warmupDailyLimit}}</span></span></td>
+        <td><span class=""> <span>{{plansData[1].warmupDailyLimit}}</span></span></td>
+      </tr>
+      <tr>
+        <td>Warmup Maximum Limit</td>
+        <td><span class=""> <span>{{plansData[0].warmupMaxLimit}}</span></span></td>
+        <td><span class=""> <span>{{plansData[1].warmupMaxLimit}}</span></span></td>
+      </tr>
+    </table>
+  
+  
+    <table id="customers" *ngIf="planType == 2">
+      <tr>
+        <th>Features</th>
+        <th>Essential</th>
+        <th>Smart</th>
+      </tr>
+      <tr>
+        <td>Number of Mail Sending</td>
+        <td><span class=""> <span>{{plansData[0].noOfMailSending}}</span></span></td>
+        <td><span class=""> <span>{{plansData[1].noOfMailSending}}</span></span></td>
+      </tr>
+      <tr>
+        <td>Number of User</td>
+        <td><span class=""> <span>{{plansData[0].noOfUsers}}</span></span></td>
+        <td><span class=""> <span>{{plansData[1].noOfUsers}}</span></span></td>
+      </tr>
+      <tr>
+        <td>Warmup Daily Limit</td>
+        <td><span class=""> <span>{{plansData[0].warmupDailyLimit}}</span></span></td>
+        <td><span class=""> <span>{{plansData[1].warmupDailyLimit}}</span></span></td>
+      </tr>
+      <tr>
+        <td>Warmup Maximum Limit</td>
+        <td><span class=""> <span>{{plansData[0].warmupMaxLimit}}</span></span></td>
+        <td><span class=""> <span>{{plansData[1].warmupMaxLimit}}</span></span></td>
+      </tr>
+    </table>
+  </div> -->

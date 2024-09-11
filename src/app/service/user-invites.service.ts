@@ -23,11 +23,11 @@ export class userInviteService {
   
 
   getAllTeammates(){
-    return this.httpClient.get('https://auth.alore.io:9090/domain/checkDomain', this.customHeader);
+    return this.httpClient.get(`${environment.backendAPiURl}/domain/checkDomain`, this.customHeader);
   }
 
   sendInvitation(payload: any){
-    return this.httpClient.post('https://auth.alore.io:9090/invite/sendInvitationMail', 
+    return this.httpClient.post(`${environment.backendAPiURl}/invite/sendInvitationMail`, 
     payload,
     this.customHeader);
   }

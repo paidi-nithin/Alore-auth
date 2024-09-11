@@ -382,6 +382,20 @@
       margin-top: 10px;
       width: -webkit-fill-available;
       margin-bottom: 5px;
+
+      &:disabled {
+        background: rgba(24, 24, 24, 0.1) !important;
+        color: #18181880 !important;
+        box-shadow: none !important;
+        cursor: no-drop !important;
+
+        input{
+          background-color:transparent !important;;
+        }
+        
+
+
+      }
     }
   }
   
@@ -535,6 +549,7 @@
     .moreOption {
       border: 1px solid #334bfa !important;
       border-radius: 5px;
+      transform-origin: right bottom;
   
       .mat-menu-content {
         display: flex !important;

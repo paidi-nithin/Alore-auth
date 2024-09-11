@@ -214,6 +214,8 @@ export class AddTeammateDialogComponent implements OnInit {
       this.roleType = roleId,
       this.userId = this.selectedData.userId
 
+      // console.log("userdetails",roleId,this.userId)
+
     this.authService.updateRole(this.roleType,this.userId).subscribe((resp : any) => {
       if (resp.responseCodeJson.message === 'You are not allowed to update role') {
         this.notificationService.addNotification(
@@ -221,6 +223,9 @@ export class AddTeammateDialogComponent implements OnInit {
           'info',
           NotificationEnum.INFO
         );
+      } else if(resp.responseCodeJson.code == 200){
+        this.allInvite()
+
       }
      
     })
@@ -230,16 +235,16 @@ export class AddTeammateDialogComponent implements OnInit {
   getRole(roleType: number) {
     switch (roleType) {
       case 1:
-        return 'Creater'
+        return 'Super Admin'
         break;
       case 2:
         return 'Admin'
         break;
       case 4:
-        return 'User'
+        return 'Editor'
         break;
       case 5:
-        return 'Guest'
+        return 'Viewer'
         break;
 
       default:

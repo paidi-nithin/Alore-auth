@@ -6,11 +6,11 @@
                 <h1>
                     <span>Approve</span> request to join <span>Alore</span>
                 </h1>
-                <p>
+                <!-- <p>
                     Dont forget For every team-mates who joins Alore, you get
                     <span>$5</span>
                     added to your wallet.
-                </p>
+                </p> -->
             </div>
             <div class="body">
                 <div class="user-container scroll-vertical">
@@ -19,28 +19,21 @@
                         *ngIf="listLoader">
                     </mat-spinner> -->
                     <div class="loader triangle" *ngIf="listLoader">
-                      <svg viewBox="0 0 86 80">
-                        <polygon points="43 8 79 72 7 72"></polygon>
-                      </svg>
+                        <svg viewBox="0 0 86 80">
+                            <polygon points="43 8 79 72 7 72"></polygon>
+                        </svg>
                     </div>
-                    <p
-                        class="empty-message"
-                        *ngIf="userList.length <= 0 && !listLoader">
+                    <p class="empty-message" *ngIf="userList.length <= 0 && !listLoader">
                         User approval empty
                     </p>
-                    <div
-                        *ngFor="let user of userList"
-                        class="user-item">
-                        <mat-checkbox
-                            [(ngModel)]="user.selected"
-                            (change)="checked(user)"
+                    <div *ngFor="let user of userList" class="user-item">
+                        <mat-checkbox [(ngModel)]="user.selected" (change)="checked(user)"
                             class="checkbox_Small_button">
                         </mat-checkbox>
                         <div class="user-label">
-                            <div
-                                class="small_Avatar_No_Image_Not_Online round_{{ user.userName.toLowerCase()[0] }}">
+                            <div class="small_Avatar_No_Image_Not_Online round_{{ user.userName.toLowerCase()[0] }}">
                                 <span class="small_Avatar_No_Image_Not_Online_Initial">
-                                {{getUserAcronym(user.userName)}}
+                                    {{getUserAcronym(user.userName)}}
                                 </span>
                             </div>
                             <p>
@@ -48,43 +41,37 @@
                                 <small>User since {{getDateDifference(user.createDate)}}</small>
                             </p>
                         </div>
-                        <button class="dropdown-button"
-                        [matMenuTriggerFor]="moreOptionBase">
-                      <div class="button-text" >{{getUserRole(user.role)}} </div>
+                        <button class="dropdown-button" [matMenuTriggerFor]="moreOptionBase">
+                            <div class="button-text">{{getUserRole(user.role)}} </div>
                             <img class="dropdown-img" src="../assets/icons/more_Dropdown.svg" alt="" />
                         </button>
                         <mat-menu class="moreOption moreOptionBase" #moreOptionBase="matMenu">
-                          <button
-                            (click)="user.role = role.id"
-                            *ngFor="let role of roles"
-                            class="baseEditButton">
-                            <p>{{role.label}}</p>
-                          </button>
+                            <button (click)="user.role = role.id" *ngFor="let role of roles" class="baseEditButton">
+                                <p>{{role.label}}</p>
+                            </button>
                         </mat-menu>
                     </div>
                 </div>
             </div>
             <div class="footer">
-                <button
-                    [disabled]="!totalUserSelected"
-                    (click)="inviteUser()"
-                    class="popup_Primary_Medium_Button">
-                    <mat-spinner
-                        [diameter]="20"
-                        *ngIf="loader">
+                <button [disabled]="!totalUserSelected" (click)="inviteUser()" class="popup_Primary_Medium_Button">
+                    <mat-spinner [diameter]="20" *ngIf="loader">
                     </mat-spinner>
                     <span *ngIf="!loader">
                         Approve
                     </span>
                 </button>
-                <button
-                    (click)="skipPage()"
-                    class="popup_Secondary_Small_Button">
-                    I’ll Skip for now
+                <button (click)="skipPage()" class="popup_Secondary_Small_Button">
+                   
+
+                    <div *ngIf="skiploader" class="spinner" style="height: 25px; width: 25px;">
+                    </div>
+
+                    <span *ngIf="!skiploader">
+                        I’ll Skip for now
+                    </span>
                 </button>
             </div>
         </div>
     </div>
 </div>
-
-

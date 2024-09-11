@@ -52,7 +52,8 @@
                             <input
                                 formControlName="password"
                                 type="password"
-                                placeholder="Enter your password">
+                                placeholder="Enter your password"
+                                (keyup.enter)="signUp()">
                         </div>
                     </div>
                 </form>
@@ -87,10 +88,11 @@
                 <p>
                     Already signed up? Sign in
                     <span
-                        [queryParams]="{returnto: returnUrl}"
-                        [routerLink]="['../']">
-                        here
-                    </span>
+                    [queryParams]="returnUrl ? { returnto: returnUrl } : null"
+                    [routerLink]="['../']">
+                    here
+                </span>
+                
                 </p>
                 <p>
                     By clicking “Sign up” you agree to Alore’s

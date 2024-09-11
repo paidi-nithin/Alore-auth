@@ -1,0 +1,71 @@
+<div class="card-details-container scroll-vertical">
+    <div class="header">
+        <div class="icon_Inside_Header">
+            <img src="../../../assets/icons/new-layout-Icons/profile-icon.svg" />
+        </div>
+        <div class="desc">
+            <h3>
+                <span>Update Your Work Profile</span>
+            </h3>
+            <p>Keep your position, responsibilities, and goals up to date to reflect your role accurately.</p>
+        </div>
+    </div>
+    <div class="card-details-form" *ngIf="!loader">
+        <form [formGroup]="organizationInfoForm" (ngSubmit)="onSubmit()" class="two-form-holder">
+            <div class="card-form-data">
+                <div class="form-holder">
+                    <p>Position*</p>
+                    <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                        <mat-select formControlName="position" placeholder="Select Position" class="mat-select-panel-local-styles">
+                            <mat-option *ngFor="let position of positionsList" [value]="position.name">
+                                <div class="custom-select-container">
+                                    <div class="custom-select-text">
+                                        <p>{{position.name}}</p>
+                                    </div>
+                                </div>
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="form-holder">
+                    <p>Goals*</p>
+                    <mat-form-field floatLabel="never" class="goals-collection" appearance="outline">
+                        <mat-select formControlName="goals" placeholder="Select Goals" class="custom-goals-select">
+                            <mat-option *ngFor="let goal of goalsList" [value]="goal.name">
+                                <div class="custom-select-container">
+                                    <div class="custom-select-text">
+                                        <p>{{ goal.name }}</p>
+                                    </div>
+                                </div>
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    
+                </div>
+
+                <div class="form-holder">
+                    <p>Responsibilities*</p>
+                    <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                        <input matInput formControlName="responsibilities" placeholder="Enter your responsibilities" aria-label="Responsibilities">
+                    </mat-form-field>
+                </div>
+
+                
+            </div> 
+            <button class="primary_Normal_Button_Blue width_ex_sml" type="submit" [disabled]="!organizationInfoForm.valid" *ngIf="!saveloader">Save</button>
+            <button class="primary_Normal_Button_Blue width_ex_sml" *ngIf="saveloader"><div class="spinner"></div></button>
+
+        </form>
+    </div>
+</div>
+<div class="skeleton-container loader-inner-body "  *ngIf="loader">
+    <div class="sub-skekelton">
+        <div class="skeleton-box"></div>
+        <div class="skeleton-box"></div>
+        <div class="skeleton-box"></div>
+        <div class="skeleton-box"></div>
+        
+    </div>
+    
+    
+</div>

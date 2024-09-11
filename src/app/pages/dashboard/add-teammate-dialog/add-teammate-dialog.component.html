@@ -63,7 +63,7 @@
     </mat-form-field>
 
     <!-- user list data -->
-    <div class="user-list-container">
+    <div class="user-list-container" *ngIf="invitedList.length >0">
       <div *ngFor="let user of invitedList" class="user-data">
         <mat-checkbox (change)="$event ? user.isUserSelected = !user?.isUserSelected || false : null"
           [checked]="true" class="checkbox" (click)="selectValue(user)">
@@ -136,7 +136,7 @@
 
 <mat-menu class="addTeammatesOption" #moreOptionBase="matMenu">
   <button (click)="changeUserRole(1)" class="baseEditButton">
-    <p>Creater</p>
+    <p>Super Admin</p>
   </button>
   <button (click)="changeUserRole(2)" class="baseEditButton">
     <p>Admin</p>
@@ -147,9 +147,9 @@
     <p>Manager</p>
   </button> -->
   <button (click)="changeUserRole(4)" class="baseEditButton">
-    <p>User</p>
+    <p>Editor</p>
   </button>
   <button (click)="changeUserRole(5)" class="baseEditButton">
-    <p>Guest</p>
+    <p>Viewer</p>
   </button>
 </mat-menu>

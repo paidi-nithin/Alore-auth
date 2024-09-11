@@ -1,0 +1,67 @@
+.user-set-up-layout-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow-x: auto;
+    .content-container{
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+        
+    }
+
+    .right-side-content{
+        padding-top: 27px;
+    }
+
+   
+}
+.float-notification-container{
+    position: fixed;
+    z-index: 100;
+    left: 74px;
+    bottom: 100px;
+
+
+    @media only screen and (max-width: 1000px) {
+        left: 20px!important;
+    }
+
+    .flex-container{
+        display: flex;
+        flex-direction: column;
+        grid-gap: 10px;
+        gap: 10px;
+        height: 100%;
+        justify-content: end;
+
+        app-toast-notification{
+            &:nth-last-child(1){
+                margin-bottom: 50px;
+            }
+        }
+    }
+}
+
+@media screen and (max-width:1240px) {
+    .user-set-up-layout-container{
+        justify-content: flex-start;
+    }
+    .content-container{
+        flex-direction: column !important;
+        
+    }
+    .user-set-up-sidebar-container{
+        width: fit-content ;
+        height: fit-content ;
+    }
+    .steps-list-container-holder{
+        flex-direction: row !important;
+    }
+    .right-side-content{
+        align-self: center;
+    }
+    
+}
