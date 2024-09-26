@@ -34,8 +34,9 @@ export class RequestApprovalComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    const url = this.route.snapshot.queryParamMap.get('returnto');
-    this.returnUrl = url || '';
+    // const url = this.route.snapshot.queryParamMap.get('returnto');
+    
+    this.returnUrl = localStorage.getItem('returnUrl') || '';
 
     this.tempToken = JSON.parse(localStorage.getItem('usrCompObj') || '{}').token
     this.getGroupList()

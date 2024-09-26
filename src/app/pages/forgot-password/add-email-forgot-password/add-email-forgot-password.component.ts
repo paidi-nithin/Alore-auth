@@ -46,7 +46,6 @@ export class AddEmailForgotPasswordComponent implements OnInit {
       this.loader = true;
       this.isForgetPasswordSubmitted = true
       const email = this.formControl.controls['email'].value;
-      console.log('emila',email)
       this.authService.forgotPassword(email).subscribe((resp) => {
         this.loader = false;
         if (

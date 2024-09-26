@@ -35,6 +35,11 @@ export class SideTreeStructureComponent implements OnInit, OnDestroy,AfterViewIn
       selected: false
     },
     {
+      name: 'User Approvals',
+      link: '',
+      selected: false
+    },
+    {
       name: 'Billing',
       link: '',
       selected: false
@@ -261,6 +266,9 @@ export class SideTreeStructureComponent implements OnInit, OnDestroy,AfterViewIn
       case 'Invites':
         this.router.navigateByUrl('/dashboard/invites')
         break;
+      case 'User Approvals':
+        this.router.navigateByUrl('/dashboard/user-approvals')
+        break;
 
     }
   }
@@ -272,7 +280,6 @@ export class SideTreeStructureComponent implements OnInit, OnDestroy,AfterViewIn
     if(this.userPermission != 1){
        guideSteps  = this.commmunicationService.steps.filter((item:any) =>item.id !== 'Billing')
     }
-    console.log(guideSteps)
     const modifiedSteps = guideSteps.map((step: any) => {
       const elementId = this.getElementIdForStep(step.id); // Custom method to determine the element ID
       const element = document.getElementById(elementId);

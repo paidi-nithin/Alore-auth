@@ -51,7 +51,7 @@ export class UserApprovalComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    const url = this.route.snapshot.queryParamMap.get('returnto');
+    const url = localStorage.getItem('returnUrl') || ''
     this.returnUrl = url || '';
 
     const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')

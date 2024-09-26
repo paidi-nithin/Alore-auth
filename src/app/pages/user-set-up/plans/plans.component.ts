@@ -19,7 +19,7 @@ export class PlansComponent implements OnInit {
   plans:any = [
 
     {
-      name: 'Starter', price: '19', description: 'Begin your outreach, engage contacts.', mostpopular: false, ActivePlan: false, planDetails :[
+      name: 'Starter', price: '19', description: 'Begin your outreach, engage contacts.', mostpopular: false, ActivePlan: false, className:'plan-starter', planDetails :[
         { description: 'Yes', status: 'check' },
         { description: 'Unlimited', status: 'check' },
         { description: '5 Domains', status: 'check' },
@@ -30,7 +30,7 @@ export class PlansComponent implements OnInit {
         { description: 'No', status: 'cross' }
       ]
     },
-    { name: 'Professional', price: '49', description: 'Boost outreach, increase lead volume.', mostpopular: false, ActivePlan: false, planDetails : [
+    { name: 'Professional', price: '49', description: 'Boost outreach, increase lead volume.', mostpopular: true, ActivePlan: false, className:'plan-professioanl', planDetails : [
       { description: 'Yes', status: 'check' },
       { description: 'Unlimited', status: 'check' },
       { description: '20 Domains', status: 'check' },
@@ -40,7 +40,7 @@ export class PlansComponent implements OnInit {
       { description: 'Yes', status: 'check' },
       { description: 'No', status: 'cross' }
     ] },
-    { name: 'Expert', price: '149', description: 'Optimize outreach, maximize lead generation with Expert Guidance and Dedicated Account Manager', mostpopular: true, ActivePlan: false, planDetails : [
+    { name: 'Expert', price: '149', description: 'Optimize outreach, maximize lead generation with Expert Guidance and Dedicated Account Manager', mostpopular: false, ActivePlan: false, className:'plan-expert', planDetails : [
       { description: 'Yes', status: 'check' },
       { description: 'Unlimited', status: 'check' },
       { description: 'Unlimited (Fair Usage)', status: 'check' },

@@ -57,7 +57,7 @@ export class BillingComponent implements OnInit {
       ]
     },
     {
-      name: 'Professional', price: '49', description: 'Boost outreach, increase lead volume.', mostpopular: false, ActivePlan: false,
+      name: 'Professional', price: '49', description: 'Boost outreach, increase lead volume.', mostpopular: true, ActivePlan: false,
       planDetails: [
         { description: 'Yes', status: 'check' },
         { description: 'Unlimited', status: 'check' },
@@ -70,7 +70,7 @@ export class BillingComponent implements OnInit {
       ]
     },
     {
-      name: 'Expert', price: '149', description: 'Optimize outreach, maximize lead generation with Expert Guidance and Dedicated Account Manager', mostpopular: true, ActivePlan: false,
+      name: 'Expert', price: '149', description: 'Optimize outreach, maximize lead generation with Expert Guidance and Dedicated Account Manager', mostpopular: false, ActivePlan: false,
       planDetails: [
         { description: 'Yes', status: 'check' },
         { description: 'Unlimited', status: 'check' },
@@ -244,7 +244,6 @@ export class BillingComponent implements OnInit {
   }
 
   openbillingaddress(plandetails: any) {
-    console.log('plandetails.planId',plandetails.planId)
     if (this.userpermission == 1) {
       const plandetailsObject = {
         planAmount: this.getplanPrice(plandetails),

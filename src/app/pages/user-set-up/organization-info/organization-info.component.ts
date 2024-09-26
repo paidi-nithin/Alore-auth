@@ -131,7 +131,6 @@ export class OrganizationInfoComponent implements OnInit {
   onSubmit(): void {
     if (this.organizationInfoForm.valid) {
       const formData = this.organizationInfoForm.value;
-      console.log('Form Data:', formData);
       // Add your form submission logic here
       this.saveInfo(formData)
     } else {

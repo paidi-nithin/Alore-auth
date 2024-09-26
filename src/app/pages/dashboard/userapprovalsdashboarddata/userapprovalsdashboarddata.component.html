@@ -1,0 +1,103 @@
+<div class = "user-management-container">
+    <div class="header">
+        <div class = "sub-header">
+        <p class="heading">Admin Portal</p>
+        <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb>
+    </div>
+      
+     
+    
+    </div>
+    
+
+<section class="users-data-table">
+    <app-table-loader *ngIf="listLoader"></app-table-loader>
+    <!-- <div class ='approve-all-button'>
+      <button 
+              class="primary_Normal_Button_Blue" 
+              (click)="approveAllSelected()" 
+             
+             
+            >
+              Approve All
+            </button>
+            <br/>
+            <button 
+              class="primary_Normal_Button_Blue" 
+              (click)="rejectAllSelected()" 
+              [disabled]="!isAnyUserSelected || !isMultipleUsersSelected"
+              [ngClass]="{ 'disabled-button': !isAnyUserSelected || !isMultipleUsersSelected }"
+            >
+              Reject All
+            </button>
+            
+        </div> -->
+    <table *ngIf="!listLoader&& !showEmpty" class="main-table">
+      <thead>
+        <tr>
+          <!-- <th style="padding-right: 36px; width: 14px;">
+            <mat-checkbox [(ngModel)]="isAllSelected" (change)="toggleSelectAll()">
+            </mat-checkbox>
+          
+          </th> -->
+          <th class="user-name-col col-text-header">
+            <p class="text-overflow">Name</p>
+          </th>
+          <th class="col-text-header mail-address-col-header">
+            <p class="text-overflow">Email Address</p>
+          </th>
+          <th class="col-text-header mail-address-col-header">
+            <p class="text-overflow">Role</p>
+          </th>
+          <th class="col-text-header mail-address-col-header threeDots">
+            <p class="text-overflow threeDots">Action</p>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let eachuser of userList; let i = index">
+          <!-- <td>
+            <mat-checkbox style="margin-left: -35px;" [(ngModel)]="eachuser.selected" (change)="onUserSelect(eachuser)">
+            </mat-checkbox>
+          </td> -->
+          <td class="user-tittle">
+            <div class="user-name-holder text-overflow">
+              <button class="extra_Small_Avatar_No_Image_Not_Online round_{{ eachuser.firstName.toLowerCase()[0] }}">
+                <span class="extra_Small_Avatar_No_Image_Not_Online_Initial">
+                  {{ eachuser.firstName[0] }}
+                </span>
+              </button>
+              <p class="text-overflow">{{ eachuser.firstName + ' ' + eachuser.lastName }}</p>
+            </div>
+          </td>
+          <td>
+            <div class="user-email-address text-overflow">
+              <p class="text-overflow">{{ eachuser.emailId }}</p>
+            </div>
+          </td>
+          <td>
+            <button [ngClass]="{ 'active-button': eachuser.isMenuOpen }" class="dropdown-button" [matMenuTriggerFor]="moreOptionBase">
+              <div class="button-text">{{ getRole(eachuser.role) }}</div>
+              <img class="dropdown-img" src="../assets/icons/more_Dropdown.svg" alt="" [class.rotate]="eachuser.isMenuOpen" />
+            </button>
+            <mat-menu class="morePermissionOption morePermissionOptionBase" #moreOptionBase="matMenu">
+              <!-- Role options here -->
+            </mat-menu>
+          </td>
+          <td class="threeDots">
+            <div class="buttons-container">
+              <button class="primary_Normal_Button_Blue" (click)="approveRequest(eachuser)">Approve</button>
+              <button class="secondary_Normal_Button_Blue local_warning" (click)="rejectRequest(eachuser)">Reject</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="under_miantainance_screen" *ngIf="!listLoader && showEmpty">
+    <img src = '../../../../assets/img/empty_state_illustrator.svg'/>
+    <p>No Data found! Try again.</p>
+
+</div>
+  

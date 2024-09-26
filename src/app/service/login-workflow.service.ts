@@ -198,12 +198,13 @@ export class LoginWorkflowService {
           const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '{}')
           localStorage.setItem('usrCompObj', JSON.stringify({
             ...usrCompObj,
+            token: token,
             userid: resp.object.userId,
             onBoarding:resp.object.guideSteps
           }));
           const logoutsavedStatus = localStorage.getItem('LogoutSavedStatus');
           if (!logoutsavedStatus && source != 'signup') {
-            this.authService.saveActivity(0).subscribe((resp: any) => {
+            this.authService.saveActivity(0,token).subscribe((resp: any) => {
               if (resp.responseCodeJson.code == 200) {
                 localStorage.setItem('LogoutSavedStatus', 'true');
               }
@@ -316,6 +317,7 @@ export class LoginWorkflowService {
   checkDomain(token: string, returnUrl: string) {
     this.authService.checkDomain(token).subscribe((resp) => {
       this.submitButton.next(false)
+      console.log(resp.reqid)
       switch (resp.reqid) {
         case 0:
 
@@ -334,9 +336,12 @@ export class LoginWorkflowService {
           }
           break;
         case 2:
+          console.log("triggered for case 2")
           if (returnUrl != '' && returnUrl) {
+            console.log("triggered for case 2 c1")
             this.router.navigateByUrl('request-approval?returnto=' + returnUrl)
           } else {
+            console.log("triggered for case 2 c2")
             this.router.navigateByUrl('request-approval')
           }
           break;

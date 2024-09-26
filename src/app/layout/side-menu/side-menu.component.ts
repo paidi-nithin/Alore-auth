@@ -123,7 +123,8 @@ export class SideMenuComponent implements OnInit {
     );
     alert.afterClosed().subscribe((result : boolean) => {
       if (result) {
-        this.authService.saveActivity(1).subscribe((resp:any) =>{
+        let token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+        this.authService.saveActivity(1,token).subscribe((resp:any) =>{
           this.loginWorkflow.submitButton.next(false)
           if(resp.responseCodeJson.code == 200){
             localStorage.clear();

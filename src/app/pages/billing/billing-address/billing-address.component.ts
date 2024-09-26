@@ -113,7 +113,6 @@ export class BillingAddressComponent implements OnInit {
 
   ngOnInit(): void {
     this.countriesList = this.billingService.countries;
-    console.log(this.plandetails)
     this.returnUrl = localStorage.getItem('returnUrl') || '';
 
     this.Amount = this.plandetails.plandetailsObject.planAmount

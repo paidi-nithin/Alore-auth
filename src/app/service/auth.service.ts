@@ -276,6 +276,22 @@ export class AuthService {
     );
   }
 
+  rejectUserInvitation(payload: any, token: string) {
+    const customHeader = {
+      headers: new HttpHeaders().set(
+        'Authorization',
+        'Bearer ' +
+        token
+      ),
+    };
+
+    return this.httpClient.post(
+      `${environment.backendAPiURl}/approval/rejectUsers`,
+      payload,
+      customHeader
+    );
+  }
+
   requestApproval(companyId: string, token: string) {
     const customHeader = {
       headers: new HttpHeaders().set(
@@ -457,8 +473,8 @@ export class AuthService {
    
   }
 
-  saveActivity(type:any) {
-    let token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+  saveActivity(type:any,token:any) {
+    // let token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
     const customHeader = {
       headers: new HttpHeaders().set(
         'Authorization',

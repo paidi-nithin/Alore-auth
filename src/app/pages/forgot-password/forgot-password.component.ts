@@ -56,7 +56,7 @@ export class ForgotPasswordComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    const url = this.route.snapshot.queryParamMap.get('returnto');
+    // const url = this.route.snapshot.queryParamMap.get('returnto');
     this.returnUrl = localStorage.getItem('returnUrl') || '';
 
     this.validatePassword();

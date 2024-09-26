@@ -54,20 +54,20 @@
 
     <div class="features-holder">
       <div class="features-col " *ngFor="let each of plans; let i = index"  [ngClass]="{
-        'active-popular-class-sm': each.ActivePlan,
-        'most-popular-class': i === 2
+      
+        'most-popular-class': i === 1
       }"
         style="align-items: center;">
         <div class="header-wraper">
 
-          <div class="most-popular-tag" *ngIf="each.mostpopular && !each.ActivePlan">
+          <div class="most-popular-tag" *ngIf="each.mostpopular">
             <p>MOST POPULAR</p>
 
           </div>
-          <div class="active-tag tag-adjustment" style="height: 27px; " *ngIf="each.ActivePlan">
+          <!-- <div class="active-tag tag-adjustment" style="height: 27px; " *ngIf="each.ActivePlan">
             <p>ACTIVE PLAN</p>
-          </div>
-          <div class="most-popular-tag most-popular-hide" style="height: 27px; " *ngIf="!each.mostpopular && !each.ActivePlan">
+          </div> -->
+          <div class="most-popular-tag most-popular-hide" style="height: 27px; " *ngIf="!each.mostpopular ">
             
 
           </div>
@@ -87,9 +87,9 @@
         <div class="category-body-wraper ">
 
           <div class="category status" *ngFor="for let eachcheck of each.planDetails ">
-            <img *ngIf="eachcheck.status == 'check'&& each.mostpopular == false && each.ActivePlan  == false" src="../../../assets/icons/new-layout-Icons/tick-mark.svg" />
-            <img *ngIf="eachcheck.status != 'check' && each.mostpopular == false && each.ActivePlan  == false" src="../../../assets/icons/new-layout-Icons/cross.svg" />
-            <div *ngIf="eachcheck.status == 'check' && (each.mostpopular == true ||  each.ActivePlan  == true)"
+            <img *ngIf="eachcheck.status == 'check'&& each.mostpopular == false " src="../../../assets/icons/new-layout-Icons/tick-mark.svg" />
+            <img *ngIf="eachcheck.status != 'check' && each.mostpopular == false " src="../../../assets/icons/new-layout-Icons/cross.svg" />
+            <div *ngIf="eachcheck.status == 'check' && (each.mostpopular == true )"
               src="../../../assets/icons/new-layout-Icons/cross.svg">
               <div class="tick-mark">
                 <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -101,7 +101,7 @@
 
               </div>
             </div>
-            <div *ngIf="eachcheck.status == 'cross' && (each.mostpopular == true ||  each.ActivePlan  == true)"
+            <div *ngIf="eachcheck.status == 'cross' && (each.mostpopular == true )"
               src="../../../assets/icons/new-layout-Icons/cross.svg">
               <div class="tick-mark">
                 <svg width="9" height="9" viewBox="0 0 9 9" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
@@ -126,7 +126,7 @@
             <span class="medium_Primary_TooltipText" *ngIf="userPermission != 1" >Only super admins can select the plans</span>
           </button>
 
-            <button class="primary_Normal_Button_Blue" [ngStyle]="{'background-color': each.mostPopular ? '#1BD2A4 ' : 'var(--alore-main-blue) '}" *ngIf="each.ActivePlan" 
+            <button class="primary_Normal_Button_Blue"[ngClass]="{'primary_Normal_Button_Blue_green': each.mostpopular}" *ngIf="each.ActivePlan" 
             (click)="next()">Next</button>
             
 
@@ -160,14 +160,14 @@
 
     <div class="pricing-body-wraper-sm-md " *ngIf="!plansloader">
 
-      <div class="plan-card" *ngFor="let each of plans; let i = index" [ngClass]="{
-       'active-popular-class-sm': each.ActivePlan,
-       'most-popular-class-sm': i === 2}">
-        <div class=" tag-adjustment" style="height: 27px;" *ngIf="!each.ActivePlan && !each.mostpopular"></div>
-        <div class="active-tag tag-adjustment" style="height: 27px;" *ngIf="each.ActivePlan">
+      <div class="plan-card" *ngFor="let each of plans; let i = index" class= {{each.className}} [ngClass]="{
+      
+       'most-popular-class-sm': i === 1}">
+        <!-- <div class=" tag-adjustment" style="height: 27px;" *ngIf="!each.ActivePlan && !each.mostpopular"></div> -->
+        <!-- <div class="active-tag tag-adjustment" style="height: 27px;" *ngIf="each.ActivePlan">
           <p>ACTIVE PLAN</p>
-        </div>
-        <div class="most-popular-tag" *ngIf="each.mostpopular && !each.ActivePlan">
+        </div> -->
+        <div class="most-popular-tag" *ngIf="each.mostpopular ">
           <div class="most-popular-container">
             <p>MOST POPULAR</p>
           </div>
@@ -181,12 +181,12 @@
         </div>
         <div class="features-provided" [ngClass]="{'pos-realtive':!each.mostpopular}">
           <div class="category status" *ngFor="let eachcheck of each.planDetails; let i = index">
-            <img *ngIf="eachcheck.status == 'check' && each.mostpopular == false && each.ActivePlan  == false"
+            <img *ngIf="eachcheck.status == 'check' && each.mostpopular == false "
               src="../../../assets/icons/new-layout-Icons/tick-mark.svg" />
-            <img *ngIf="eachcheck.status != 'check' && each.mostpopular == false && each.ActivePlan  == false"
+            <img *ngIf="eachcheck.status != 'check' && each.mostpopular == false "
               src="../../../assets/icons/new-layout-Icons/cross.svg" />
 
-            <div *ngIf="eachcheck.status == 'check' && (each.mostpopular == true ||  each.ActivePlan  == true)"
+            <div *ngIf="eachcheck.status == 'check' && (each.mostpopular == true)"
               src="../../../assets/icons/new-layout-Icons/cross.svg">
               <div class="tick-mark">
                 <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -196,7 +196,7 @@
                 </svg>
               </div>
             </div>
-            <div *ngIf="eachcheck.status == 'cross' && (each.mostpopular == true ||  each.ActivePlan  == true)"
+            <div *ngIf="eachcheck.status == 'cross' && (each.mostpopular == true )"
               src="../../../assets/icons/new-layout-Icons/cross.svg">
               <div class="tick-mark">
                 <svg width="9" height="9" viewBox="0 0 9 9" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
@@ -217,7 +217,7 @@
           (click)="selectThisPlan(each)" *ngIf="!each.ActivePlan"  [disabled]="userPermission != 1">Select Plan
           <span class="medium_Primary_TooltipText" *ngIf="userPermission != 1" >Only super admins can select the plans</span>
         </button>
-        <button class="primary_Normal_Button_Blue" *ngIf="each.ActivePlan" 
+        <button class="primary_Normal_Button_Blue" [ngClass]="{'primary_Normal_Button_Blue_green': each.mostpopular}" *ngIf="each.ActivePlan" 
             (click)="next()">Next</button>
           
       </div>

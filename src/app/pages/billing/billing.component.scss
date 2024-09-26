@@ -291,7 +291,8 @@
   display: flex;
   flex-direction: row;
   gap: 15px;
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
 
   .features-holder {
     display: flex;
@@ -350,7 +351,7 @@
     display: flex;
     flex-direction: column;
     width: 292px;
-    height: 829px;
+    height: 900px;
     padding: 20px 30px 20px 30px;
     gap: 14px;
     opacity: 0px;
@@ -583,30 +584,30 @@
 }
 
 .active-popular-class-sm{
-  background-color: #1BD2A4 !important;
-  color: #ffffff !important;
+  // background-color: #1BD2A4 !important;
+  // color: #ffffff !important;
   border: none !important;
   border-radius: 26px;
   h1{
-    color: white !important;
+    // color: white !important;
   }
   .primary_Normal_Button_Blue{
     background-color: var(--alore-main-blue) !important;
     color: #ffffff !important;
   }
   .intro-description{
-    color: #ffffff !important;
+    // color: #ffffff !important;
   }
   .category{
     p{
-      color: #ffffff !important;
+      // color: #ffffff !important;
     }
   }
 }
 .active-tag{
      width: 121px;
     height: 27px;
-    background: var(--alore-main-blue);
+    background: transparent;
     padding: 6px;
     border-radius: 20px;
     display: flex;

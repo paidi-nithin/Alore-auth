@@ -37,6 +37,7 @@ import { InvitesDashboardDataComponent } from './dashboard/invites-dashboard-dat
 import { OrganizationInfoComponent } from './user-set-up/organization-info/organization-info.component';
 import { UserDetailsCollectionLayoutComponent } from '../layout/user-details-collection-layout/user-details-collection-layout.component';
 import { ProductsComponent } from './user-set-up/products/products.component';
+import { UserapprovalsdashboarddataComponent } from './dashboard/userapprovalsdashboarddata/userapprovalsdashboarddata.component';
 
 const routes: Routes = [
   {
@@ -77,6 +78,10 @@ const routes: Routes = [
       {
         path:'invites',
         component:InvitesDashboardDataComponent
+      },
+      {
+        path:'user-approvals',
+        component:UserapprovalsdashboarddataComponent
       }
      
      

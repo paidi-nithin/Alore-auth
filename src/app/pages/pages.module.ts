@@ -78,6 +78,7 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { ActivePlanComponent } from './user-set-up/active-plan/active-plan.component';
 import { OrganizationInfoComponent } from './user-set-up/organization-info/organization-info.component';
 import { ProductsComponent } from './user-set-up/products/products.component';
+import { UserapprovalsdashboarddataComponent } from './dashboard/userapprovalsdashboarddata/userapprovalsdashboarddata.component';
 
 
 @NgModule({
@@ -151,6 +152,7 @@ import { ProductsComponent } from './user-set-up/products/products.component';
     ActivePlanComponent,
     OrganizationInfoComponent,
     ProductsComponent,
+    UserapprovalsdashboarddataComponent,
 
     
    

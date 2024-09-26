@@ -83,7 +83,6 @@ export class SetUpSidebarComponent implements OnInit, OnDestroy {
 
     this.setupsidebarsubscription = this.communicationService.calllDataFromUserSetUpSidebarObservable$.subscribe((res: any) => {
       if (res) {
-        console.log('res',res)
         this.StatusChange(res.data,res.source)
       }
     })
