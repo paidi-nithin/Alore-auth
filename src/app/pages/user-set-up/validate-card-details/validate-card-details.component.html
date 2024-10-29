@@ -86,13 +86,12 @@
                         </mat-form-field>
                     </div>
                     <div class="form-holder">
-                        <p>Coup On Code</p>
-                        <mat-form-field floatLabel="never" class="search-user" appearance="outline" (click) = "openCoupon()">
-                            <input readonly matInput formControlName="coupOnCode" placeholder="CoupOn code" aria-label="State">
-                        </mat-form-field>
+                        <!-- <p>Applied Coupon</p> -->
+                        <div class="coupon-display" (click)="openCoupon()">
+                            <!-- <span *ngIf="coupOnName">{{coupOnName}}</span> -->
+                            <span *ngIf="!coupOnName">I have a coupon</span>
+                        </div>
                     </div>
-
-
                 </div>
 
                 <!-- <div class="d-flex">
@@ -164,9 +163,8 @@
         <P class="card_error" style="text-align: left; margin-bottom: 8px;" *ngIf="coupOnName?.toLowerCase() == 'alr90d' && !getDetailsLoader">
             Please note a $1 refundable amount will be charged for saving your card.</P>
         <!-- <p>Total Amount :- planAmount ({{selectedPlanData.totalAmount}}) * No.of Members({{teamLength}}) = $ {{Amount}}</p> -->
-        <button class="primary_Normal_Button_Blue" type="submit" *ngIf="!paymentloader" [disabled] = "cardForm.invalid"  (click)="onSubmit()">Save</button>
+        <button class="primary_Normal_Button_Blue" type="submit" *ngIf="!paymentloader" [disabled] = "cardForm.invalid"  (click)="onSubmit()">Save </button>
         <button class="primary_Normal_Button_Blue" style="width: 400px;" *ngIf="paymentloader" > {{this.paymentStatus+'......'}}</button>
-
     </div>
 
     <div class="skeleton-container loader-inner-body " *ngIf="getDetailsLoader">

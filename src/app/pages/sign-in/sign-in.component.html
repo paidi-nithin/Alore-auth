@@ -66,7 +66,7 @@
           to resend approval request
         </p> -->
         <p *ngIf="this.verifiedEmailCheck == false" class="resend-verification">
-          Please verify your e-mail id to proceed further.
+          Please verify your e-mail id to proceed further. <span class="resend-text" (click)="resendtheVerifiyEmial()">Resend</span>
         </p>
       </div>
       <div class="footer">

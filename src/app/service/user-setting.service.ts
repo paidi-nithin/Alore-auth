@@ -19,6 +19,8 @@ export class UserSettingService {
       firstName: data.firstName,
       lastName: data.lastName,
       jobTitle: data.jobTitle,
+      source:   data.referralSource,
+      companyName:data.companyName ,
      }
 
     // const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
@@ -49,7 +51,7 @@ export class UserSettingService {
   }
 
 
-  UpdateOnboardStep(step:any){
+  UpdateOnboardStep(step:any,isLastStep:any){
     const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
     const customHeader = {
       headers: new HttpHeaders().set(
@@ -58,7 +60,7 @@ export class UserSettingService {
         token
       )
     };
-    return this.httpClient.post(`${environment.backendAPiURl}/user/updateOnboardStep?step=${step}`,'',customHeader)
+    return this.httpClient.post(`${environment.backendAPiURl}/user/updateOnboardStep?step=${step}&isLast=${isLastStep}`,'',customHeader)
     
 
   }

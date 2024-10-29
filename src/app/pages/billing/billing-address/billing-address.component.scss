@@ -528,3 +528,15 @@ ngx-stripe-card {
 
 }
 }
+
+.coupon-display{
+  margin-top: 40px;
+  cursor: pointer;
+  span{
+    color: var(--alore-main-blue);
+    font-size: 14px;
+  }
+  :hover{
+    text-decoration: underline;
+  }
+}

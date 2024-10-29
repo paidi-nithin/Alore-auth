@@ -490,5 +490,18 @@ export class PaymentService {
   }
 
 
+  deleteCouponCode(){
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    const httpOptions = {
+      headers: new HttpHeaders().set(
+        'Authorization', 'Bearer ' + token
+      )
+    }
+    return this.httpClient.post(`${environment.backendAPiURl}/coupon/remove`,{}, httpOptions)
+
+
+  }
+
+
 }
 

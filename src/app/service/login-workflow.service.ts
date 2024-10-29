@@ -15,6 +15,8 @@ import { UserTeamInfoService } from './user-team-info.service';
 @Injectable({
   providedIn: 'root'
 })
+
+
 export class LoginWorkflowService {
 
   invalidMailList: string[] = [
@@ -185,11 +187,16 @@ export class LoginWorkflowService {
       }
       localStorage.setItem('usrCompObj', JSON.stringify(usrCompObj));
     }
+    
 
     if (redirect) {
       return this.router.navigateByUrl('user-approval')
     }
     else {
+      const usrCompObj = {
+        token: token
+      }
+      localStorage.setItem('usrCompObj', JSON.stringify(usrCompObj));
       // validating user login token
       // console.log("token from the billing page",token);
       return this.authService.validateUser(token).subscribe(async (resp) => {
@@ -317,7 +324,7 @@ export class LoginWorkflowService {
   checkDomain(token: string, returnUrl: string) {
     this.authService.checkDomain(token).subscribe((resp) => {
       this.submitButton.next(false)
-      console.log(resp.reqid)
+      // console.log(resp.reqid)
       switch (resp.reqid) {
         case 0:
 
@@ -336,14 +343,12 @@ export class LoginWorkflowService {
           }
           break;
         case 2:
-          console.log("triggered for case 2")
-          if (returnUrl != '' && returnUrl) {
-            console.log("triggered for case 2 c1")
-            this.router.navigateByUrl('request-approval?returnto=' + returnUrl)
-          } else {
-            console.log("triggered for case 2 c2")
+          console.log(returnUrl)
+          // if (returnUrl != '' && returnUrl) {
+          //   this.router.navigateByUrl('request-approval?returnto=' + returnUrl)
+          // } else {
             this.router.navigateByUrl('request-approval')
-          }
+          // }
           break;
 
         default:
@@ -397,14 +402,13 @@ export class LoginWorkflowService {
     var onboardStep = validateResp.object.onboardStep
     if (this.userPermission == 1) {
       if (onboardStep < 6) {
-        this.router.navigateByUrl('/user-setup')
+        this.router.navigateByUrl('/user-setup');
       } else {
         if (status != 'No-active-paln') {
           this.successfullloginState(token, returnUrl, url)
         } else {
           this.billingstate(returnUrl, token)
         }
-
       }
     } else {
       if (onboardStep < 5) {
@@ -445,6 +449,7 @@ export class LoginWorkflowService {
   async successfullloginState(token: any, returnUrl: any, url: any): Promise<void> {
     // Check if `retriveInfo` returns true before proceeding
     const infoRetrieved = await this.retriveInfo(token);
+    console.log(infoRetrieved);
     if (infoRetrieved) {
       this.submitButton.next(false);
       if (token && returnUrl && returnUrl !== '') {

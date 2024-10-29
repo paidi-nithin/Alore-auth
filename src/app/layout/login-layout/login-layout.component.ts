@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { UserInfoService } from 'src/app/service/userInfo.service';
 
 @Component({
   selector: 'app-login-layout',
@@ -8,11 +8,18 @@ import { Router } from '@angular/router';
 })
 export class LoginLayoutComponent implements OnInit {
 
-  constructor(
-    private router: Router,
-  ) { }
+  // Variables to store user information
+  userName = "Anonymous User";
+  userId = "anonymous";
+  emailId = "";
+
+  constructor(private userInfoService: UserInfoService) {}
 
   ngOnInit(): void {
+   
   }
 
+ 
+
+ 
 }

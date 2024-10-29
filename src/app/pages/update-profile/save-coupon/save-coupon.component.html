@@ -59,13 +59,15 @@
         </div>
 
         <div class="bottom-holder">
-            <button (click)="saveCoupon('save')" class="save_btn" [disabled]="!formControl.get('couponName')?.valid">
+            <button (click)="saveCoupon('save')" class="save_btn" [disabled]="!formControl.get('couponName')?.valid || couponLoader">
                 <div *ngIf="couponLoader" class="spinner localbutton-spinner"></div>
                 <span *ngIf="!couponLoader">Apply coupon</span>
             </button>
-            <button *ngIf="data.calledFrom != 'signup-Process'" (click)="openBillingPopup('skip')"
-                class="save_btn_secondary" style="margin-left: 20px;">I don't
-                have coupon
+            <button [disabled]="removeCouponLoader"  *ngIf="data.calledFrom != 'signup-Process'" (click)="openBillingPopup('skip')"
+                class="save_btn_secondary"  style="margin-left: 24px; width: 168px;">
+                <div *ngIf="removeCouponLoader" class="spinner localbutton-spinner"></div>
+                <span *ngIf="!removeCouponLoader">I don't have coupon</span>
+              
             </button>
 
 

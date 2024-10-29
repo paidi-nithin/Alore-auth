@@ -118,7 +118,7 @@ export class BillingAddressComponent implements OnInit {
     this.Amount = this.plandetails.plandetailsObject.planAmount
     this.planId = this.plandetails.plandetailsObject.planId;
     this.returnUrl = localStorage.getItem('returnUrl') || '';
-    this.openCoupon()
+    // this.openCoupon()
 
     this.getCardDetails();
     this.getTeamList();
@@ -156,6 +156,8 @@ export class BillingAddressComponent implements OnInit {
 
 
       }
+
+      this.getCardDetails()
 
     })
   }
@@ -435,8 +437,9 @@ export class BillingAddressComponent implements OnInit {
   getCardDetails(): void {
     this.getDetailsLoader = true
     this.billingService.retrivebillingAddress().subscribe((resp: any) => {
-
-      this.retriveCoupon()
+      
+      this.getDetailsLoader = false
+      // this.retriveCoupon()
 
       if (resp.responseCodeJson.code == 200) {
         const userobject = resp.object;
@@ -479,12 +482,16 @@ export class BillingAddressComponent implements OnInit {
         if (environment.validCoupons.includes(this.coupOnName?.toLowerCase())) {
           this.discountPercentage = '100%'
           this.hidecardDetails = true;
+        } else{
+        this.cardForm.get('coupOnCode')?.setValue('')
 
-
-
+          this.hidecardDetails = false;
         }
         this.checkForCoupOn()
 
+      } else{
+        this.cardForm.get('coupOnCode')?.setValue('')
+        this.hidecardDetails = false;
       }
     })
 
@@ -492,6 +499,7 @@ export class BillingAddressComponent implements OnInit {
 
   getTeamList() {
     this.userService.getUserData().subscribe((resp: any) => {
+     
       if (resp.responseCodeJson.code === 200) {
         this.teamLength = resp.list.length
         this.checkForCoupOn()

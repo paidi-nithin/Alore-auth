@@ -12,7 +12,6 @@ export class UserSetupNotificationService {
   constructor() { }
 
   addNotification(title : string, message : string, status : string, timeout ?: number){
-    console.log(message,title)
     const currentNotification = this.toastNotificationList.value
     const messageData:IDashBoardNotification = {
       expired : false,

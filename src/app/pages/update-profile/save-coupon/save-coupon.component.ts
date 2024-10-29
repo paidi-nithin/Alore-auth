@@ -29,6 +29,7 @@ export class SaveCouponComponent implements OnInit {
   discount: string = '';
   noOfUsers: any;
   returnUrl: string = '';
+  removeCouponLoader:any = false;
   // discountInNumber:number = 0;
   couponLoader: any = false;
   retriveLoader:any=false;
@@ -50,7 +51,7 @@ export class SaveCouponComponent implements OnInit {
   ngOnInit(): void {
     this.returnUrl = localStorage.getItem('returnUrl') || '';
     this.getUsersList()
-    this.retriveCoupon()
+    // this.retriveCoupon()
 
     this.fullPrice = this.data.totalAmount;
   }
@@ -85,7 +86,7 @@ export class SaveCouponComponent implements OnInit {
         this.discount = resp.object;
         let discountInNumber = parseFloat(this.discount.replace('%', ''));
         this.discountedPrice = this.data.totalAmount - (this.data.totalAmount * (discountInNumber / 100));
-
+        console.log('discountedPrice', this.discountedPrice);
         if (resp.object == '100%' && this.formControl.value.couponName.toLowerCase() != 'alr90d') {
           // redirect to creds
           if(this.data.openBillingAddress != false){
@@ -132,6 +133,7 @@ export class SaveCouponComponent implements OnInit {
   openBillingPopup(action: string) {
     if(this.data.openBillingAddress != false){
       this.data = action == 'save' ? parseInt(this.discountedPrice) : parseInt(this.fullPrice);
+     
       this.dialogRefCoupon.close({
         couponName:this.formControl.value.couponName,
         discount:this.discount
@@ -146,17 +148,22 @@ export class SaveCouponComponent implements OnInit {
           showsave:false
          }
       })
-
       dialogRef.afterClosed().subscribe(result => {
         this.paymentService.callPlanMethod()
   
       });
 
     } else{
-      this.dialogRefCoupon.close({
-        couponName:this.formControl.value.couponName,
-        discount:this.discount
-      });
+      this.removeCouponLoader = true;
+      this.paymentService.deleteCouponCode().subscribe((res: any) => {
+        this.removeCouponLoader = false;
+        this.dialogRefCoupon.close();
+       
+      })
+
+      
+     
+
 
     }
    

@@ -9,6 +9,8 @@ import { CommonService } from '../common.service';
 import { NotificationService } from '../notification.service';
 import { Router } from '@angular/router';
 import { LoginWorkflowService } from '../login-workflow.service';
+import { MatDialog } from '@angular/material/dialog';
+import { NotificationEnum } from 'src/app/model/notification-enum';
 
 /** Pass untouched request through to the next request handler. */
 @Injectable()
@@ -20,7 +22,8 @@ export class HttpConfigInterceptor implements HttpInterceptor {
     private commonService: CommonService,
     private notificationSerivce: NotificationService,
     private route: Router,
-    private loginService:LoginWorkflowService
+    private loginService:LoginWorkflowService,
+    private matDialog: MatDialog
   ){}
 
   ngOnInit():void{
@@ -55,6 +58,7 @@ export class HttpConfigInterceptor implements HttpInterceptor {
             return event;
         }),
         catchError((error: HttpErrorResponse) => {
+          this.matDialog.closeAll();
           if (error?.error?.status === 403  || error?.error?.error === 'Forbidden') {
             const returnUrl = localStorage.getItem('returnUrl') || '';
             if (returnUrl != '' && returnUrl) {
@@ -63,7 +67,13 @@ export class HttpConfigInterceptor implements HttpInterceptor {
               this.route.navigate(['']);
             }
             localStorage.clear();
-          } 
+          } else if (error?.status == 500) {
+            this.notificationSerivce.addNotification(
+              'Something went wrong. Please raise a support request.',
+              'error',
+              NotificationEnum.DANGER
+            );
+          }
             return throwError(error);
         })
     );

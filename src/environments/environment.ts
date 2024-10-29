@@ -16,7 +16,7 @@ export const environment = {
     skKey:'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'
 
   },
-  validCoupons: ['dfy2023', 'btt2023', 'masteroaug'],
+  validCoupons: ['dfy2023', 'btt2023', 'masteroaug','tan30d'],
 
 
   

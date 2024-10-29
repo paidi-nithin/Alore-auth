@@ -38,6 +38,7 @@ import { OrganizationInfoComponent } from './user-set-up/organization-info/organ
 import { UserDetailsCollectionLayoutComponent } from '../layout/user-details-collection-layout/user-details-collection-layout.component';
 import { ProductsComponent } from './user-set-up/products/products.component';
 import { UserapprovalsdashboarddataComponent } from './dashboard/userapprovalsdashboarddata/userapprovalsdashboarddata.component';
+import { ErrorScreenComponent } from './error-screen/error-screen.component';
 
 const routes: Routes = [
   {
@@ -220,6 +221,12 @@ const routes: Routes = [
      
       
     ]
+
+  },
+
+  {
+    path: '500',
+    component:ErrorScreenComponent
 
   },
 

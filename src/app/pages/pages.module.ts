@@ -79,6 +79,7 @@ import { ActivePlanComponent } from './user-set-up/active-plan/active-plan.compo
 import { OrganizationInfoComponent } from './user-set-up/organization-info/organization-info.component';
 import { ProductsComponent } from './user-set-up/products/products.component';
 import { UserapprovalsdashboarddataComponent } from './dashboard/userapprovalsdashboarddata/userapprovalsdashboarddata.component';
+import { ErrorScreenComponent } from './error-screen/error-screen.component';
 
 
 @NgModule({
@@ -153,6 +154,7 @@ import { UserapprovalsdashboarddataComponent } from './dashboard/userapprovalsda
     OrganizationInfoComponent,
     ProductsComponent,
     UserapprovalsdashboarddataComponent,
+    ErrorScreenComponent,
 
     
    
@@ -170,7 +172,7 @@ import { UserapprovalsdashboarddataComponent } from './dashboard/userapprovalsda
     
     
     
-    NgxStripeModule.forRoot(environment.stripe.publicKey)
+    NgxStripeModule.forRoot(environment.stripe.publicKey),
    
   ],
   providers: [

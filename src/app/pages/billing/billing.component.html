@@ -20,7 +20,7 @@
     <div class="header-wraper">
 
     </div>
-    <div class="form-data-structure">
+    <div class="form-data-structure" style="position: relative; top: 53px;">
 
       <p class="tag" [ngClass]="{'custom-label':planTypeFlag}">Monthly</p>
       <form class="mb-20" [formGroup]="PlansTypeFromControl">
@@ -35,7 +35,7 @@
 
     </div>
 
-    <div class="category-body-wraper self-styles">
+    <div class="category-body-wraper self-styles mt-60">
 
       <div class="category medium_Primary_Tooltip" *ngFor="for let each of categories ">
         <p>{{each.name}}</p>
@@ -52,11 +52,12 @@
   </div>
 
   <div class="features-holder">
-    <div class="features-col " *ngFor="let each of plans; let i = index" [ngClass]="{
+    <div class="features-col  active-popular-class-sm" *ngFor="let each of plans; let i = index" [ngClass]="{
       'active-popular-class-sm': each.ActivePlan,
       'most-popular-class': i === 1
     }" style="align-items: center;">
-      <div class="header-wraper">
+      <div class="header-wraper" [ngClass]="{
+        'activetag-header-adjustment': each.ActivePlan && !each.mostpopular}" >
 
         <!-- <div class="most-popular-tag" *ngIf="each.mostpopular">
           <p>MOST POPULAR</p>
@@ -66,12 +67,12 @@
           <p>MOST POPULAR</p>
 
         </div> -->
-        <div class="most-popular-tag" *ngIf="each.mostpopular && !each.ActivePlan">
+        <div class="most-popular-tag" *ngIf="each.mostpopular">
           <p>MOST POPULAR</p>
 
         </div>
-        <div class="active-tag tag-adjustment" style="height: 27px; " *ngIf="each.ActivePlan">
-          <p>ACTIVE PLAN</p>
+        <div class="active-tag tag-adjustment" style="height: 27px; " >
+          <p style="color: transparent !important;">ACTIVE PLAN</p>
         </div>
         <div class="most-popular-tag most-popular-hide" style="height: 27px; margin-bottom: 15px; "
           *ngIf="!each.mostpopular && !each.ActivePlan">
@@ -91,14 +92,14 @@
 
       </div>
 
-      <div class="category-body-wraper ">
+      <div class="category-body-wraper mt-60">
 
         <div class="category status" *ngFor="for let eachcheck of each.planDetails ">
-          <img *ngIf="eachcheck.status == 'check'&& each.mostpopular == false && each.ActivePlan  == false"
+          <img *ngIf="eachcheck.status == 'check'&& each.mostpopular == false "
             src="../../../assets/icons/new-layout-Icons/tick-mark.svg" />
-          <img *ngIf="eachcheck.status != 'check' && each.mostpopular == false && each.ActivePlan  == false"
+          <img *ngIf="eachcheck.status != 'check' && each.mostpopular == false "
             src="../../../assets/icons/new-layout-Icons/cross.svg" />
-          <div *ngIf="eachcheck.status == 'check' && (each.mostpopular == true ||  each.ActivePlan  == true)"
+          <div *ngIf="eachcheck.status == 'check' && (each.mostpopular == true )"
             src="../../../assets/icons/new-layout-Icons/cross.svg">
             <div class="tick-mark">
               <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -140,7 +141,7 @@
         </button>
 
         <button class="primary_Normal_Button_Blue" *ngIf="each.ActivePlan"
-          [ngStyle]="{'background-color': each.mostPopular ? '#1BD2A4 ' : 'var(--alore-main-blue) !important'}"
+          [ngStyle]="{'background-color': !each.mostPopular ? '#1BD2A4 !important ' : 'var(--alore-main-blue) !important'}"
           (click)="openreifirectionpopup()">
           Explore
         </button>

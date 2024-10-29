@@ -127,7 +127,6 @@ export class SetUpSidebarComponent implements OnInit, OnDestroy {
               break;
             case 4:
               this.router.navigateByUrl('/user-setup/select-plan');
-
               break;
             case 5:
               this.router.navigateByUrl('/user-setup/confirmation');
@@ -155,19 +154,10 @@ export class SetUpSidebarComponent implements OnInit, OnDestroy {
         } else {
           this.StepForSuperAdmins(onboardStep)
         }
-
-
-
-
-        // this.addtickbox for the previous steps
-
         this.checkTheBoxes(res.object.onboardStep)
 
 
-        // localStorage.setItem('setUpSideBar', JSON.stringify(this.stepsList));
-
-
-        // redirectTorespectiveStep
+        
 
       }
 
@@ -188,7 +178,6 @@ export class SetUpSidebarComponent implements OnInit, OnDestroy {
         break;
       case 4:
         this.router.navigateByUrl('/user-setup/select-plan');
-
         break;
       case 5:
         this.router.navigateByUrl('/user-setup/validate-card');
@@ -209,7 +198,7 @@ export class SetUpSidebarComponent implements OnInit, OnDestroy {
           this.stepsList[0].selected = false
 
         } else{
-        step.selected = false;
+         step.selected = false;
         }
       }
 
@@ -226,11 +215,7 @@ export class SetUpSidebarComponent implements OnInit, OnDestroy {
   checkTheBoxes(stepIndex: number) {
 
     for (let i = 0; i <= stepIndex - 1; i++) {
-
       this.stepsList[i].completed = true;
-
-
-
     }
   }
 
@@ -253,12 +238,12 @@ export class SetUpSidebarComponent implements OnInit, OnDestroy {
     // });
 
 
-    // localStorage.setItem('setUpSideBar', JSON.stringify(this.stepsList));
 
   }
 
   updateOnboardStep(index: any,source:any) {
-    this.userSettingService.UpdateOnboardStep(index).subscribe((res: any) => {
+    const isLastStep = source == "confirmation"?true:false
+    this.userSettingService.UpdateOnboardStep(index,isLastStep).subscribe((res: any) => {
       this.getUserProfile()
       if(source && source == "confirmation"){
         this.redirectToProduct()

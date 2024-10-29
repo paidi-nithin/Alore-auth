@@ -35,6 +35,7 @@ export class SsoSectionComponent implements OnInit {
 
   ngOnInit(): void {
     const url = this.route.snapshot.queryParamMap.get('returnto');
+    console.log(url)
     this.returnUrl = url || '';
     localStorage.setItem('returnUrl', this.returnUrl);
   }

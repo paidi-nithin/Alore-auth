@@ -1,13 +1,26 @@
 .create-new-campaign-base-container {
   width: 660px;
+  width: 100%;
   background: #ffffff;
   row-gap: 40px;
   display: flex;
   flex-direction: column;
   cursor: default;
+
  
   gap: 40px;
+  .data-holder{
+    width: 100% !important;
+    .input_Main_Div{
+      // width: 100% !important;
+      .interface{
+        width: 50%;
+       
 
+      }
+
+    }
+  }
 
   .header {
     display: flex;
@@ -917,4 +930,93 @@
     width: 100px !important;
     
   }
+}
+
+::ng-deep{
+  .mat-select-panel {
+    border: 2px solid var(--alore-main-blue) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 8px 12px #00000014, 0 4px 48px #00000014;
+    padding: 10px 5px 10px 5px;
+    scrollbar-color: var(--alore-main-blue) #e4e4e4;
+    scrollbar-width: thin;
+    position: relative;
+    top: 52px;
+    min-width: calc(96% + 32px) !important;
+    left: 6px;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+  
+  .mat-option.mat-active {
+  
+    background: var(--alore-main-blue) !important;
+    color: white !important;
+    font-family: 'Inter';
+    font-size: 14px !important;
+  }
+  
+  .mat-option:hover:not(.mat-option-disabled),
+  .mat-option:focus:not(.mat-option-disabled) {
+    /* background: rgba(0, 0, 0, 0.04); */
+    background: var(--alore-hover-alt);
+    color: var(--alore-main-blue);
+  }
+  
+  .mat-option {
+    border-radius: 5px;
+  }
+  
+  
+  }
+ 
+
+}
+
+
+.data-holder{
+  ::ng-deep.mat-select-arrow {
+    background-image: url('../../../assets/icons/drop-down.svg');
+    background-size: cover;
+    width: 21px !important;
+    height: 12px !important;
+    transition: transform 0.3s ease; // Smooth rotation transition
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    margin-top: 11px;
+  }
+}
+.input_Main_Div{
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+ 
+}
+
+@media screen and (max-width: 1735px) {
+  .input_Main_Div{
+    flex-direction: column;
+    gap: 8px;
+    width: 550px !important;
+   
+  }
+  .vertical-line{
+    display: none;
+  }
+  .interface{
+    width: 100% !important;
+  }
+ 
+}
+
+.vertical-line {
+  border: 1px solid #18181833;
+
+  height: auto;
+  gap: 0px;
+  border: 1px 0px 0px 0px;
+  transform: rotate(0deg);
+
+
+
 }

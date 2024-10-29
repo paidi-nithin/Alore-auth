@@ -13,7 +13,10 @@ export class UserSetUpLayoutComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    console.log('this.router',this.router)
+    // console.log('this.router',this.router)
   }
+
+ 
+
 
 }

@@ -85,7 +85,7 @@ export class ValidateCardDetailsComponent implements OnInit {
   hidecardDetails: any = false;
   selectedPlanData: any;
   paymentloader: any = false;
-  couponapplied:any=false;
+  couponapplied: any = false;
 
   constructor(
     private fb: FormBuilder,
@@ -150,7 +150,8 @@ export class ValidateCardDetailsComponent implements OnInit {
     });
     dialog.afterClosed().subscribe((res: any) => {
       if (res) {
-        this.coupOnName = res.couponName;
+
+        this.coupOnName = res?.couponName;
         this.couponapplied = true;
         this.discountPercentage = res.discount;
         this.getCardDetails()
@@ -159,8 +160,9 @@ export class ValidateCardDetailsComponent implements OnInit {
           this.hidecardDetails = true;
           this.next();
         }
-
-
+      } else {
+        this.cardForm.get('coupOnCode')?.setValue('')
+        this.getCardDetails()
       }
 
     })
@@ -181,9 +183,7 @@ export class ValidateCardDetailsComponent implements OnInit {
 
       }
       this.hidecardDetails = false
-
     }
-
   }
 
   onSubmit(): void {
@@ -192,10 +192,10 @@ export class ValidateCardDetailsComponent implements OnInit {
       Object.values(this.cardForm.controls).forEach(control => {
         control.markAsTouched();
       });
-      
+
 
     } else {
-      if(!this.couponapplied && this.cardForm.get('coupOnCode')){
+      if (!this.couponapplied && this.cardForm.get('coupOnCode')) {
         this.applycoupon()
       }
       this.SaveBillingInfo()
@@ -204,12 +204,14 @@ export class ValidateCardDetailsComponent implements OnInit {
     }
   }
 
-  applycoupon(){
+  applycoupon() {
     let data = {
       couponName: this.cardForm.get('coupOnCode')?.value,
       planId: this.selectedPlanData.planId,
     }
-    this.billingService.saveCoupon(data).subscribe((res:any) =>{})
+    if (this.cardForm.get('coupOnCode')?.value.length > 0) {
+      this.billingService.saveCoupon(data).subscribe((res: any) => { })
+    }
   }
   // step-1
   // saving billing info
@@ -252,6 +254,8 @@ export class ValidateCardDetailsComponent implements OnInit {
         }
       }
 
+    },  (error) => {
+      this.handleBillingError(error)
     })
 
   }
@@ -328,6 +332,8 @@ export class ValidateCardDetailsComponent implements OnInit {
         this.createPaymentIntent()
       }
 
+    } , (error) => {
+      this.handleBillingError(error)
     })
 
   }
@@ -349,6 +355,8 @@ export class ValidateCardDetailsComponent implements OnInit {
       this.clientSecret = resp.object;
       this.confirmingCardPayment()
 
+    }, (error) => {
+      this.handleBillingError(error)
     })
   }
 
@@ -379,7 +387,7 @@ export class ValidateCardDetailsComponent implements OnInit {
       },
     }).subscribe(
       (res: any) => {
-        if (res.paymentIntent && res.paymentIntent.status === "succeeded") {
+        if (res.paymentIntent && res.paymentIntent.status == "succeeded") {
           this.errorMsg = '';
           this.paymentStatus = 'Payment In Progress';
           confirmIntentPayload.status = 1;
@@ -425,7 +433,11 @@ export class ValidateCardDetailsComponent implements OnInit {
         this.next()
       }
       // this.rediectToChkCredential()
-    })
+    },
+    (error) => {
+     this.handleBillingError(error)
+    }
+  )
   }
 
 
@@ -443,13 +455,14 @@ export class ValidateCardDetailsComponent implements OnInit {
   getCardDetails(): void {
     this.getDetailsLoader = true
     this.billingService.retrivebillingAddress().subscribe((resp: any) => {
-     
-      this.retriveCoupon()
+      this.getDetailsLoader = false
+
+      // this.retriveCoupon()
 
       if (resp.responseCodeJson.code == 200) {
         const userobject = resp.object;
 
-        if(userobject){
+        if (userobject) {
           this.cardForm.patchValue({
             FullName: userobject?.firstName,
             Address1: userobject?.address,
@@ -462,18 +475,15 @@ export class ValidateCardDetailsComponent implements OnInit {
           this.coupOnName = userobject?.couponName
 
         }
-              
 
-
-        
-       
-
-        // Manually trigger change detection after patching values
         this.cdr.detectChanges();
       } else {
-        this.openCoupon();
+        // this.openCoupon();
       }
-    });
+    },(error) => {
+      this.handleBillingError(error)
+    }
+  );
   }
 
   retriveCoupon() {
@@ -487,13 +497,20 @@ export class ValidateCardDetailsComponent implements OnInit {
         if (environment.validCoupons.includes(this.coupOnName?.toLowerCase())) {
           this.discountPercentage = '100%'
           this.hidecardDetails = true;
-          
-
+        } else {
+          this.hidecardDetails = false;
         }
         this.checkForCoupOn()
 
+      } else {
+        this.hidecardDetails = false;
+
       }
-    })
+    },
+  (error) => {
+        this.handleBillingError(error)
+      }
+    )
 
   }
 
@@ -501,16 +518,22 @@ export class ValidateCardDetailsComponent implements OnInit {
     this.userService.getUserData().subscribe((resp: any) => {
       if (resp.responseCodeJson.code === 200) {
         this.teamLength = resp.list.length
-        this.checkForCoupOn()
-        this.openCoupon()
+        // this.checkForCoupOn()
+        // this.openCoupon()
       }
     })
 
   }
 
 
-
-
+  private handleBillingError(message: string) {
+    this.paymentloader = false;
+    this.notificationService.addNotification(
+      'Something went wrong. Please raise a support request.',
+      'error',
+      NotificationEnum.DANGER
+    );
+  }
 
 
 }

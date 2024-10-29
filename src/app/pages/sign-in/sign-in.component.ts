@@ -43,7 +43,8 @@ export class SignInComponent implements OnInit {
   changeInvalid: boolean = false;
   validToken: any;
   checkNewUser: any;
-  AddingnewAccount: any
+  AddingnewAccount: any;
+  ValidateToken: any
 
   verifiedEmailCheck: any;
 
@@ -73,7 +74,7 @@ export class SignInComponent implements OnInit {
     } else if (delUrl?.includes('campaign')) {
       localStorage.clear();
       window.location.href = 'https://campaign.alore.io/login'
-    } else if (delUrl?.includes('camp-test')){
+    } else if (delUrl?.includes('camp-test')) {
       localStorage.clear()
       window.location.href = 'https://camp-test.alore.io/login'
     }
@@ -111,7 +112,7 @@ export class SignInComponent implements OnInit {
 
     }
 
-    
+
 
     const emailControl = this.formControl.controls['email']
     emailControl.valueChanges.subscribe((value: string) => {
@@ -159,9 +160,10 @@ export class SignInComponent implements OnInit {
     this.authService.verifyUserEmail(this.headerToken, email).subscribe((resp: any) => {
       if (resp.length >= 1) {
         this.verifiedEmailCheck = resp[0].emailVerified;
-        this.loginWorkflow.submitButton.next(false);
+
         this.signIn()
       } else {
+        this.loginWorkflow.submitButton.next(false)
         this.notificationService.addNotification(
           'Oops! Looks like you need to Sign-Up',
           'warning',
@@ -179,9 +181,16 @@ export class SignInComponent implements OnInit {
 
   signIn() {
     this.loginWorkflow.submitButton.next(true)
+    if (this.verifiedEmailCheck == false) {
+
+      this.loginWorkflow.submitButton.next(false);
+
+
+    }
     this.authService.signIn(this.formControl.value).subscribe(
       (resp) => {
         if (resp?.access_token) {
+          this.ValidateToken = resp.access_token;
           const usrCompObj = {
             token: btoa(resp?.access_token)
           }
@@ -193,21 +202,7 @@ export class SignInComponent implements OnInit {
             btoa(resp.access_token),
             this.returnUrl,
           );
-          // this.validToken = btoa(resp.access_token);
-          // this.authService.userDetailCheck(btoa(resp.access_token)).subscribe((resp: any) => {
-          //   // debugger;
-          //   // this.checkNewUser = resp.object;
-          //   if (resp.responseCodeJson.code == 409) {
-          //     this.checkNewUser = resp.object.userDetails
-          //   }
 
-          //   // if (this.checkNewUser)
-          //   if (!this.checkNewUser) {
-          //     // this.openUpdateProfile();
-
-          //   }
-
-          // });
         } else {
           this.loginWorkflow.submitButton.next(false)
           this.triggerFormError(
@@ -249,7 +244,6 @@ export class SignInComponent implements OnInit {
 
 
   openUpdateProfile() {
-    // this.dialogStateService.setDialogState(true);
     const dialog = this.dialog.open(UpdateProfileComponent, {
       backdropClass: 'backdrop-background',
       disableClose: false
@@ -393,6 +387,27 @@ export class SignInComponent implements OnInit {
       disableClose: true
 
     });
+  }
+
+  resendtheVerifiyEmial() {
+    this.authService.sendEmailVerification(btoa(this.ValidateToken)).subscribe((resp => {
+      if (resp.code === 200) {
+        this.verifiedEmailCheck = true;
+        this.notificationService.addNotification(
+          'Verification email has been sent successfully!',
+          'success',
+          NotificationEnum.SUCCESS
+        );
+      } else {
+        this.notificationService.addNotification(
+          'Failed to resend verification email. Please try again.',
+          'error',
+          NotificationEnum.DANGER
+        );
+      }
+
+
+    }));
   }
 
 

@@ -18,13 +18,13 @@ export class SideMenuComponent implements OnInit {
       name: 'Blaze',
       icon: 'send',
       link: 'https://blaze.alore.io/',
-      loader:false
+      loader: false
     },
     {
       name: 'Campaign',
       icon: 'document',
       link: 'https://campaign.alore.io/',
-      loader:false
+      loader: false
     },
     // {
     //   name: 'Table',
@@ -47,63 +47,67 @@ export class SideMenuComponent implements OnInit {
   ];
 
   isProfileLoaded: boolean = false;
-  userImage =  "";
+  userImage = "";
   isUserImagePresent: boolean = false;
   userInitials = "";
-  
+
   constructor(
     public layoutService: LayoutService,
     public loginWorkflow: LoginWorkflowService,
     private router: Router,
     private commonService: CommonService,
-    private authService :AuthService
+    private authService: AuthService
   ) { }
 
   ngOnInit(): void {
     this.commonService.getUserProfileImage().subscribe((resp: any) => {
       //  console.log('response in sidebar: ',resp); 
-      if(resp.responseCodeJson.code === 200){
+      if (resp.responseCodeJson.code === 200) {
         this.userImage = resp.object.profilePicture;
 
-        if(this.userImage != ""){
-            this.isUserImagePresent = true;
+        if (this.userImage != "") {
+          this.isUserImagePresent = true;
         }
 
-        else{
-            this.userInitials = resp.object.firstName.charAt(0) + resp.object.lastName.charAt(0);
+        else {
+          this.userInitials = resp.object.firstName.charAt(0) + resp.object.lastName.charAt(0);
         }
-        
+
         this.isProfileLoaded = true;
       }
     })
+
+    
+
+    
   }
 
   get getNavStatus() {
     let bool: Boolean = this.layoutService.sidebar.value;
     return bool;
   }
-  
-  toggleSidebar(){
+
+  toggleSidebar() {
     this.layoutService.updateSidebarStatus(!this.getNavStatus)
   }
-  
-  redirectToUrl(item:any) {
+
+  redirectToUrl(item: any) {
     const url = item.link
-    for (let each of this.menuItem){
-      if(each.name == item.name){
+    for (let each of this.menuItem) {
+      if (each.name == item.name) {
         each.loader = true
-      } else{
+      } else {
         each.loader = false
       }
     }
-    const token =  JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
-    if(url.includes('campaign')){
-      this.loginWorkflow.validateUser(token,'campaign.alore.io');
+    const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token
+    if (url.includes('campaign')) {
+      this.loginWorkflow.validateUser(token, 'campaign.alore.io');
 
-    }else if(url.includes('blaze')){
-      this.loginWorkflow.validateUser(token,'blaze.alore.io');
+    } else if (url.includes('blaze')) {
+      this.loginWorkflow.validateUser(token, 'blaze.alore.io');
 
-    } else{
+    } else {
       window.location.href = url;
     }
     setTimeout(() => {
@@ -112,7 +116,7 @@ export class SideMenuComponent implements OnInit {
       }
     }, 5000);
   }
-  
+
   doLogout() {
     const alert = this.commonService.openAlertDialog(
       'You are attempting to log out of Campaign',
@@ -121,28 +125,28 @@ export class SideMenuComponent implements OnInit {
       '',
       'Log out'
     );
-    alert.afterClosed().subscribe((result : boolean) => {
+    alert.afterClosed().subscribe((result: boolean) => {
       if (result) {
         let token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
-        this.authService.saveActivity(1,token).subscribe((resp:any) =>{
+        this.authService.saveActivity(1, token).subscribe((resp: any) => {
           this.loginWorkflow.submitButton.next(false)
-          if(resp.responseCodeJson.code == 200){
+          if (resp.responseCodeJson.code == 200) {
             localStorage.clear();
             this.router.navigateByUrl('');
 
           }
         })
-        
+
       }
     })
   }
 
-  userProfile(){
+  userProfile() {
     // this.router.navigate(['userProfile'])
     this.router.navigateByUrl('/userProfile')
   }
 
   getIcon(type: string): string {
-    return '../../../assets/icons/icon-'+type+'.svg';
+    return '../../../assets/icons/icon-' + type + '.svg';
   }
 }

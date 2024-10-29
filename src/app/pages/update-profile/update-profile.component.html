@@ -25,54 +25,64 @@
             </div>
         </div>
         <div *ngIf="!getDataLoader">
-            <form [formGroup]="userData" class="body">
-                <section class="input_Main_Div">
-                    <div class="form-holder">
-                        <p> First Name *</p>
-                        <mat-form-field floatLabel="never" class="search-user" appearance="outline">
-                            <input matInput formControlName="firstName" placeholder="Enter your First Name "
-                                aria-label="State">
-                        </mat-form-field>
-                    </div>
-                    <div class="form-holder">
-                        <p> Last Name *</p>
-                        <mat-form-field floatLabel="never" class="search-user" appearance="outline">
-                            <input matInput formControlName="lastName" placeholder="Enter your Last Name * "
-                                aria-label="State">
-                        </mat-form-field>
-                    </div>
-                    <div class="form-holder">
-                        <p> Job Title</p>
-                        <mat-form-field floatLabel="never" class="search-user" appearance="outline">
-                            <input matInput formControlName="jobTitle" placeholder="Enter your Job title "
-                                aria-label="State">
-                        </mat-form-field>
-                    </div>
-                    <div class="dismisable_alert">
+            <form [formGroup]="userData" class="body data-holder">
+                <section class="input_Main_Div ">
 
-                        <div class="dismisable_contnet">
-
-                            <p>Profile Picture</p>
-
+                    <div class="interface">
+                        <div class="form-holder">
+                            <p> First Name *</p>
+                            <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                                <input matInput formControlName="firstName" placeholder="Enter your First Name "
+                                    aria-label="State">
+                            </mat-form-field>
+                        </div>
+                        <div class="form-holder">
+                            <p> Last Name *</p>
+                            <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                                <input matInput formControlName="lastName" placeholder="Enter your Last Name * "
+                                    aria-label="State">
+                            </mat-form-field>
+                        </div>
+                        <div class="form-holder">
+                            <p> Job Title</p>
+                            <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                                <input matInput formControlName="jobTitle" placeholder="Enter your Job title "
+                                    aria-label="State">
+                            </mat-form-field>
                         </div>
                     </div>
-                    <div class="file-uploader-container">
-
-                        <div>
-                            <input type="file" class="file-input" (change)="onFileSelected($event)">
-                            <div class="upload-desc">
-                                <img *ngIf="!isImageUploaded" src="../../../assets/icons/upload_file_icon.svg" alt="">
-                                <img *ngIf="isImageUploaded" width="90" height="90" src={{img}} alt="">
-                                <div class="image-upload-container">
-                                    <p class="text-upload" *ngIf="!isImageUploaded">Drag and Drop your file</p>
-                                    <p class="text-upload" *ngIf="!isImageUploaded">or</p>
-                                    <p class="text-upload" *ngIf="!isImageUploaded"> Click <span>here</span> to browse
-                                    </p>
-                                </div>
-                            </div>
+                    <div class="vertical-line"></div>
+                    <div class="interface">
+                        <div class="form-holder">
+                            <p>Where did you hear about us?*</p>
+                            <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                                <mat-select formControlName="referralSource" placeholder="Where did you hear about us?"
+                                    class="mat-select-panel-local-styles" (selectionChange)="onReferralSourceChange()">
+                                    <mat-option *ngFor="let option of referralOptions" [value]="option.value">
+                                        {{option.display}}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
                         </div>
 
+                        <div class="form-holder" *ngIf="userData?.get('referralSource').value === 'other'">
+                            <p>Please specify:</p>
+                            <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                                <input matInput formControlName="otherReferralSource"
+                                    placeholder="Where did you find us?">
+                            </mat-form-field>
+                        </div>
+                        <div class="form-holder">
+                            <p>Company Name*</p>
+                            <mat-form-field floatLabel="never" class="search-user" appearance="outline">
+                                <input matInput formControlName="companyName" placeholder="Enter your company Name "
+                                    aria-label="State">
+                            </mat-form-field>
+                        </div>
                     </div>
+
+
+                    
 
                     <svg style="display: none;">
                         <symbol id="success">
@@ -88,17 +98,42 @@
                     </svg>
 
 
-                    <div class="next_Button_Div">
-                        <button (click)="submit()" class="primary_Normal_Button_Blue width_ex_sml"
-                            [disabled]="!userData.valid">
-                            <div class="spinner" *ngIf="saveLoader"></div>
-                            <span *ngIf="!saveLoader"> Save</span>
-                        </button>
 
+                </section>
+                <div class="dismisable_alert">
 
+                    <div class="dismisable_contnet">
+
+                        <p>Profile Picture</p>
 
                     </div>
-                </section>
+                </div>
+                <div class="file-uploader-container">
+
+                    <div>
+                        <input type="file" class="file-input" (change)="onFileSelected($event)">
+                        <div class="upload-desc">
+                            <img *ngIf="!isImageUploaded" src="../../../assets/icons/upload_file_icon.svg" alt="">
+                            <img *ngIf="isImageUploaded" width="90" height="90" src={{img}} alt="">
+                            <div class="image-upload-container">
+                                <p class="text-upload" *ngIf="!isImageUploaded">Drag and Drop your file</p>
+                                <p class="text-upload" *ngIf="!isImageUploaded">or</p>
+                                <p class="text-upload" *ngIf="!isImageUploaded"> Click <span>here</span> to browse
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="next_Button_Div">
+                    <button (click)="submit()" class="primary_Normal_Button_Blue width_ex_sml"
+                        [disabled]="!userData.valid">
+                        <div class="spinner" *ngIf="saveLoader"></div>
+                        <span *ngIf="!saveLoader"> Save</span>
+                    </button>
+
+
+
+                </div>
             </form>
         </div>
 
@@ -119,3 +154,5 @@
     </div>
 
 </div>
+
+<!-- <img src = "../../../assets/icons/drop-down.svg"/> -->
