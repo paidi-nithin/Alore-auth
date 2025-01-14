@@ -69,9 +69,17 @@ export class SignInComponent implements OnInit {
     // checking for deleting the credentilas;
     const delUrl = this.route.snapshot.queryParamMap.get('credsDeletions');
     if (delUrl?.includes('blaze')) {
+      if (window && (window as any).fcWidget) {
+        console.log("fcwidget is cleared");
+        (window as any).fcWidget.user.clear();
+      }
       localStorage.clear();
       window.location.href = 'https://' + delUrl + '/login'
     } else if (delUrl?.includes('campaign')) {
+      if (window && (window as any).fcWidget) {
+        console.log("fcwidget is cleared");
+        (window as any).fcWidget.user.clear();
+      }
       localStorage.clear();
       window.location.href = 'https://campaign.alore.io/login'
     } else if (delUrl?.includes('camp-test')) {

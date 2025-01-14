@@ -13,6 +13,7 @@ import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { AuthService } from 'src/app/service/auth.service';
 import { Router } from '@angular/router';
 import { CancelSubscriptionConfirmationComponent } from '../billing-subsciption-info/cancel-subscription-confirmation/cancel-subscription-confirmation.component';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-billing',
@@ -21,6 +22,7 @@ import { CancelSubscriptionConfirmationComponent } from '../billing-subsciption-
   changeDetection: ChangeDetectionStrategy.Default
 })
 export class BillingComponent implements OnInit {
+  envirnomentobject:any = environment
   @Input() hideHeader: boolean | any;
   private subscription: Subscription | undefined;
   userpermission: any;
@@ -214,6 +216,7 @@ export class BillingComponent implements OnInit {
 
 
   getplan(type: any,callgetuserplanStatus?:any) {
+    this.billingLoader = true;
     this.paymentService.getPlanDetailByType(type).subscribe((response: any) => {
       this.billingLoader = false;
 
@@ -404,6 +407,16 @@ export class BillingComponent implements OnInit {
         link: '/dashboard/billing-page'
       },
     ];
+  }
+
+
+  getStrikePrice(planName: string): number {
+    const strikePrices: { [key: string]: number } = {
+      'Starter': 228,
+      'Professional': 588,
+      'Expert': 1788
+    };
+    return strikePrices[planName] || 0;
   }
 
 }

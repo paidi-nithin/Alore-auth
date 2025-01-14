@@ -17,6 +17,7 @@ export const environment = {
 
   },
   validCoupons: ['dfy2023', 'btt2023', 'masteroaug','tan30d'],
+  discount: '20%' 
 
 
   

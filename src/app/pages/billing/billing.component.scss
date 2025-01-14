@@ -318,6 +318,12 @@
       box-shadow: 0px 42px 34px 0px #5243C24B;
       border-radius: 26px;
 
+      .strike-price {
+        text-decoration: line-through;
+        color: #ffffff;
+        font-size: 16px;
+      }
+
       h1,
       p {
         color: #ffffff !important;
@@ -588,21 +594,13 @@
   // color: #ffffff !important;
   border: none !important;
   border-radius: 26px;
-  h1{
-    // color: white !important;
-  }
+ 
   .primary_Normal_Button_Blue{
     background-color: var(--alore-main-blue) !important;
     color: #ffffff !important;
   }
-  .intro-description{
-    // color: #ffffff !important;
-  }
-  .category{
-    p{
-      // color: #ffffff !important;
-    }
-  }
+  
+  
 }
 .active-tag{
      width: 121px;
@@ -1106,3 +1104,9 @@
 
 // }
 // <!-- *********************************************************** pricing-old-code-start ************************************************************* -->
+
+.strike-price {
+  text-decoration: line-through;
+  color: #18181866;
+  font-size: 16px;
+}

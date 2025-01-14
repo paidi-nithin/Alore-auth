@@ -7,6 +7,7 @@ import { LoginWorkflowService } from 'src/app/service/login-workflow.service';
 import { RedirectionDetialsComponent } from '../../billing/redirection-detials/redirection-detials.component';
 import { CommunicationService } from 'src/app/service/communication.service';
 import { Router } from '@angular/router';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-plans',
@@ -14,6 +15,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./plans.component.scss']
 })
 export class PlansComponent implements OnInit {
+  envirnomentobject:any = environment
 
  //*********************************** */ new pricing-set up end **************************
   plans:any = [
@@ -232,6 +234,21 @@ export class PlansComponent implements OnInit {
     }
     return priceWithoutDollar;
   }
+
+  getStrikePrice(planName: string): number {
+    const strikePrices: { [key: string]: number } = {
+      'Starter': 228,
+      'Professional': 588,
+      'Expert': 1788
+    };
+    return strikePrices[planName] || 0;
+  }
+
+  PlanActiveNext() {
+    this.communicationService.callingDataFromUserSetupSideBar(5)
+    this.router.navigateByUrl('/user-setup/confirmation')
+
+}
   
 
 }

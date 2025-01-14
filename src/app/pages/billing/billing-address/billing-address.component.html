@@ -92,9 +92,15 @@
                     <div class="form-holder">
                         <!-- <p>Applied Coupon</p> -->
                         <div class="coupon-display" (click)="openCoupon()">
-                            <!-- <span *ngIf="coupOnName">{{coupOnName}}</span> -->
-                            <span *ngIf="!coupOnName">I have a coupon</span>
+                           
+                            <span >I have a coupon</span>   <!--*ngIf="!coupOnName"-->
                         </div>
+                        <!-- <div class="form-holder">
+                            <p>coupOnCode</p>
+                            <mat-form-field (click)="openCoupon()" floatLabel="never" class="search-user" appearance="outline">
+                                <input matInput formControlName="coupOnCode" placeholder="coupOnCode" aria-label="State">
+                            </mat-form-field>
+                        </div> -->
                     </div>
 
 
@@ -166,7 +172,7 @@
                 </div> -->
             </div>
         </form>
-        <P class="card_error" style="text-align: left; margin-bottom: 8px;" *ngIf="coupOnName?.toLowerCase() == 'alr90d' && !getDetailsLoader">
+        <P class="card_error" style="text-align: left; margin-bottom: 8px;" *ngIf="coupOnName?.toLowerCase() == 'alr90d' && getDetailsLoader == false">
             Please note a $1 refundable amount will be charged for saving your card.</P>
         <!-- <p>Total Amount :- planAmount ({{selectedPlanData.totalAmount}}) * No.of Members({{teamLength}}) = $ {{Amount}}</p> -->
         <button class="primary_Normal_Button_Blue" type="submit" *ngIf="!paymentloader"  (click)="onSubmit()">Save</button>

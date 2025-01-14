@@ -48,7 +48,7 @@
           <td>
             <div [class.green_status]="subscriptionDetails.status === 'active'"
               [class.red_status]="subscriptionDetails.status !== 'active'">
-              {{subscriptionDetails.status}}
+              {{subscriptionDetails.status | titlecase}}
             </div>
           </td>
           <td> {{subscriptionDetails.subscriptionStartDate| date: 'dd MMM yyyy' }}</td>

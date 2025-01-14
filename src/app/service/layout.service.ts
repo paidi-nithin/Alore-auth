@@ -50,6 +50,10 @@ export class LayoutService {
     //   localStorage.clear();
     //   this.router.navigate([''])
     // }
+    if (window && (window as any).fcWidget) {
+      console.log("fcwidget is cleared");
+      (window as any).fcWidget.user.clear();
+    }
     localStorage.clear();
     this.router.navigateByUrl('login')
   }

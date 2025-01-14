@@ -66,7 +66,15 @@ export class HttpConfigInterceptor implements HttpInterceptor {
             } else {
               this.route.navigate(['']);
             }
+            const selectedPlanData = localStorage.getItem('SelectedPlanData');
+            if (window && (window as any).fcWidget) {
+              (window as any).fcWidget.user.clear();
+            }
             localStorage.clear();
+            if (selectedPlanData) {
+              const parsed_data = JSON.parse(selectedPlanData)
+              localStorage.setItem('SelectedPlanData', JSON.stringify(parsed_data));
+            }
           } else if (error?.status == 500) {
             this.notificationSerivce.addNotification(
               'Something went wrong. Please raise a support request.',

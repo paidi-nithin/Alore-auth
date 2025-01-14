@@ -5,8 +5,9 @@
     </div>
     <div class="steps-list-container-holder" *ngIf="!loader">
         <!-- <div class="steps-list-container" *ngFor="let item of stepsList; let i = index"  (click) = "goto(item)"> -->
-        <div class="steps-list-container" *ngFor="let item of stepsList; let i = index" (click)="item.completed ? goto(item) : null">
-
+            <div class="steps-list-container" *ngFor="let item of stepsList; let i = index" 
+            (click)="(item.completed || i === getNextClickableIndex()) ? goto(item) : null">
+       
             <div class="step-holder">
                 <div class="status-holder completed-status" *ngIf="item.completed && !item.selected">
                     <div class="tickmark-holder">

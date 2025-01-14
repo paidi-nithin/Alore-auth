@@ -114,6 +114,7 @@ export class BillingAddressComponent implements OnInit {
   ngOnInit(): void {
     this.countriesList = this.billingService.countries;
     this.returnUrl = localStorage.getItem('returnUrl') || '';
+    console.log( this.plandetails)
 
     this.Amount = this.plandetails.plandetailsObject.planAmount
     this.planId = this.plandetails.plandetailsObject.planId;
@@ -143,6 +144,7 @@ export class BillingAddressComponent implements OnInit {
     });
     dialog.afterClosed().subscribe((res: any) => {
       if (res) {
+        console.log(res)
         this.coupOnName = res.couponName;
         this.couponapplied = true;
         this.discountPercentage = res.discount;
@@ -152,6 +154,9 @@ export class BillingAddressComponent implements OnInit {
           this.hidecardDetails = true;
           this.next()
     
+        } else{
+          this.checkForCoupOn()
+
         }
 
 
@@ -163,12 +168,16 @@ export class BillingAddressComponent implements OnInit {
   }
 
   checkForCoupOn() {
+    this.getDetailsLoader=false
     if (environment.validCoupons.includes(this.coupOnName?.toLowerCase()) && this.discountPercentage == '100%') {
       this.hidecardDetails = true;
 
     } else {
       if (this.coupOnName?.toLowerCase() == 'alr90d') {
         this.hidecardDetails = false;
+        console.log('executed',this.coupOnName)
+
+        console.log('this.card-details',this.getDetailsLoader)
         this.Amount = 1
       } else {
         this.Amount = this.Amount * this.teamLength
@@ -182,21 +191,18 @@ export class BillingAddressComponent implements OnInit {
 
   onSubmit(): void {
     if (this.cardForm.invalid) {
-      // Mark all fields as touched to trigger validation errors
-      Object.values(this.cardForm.controls).forEach(control => {
-        control.markAsTouched();
-      });
-
-
+        Object.values(this.cardForm.controls).forEach(control => {
+            control.markAsTouched();
+        });
     } else {
-      if (!this.couponapplied && this.cardForm.get('coupOnCode')?.value) {
-        this.applycoupon()
-      }
-      this.SaveBillingInfo()
-
-
+        const couponControl = this.cardForm.get('coupOnCode');
+        if (!this.couponapplied && couponControl && couponControl.value) {
+            this.applycoupon();
+        }
+        this.SaveBillingInfo();
     }
-  }
+}
+
 
   applycoupon() {
     let data = {
@@ -245,6 +251,8 @@ export class BillingAddressComponent implements OnInit {
         }
       }
 
+    },  (error) => {
+      this.handleBillingError(error)
     })
 
   }
@@ -284,7 +292,8 @@ export class BillingAddressComponent implements OnInit {
 
         }
         else if (response.error) {
-          this.paymentStatus = ''
+          this.paymentStatus = '';
+          this.paymentloader = false;
           this.payingLoader = false;
           this.errorMsg = response.error.message || '';
         }
@@ -299,7 +308,7 @@ export class BillingAddressComponent implements OnInit {
 
     this.paymentStatus = 'saving Card Details'
     const payload = {
-      transactionAmount: '$' + this.Amount,
+      transactionAmount: '$' + this.Amount,  //this.Amount
       noOfUsers: this.teamLength,
       couponId: "",
       couponName: this.coupOnName,
@@ -321,6 +330,8 @@ export class BillingAddressComponent implements OnInit {
         this.createPaymentIntent()
       }
 
+    },  (error) => {
+      this.handleBillingError(error)
     })
 
   }
@@ -333,7 +344,7 @@ export class BillingAddressComponent implements OnInit {
 
 
     let data = {
-      amount: this.Amount,
+      amount:this.Amount ,  //this.Amount
       customerId: this.customerId
     }
 
@@ -342,6 +353,8 @@ export class BillingAddressComponent implements OnInit {
       this.clientSecret = resp.object;
       this.confirmingCardPayment()
 
+    },  (error) => {
+      this.handleBillingError(error)
     })
   }
 
@@ -405,6 +418,7 @@ export class BillingAddressComponent implements OnInit {
         confirmIntentPayload.status = 2;
         confirmIntentPayload.statusMessage = 'Error'
 
+
         this.confirmIntent(confirmIntentPayload);
 
       }
@@ -422,6 +436,8 @@ export class BillingAddressComponent implements OnInit {
 
       }
       // this.rediectToChkCredential()
+    },  (error) => {
+      this.handleBillingError(error)
     })
   }
 
@@ -454,7 +470,7 @@ export class BillingAddressComponent implements OnInit {
             country: userobject?.country
 
           });
-          this.coupOnName = userobject?.couponName
+          // this.coupOnName = userobject?.couponName
 
         }
 
@@ -511,6 +527,16 @@ export class BillingAddressComponent implements OnInit {
   close() {
     this.dialogref.close()
 
+  }
+
+   handleBillingError(message: string) {
+    console.log("Executed")
+    this.paymentloader = false;
+    this.notificationService.addNotification(
+      'Something went wrong. Please raise a support request.',
+      'error',
+      NotificationEnum.DANGER
+    );
   }
 
 

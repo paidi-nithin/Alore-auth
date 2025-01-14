@@ -119,7 +119,7 @@ export class SideMenuComponent implements OnInit {
 
   doLogout() {
     const alert = this.commonService.openAlertDialog(
-      'You are attempting to log out of Campaign',
+      'You are attempting to log out !',
       'Are you sure want to logout ?',
       true,
       '',
@@ -129,13 +129,16 @@ export class SideMenuComponent implements OnInit {
       if (result) {
         let token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
         this.authService.saveActivity(1, token).subscribe((resp: any) => {
-          this.loginWorkflow.submitButton.next(false)
+          this.loginWorkflow.submitButton.next(false);
           if (resp.responseCodeJson.code == 200) {
+            if (window && (window as any).fcWidget) {
+              console.log("fcwidget is cleared");
+              (window as any).fcWidget.user.clear();
+            }
             localStorage.clear();
             this.router.navigateByUrl('');
-
           }
-        })
+        });
 
       }
     })

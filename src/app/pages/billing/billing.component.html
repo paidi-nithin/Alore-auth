@@ -31,7 +31,7 @@
         </label>
       </form>
       <p class="tag" [ngClass]="{'custom-label':planTypeFlag == false}">Yearly</p>
-      <p class="error_State_Text">-20%</p>
+      <p class="error_State_Text">{{envirnomentobject.discount}}</p>
 
     </div>
 
@@ -57,7 +57,7 @@
       'most-popular-class': i === 1
     }" style="align-items: center;">
       <div class="header-wraper" [ngClass]="{
-        'activetag-header-adjustment': each.ActivePlan && !each.mostpopular}" >
+        'activetag-header-adjustment': each.ActivePlan && !each.mostpopular}">
 
         <!-- <div class="most-popular-tag" *ngIf="each.mostpopular">
           <p>MOST POPULAR</p>
@@ -71,7 +71,7 @@
           <p>MOST POPULAR</p>
 
         </div>
-        <div class="active-tag tag-adjustment" style="height: 27px; " >
+        <div class="active-tag tag-adjustment" style="height: 27px; ">
           <p style="color: transparent !important;">ACTIVE PLAN</p>
         </div>
         <div class="most-popular-tag most-popular-hide" style="height: 27px; margin-bottom: 15px; "
@@ -79,8 +79,12 @@
 
 
         </div>
+       
 
-        <h1>${{getplanPrice(each)}}</h1>
+        <h1>
+          <span class="strike-price" *ngIf="planTypeFlag">
+            ${{getStrikePrice(each.name)}}
+          </span>${{getplanPrice(each)}}</h1>
         <div class="plan-desciption-holder">
           <p class="Intro">{{each.name}}</p>
           <p class="For_most_businesses">{{each.description}}</p>

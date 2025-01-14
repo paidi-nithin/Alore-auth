@@ -329,4 +329,9 @@ export class SetUpSidebarComponent implements OnInit, OnDestroy {
     }
   }
 
+  getNextClickableIndex(): number {
+    const lastCompletedIndex = this.stepsList.findIndex((item:any) => !item.completed) - 1;
+    return lastCompletedIndex + 1;
+  }
+
 }

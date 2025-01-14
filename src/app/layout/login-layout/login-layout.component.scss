@@ -19,7 +19,7 @@
         grid-gap: 10px;
         gap: 10px;
         height: 100%;
-        justify-content: end;
+        justify-content: flex-end;
 
         app-toast-notification{
             &:nth-last-child(1){

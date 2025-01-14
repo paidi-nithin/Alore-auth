@@ -52,6 +52,7 @@ export class SaveCouponComponent implements OnInit {
     this.returnUrl = localStorage.getItem('returnUrl') || '';
     this.getUsersList()
     // this.retriveCoupon()
+    console.log("save this.coupOnName",this.data)
 
     this.fullPrice = this.data.totalAmount;
   }
@@ -101,6 +102,7 @@ export class SaveCouponComponent implements OnInit {
           }
          
         } else {
+          console.log('discountedPrice', this.discountedPrice);
           this.openBillingPopup(action);
 
         }
@@ -157,7 +159,10 @@ export class SaveCouponComponent implements OnInit {
       this.removeCouponLoader = true;
       this.paymentService.deleteCouponCode().subscribe((res: any) => {
         this.removeCouponLoader = false;
-        this.dialogRefCoupon.close();
+        this.dialogRefCoupon.close({
+          couponName:this.formControl.value.couponName,
+          discount:this.discount
+        });
        
       })
 

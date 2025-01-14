@@ -11,9 +11,64 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <!-- <script src="https://wchat.freshchat.com/js/widget.js"></script> -->
-  <script src='https://in.fw-cdn.com/32139237/1140920.js' chat='true'></script>
+  <script src="https://js.stripe.com/v3/"></script>
+
 
 </head>
+
+<style>
+  .chat-fc-form-outer div.fc-form a.fc-button {
+  
+  font-family: 'Inter';
+  text-decoration: none;
+}
+ .chat-fc-form-outer {
+   max-width: 370px !important;
+   font-family: 'Inter';
+   .fc-header{
+     font-family: 'Inter' !important;
+     background-color: #334BFA !important;
+     padding: 20px 15px !important;
+     font-weight: 600 !important;
+     margin-bottom: 13px;
+   }
+
+  
+   .fc-form{
+     p{
+       font-size: 14px;
+       font-family: 'Inter';
+       color: black;
+       
+     }
+     .pre-fc-field{
+       height: 60px;
+       label{
+         font-size: 14px;
+         font-family: 'Inter';
+         font-weight: 500;
+         
+       }
+       input{
+         height: 25px;
+         padding: 8px 8px;
+       }
+       
+     }
+     .pre-fc-error{
+       color: #FA336F;
+       text-align: start;
+       font-size: 13px;
+     
+       margin-top: 8px;
+
+     }
+     
+   }
+ }
+ 
+</style>
+
 
 <body>
   <app-root></app-root>
@@ -31,6 +86,68 @@
 });
 
 </script> -->
+<script>
+  window.prechatTemplate = {
+     "SubmitLabel": "Start Chat",
+     "fields": {
+         "1": {
+           "error": "Please Enter a valid first name",
+           "fieldId": "firstName",
+           "label": "First Name",
+           "required": "yes", 
+           "type": "text"
+         },
+         "2": {
+           "error": "Please Enter a valid last name",
+           "fieldId": "lastName",
+           "label": "Last Name",
+           "required": "yes",
+           "type": "text"
+         },
+         "3": {
+           "error": "Please Enter a valid Email",
+           "fieldId": "email",
+           "label": "Email",
+           "required": "yes",
+           "type": "email"
+         },
+         "4": {
+           "error": "Please Enter a valid Phone Number",
+           "fieldId": "phone",
+           "label": "Phone",
+           "required": "yes", 
+           "type": "phone"
+         },
+     },
+     "heading": "Chat with Us",
+     "mainbgColor": "#334BFA",
+     "maintxColor": "#fff",
+     "textBanner": "Let's get started. Fill in your details for personalized support."
+ };
+   window.fcSettings = {
+     onInit: function() {
+       window.fcPreChatform.fcWidgetInit(window.prechatTemplate);
+   }
+   };
+   window.fcWidgetMessengerConfig = {
+     config: {
+         content: {
+           actions: {
+               tab_chat: "Chat"
+           },
+           headers: {
+               chat: "Chat With Us"
+           }
+         },
+         cssNames: {
+           expanded: "custom_fc_expanded",
+           widget: "custom_fc_frame"
+         }
+     }
+   };
+ </script>
+<script src="https://snippets.freshchat.com/js/fc-pre-chat-form-v2.js"></script>
+<script id="freshworks-script" src='https://in.fw-cdn.com/32139237/1140920.js' chat='true' ></script>
 
 
 </body>

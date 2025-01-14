@@ -115,13 +115,15 @@ export class ValidateCardDetailsComponent implements OnInit {
     this.selectedPlanData = JSON.parse(localStorage.getItem('SelectedPlanData') || '{}');
 
     if (Object.keys(this.selectedPlanData).length === 0) {
-      let planDetails = {
-        totalAmount: 19,
-        planId: '001',
-        openBillingAddress: false
-      };
-      this.selectedPlanData = planDetails;
-      localStorage.setItem('SelectedPlanData', JSON.stringify(planDetails));
+      // let planDetails = {
+      //   totalAmount: 19,
+      //   planId: '001',
+      //   openBillingAddress: false
+      // };
+      // this.selectedPlanData = planDetails;
+      // localStorage.setItem('SelectedPlanData', JSON.stringify(planDetails));
+      this.communicationService.callingDataFromUserSetupSideBar(3)
+        this.router.navigateByUrl('/user-setup/select-plan')
     }
 
     this.Amount = this.selectedPlanData?.totalAmount
@@ -188,21 +190,18 @@ export class ValidateCardDetailsComponent implements OnInit {
 
   onSubmit(): void {
     if (this.cardForm.invalid) {
-      // Mark all fields as touched to trigger validation errors
-      Object.values(this.cardForm.controls).forEach(control => {
-        control.markAsTouched();
-      });
-
-
+        Object.values(this.cardForm.controls).forEach(control => {
+            control.markAsTouched();
+        });
     } else {
-      if (!this.couponapplied && this.cardForm.get('coupOnCode')) {
-        this.applycoupon()
-      }
-      this.SaveBillingInfo()
-
-
+        const couponControl = this.cardForm.get('coupOnCode');
+        if (!this.couponapplied && couponControl && couponControl.value) {
+            this.applycoupon();
+        }
+        this.SaveBillingInfo();
     }
-  }
+}
+
 
   applycoupon() {
     let data = {
@@ -291,8 +290,6 @@ export class ValidateCardDetailsComponent implements OnInit {
           this.zipCode = response.token.card.address_zip;
           this.clientIp = response.token.client_ip;
           this.savecardDetails()
-
-
         }
         else if (response.error) {
           this.paymentStatus = ''
@@ -389,6 +386,7 @@ export class ValidateCardDetailsComponent implements OnInit {
       (res: any) => {
         if (res.paymentIntent && res.paymentIntent.status == "succeeded") {
           this.errorMsg = '';
+
           this.paymentStatus = 'Payment In Progress';
           confirmIntentPayload.status = 1;
           confirmIntentPayload.statusMessage = res.paymentIntent.status;
@@ -401,34 +399,38 @@ export class ValidateCardDetailsComponent implements OnInit {
 
 
         } else if (res.error) {
+          
           confirmIntentPayload.status = 2
           confirmIntentPayload.statusMessage = res.error.message;
           this.paymentStatus = ''
           this.errorMsg = res.error.message
+          
 
           this.notificationService.addNotification(
             res.error.message,
             'error',
             NotificationEnum.DANGER
           );
-
         }
         this.confirmIntent(confirmIntentPayload);
+        
       },
       (error) => {
         confirmIntentPayload.status = 2;
         confirmIntentPayload.statusMessage = 'Error'
-
         this.confirmIntent(confirmIntentPayload);
 
       }
     );
   }
 
+
+
+
   confirmIntent(payload: any) {
     this.billingService.confirmIntent(payload).subscribe((res: any) => {
       this.paymentloader = false;
-      if (res.code == 200) {
+      if (res.code == 200){
         this.paymentStatus = 'Payment Done'
         this.next()
       }
@@ -472,7 +474,7 @@ export class ValidateCardDetailsComponent implements OnInit {
             country: userobject?.country
 
           });
-          this.coupOnName = userobject?.couponName
+          // this.coupOnName = userobject?.couponName
 
         }
 
@@ -526,11 +528,11 @@ export class ValidateCardDetailsComponent implements OnInit {
   }
 
 
-  private handleBillingError(message: string) {
+   handleBillingError(message: string) {
     this.paymentloader = false;
     this.notificationService.addNotification(
+      '',
       'Something went wrong. Please raise a support request.',
-      'error',
       NotificationEnum.DANGER
     );
   }
