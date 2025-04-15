@@ -170,7 +170,7 @@ import { ErrorScreenComponent } from './error-screen/error-screen.component';
     MatDatepickerModule,
     MatNativeDateModule,
 
-    NgxStripeModule.forRoot(environment.stripe.Testkey),
+    NgxStripeModule.forRoot(environment.stripe.publicKey),
    
   ],
   providers: [

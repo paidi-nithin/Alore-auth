@@ -51,10 +51,10 @@
       <div class="spinner" *ngIf="getotpLoader"></div>
       <span *ngIf="!getotpLoader">Get OTP</span>
     </button>
-    <!-- <button class="secondary_Normal_Button_Blue extra_Primry_styling" type="submit" (click)="skip()">
+    <button class="secondary_Normal_Button_Blue extra_Primry_styling" type="submit" (click)="skip()">
      
       <span *ngIf="!getotpLoader">Skip </span>
-    </button> -->
+    </button>
   </div>
   </div>
 
@@ -90,10 +90,10 @@
     </div>
   </div>
 
-  <div class = "verified-number-container" *ngIf="!loader &&verifiedPhNumber!=0 && verifiedPhNumber">
+  <div class = "verified-number-container" *ngIf="!loader && verifiedPhNumber!=0 && verifiedPhNumber">
     <img src = "../../../../assets/icons/verified.svg" />
     <p>Your phonenumber is verified  {{'+'+verifiedPhNumber}}</p>
-    <!-- <span (click)="backTophoneNumber()">Verify another phoneNumber</span> -->
+    <span (click)="backTophoneNumber()">Verify another phoneNumber</span>
 
   </div>
 

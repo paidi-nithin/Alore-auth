@@ -234,10 +234,10 @@ export class ValidatePhNoComponent implements OnInit {
   }
 
 
-  // skip(){
-  //   this.communicationService.callingDataFromUserSetupSideBar(3)
-  //   this.router.navigateByUrl('/user-setup/select-plan')
+  skip(){
+    this.communicationService.callingDataFromUserSetupSideBar(3)
+    this.router.navigateByUrl('/user-setup/select-plan')
 
 
-  // }
+  }
 }
