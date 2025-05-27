@@ -358,12 +358,14 @@ export class LoginWorkflowService {
   }
 
   gotoUrl(token: string, host: string) {
-    setTimeout(() => {
-      const url = 'https://' + host + '/chk-credentials/1/1/1?token=' + token
-      //window.open('','_self','_blank')
-      document.location.href = url
-    }, 500);
-  }
+  setTimeout(() => {
+    // Check if the host is localhost and use appropriate protocol
+    const protocol = host.includes('localhost') ? 'http://' : 'https://';
+    const url = protocol + host + '/chk-credentials/1/1/1?token=' + token;
+    //window.open('','_self','_blank')
+    document.location.href = url;
+  }, 500);
+}
 
   openCouponPopup() {
     const dialog = this.dialog.open(SaveCouponComponent, {

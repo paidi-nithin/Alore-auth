@@ -163,7 +163,7 @@ export class UserApprovalComponent implements OnInit {
 
       const returnUrl = localStorage.getItem('returnUrl') || '';
       const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
-      if(returnUrl == 'campaign.alore.io' || returnUrl == 'blaze.alore.io'){
+      if(returnUrl == 'campaign.alore.io' || returnUrl == 'blaze.alore.io' || this.returnUrl.includes('localhost')){
         
         this.loginWorkflow.validateUser(
           token,

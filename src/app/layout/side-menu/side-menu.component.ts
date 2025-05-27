@@ -107,7 +107,11 @@ export class SideMenuComponent implements OnInit {
     } else if (url.includes('blaze')) {
       this.loginWorkflow.validateUser(token, 'blaze.alore.io');
 
-    } else {
+    } else if (url.includes('localhost')) {
+      this.loginWorkflow.validateUser(token, 'localhost:4200');
+    }
+    
+    else {
       window.location.href = url;
     }
     setTimeout(() => {

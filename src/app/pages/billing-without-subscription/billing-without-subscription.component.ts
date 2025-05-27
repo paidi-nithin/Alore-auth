@@ -379,7 +379,7 @@ export class BillingWithoutSubscriptionComponent implements OnInit,OnChanges {
 
 
   rediectToChkCredential() {
-    if (this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io') {
+    if (this.returnUrl == 'campaign.alore.io' || this.returnUrl == 'blaze.alore.io' ||  this.returnUrl.includes('localhost')) {
 
       const token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
       this.loginWorkflow.validateUser(
