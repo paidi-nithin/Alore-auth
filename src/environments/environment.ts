@@ -11,9 +11,9 @@ export const environment = {
   backendAPiURl:'https://auth.alore.io:9090',
 
   stripe: {
-    publicKey: 'pk_live_ZTTQOkPlDjZhyokyzMJtRVoX00aQi5gXgV',
-    Testkey: 'pk_test_ZAzvBzXQqiehRZqWP2oMl1UU00TZF7OcPV',
-    skKey:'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'
+    publicKey: 'YOUR_STRIPE_PUBLIC_KEY',
+    Testkey: 'YOUR_STRIPE_TEST_KEY',
+    skKey:'YOUR_STRIPE_SECRET_KEY'
 
   },
   validCoupons: ['dfy2023', 'btt2023', 'masteroaug','tan30d'],
